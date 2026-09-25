@@ -7,8 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
 size = Vector2(256, 384)
 
-[node name="Player" type="CharacterBody2D" unique_id=689587883]
+[node name="Player" type="CharacterBody2D" unique_id=689587883 node_paths=PackedStringArray("_default_state")]
 script = ExtResource("1_ft8w5")
+_default_state = NodePath("States/PlatformingPlayerState")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=197781797]
 shape = SubResource("RectangleShape2D_6cvyc")
@@ -21,8 +22,10 @@ texture = ExtResource("1_s0eop")
 
 [node name="PlatformingPlayerState" type="Node" parent="States" unique_id=769170220]
 script = ExtResource("3_h54ih")
-coyote_time = null
-jump_buffering = null
-jump_force = null
-gravity = null
+move_speed = 900.0
+move_accel = 500.0
+jump_coyote_time = 0.1
+jump_buffering = 0.1
+jump_height = 700.0
+jump_time = 1.3
 metadata/_custom_type_script = "uid://b07inukeubcnh"

@@ -2,7 +2,6 @@ class_name Player extends CharacterBody2D
 ## The main player controller. Implements 
 ## whatever the current PlayerState is.
 
-
 ## -- State Management -- ##
 
 # The state the player's in by default.
@@ -21,6 +20,12 @@ func get_current_state() -> PlayerState:
 	if _current_state:
 		return _current_state
 	return _default_state
+
+func _ready() -> void:
+	
+	## Find and register all the states.
+	for node:PlayerState in find_children("", "PlayerState"):
+		_states.append(node)
 
 func _physics_process(delta: float) -> void:
 	

@@ -1,8 +1,7 @@
 @abstract class_name PlayerState extends Node
 ## Defines and implements a state the player can be in.
 
-var _player :Player ## The player this is a state for.
-
+@onready var _player :Player = find_player() ## The player this is a state for.
 
 ## TRANSITION DETECTION
 
@@ -29,3 +28,15 @@ func is_current() -> bool:
 func _transition(to:PlayerState, ...args:Array) -> void:
 	# Call the function of the same name on the player, with the same args.
 	_player.transition.callv([to] + args) # Callv supports trailing args.
+
+## Find the player this state belongs to, by looking recursively up the tree.
+func find_player(with:Node = self, depth := 5) -> Player:
+	
+	if with == null: return null # This isn't a valid node, return null.
+	if depth <= 0:   return null # Too far up the SceneTree, return null
+	
+	## Found one! Return it.
+	if is_instance_of(with, Player): return with
+	
+	# Failed, try again with the current node's parent.
+	return find_player(with.get_parent(), depth - 1)
