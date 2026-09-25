@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cdtt3axsocyc6"]
+
+[ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="1_shrra"]
+[ext_resource type="Script" uid="uid://djvyeaiyilb0a" path="res://Scripts/Tools/PlaceholderPolygon.gd" id="2_f0u0b"]
+
+[sub_resource type="GDScript" id="GDScript_xf4i5"]
+script/source = "extends CharacterBody2D
+
+@export var dy :float
+@export var t  :float
+
+@export var vi:float
+var g:float
+
+func _ready() -> void:
+	velocity = Vector2.ZERO
+	
+	g = -vi / t
+
+func _physics_process(delta: float) -> void:
+	
+	print(velocity)
+
+	if not is_on_floor():
+		velocity.y += g
+	
+	if Input.is_action_just_pressed(\"ui_accept\"):
+		print(vi)
+		velocity.y = vi
+	
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0u0b"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_f0u0b"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
+gradient = SubResource("Gradient_f0u0b")
+
+[node name="Demo" type="Node" unique_id=403231280]
+
+[node name="Player" parent="." unique_id=689587883 instance=ExtResource("1_shrra")]
+position = Vector2(0, -260)
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=997369749]
+polygon = PackedVector2Array(-2791, 0, 9070, 0, 9057, 771, -2778, 605)
+script = ExtResource("2_f0u0b")
+
+[node name="Test" type="CharacterBody2D" parent="." unique_id=713044725]
+position = Vector2(-292, -46)
+velocity = Vector2(0, nan)
+script = SubResource("GDScript_xf4i5")
+t = 2.0
+vi = -30.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Test" unique_id=167046860]
+shape = SubResource("RectangleShape2D_f0u0b")
+
+[node name="Sprite2D" type="Sprite2D" parent="Test" unique_id=1554283859]
+texture = SubResource("GradientTexture2D_xf4i5")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360]
+position = Vector2(-306, -29)
