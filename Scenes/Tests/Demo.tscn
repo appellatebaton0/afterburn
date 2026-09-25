@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="1_shrra"]
 [ext_resource type="Script" uid="uid://djvyeaiyilb0a" path="res://Scripts/Tools/PlaceholderPolygon.gd" id="2_f0u0b"]
+[ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_iomjq"]
+
+[sub_resource type="Gradient" id="Gradient_iomjq"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h54ih"]
+gradient = SubResource("Gradient_iomjq")
 
 [sub_resource type="GDScript" id="GDScript_xf4i5"]
 script/source = "extends CharacterBody2D
@@ -15,17 +21,34 @@ var g:float
 func _ready() -> void:
 	velocity = Vector2.ZERO
 	
-	g = -vi / t
+	t /= 2
+	
+	vi = (2 * dy) / (t)
+	
+	g = (-2 * dy) / (t * t)
+
+var airtime := 0.0
+var height := 0.0
 
 func _physics_process(delta: float) -> void:
 	
-	print(velocity)
+	#print(velocity)
+	
+	if airtime >= 0: airtime += delta
 
 	if not is_on_floor():
-		velocity.y += g
+		velocity.y += g * delta
+		height = min(height, position.y + 32.0)
+		
+	elif airtime > 0:
+		print(\"AT: \", airtime)
+		print(\"H:  \", height)
+		airtime = -1.0
 	
 	if Input.is_action_just_pressed(\"ui_accept\"):
-		print(vi)
+		height = 0.0
+		airtime = 0.0
+		#print(vi)
 		velocity.y = vi
 	
 	move_and_slide()
@@ -45,13 +68,16 @@ gradient = SubResource("Gradient_f0u0b")
 position = Vector2(0, -260)
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=997369749]
-polygon = PackedVector2Array(-2791, 0, 9070, 0, 9057, 771, -2778, 605)
+texture_repeat = 2
+texture = SubResource("GradientTexture2D_h54ih")
+polygon = PackedVector2Array(-2791, 0, 150000, 0, 150000, 771, -2778, 605)
 script = ExtResource("2_f0u0b")
 
 [node name="Test" type="CharacterBody2D" parent="." unique_id=713044725]
-position = Vector2(-292, -46)
+position = Vector2(-292, -32)
 velocity = Vector2(0, nan)
 script = SubResource("GDScript_xf4i5")
+dy = -700.0
 t = 2.0
 vi = -30.0
 
@@ -61,5 +87,8 @@ shape = SubResource("RectangleShape2D_f0u0b")
 [node name="Sprite2D" type="Sprite2D" parent="Test" unique_id=1554283859]
 texture = SubResource("GradientTexture2D_xf4i5")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360]
-position = Vector2(-306, -29)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360 node_paths=PackedStringArray("target")]
+position = Vector2(0, -260)
+script = ExtResource("3_iomjq")
+target = NodePath("../Player")
+screen_percent = Vector2(0.3, 0.7)
