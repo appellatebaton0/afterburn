@@ -17,6 +17,7 @@ config/icon="res://Assets/icon.svg"
 [autoload]
 
 Utils="*uid://dg710gcwkyqvi"
+GameState="*uid://d0io3uk8bfliv"
 
 [display]
 

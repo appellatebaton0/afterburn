@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgr0r83acdefl"]
 
 [ext_resource type="Script" uid="uid://ckr41ks2bjx2y" path="res://Scenes/Player/Player.gd" id="1_ft8w5"]
-[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/icon.svg" id="1_s0eop"]
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="2_h54ih"]
 [ext_resource type="Script" uid="uid://b07inukeubcnh" path="res://Scripts/PlayerState/States/Platforming.gd" id="3_h54ih"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
@@ -16,13 +16,15 @@ shape = SubResource("RectangleShape2D_6cvyc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=907439297]
 scale = Vector2(2, 3)
-texture = ExtResource("1_s0eop")
+texture = ExtResource("2_h54ih")
 
 [node name="States" type="Node" parent="." unique_id=1503279721]
 
 [node name="PlatformingPlayerState" type="Node" parent="States" unique_id=769170220]
 script = ExtResource("3_h54ih")
-move_speed = 900.0
+move_base_speed = 370.0
+move_ramp_up = 0.02
+move_speed_cap = 2000.0
 move_accel = 500.0
 jump_coyote_time = 0.1
 jump_buffering = 0.1
@@ -30,3 +32,11 @@ jump_height = 720.0
 jump_up_time = 1.0
 jump_down_time = 0.8
 metadata/_custom_type_script = "uid://b07inukeubcnh"
+
+[node name="Label" type="Label" parent="." unique_id=532879031]
+offset_left = -168.0
+offset_top = -375.0
+offset_right = -128.0
+offset_bottom = -352.0
+theme_override_font_sizes/font_size = 48
+text = "MOVE"

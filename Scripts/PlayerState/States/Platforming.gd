@@ -4,8 +4,9 @@ class_name PlatformingPlayerState extends PlayerState
 #region ## -- SETTINGS -- ##
 
 @export_group("Movement")
-@export var move_speed :float ## How fast the player moves to the right at the start. (b in y = mx+b)
-@export var move_slope :float ## How fast the player speeds up as the game continues. (m in y = mx+b)
+@export var move_base_speed :float ## How fast the player moves to the right at the start. (b in y = mx+b)
+@export var move_ramp_up :float ## How fast the player speeds up as the game continues.
+@export var move_speed_cap :float ## The fastest the player can be going.
 @export var move_accel :float ## How fast the player's speed gets to what it should be, in u/s.
 
 @export_group("Jumping & Gravity")
@@ -25,7 +26,10 @@ class_name PlatformingPlayerState extends PlayerState
 
 func _player_physics_process(delta:float):
 	
+	## Accelerate/Decelerate towards the target move speed.
 	_player.velocity.x = move_toward(_player.velocity.x, get_move_speed(), move_accel * delta)
+	
+	$"../../Label".text = str(get_move_speed()) + " -> " + str(GameState.distance_traveled)
 	
 	## Gravity
 	if not _player.is_on_floor():
@@ -34,7 +38,10 @@ func _player_physics_process(delta:float):
 	## Jumping. All leniencies handled by the input itself.
 	if _jump_input.just_pressed():
 		_player.velocity.y = -get_jump_force()
-
+	
+	## Update the global store of the distance travelled.
+	GameState.update_distance_travelled()
+	
 ## -- HELPER FUNCTIONS -- ##
 
 ## Solve for the jump force using the jump height and time.
@@ -49,5 +56,25 @@ func get_gravity() -> float:
 func get_jump_time() -> float:
 	return jump_up_time if _player.velocity.y <= 0 else jump_down_time
 
+
+## Get the current max speed as a function of the distance travelled.
 func get_move_speed() -> float:
-	return move_speed + (0.0 * move_slope)
+	
+	## This is effectively a rational function where [move_speed_cap]
+	## is the horizontal asymptote, and [move_ramp_up] determines the
+	## sharpness of the curve.
+	## https://www.desmos.com/calculator/ckwr2wesic
+	
+	var x := GameState.distance_traveled # The input is the dist travelled.
+	var b := move_base_speed # The y-intercept is the base speed.
+	
+	# The horizontal asymptote is at the speed cap (subtracted by 
+	# base speed since it's added back at the end).
+	var h := move_speed_cap - move_base_speed 
+	
+	# The vertical asymptote is based on the ramp up - this determines the
+	# sharpness of the curve.
+	var v := 1000.0 / move_ramp_up # Using 1000.0 because the in-game scale is *massive*.
+	
+	## Calculate the speed, and return it.
+	return (h * x) / (x + v) + b

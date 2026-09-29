@@ -2,6 +2,16 @@ class_name Player extends CharacterBody2D
 ## The main player controller. Implements 
 ## whatever the current PlayerState is.
 
+## Semi-singleton for the player, allowing access from anywhere.
+static var _instance :Player
+static func get_instance() -> Player:
+	return _instance
+func _init() -> void:
+	# If there's no stored instance or it's invalid when this node's created,
+	# make this the global player instance.
+	if not is_instance_valid(_instance):
+		_instance = self
+
 ## -- State Management -- ##
 
 # The state the player's in by default.

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cdtt3axsocyc6"]
 
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="1_bpysw"]
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="1_shrra"]
 [ext_resource type="Script" uid="uid://djvyeaiyilb0a" path="res://Scripts/Tools/PlaceholderPolygon.gd" id="2_f0u0b"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_iomjq"]
@@ -8,6 +9,8 @@
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_h54ih"]
 gradient = SubResource("Gradient_iomjq")
+width = 256
+height = 256
 
 [sub_resource type="GDScript" id="GDScript_xf4i5"]
 script/source = "extends CharacterBody2D
@@ -62,7 +65,19 @@ size = Vector2(64, 64)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
 gradient = SubResource("Gradient_f0u0b")
 
+[sub_resource type="Environment" id="Environment_xf4i5"]
+background_mode = 3
+fog_enabled = true
+
 [node name="Demo" type="Node" unique_id=403231280]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1203832892]
+repeat_size = Vector2(4096, 4096)
+repeat_times = 36
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=981762464]
+scale = Vector2(32, 32)
+texture = ExtResource("1_bpysw")
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("1_shrra")]
 position = Vector2(0, -260)
@@ -70,6 +85,7 @@ position = Vector2(0, -260)
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=997369749]
 texture_repeat = 2
 texture = SubResource("GradientTexture2D_h54ih")
+texture_scale = Vector2(0.5, 0.5)
 polygon = PackedVector2Array(-2791, 0, 150000, 0, 150000, 771, -2778, 605)
 script = ExtResource("2_f0u0b")
 
@@ -91,4 +107,7 @@ texture = SubResource("GradientTexture2D_xf4i5")
 position = Vector2(0, -260)
 script = ExtResource("3_iomjq")
 target = NodePath("../Player")
-screen_percent = Vector2(0.3, 0.7)
+view_distance_seconds = 5.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=571561746]
+environment = SubResource("Environment_xf4i5")
