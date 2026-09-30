@@ -4,16 +4,29 @@
 [ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="2_h54ih"]
 [ext_resource type="Script" uid="uid://b07inukeubcnh" path="res://Scripts/PlayerState/States/Platforming.gd" id="3_h54ih"]
 [ext_resource type="Script" uid="uid://bg04pjqtbdxp0" path="res://Scripts/PlayerState/States/Dashing.gd" id="4_ude3g"]
+[ext_resource type="Script" uid="uid://dph62otbitl2l" path="res://Scripts/PlayerState/States/Sliding.gd" id="5_jmcll"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
 size = Vector2(256, 384)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmcll"]
+size = Vector2(256, 225)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
+size = Vector2(256, 167)
+
 [node name="Player" type="CharacterBody2D" unique_id=689587883 node_paths=PackedStringArray("_default_state")]
+collision_layer = 2
 script = ExtResource("1_ft8w5")
 _default_state = NodePath("States/PlatformingPlayerState")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=197781797]
+[node name="NormalHitbox" type="CollisionShape2D" parent="." unique_id=197781797]
 shape = SubResource("RectangleShape2D_6cvyc")
+
+[node name="SlidingHitbox" type="CollisionShape2D" parent="." unique_id=996858556]
+position = Vector2(0, 79.5)
+shape = SubResource("RectangleShape2D_jmcll")
+disabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=907439297]
 scale = Vector2(2, 3)
@@ -36,10 +49,20 @@ metadata/_custom_type_script = "uid://b07inukeubcnh"
 
 [node name="DashingPlayerState" type="Node" parent="States" unique_id=265364388]
 script = ExtResource("4_ude3g")
-dash_time = 0.2
-dash_distance = 1500.0
-dash_cooldown = 1000.0
+_time = 0.2
+_distance = 500.0
+_cooldown = 500.0
 metadata/_custom_type_script = "uid://bg04pjqtbdxp0"
+
+[node name="SlidingPlayerState" type="Node" parent="States" unique_id=1311971248 node_paths=PackedStringArray("default_hitboxes", "sliding_hitboxes", "slide_continue_area")]
+script = ExtResource("5_jmcll")
+default_hitboxes = [NodePath("../../NormalHitbox")]
+sliding_hitboxes = [NodePath("../../SlidingHitbox")]
+slide_continue_area = NodePath("../../KeepSliding")
+_time = 0.2
+_distance = 500.0
+_cooldown = 700.0
+metadata/_custom_type_script = "uid://dph62otbitl2l"
 
 [node name="Label" type="Label" parent="." unique_id=532879031]
 offset_left = -168.0
@@ -48,3 +71,11 @@ offset_right = -128.0
 offset_bottom = -352.0
 theme_override_font_sizes/font_size = 48
 text = "MOVE"
+
+[node name="KeepSliding" type="Area2D" parent="." unique_id=919024846]
+position = Vector2(0, -126)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KeepSliding" unique_id=2000477437]
+position = Vector2(0, 17.5)
+shape = SubResource("RectangleShape2D_xf4i5")

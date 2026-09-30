@@ -87,6 +87,13 @@ texture_scale = Vector2(0.5, 0.5)
 polygon = PackedVector2Array(-2791, 0, 8382.543, 0, 8383, -343, 8996.273, -341.51465, 8988, 8, 16159.6, 7.5930176, 16147, -338, 18395.941, -332.3208, 18403, 2, 150000, 0, 150000, 771, -2778, 605)
 script = ExtResource("2_f0u0b")
 
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=426267482]
+texture_repeat = 2
+texture = SubResource("GradientTexture2D_h54ih")
+texture_scale = Vector2(0.5, 0.5)
+polygon = PackedVector2Array(4412, -332, 5116, -341, 5464, -839, 4416, -508)
+script = ExtResource("2_f0u0b")
+
 [node name="Test" type="CharacterBody2D" parent="." unique_id=713044725]
 position = Vector2(-292, -32)
 velocity = Vector2(0, nan)

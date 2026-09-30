@@ -1,0 +1,39 @@
+class_name SlidingPlayerState extends DashingPlayerState
+## Allows the [Player] to slide with a lower vertical hitbox when they
+## press the sliding input. This is just dashing with a hitbox change.
+
+## Hitboxes to enable once sliding's done.
+@export var default_hitboxes :Array[Node]
+## Hitboxes to enable when sliding starts.
+@export var sliding_hitboxes :Array[Node]
+
+## The area that stops the player from leaving the slide if
+## there's anything in it.
+@export var slide_continue_area :Area2D
+
+func _ready() -> void:
+	_input = DistanceInput.new("Slide", 0.1, _cooldown + _distance)
+
+func on_enter(..._args:Array) -> void:
+	toggle_hitboxes(default_hitboxes, false)
+	toggle_hitboxes(sliding_hitboxes, true)
+
+func on_exit(..._args:Array) -> void:
+	
+	toggle_hitboxes(default_hitboxes, true)
+	toggle_hitboxes(sliding_hitboxes, false)
+	
+	super()
+
+func should_stop() -> bool:
+	return _input.cooldown_remaining() <= _cooldown and not slide_continue_area.has_overlapping_bodies()
+
+func toggle_hitboxes(array :Array[Node], to :bool) -> void:
+	
+	for node in array:
+		
+		if node is CollisionPolygon2D:
+			node.disabled = !to
+		
+		elif node is CollisionShape2D:
+			node.disabled = !to

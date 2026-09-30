@@ -20,6 +20,7 @@ class_name PlatformingPlayerState extends PlayerState
 
 # Get the states being transitioned to.
 @onready var _dash_state :DashingPlayerState = find_state(DashingPlayerState)
+@onready var _slide_state :SlidingPlayerState = find_state(SlidingPlayerState)
 
 ## -- STATE -- ##
 
@@ -49,6 +50,10 @@ func _player_physics_process(delta:float):
 	# Transition to dashing if needed.
 	if _dash_state.just_pressed():
 		_transition(_dash_state)
+	
+	# Transition to sliding if needed (and possible)
+	if _slide_state.just_pressed() and _player.is_on_floor():
+		_transition(_slide_state)
 	
 ## -- HELPER FUNCTIONS -- ##
 
