@@ -25,9 +25,14 @@ func is_current() -> bool:
 
 ## Pushes out a transition request to the player.
 ## Purely for more simple state code.
-func _transition(to:PlayerState, ...args:Array) -> void:
+func _transition(to:Variant, ...args:Array) -> void:
 	# Call the function of the same name on the player, with the same args.
 	_player.transition.callv([to] + args) # Callv supports trailing args.
+
+## Pulls in the state finder from the player.
+## Also for simpler state code.
+func find_state(type:GDScript) -> PlayerState:
+	return _player.find_state(type)
 
 ## Find the player this state belongs to, by looking recursively up the tree.
 func find_player(with:Node = self, depth := 5) -> Player:

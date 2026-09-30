@@ -4,7 +4,14 @@ extends Node
 
 ## -- Run Progression -- ##
 
-var distance_traveled :float # How far the player has gone.
+var distance_traveled :float: # How far the player has gone.
+	set(to):
+		# Update the distance delta.
+		distance_delta = to - distance_traveled
+		
+		# Set the variable to what it should be.
+		distance_traveled = to
+var distance_delta :float # How much the distance has changed since last update.
 
 func update_distance_travelled() -> void:
 	# Get the player.

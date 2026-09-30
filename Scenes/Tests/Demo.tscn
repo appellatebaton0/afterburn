@@ -44,8 +44,6 @@ func _physics_process(delta: float) -> void:
 		height = min(height, position.y + 32.0)
 		
 	elif airtime > 0:
-		print(\"AT: \", airtime)
-		print(\"H:  \", height)
 		airtime = -1.0
 	
 	if Input.is_action_just_pressed(\"ui_accept\"):
@@ -86,7 +84,7 @@ position = Vector2(0, -260)
 texture_repeat = 2
 texture = SubResource("GradientTexture2D_h54ih")
 texture_scale = Vector2(0.5, 0.5)
-polygon = PackedVector2Array(-2791, 0, 150000, 0, 150000, 771, -2778, 605)
+polygon = PackedVector2Array(-2791, 0, 8382.543, 0, 8383, -343, 8996.273, -341.51465, 8988, 8, 16159.6, 7.5930176, 16147, -338, 18395.941, -332.3208, 18403, 2, 150000, 0, 150000, 771, -2778, 605)
 script = ExtResource("2_f0u0b")
 
 [node name="Test" type="CharacterBody2D" parent="." unique_id=713044725]

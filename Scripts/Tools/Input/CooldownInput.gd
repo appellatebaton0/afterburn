@@ -12,3 +12,7 @@ func _is_pressed() -> bool:
 ## Whether the cooldown has ended.
 func cooldown_over() -> bool:
 	return _outgoing_timer == 0.0
+
+## How long the cooldown has left.
+func cooldown_remaining() -> float:
+	return _outgoing_timer

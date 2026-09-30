@@ -71,16 +71,6 @@ func _notification(what: int) -> void:
 # The processing for this input. Ran in Utilities.
 func process(delta:float) -> void:
 	
-	## Check if either timer needs to restart.
-	
-	# The incoming timer restarts on input.
-	if Input.is_action_just_pressed(_input):
-		restart_incoming()
-	# The outgoing timer restarts on the condition.
-	if _outgoing_condition.call():
-		#print("RES. OUT")
-		restart_outgoing()
-	
 	# Reset the pressed state.
 	_pressed = false
 	
@@ -93,7 +83,19 @@ func process(delta:float) -> void:
 		_incoming_timer = 0
 		_outgoing_timer = 0
 	
-	## Tick down both timers towards zero.
+	## Check if either timer needs to restart.
+	
+	# The incoming timer restarts on input.
+	if Input.is_action_just_pressed(_input):
+		restart_incoming()
+	# The outgoing timer restarts on the condition.
+	if _outgoing_condition.call():
+		restart_outgoing()
+	
+	tick_down(delta)
+
+## Tick down both timers towards zero.
+func tick_down(delta :float) -> void:
 	_incoming_timer = move_toward(_incoming_timer, 0.0, delta)
 	_outgoing_timer = move_toward(_outgoing_timer, 0.0, delta)
 

@@ -27,9 +27,9 @@ func _process(delta: float) -> void:
 		next_x = target.global_position.x + (target.velocity.x * view_distance_seconds)
 	
 	# Get some frame-independed weights for lerping. (Halfway to goal after 0.1 seconds).
-	var t := Utils.get_halflife_weight(0.2, delta)
+	var t := Utils.get_halflife_weight(0.5, delta)
 	
-	global_position = target.global_position
+	global_position = Vector2(target.global_position.x, 0.0)
 	
 	## Update the zoom amount.
 	zoom = lerp(zoom, get_target_zoom(), t)
@@ -65,6 +65,10 @@ func get_target_zoom() -> Vector2:
 	# Figure out what the zoom needs to be to fit both onscreen.
 	var _target_zoom := get_viewport_rect().size.x / (_right_bound - _left_bound)
 	
+	# Make sure the camera doesn't zoom out or in too much.
+	_target_zoom = clampf(_target_zoom, 0.01, 0.8)
+	
+	# Turn the float into a vector; the zoom axes are always the same.
 	return _target_zoom * Vector2.ONE
 
 func _draw() -> void:

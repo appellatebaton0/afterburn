@@ -18,6 +18,9 @@ class_name PlatformingPlayerState extends PlayerState
 
 #endregion
 
+# Get the states being transitioned to.
+@onready var _dash_state :DashingPlayerState = find_state(DashingPlayerState)
+
 ## -- STATE -- ##
 
 # The BufferedInput that manages the jump condition.
@@ -26,10 +29,14 @@ class_name PlatformingPlayerState extends PlayerState
 
 func _player_physics_process(delta:float):
 	
+	#print(_player._current_state)
+	## Only do the platforming if this's the current state.
+	if not is_current(): return
+	
 	## Accelerate/Decelerate towards the target move speed.
 	_player.velocity.x = move_toward(_player.velocity.x, get_move_speed(), move_accel * delta)
 	
-	$"../../Label".text = str(get_move_speed()) + " -> " + str(GameState.distance_traveled)
+	$"../../Label".text = str(_dash_state._input.cooldown_remaining())
 	
 	## Gravity
 	if not _player.is_on_floor():
@@ -39,8 +46,9 @@ func _player_physics_process(delta:float):
 	if _jump_input.just_pressed():
 		_player.velocity.y = -get_jump_force()
 	
-	## Update the global store of the distance travelled.
-	GameState.update_distance_travelled()
+	# Transition to dashing if needed.
+	if _dash_state.just_pressed():
+		_transition(_dash_state)
 	
 ## -- HELPER FUNCTIONS -- ##
 

@@ -10,6 +10,6 @@ func get_halflife_weight(halflife:float, delta:float) -> float:
 	# Turn the halflife and delta into a T value, and return it.
 	return 1.0 - pow(2.0, -delta / halflife)
 	
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	## Process all the special inputs.
 	BufferedInput.process_all(delta)

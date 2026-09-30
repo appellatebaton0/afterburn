@@ -34,8 +34,8 @@ func get_current_state() -> PlayerState:
 func _ready() -> void:
 	
 	## Find and register all the states.
-	for node:PlayerState in find_children("", "PlayerState"):
-		_states.append(node)
+	if _states.is_empty():
+		_states.assign(find_children("", "PlayerState"))
 
 func _physics_process(delta: float) -> void:
 	
@@ -49,6 +49,9 @@ func _physics_process(delta: float) -> void:
 	
 	# Process the physics frame.
 	move_and_slide() 
+	
+	## Update the global store of the distance travelled.
+	GameState.update_distance_travelled()
 
 
 ## -- HELPER FUNCTIONS -- ##
@@ -81,6 +84,10 @@ func transition(to:Variant, ...args:Array) -> void:
 
 ## Find a state by type (ex, PlatformingPlayerState).
 func find_state(type:GDScript) -> PlayerState:
+	
+	# Make sure there are states to draw from.
+	if _states.is_empty():
+		_states.assign(find_children("", "PlayerState"))
 	
 	# Look in the _states.
 	for _state in _states:
