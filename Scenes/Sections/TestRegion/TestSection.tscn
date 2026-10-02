@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://j6drmfhbqad4"]
+
+[ext_resource type="PackedScene" uid="uid://cp8kfbe2b626j" path="res://Scenes/Sections/SectionBase/SectionBase.tscn" id="1_fwu1k"]
+
+[node name="TestSection" unique_id=1571954202 instance=ExtResource("1_fwu1k")]
+width = 506.0

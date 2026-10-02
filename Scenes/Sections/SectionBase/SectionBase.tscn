@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cp8kfbe2b626j"]
+
+[ext_resource type="Script" uid="uid://bhia4u8e628kv" path="res://Scenes/Sections/SectionBase/Section.gd" id="1_syxyk"]
+
+[node name="SectionBase" type="Node2D" unique_id=1571954202]
+script = ExtResource("1_syxyk")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=479939569]
+offset_right = 506.0
+offset_bottom = 71.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1807280866]
+offset_top = -290.0
+offset_right = 506.0
+color = Color(0.39607844, 1, 1, 1)

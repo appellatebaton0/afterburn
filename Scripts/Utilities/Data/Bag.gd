@@ -1,0 +1,63 @@
+class_name Bag extends RefCounted
+## A simple helper for a bag, where every time an item is retrieved it's
+## removed.
+
+## The default items and amounts of each item in the bag.
+var _default_storage :Array[Variant]
+var _default_amount :int
+
+## The current items and the amounts of each in the bag.
+var _storage :Dictionary[Variant, int]
+
+func _init(items :Array[Variant], amount :int) -> void:
+	_default_storage = items
+	_default_amount = amount
+	
+	refill()
+
+## Refill the bag.
+func refill() -> void:
+	# Set all the values for each item to the default amount.
+	for item in _default_storage:
+		_storage[item] = _default_amount
+
+## Whether the bag is empty.
+func is_empty() -> bool:
+	
+	for weight in _storage.values():
+		if weight > 0: # There's an item with a weight,
+			return false # so the storage isn't empty.
+	
+	return true
+
+## Get an item from the bag.
+func pick_item(auto_refill := true) -> Variant:
+	
+	if auto_refill and is_empty():
+		refill()
+	
+	## The sum of all the weights.
+	var sum := 0
+	
+	for weight in _storage.values():
+		sum += weight
+	
+	## The index to get.
+	var idx := randi_range(0, sum)
+	
+	## Actually get the item from storage.
+	for item in _storage:
+		var weight := _storage[item]
+		
+		# Subtract the index by the distance travelled through
+		# the set by this item.
+		idx -= weight
+		
+		# If the index hits 0, we've reached the item 
+		# we're looking for.
+		if idx <= 0:
+			_storage[item] -= 1
+			return item
+	
+	## Something went wrong.
+	return null
