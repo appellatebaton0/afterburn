@@ -7,11 +7,9 @@
 [ext_resource type="Resource" uid="uid://gqfywtdtblj8" path="res://Assets/Resources/Regions/TestRegionB.tres" id="4_avuvu"]
 [ext_resource type="Resource" uid="uid://brltvviy8v5g" path="res://Assets/Resources/Regions/TestRegion.tres" id="4_b5qtu"]
 [ext_resource type="Texture2D" uid="uid://c0u5yyk32uk5e" path="res://Assets/Textures/DebugTexture.png" id="5_b5qtu"]
-[ext_resource type="PackedScene" uid="uid://d4cyjidi464va" path="res://Scenes/MainPlatform/MainPlatform.tscn" id="8_b5qtu"]
 
-[sub_resource type="Environment" id="Environment_xf4i5"]
-background_mode = 3
-fog_enabled = true
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
+size = Vector2(100000000, 1000)
 
 [node name="Demo" type="Node" unique_id=403231280]
 script = ExtResource("1_ed6px")
@@ -62,7 +60,8 @@ target = NodePath("../Player")
 screen_offset = Vector2(1100, -635)
 view_distance_seconds = 4.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=571561746]
-environment = SubResource("Environment_xf4i5")
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1372358176]
 
-[node name="MainPlatform" parent="." unique_id=1680484312 instance=ExtResource("8_b5qtu")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=143044255]
+position = Vector2(49999400, 500)
+shape = SubResource("RectangleShape2D_xf4i5")

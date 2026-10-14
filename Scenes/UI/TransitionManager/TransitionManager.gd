@@ -35,7 +35,10 @@ func renew_tween(leave_dead := false) -> void:
 
 ## Starts a transition with the given specifications. This function can be
 ## awaited to run code when the transition is completely faded out.
-func transition(type :Type = Type.FADE, out_time := 0.25, in_time := 0.25):
+func transition(type :Type = Type.FADE, out_time := 0.5, in_time := 0.5):
+	
+	if not is_node_ready():
+		await ready
 	
 	renew_tween()
 	

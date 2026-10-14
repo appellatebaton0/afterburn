@@ -11,6 +11,8 @@ func _ready() -> void:
 ## Start a new run.
 func start_run() -> void:
 	
+	if _in_run: return
+	
 	# Reset the distance travelled.
 	distance_traveled = 0.0
 	
@@ -19,6 +21,10 @@ func start_run() -> void:
 	
 	# Mark the game as running.
 	_in_run = true
+	
+	await TransitionManager.transition()
+	get_tree().change_scene_to_file("res://Scenes/Tests/Demo.tscn")
+	
 	run_began.emit()
 
 ## Ends a run.
@@ -26,8 +32,11 @@ func end_run() -> void:
 	
 	# Can't end a run if there isn't one.
 	if not _in_run: return
-	
 	_in_run = false
+	
+	await TransitionManager.transition()
+	get_tree().change_scene_to_file("res://Scenes/UI/GameOver/GameOver.tscn")
+	
 	run_ended.emit()
 
 # Whether the player is currently in a run.
@@ -49,6 +58,8 @@ var distance_delta :float # How much the distance has changed since last update.
 
 ## Update the distance the player has travelled in this run.
 func _update_distance_travelled() -> void:
+	if not player: return
+	
 	# Distance travelled is just the furthest the player's gone.
 	distance_traveled = max(player.global_position.x, distance_traveled)
 

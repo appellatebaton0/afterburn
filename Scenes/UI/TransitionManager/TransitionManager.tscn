@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://58voafo0wl7w" path="res://Scenes/UI/TransitionManager/TransitionManager.gd" id="1_2k8sm"]
 
 [node name="TransitionManager" type="CanvasLayer" unique_id=1802999002]
+layer = 10
 script = ExtResource("1_2k8sm")
 
 [node name="OverlayToggle" type="Control" parent="." unique_id=456441846]
@@ -14,6 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="FadeOverlay" type="ColorRect" parent="OverlayToggle" unique_id=349809053]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

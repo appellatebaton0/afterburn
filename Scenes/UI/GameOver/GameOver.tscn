@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c2w6ivsuk30ll"]
+
+[ext_resource type="Script" uid="uid://b25d8t2idyvh4" path="res://Scenes/UI/GameOver/GameOver.gd" id="1_sshtg"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1618316372]
+layer = 4
+script = ExtResource("1_sshtg")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=650556179]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1882353, 0.047058824, 0.03137255, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=1296915044]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Label" type="Label" parent="ColorRect/MarginContainer" unique_id=1793933494]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 76
+text = "Game Over."
+
+[node name="Button" type="Button" parent="ColorRect/MarginContainer" unique_id=1056365493]
+custom_minimum_size = Vector2(700, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
