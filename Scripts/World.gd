@@ -19,8 +19,12 @@ var load_queue :Array[Section]
 
 func _process(_delta: float) -> void:
 	
-	## If there ever aren't enough scenes loaded, load more in front.
-	while load_queue.size() < LOAD_SIZE:
+	# Get the left and right bounds of the camera.
+	var camera_rect := Camera.get_camera_rect(self)
+	var camera_bounds := Vector2(camera_rect.position.x, camera_rect.position.x + camera_rect.size.x)
+	
+	## Make sure we have things loaded 200u in front of the right bound.
+	while cursor < camera_bounds.y + 200.0:
 		
 		## Get the PackedScene from the queue, and instantiate it.
 		var new :Section = get_queue_front().instantiate()
@@ -36,7 +40,7 @@ func _process(_delta: float) -> void:
 	## Unload existing sections that are offscreen.
 	var new_queue :Array[Section]
 	for section in load_queue:
-		if section.global_position.x < GameState.distance_traveled - 1000.0:
+		if section.global_position.x + section.width < camera_bounds.x:
 			section.queue_free()
 		else:
 			new_queue.append(section)

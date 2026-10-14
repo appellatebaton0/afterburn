@@ -18,11 +18,11 @@ config/icon="res://Assets/icon.svg"
 
 Utils="*uid://dg710gcwkyqvi"
 GameState="*uid://d0io3uk8bfliv"
+Hud="*uid://cmc0bao5ggfdp"
 
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [editor_plugins]
 

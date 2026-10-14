@@ -1,0 +1,80 @@
+extends CanvasLayer
+## The global transition manager. Only manages the transition,
+## and makes the user implement the actual transition.
+
+signal transition_started
+signal transition_out # Emitted when the screen is completely obscured by the transition.
+signal transition_finished # Emitted when the transition is over.
+
+## The toggle for all the overlays, to make sure nothin' goes wrong.
+@onready var overlay_toggle :Control = $OverlayToggle
+## The ColorRect used for the classic fade.
+@onready var fade_overlay :ColorRect = $OverlayToggle/FadeOverlay
+
+## The options for the preset transitions.
+enum Type {FADE}
+
+var _in_transition := false:
+	get = is_transitioning,
+	set = _set_transitioning
+func is_transitioning() -> bool:
+	return _in_transition
+func _set_transitioning(to :bool) -> void:
+	_in_transition = to
+
+## The tween used for the current transition.
+var _tween :Tween
+## Kill and restart the transition tween.
+func renew_tween(leave_dead := false) -> void:
+	# Kill the tween if it's running.
+	if _tween and _tween.is_running():
+		_tween.kill()
+	# Create a new tween!
+	if !leave_dead:
+		_tween = create_tween()
+
+## Starts a transition with the given specifications. This function can be
+## awaited to run code when the transition is completely faded out.
+func transition(type :Type = Type.FADE, out_time := 0.25, in_time := 0.25):
+	
+	renew_tween()
+	
+	overlay_toggle.show()
+	transition_started.emit()
+	
+	match type:
+		Type.FADE: # Do the fade transition.
+			
+			## Fade out.
+			_tween.tween_property(fade_overlay, "self_modulate:a", 1.0, out_time)
+			_tween.tween_callback(transition_out.emit)
+			
+			## Fade in.
+			_tween.tween_property(fade_overlay, "self_modulate:a", 0.0, in_time)
+			_tween.tween_callback(transition_finished.emit)
+	
+	_tween.tween_callback(overlay_toggle.hide)
+	
+	await transition_out
+
+## Starts a transition, but allows the requestee to provide the implementation
+## of said transition via a callable. The signature is method(Tween), with the
+## tween being a copy of the TransitionManager's internal tween.
+func custom_transition(method :Callable):
+	
+	renew_tween()
+	
+	overlay_toggle.show()
+	transition_started.emit()
+	
+	method.call(_tween)
+	
+	_tween.tween_callback(overlay_toggle.hide)
+	
+	await transition_out
+
+func _ready() -> void:
+	transition_started .connect(_set_transitioning.bind(true))
+	transition_finished.connect(_set_transitioning.bind(false))
+	
+	overlay_toggle.hide()

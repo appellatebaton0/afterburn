@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cmc0bao5ggfdp"]
+
+[ext_resource type="Script" uid="uid://rq4d4brf5yol" path="res://Scenes/UI/HUD/EnergyBar/EnergyBar.gd" id="1_x7teo"]
+
+[sub_resource type="Gradient" id="Gradient_jvg6e"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
+gradient = SubResource("Gradient_jvg6e")
+
+[node name="HUD" type="CanvasLayer" unique_id=1785747986]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1375459312]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PauseButton" type="Button" parent="MarginContainer" unique_id=299194169]
+custom_minimum_size = Vector2(45, 45)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "||"
+
+[node name="EnergyBar" type="ProgressBar" parent="MarginContainer" unique_id=2095634229]
+custom_minimum_size = Vector2(35, 400)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+value = 50.0
+fill_mode = 3
+show_percentage = false
+script = ExtResource("1_x7teo")
+
+[node name="GadgetBox" type="HBoxContainer" parent="MarginContainer" unique_id=55703289]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="GadgetButton" type="Button" parent="MarginContainer/GadgetBox" unique_id=612135688]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+focus_mode = 0
+text = "Gad1"
+
+[node name="GadgetButton2" type="Button" parent="MarginContainer/GadgetBox" unique_id=1204297154]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+focus_mode = 0
+text = "Gad2"
+
+[node name="GadgetButton3" type="Button" parent="MarginContainer/GadgetBox" unique_id=359908918]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+focus_mode = 0
+text = "Gad3"
+
+[node name="DistanceTracker" type="Control" parent="MarginContainer" unique_id=218779860]
+custom_minimum_size = Vector2(650, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/DistanceTracker" unique_id=1338463489]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.22, 0.22, 0.22, 0.5137255)
+
+[node name="MaterialBox" type="VBoxContainer" parent="MarginContainer" unique_id=2022268846]
+custom_minimum_size = Vector2(90, 200)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="MaterialToast" type="HBoxContainer" parent="MarginContainer/MaterialBox" unique_id=1870690180]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/MaterialBox/MaterialToast" unique_id=1802012305]
+layout_mode = 2
+theme_override_font_sizes/font_size = 33
+text = "+"
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MaterialBox/MaterialToast" unique_id=1415489975]
+layout_mode = 2
+texture = SubResource("GradientTexture2D_xf4i5")
+expand_mode = 3
+stretch_mode = 4

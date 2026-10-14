@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 	zoom = zoom.clampf(0.204, 0.3)
 	
 	## Get the camera rect for the new zoom.
-	var rect := get_camera_rect()
+	var rect := get_camera_rect(self)
 	
 	## Move the offset so the camera always shows the bottom left corner + the screen offset.
 	## NOTE: Lerping this causes the player to go offscreen when [zoom] changes too fast, so it's just set.
@@ -47,13 +47,20 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 ## Get the bounds of what the camera is showing.
-func get_camera_rect() -> Rect2:
-	var rect := get_viewport_rect()
+static func get_camera_rect(with :Node) -> Rect2:
+	var cam :Camera2D
 	
-	rect.size /= (zoom)
+	if with is Camera2D:
+		cam = with
+	else:
+		cam = with.get_viewport().get_camera_2d()
+	
+	var rect := cam.get_viewport_rect()
+	
+	rect.size /= (cam.zoom)
 	rect.position -= (rect.size / 2)
 	
-	rect.position += (position + offset)
+	rect.position += (cam.position + cam.offset)
 	
 	return rect
 
@@ -72,7 +79,7 @@ func get_target_zoom() -> Vector2:
 	return _target_zoom * Vector2.ONE
 
 func _draw() -> void:
-	var rect := get_camera_rect()
+	var rect := get_camera_rect(self)
 	
 	rect.position -= position
 	

@@ -2,16 +2,6 @@ class_name Player extends CharacterBody2D
 ## The main player controller. Implements 
 ## whatever the current PlayerState is.
 
-## Semi-singleton for the player, allowing access from anywhere.
-static var _instance :Player
-static func get_instance() -> Player:
-	return _instance
-func _init() -> void:
-	# If there's no stored instance or it's invalid when this node's created,
-	# make this the global player instance.
-	if not is_instance_valid(_instance):
-		_instance = self
-
 ## -- State Management -- ##
 
 # The state the player's in by default.
@@ -33,6 +23,9 @@ func get_current_state() -> PlayerState:
 
 func _ready() -> void:
 	
+	# Make this the game-wide player.
+	GameState.player = self
+	
 	## Find and register all the states.
 	if _states.is_empty():
 		_states.assign(find_children("", "PlayerState"))
@@ -49,9 +42,6 @@ func _physics_process(delta: float) -> void:
 	
 	# Process the physics frame.
 	move_and_slide() 
-	
-	## Update the global store of the distance travelled.
-	GameState.update_distance_travelled()
 
 
 ## -- HELPER FUNCTIONS -- ##

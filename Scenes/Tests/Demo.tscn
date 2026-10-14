@@ -59,6 +59,7 @@ position = Vector2(0, -260)
 position = Vector2(0, -260)
 script = ExtResource("3_iomjq")
 target = NodePath("../Player")
+screen_offset = Vector2(1100, -635)
 view_distance_seconds = 4.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=571561746]
