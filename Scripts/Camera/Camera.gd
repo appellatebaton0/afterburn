@@ -34,6 +34,9 @@ func _process(delta: float) -> void:
 	## Update the zoom amount.
 	zoom = lerp(zoom, get_target_zoom(), t)
 	
+	## Make sure the camera doesn't zoom out or in too much.
+	zoom = zoom.clampf(0.204, 0.3)
+	
 	## Get the camera rect for the new zoom.
 	var rect := get_camera_rect()
 	
@@ -64,9 +67,6 @@ func get_target_zoom() -> Vector2:
 	
 	# Figure out what the zoom needs to be to fit both onscreen.
 	var _target_zoom := get_viewport_rect().size.x / (_right_bound - _left_bound)
-	
-	# Make sure the camera doesn't zoom out or in too much.
-	_target_zoom = clampf(_target_zoom, 0.01, 0.8)
 	
 	# Turn the float into a vector; the zoom axes are always the same.
 	return _target_zoom * Vector2.ONE

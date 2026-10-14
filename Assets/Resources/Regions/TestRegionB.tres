@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Region" format=3 uid="uid://gqfywtdtblj8"]
 
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/World/Region.gd" id="1_oup28"]
+[ext_resource type="PackedScene" uid="uid://bp1kjsitknvoo" path="res://Scenes/Sections/TestRegion/TestSectionC.tscn" id="3_oup28"]
 [ext_resource type="PackedScene" uid="uid://j6drmfhbqad4" path="res://Scenes/Sections/TestRegion/TestSection.tscn" id="3_sv036"]
 [ext_resource type="Resource" uid="uid://brltvviy8v5g" path="res://Assets/Resources/Regions/TestRegion.tres" id="4_u73vx"]
 [ext_resource type="PackedScene" uid="uid://f417bc7x7wch" path="res://Scenes/Sections/TestRegion/TestTransition.tscn" id="5_v50jk"]
@@ -10,5 +11,5 @@ script = ExtResource("1_oup28")
 transitions = Dictionary[ExtResource("1_oup28"), PackedScene]({
 ExtResource("4_u73vx"): ExtResource("5_v50jk")
 })
-sections = Array[PackedScene]([ExtResource("3_sv036")])
+sections = Array[PackedScene]([ExtResource("3_sv036"), ExtResource("3_oup28")])
 metadata/_custom_type_script = "uid://c2e5mnop47wg1"

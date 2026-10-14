@@ -1,64 +1,13 @@
 [gd_scene format=3 uid="uid://cdtt3axsocyc6"]
 
-[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="1_bpysw"]
 [ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scripts/World.gd" id="1_ed6px"]
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="1_shrra"]
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/World/Region.gd" id="2_jfkxe"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_iomjq"]
 [ext_resource type="Resource" uid="uid://gqfywtdtblj8" path="res://Assets/Resources/Regions/TestRegionB.tres" id="4_avuvu"]
 [ext_resource type="Resource" uid="uid://brltvviy8v5g" path="res://Assets/Resources/Regions/TestRegion.tres" id="4_b5qtu"]
+[ext_resource type="Texture2D" uid="uid://c0u5yyk32uk5e" path="res://Assets/Textures/DebugTexture.png" id="5_b5qtu"]
 [ext_resource type="PackedScene" uid="uid://d4cyjidi464va" path="res://Scenes/MainPlatform/MainPlatform.tscn" id="8_b5qtu"]
-
-[sub_resource type="GDScript" id="GDScript_xf4i5"]
-script/source = "extends CharacterBody2D
-
-@export var dy :float
-@export var t  :float
-
-@export var vi:float
-var g:float
-
-func _ready() -> void:
-	velocity = Vector2.ZERO
-	
-	t /= 2
-	
-	vi = (2 * dy) / (t)
-	
-	g = (-2 * dy) / (t * t)
-
-var airtime := 0.0
-var height := 0.0
-
-func _physics_process(delta: float) -> void:
-	
-	#print(velocity)
-	
-	if airtime >= 0: airtime += delta
-
-	if not is_on_floor():
-		velocity.y += g * delta
-		height = min(height, position.y + 32.0)
-		
-	elif airtime > 0:
-		airtime = -1.0
-	
-	if Input.is_action_just_pressed(\"ui_accept\"):
-		height = 0.0
-		airtime = 0.0
-		#print(vi)
-		velocity.y = vi
-	
-	move_and_slide()
-"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0u0b"]
-size = Vector2(64, 64)
-
-[sub_resource type="Gradient" id="Gradient_f0u0b"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
-gradient = SubResource("Gradient_f0u0b")
 
 [sub_resource type="Environment" id="Environment_xf4i5"]
 background_mode = 3
@@ -67,38 +16,50 @@ fog_enabled = true
 [node name="Demo" type="Node" unique_id=403231280]
 script = ExtResource("1_ed6px")
 regions = Array[ExtResource("2_jfkxe")]([ExtResource("4_b5qtu"), ExtResource("4_avuvu")])
+metadata/_edit_vertical_guides_ = [515.0]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1203832892]
 repeat_size = Vector2(4096, 4096)
 repeat_times = 36
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=981762464]
-scale = Vector2(32, 32)
-texture = ExtResource("1_bpysw")
+modulate = Color(1, 1, 1, 0.05882353)
+texture_filter = 1
+scale = Vector2(16, 16)
+texture = ExtResource("5_b5qtu")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D" unique_id=1149321016]
+visible = false
+modulate = Color(1, 0, 0.015686275, 1)
+texture_filter = 1
+position = Vector2(2048, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("5_b5qtu")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Parallax2D" unique_id=1629972642]
+visible = false
+texture_filter = 1
+position = Vector2(-2048, 2048)
+scale = Vector2(4, 4)
+texture = ExtResource("5_b5qtu")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Parallax2D" unique_id=2139930428]
+visible = false
+modulate = Color(1, 0, 0.015686275, 1)
+texture_filter = 1
+position = Vector2(0, 2048)
+scale = Vector2(4, 4)
+texture = ExtResource("5_b5qtu")
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("1_shrra")]
 z_index = 2
 position = Vector2(0, -260)
 
-[node name="Test" type="CharacterBody2D" parent="." unique_id=713044725]
-position = Vector2(-292, -32)
-velocity = Vector2(0, nan)
-script = SubResource("GDScript_xf4i5")
-dy = -700.0
-t = 2.0
-vi = -30.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Test" unique_id=167046860]
-shape = SubResource("RectangleShape2D_f0u0b")
-
-[node name="Sprite2D" type="Sprite2D" parent="Test" unique_id=1554283859]
-texture = SubResource("GradientTexture2D_xf4i5")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360 node_paths=PackedStringArray("target")]
 position = Vector2(0, -260)
 script = ExtResource("3_iomjq")
 target = NodePath("../Player")
-view_distance_seconds = 5.0
+view_distance_seconds = 4.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=571561746]
 environment = SubResource("Environment_xf4i5")

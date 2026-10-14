@@ -11,8 +11,7 @@ class_name SlidingPlayerState extends DashingPlayerState
 ## there's anything in it.
 @export var slide_continue_area :Area2D
 
-func _ready() -> void:
-	_input = DistanceInput.new("Slide", 0.1, _cooldown + _distance)
+func get_input_name(): return "Slide"
 
 func on_enter(..._args:Array) -> void:
 	toggle_hitboxes(default_hitboxes, false)

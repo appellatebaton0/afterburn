@@ -3,7 +3,7 @@ class_name World extends Node
 
 const QUEUE_SIZE := 20
 const LOAD_SIZE := 20
-const REGION_WIDTH := 600.0
+const REGION_WIDTH := 1500.0
 
 ## The possible regions within the world.
 @export var regions :Array[Region]
@@ -12,7 +12,7 @@ const REGION_WIDTH := 600.0
 var queue :Array[PackedScene]
 
 ## The x value for the next-loaded section.
-var cursor := 0.0
+var cursor := -1000.0
 
 ## The loaded sections.
 var load_queue :Array[Section]
