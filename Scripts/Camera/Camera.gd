@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 	zoom = lerp(zoom, get_target_zoom(), t)
 	
 	## Make sure the camera doesn't zoom out or in too much.
-	zoom = zoom.clampf(0.204, 0.3)
+	zoom = zoom.clampf(0.11, 0.2)
 	
 	## Get the camera rect for the new zoom.
 	var rect := get_camera_rect(self)
