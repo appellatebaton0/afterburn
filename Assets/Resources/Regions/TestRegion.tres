@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Region" format=3 uid="uid://brltvviy8v5g"]
-
-[ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/World/Region.gd" id="1_depo2"]
-[ext_resource type="PackedScene" uid="uid://b7kpeb1javrhi" path="res://Scenes/Sections/TestRegion/TestSectionB.tscn" id="2_depo2"]
-
-[resource]
-script = ExtResource("1_depo2")
-sections = Array[PackedScene]([ExtResource("2_depo2")])
-metadata/_custom_type_script = "uid://c2e5mnop47wg1"

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RegionData" format=3 uid="uid://belmnc8leo1a6"]
+
+[ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/World/RegionData.gd" id="1_8jj5y"]
+
+[resource]
+script = ExtResource("1_8jj5y")
+metadata/_custom_type_script = "uid://c2e5mnop47wg1"

@@ -61,3 +61,5 @@ func pick_item(auto_refill := true) -> Variant:
 	
 	## Something went wrong.
 	return null
+
+func _to_string() -> String: return str(_storage)

@@ -65,8 +65,11 @@ func _player_physics_process(delta:float):
 		_transition(_dash_state)
 	
 	# Transition to sliding if needed (and possible)
-	if _slide_state.just_pressed() and _player.is_on_floor():
-		_transition(_slide_state)
+	if _slide_state.just_pressed():
+		if _player.is_on_floor():
+			_transition(_slide_state)
+		else:
+			_slide_state.reset_cooldown()
 	
 ## -- HELPER FUNCTIONS -- ##
 

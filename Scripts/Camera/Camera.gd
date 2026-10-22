@@ -18,7 +18,6 @@ var time := 0.0
 var t_zoom:Vector2
 func _process(delta: float) -> void:
 	
-	
 	## TEST: Data for the visual line that shows the camera is showing 
 	## the correct distance based on [view_distance_seconds]
 	time += delta

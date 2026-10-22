@@ -47,6 +47,9 @@ func _player_physics_process(_delta:float):
 func should_stop() -> bool:
 	return _input.cooldown_remaining() <= _cooldown
 
+func reset_cooldown() -> void:
+	_input.reset_cooldown()
+
 ## On the way back, slow back down to the platforming move speed.
 #func on_exit() -> void:
 	#_player.velocity = Vector2(_platformer.move_speed, 0.0)

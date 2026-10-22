@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://b7kpeb1javrhi"]
-
-[ext_resource type="PackedScene" uid="uid://cp8kfbe2b626j" path="res://Scenes/Sections/SectionBase/SectionBase.tscn" id="1_tj7i7"]
-
-[node name="TestSection" unique_id=1571954202 instance=ExtResource("1_tj7i7")]
-width = 506.0
-
-[node name="ColorRect" parent="." index="0" unique_id=479939569]
-color = Color(1, 0.4, 0.4, 1)

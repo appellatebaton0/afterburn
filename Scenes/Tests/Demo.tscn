@@ -2,23 +2,15 @@
 
 [ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scripts/World.gd" id="1_ed6px"]
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="1_shrra"]
-[ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/World/Region.gd" id="2_jfkxe"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_iomjq"]
-[ext_resource type="Resource" uid="uid://gqfywtdtblj8" path="res://Assets/Resources/Regions/TestRegionB.tres" id="4_avuvu"]
-[ext_resource type="Resource" uid="uid://brltvviy8v5g" path="res://Assets/Resources/Regions/TestRegion.tres" id="4_b5qtu"]
 [ext_resource type="Texture2D" uid="uid://c0u5yyk32uk5e" path="res://Assets/Textures/DebugTexture.png" id="5_b5qtu"]
-[ext_resource type="PackedScene" uid="uid://b5f4yng8qqpmb" path="res://Scenes/Crystal/Crystal.tscn" id="8_b5qtu"]
-[ext_resource type="PackedScene" uid="uid://ddgoqw1buh0bc" path="res://Scenes/SemiSolid/SemiSolid.tscn" id="9_avuvu"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
-size = Vector2(100000000, 1000)
-
-[node name="Demo" type="Node" unique_id=403231280]
+[node name="Demo" type="Node2D" unique_id=1091153653]
 script = ExtResource("1_ed6px")
-regions = Array[ExtResource("2_jfkxe")]([ExtResource("4_b5qtu"), ExtResource("4_avuvu")])
 metadata/_edit_vertical_guides_ = [515.0]
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1203832892]
+z_index = -10
 repeat_size = Vector2(4096, 4096)
 repeat_times = 36
 
@@ -61,27 +53,3 @@ script = ExtResource("3_iomjq")
 target = NodePath("../Player")
 screen_offset = Vector2(2200, -1270)
 view_distance_seconds = 4.0
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1372358176]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=143044255]
-position = Vector2(49999400, 500)
-shape = SubResource("RectangleShape2D_xf4i5")
-
-[node name="Crystal" parent="." unique_id=2023788585 instance=ExtResource("8_b5qtu")]
-position = Vector2(3436, -319)
-
-[node name="Crystal2" parent="." unique_id=1524157653 instance=ExtResource("8_b5qtu")]
-position = Vector2(6916, -1391)
-
-[node name="Crystal3" parent="." unique_id=665258127 instance=ExtResource("8_b5qtu")]
-position = Vector2(11860, -492)
-
-[node name="Crystal4" parent="." unique_id=1101500967 instance=ExtResource("8_b5qtu")]
-position = Vector2(17507, -1137)
-
-[node name="Crystal5" parent="." unique_id=686878947 instance=ExtResource("8_b5qtu")]
-position = Vector2(22560, -1137)
-
-[node name="SemiSolid" parent="." unique_id=162981692 instance=ExtResource("9_avuvu")]
-position = Vector2(5846, -800)
