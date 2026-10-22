@@ -4,6 +4,10 @@
 
 [node name="Crystal" type="Node2D" unique_id=2023788585]
 script = ExtResource("1_w7uug")
+energy = 2.5
+collection_radius = 450.0
+follow_radius = 700.0
+ease_radius = 1500.0
 
 [node name="Sprite" type="Polygon2D" parent="." unique_id=2031994981]
 color = Color(0.47000003, 0.8763335, 1, 1)

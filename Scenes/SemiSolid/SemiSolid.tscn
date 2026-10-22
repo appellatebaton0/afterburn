@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ddgoqw1buh0bc"]
+
+[ext_resource type="Script" uid="uid://cwkucicrfboq8" path="res://Scenes/SemiSolid/SemiSolid.gd" id="1_hf5k0"]
+
+[sub_resource type="Gradient" id="Gradient_hf5k0"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jinns"]
+gradient = SubResource("Gradient_hf5k0")
+height = 3844
+fill_to = Vector2(0, 0.13247864)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hf5k0"]
+size = Vector2(997.13, 800)
+
+[node name="SemiSolid" type="StaticBody2D" unique_id=162981692]
+position = Vector2(-8, 0)
+collision_layer = 8
+collision_mask = 35
+script = ExtResource("1_hf5k0")
+width = 997.13
+
+[node name="Polygon" type="Polygon2D" parent="." unique_id=1544237928]
+texture_repeat = 2
+position = Vector2(0, -800)
+texture = SubResource("GradientTexture2D_jinns")
+polygon = PackedVector2Array(0, 4000, 997.13, 4000, 997.13, 0, 0, 0)
+
+[node name="Collider" type="CollisionShape2D" parent="." unique_id=650954314]
+position = Vector2(498.565, -400)
+shape = SubResource("RectangleShape2D_hf5k0")
+one_way_collision = true

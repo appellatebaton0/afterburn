@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://oq8be8i474yf"]
+
+[ext_resource type="Script" uid="uid://rkw6gfvj6xgu" path="res://Scenes/Obstacle/Obstacle.gd" id="1_f02im"]
+
+[node name="Obstacle" type="Area2D" unique_id=268824957]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_f02im")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1361512478]
+z_index = 1
+position = Vector2(0, -248.20001)
+color = Color(0.50980395, 0.07058824, 0.07058824, 1)
+polygon = PackedVector2Array(0, -248, 248, 248, -248, 248)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=543707745]
+position = Vector2(0, -248.20001)
+
+[node name="Collider" type="CollisionPolygon2D" parent="." unique_id=1658140997]
+z_index = 2
+position = Vector2(0, -248)
+polygon = PackedVector2Array(0, -248, 248, 248, -248, 248)

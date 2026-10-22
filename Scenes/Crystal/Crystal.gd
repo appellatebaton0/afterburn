@@ -2,13 +2,16 @@
 class_name Crystal extends Node2D
 ## A crystal that the player can pick up, which restores energy.
 
+## The height of the crystal.
+const HEIGHT := 364.0
+
 signal collected # Emits when the crystal is collected.
 
 ## The sprite for this crystal.
 @onready var _sprite :Node2D = $Sprite
 
 ## The amount of energy this crystal is worth.
-@export var energy :float = 2.5 
+@export var energy :float = 1.5
 
 ## When the player is this close to the crystal, it'll be collected.
 @export var collection_radius :float = 430.:
@@ -68,7 +71,6 @@ func _process(delta: float) -> void:
 		State.EASING:
 			
 			## Transition to following if possible.
-			print(player_distance(), "<=", follow_radius)
 			if player_distance() <= follow_radius:
 				_state = State.FOLLOWING
 				return
@@ -95,8 +97,6 @@ func _process(delta: float) -> void:
 			# Move towards the player.
 			
 			global_position = global_position.move_toward(GameState.player.global_position, _follow_speed * delta)
-			
-			print(_follow_speed, " -> ", global_position)
 			
 			# Speed up.
 			_follow_speed += follow_acceleration
