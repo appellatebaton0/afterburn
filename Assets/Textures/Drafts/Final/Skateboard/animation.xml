@@ -1,0 +1,87 @@
+<animations version="1">
+ <animation name="Default">
+  <attrlinks>
+   <attrlink node="bake_BackWheel" attr="pivot" timedvalue="bake_BackWheel_Pivot"/>
+   <attrlink node="bake_BackWheel" attr="position.x" timedvalue="ATV-0C0150FEB872ADE4026D4DAB_X"/>
+   <attrlink node="bake_BackWheel" attr="position.y" timedvalue="ATV-0C0150FEB872ADE4026D4DAB_Y"/>
+   <attrlink node="bake_BackWheel" attr="position.z" timedvalue="ATV-0C0150FEB872ADE4026D4DAB_Z"/>
+   <attrlink node="bake_BackWheel" attr="rotation.anglez" timedvalue="ATV-0C1B50E4B85FAD39026D4DAD"/>
+   <attrlink node="Back_Wheel" attr="pivot" timedvalue="Back_Wheel_Pivot"/>
+   <attrlink node="Back_Wheel" attr="rotation.anglez" timedvalue="ATV-0C4F50B0E616F0C83CAC6C91"/>
+   <attrlink node="bake_FrontWheel-P" attr="position.x" timedvalue="ATV-0CB65049E661F04F3CAC6C82_X"/>
+   <attrlink node="bake_FrontWheel-P" attr="position.y" timedvalue="ATV-0CB65049E661F04F3CAC6C82_Y"/>
+   <attrlink node="bake_FrontWheel-P" attr="position.z" timedvalue="ATV-0CB65049E661F04F3CAC6C82_Z"/>
+   <attrlink node="bake_FrontWheel" attr="pivot" timedvalue="bake_FrontWheel_Pivot"/>
+   <attrlink node="bake_FrontWheel" attr="position.x" timedvalue="ATV-0C4D50B2B838ADB4026D4FF5_X"/>
+   <attrlink node="bake_FrontWheel" attr="position.y" timedvalue="ATV-0C4D50B2B838ADB4026D4FF5_Y"/>
+   <attrlink node="bake_FrontWheel" attr="position.z" timedvalue="ATV-0C4D50B2B838ADB4026D4FF5_Z"/>
+   <attrlink node="bake_FrontWheel" attr="rotation.anglez" timedvalue="ATV-0C3950C6B8E9ADB5026D4FF7"/>
+   <attrlink node="Front_Wheel" attr="pivot" timedvalue="Front_Wheel_Pivot"/>
+   <attrlink node="Front_Wheel" attr="rotation.anglez" timedvalue="ATV-0C1950E6E652F0663CAC6C98"/>
+  </attrlinks>
+  <timedvalues>
+   <pivot name="bake_BackWheel_Pivot">
+    <pt x="36.956160706282326" y="-236.86427143699512" z="0" start="1"/>
+   </pivot>
+   <linear name="ATV-0C0150FEB872ADE4026D4DAB_X">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <linear name="ATV-0C0150FEB872ADE4026D4DAB_Y">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <linear name="ATV-0C0150FEB872ADE4026D4DAB_Z">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <bezier name="ATV-0C1B50E4B85FAD39026D4DAD">
+    <pt x="1" y="-5.846848055555555" lx="1" ly="-5.846848055555555" rx="1" ry="-5.846848055555555" constSeg="false"/>
+    <pt x="155" y="-31.422887466428026" lx="155" ly="-31.422887466428026" rx="155" ry="-31.422887466428026" constSeg="false"/>
+   </bezier>
+   <pivot name="Back_Wheel_Pivot">
+    <pt x="36.0142658787603" y="-239.78921847669667" z="0" start="1"/>
+   </pivot>
+   <bezier name="ATV-0C4F50B0E616F0C83CAC6C91">
+    <pt x="1" y="0.0016011185568103965" lx="1" ly="0.0016011185568103965" rx="1" ry="0.0016011185568103965" constSeg="false"/>
+   </bezier>
+   <linear name="ATV-0CB65049E661F04F3CAC6C82_X">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <linear name="ATV-0CB65049E661F04F3CAC6C82_Y">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <linear name="ATV-0CB65049E661F04F3CAC6C82_Z">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <pivot name="bake_FrontWheel_Pivot">
+    <pt x="175.68998686675548" y="-233.83919981954625" z="0" start="1"/>
+   </pivot>
+   <linear name="ATV-0C4D50B2B838ADB4026D4FF5_X">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <linear name="ATV-0C4D50B2B838ADB4026D4FF5_Y">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <linear name="ATV-0C4D50B2B838ADB4026D4FF5_Z">
+    <pt x="1" y="0"/>
+    <pt x="155" y="0"/>
+   </linear>
+   <bezier name="ATV-0C3950C6B8E9ADB5026D4FF7">
+    <pt x="1" y="0" lx="1" ly="0" rx="1" ry="0" constSeg="false"/>
+    <pt x="155" y="-31.416575691556023" lx="155" ly="-31.416575691556023" rx="155" ry="-31.416575691556023" constSeg="false"/>
+   </bezier>
+   <pivot name="Front_Wheel_Pivot">
+    <pt x="175.126920607187" y="-234.16349671262483" z="0" start="1"/>
+   </pivot>
+   <bezier name="ATV-0C1950E6E652F0663CAC6C98">
+    <pt x="1" y="-5.846848055555555" lx="1" ly="-5.846848055555555" rx="1" ry="-5.846848055555555" constSeg="false"/>
+   </bezier>
+  </timedvalues>
+ </animation>
+</animations>
