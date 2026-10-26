@@ -2,6 +2,19 @@
 
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/World/RegionData.gd" id="1_8jj5y"]
 
+[sub_resource type="Gradient" id="Gradient_8jj5y"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bpysw"]
+gradient = SubResource("Gradient_8jj5y")
+width = 1024
+height = 2560
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8jj5y"]
+gradient = SubResource("Gradient_8jj5y")
+width = 1331
+height = 3328
+
 [resource]
 script = ExtResource("1_8jj5y")
+backdrop_textures = Array[Texture2D]([SubResource("GradientTexture2D_bpysw"), SubResource("GradientTexture2D_8jj5y")])
 metadata/_custom_type_script = "uid://c2e5mnop47wg1"

@@ -6,7 +6,7 @@ class_name DashingPlayerState extends PlayerState
 
 @export_group("Movement")
 @export var _time :float ## How long the dash lasts.
-@export var _distance :float ## How far the dash goes.
+@export var _speed :float ## How fast the player moves during the dash.
 @export var _cooldown :float ## How long the player has to wait before they can dash again.
 
 #endregion
@@ -34,15 +34,13 @@ func _player_physics_process(_delta:float):
 	
 	if not is_current(): return
 	
-	
-	
 	# If the distance's been travelled, transition back.
 	if should_stop():
 		_transition(_platformer)
 		return # Return so the velocity isn't set after the reset.
 	
 	# Do the dash movement.
-	_player.velocity = Vector2(_distance / _time, 0.0)
+	_player.velocity = Vector2(_speed, 0.0)
 
 func should_stop() -> bool:
 	return _input.cooldown_remaining() <= _cooldown

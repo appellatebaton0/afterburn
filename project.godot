@@ -72,6 +72,7 @@ Down={
 2d_physics/layer_4="SemiSolid"
 2d_physics/layer_5="Crystal"
 2d_physics/layer_6="Robot"
+2d_physics/layer_7="Drone"
 
 [physics]
 

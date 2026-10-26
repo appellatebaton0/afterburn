@@ -18,6 +18,11 @@ var time := 0.0
 var t_zoom:Vector2
 func _process(delta: float) -> void:
 	
+	
+	if not target: 
+		global_position = Vector2.ZERO
+		return
+	
 	## TEST: Data for the visual line that shows the camera is showing 
 	## the correct distance based on [view_distance_seconds]
 	time += delta
@@ -69,7 +74,7 @@ func get_target_zoom() -> Vector2:
 	# and where the player will be in [view_distance_seconds] seconds.
 	# Both are offset horizontally by the screen offset.
 	var _left_bound := target.global_position.x - screen_offset.x
-	var _right_bound := target.global_position.x + (target.velocity.x * view_distance_seconds) + screen_offset.x
+	var _right_bound := target.global_position.x + absf(target.velocity.x * view_distance_seconds) + screen_offset.x
 	
 	# Figure out what the zoom needs to be to fit both onscreen.
 	var _target_zoom := get_viewport_rect().size.x / (_right_bound - _left_bound)
@@ -82,11 +87,12 @@ func _draw() -> void:
 	
 	rect.position -= position
 	
-	var a := to_local(target.global_position)
-	draw_line(a + 10000 * Vector2.UP, a + 10000 * Vector2.DOWN, Color.RED, 8.0)
-	
-	draw_rect(rect, Color.RED, false, 17.0)
-	
-	draw_line(Vector2(next_x, -100.0) - position, Vector2(next_x, 100) - position, Color.AQUA, 5.0)
-	
-	draw_circle(Vector2(target.global_position.x + (target.velocity.x * view_distance_seconds), 0) - position, 20.0, Color.REBECCA_PURPLE, false, 10.0)
+	if target:
+		var a := to_local(target.global_position)
+		draw_line(a + 10000 * Vector2.UP, a + 10000 * Vector2.DOWN, Color.RED, 8.0)
+		
+		draw_rect(rect, Color.RED, false, 17.0)
+		
+		draw_line(Vector2(next_x, -100.0) - position, Vector2(next_x, 100) - position, Color.AQUA, 5.0)
+		
+		draw_circle(Vector2(target.global_position.x + (target.velocity.x * view_distance_seconds), 0) - position, 20.0, Color.REBECCA_PURPLE, false, 10.0)

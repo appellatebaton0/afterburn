@@ -38,14 +38,20 @@ func update(distance :float) -> void:
 	## and set it up.
 	if should_spawn(distance):
 		
-		#print("spawning new; ")
 		
 		var inst := find_instance()
 		
+		print("spawning new ", inst)
+		
+		
 		# Do setup.
 		_setup_callable.call(inst, _spawn_distance + (_spawn_variance * 2 * (randf() - 0.5)))
+		
 		if inst.has_method("spawn"):
 			inst.call("spawn")
+		
+		if not inst.has_method("is_available"):
+			inst.set_meta("available", false)
 		
 		# Update distance.
 		_spawn_distance += _offset
@@ -54,7 +60,12 @@ func update(distance :float) -> void:
 	## the objects have to have [method despawn] to work.
 	for object in _objects:
 		if should_despawn(object):
-			if not object.has_method("despawn"): continue
+			
+			if not object.has_method("is_available"):
+				object.set_meta("available", true)
+			
+			if not object.has_method("despawn"): 
+				continue
 			object.call("despawn")
 
 ## Returns whether a new object should be spawned, 
@@ -65,19 +76,32 @@ func should_spawn(dist :float) -> bool:
 ## Find a usuable instance of the object.
 func find_instance() -> Node2D:
 	
+	
+	
 	# Look in the existing ones first.
 	# They have to have a [method available] to work.
 	for object in _objects:
-		if not object.has_method("is_available"): continue
 		
-		if object.call("is_available"):
-			#print("\tfound available")
+		# Try to use the function.
+		if object.has_method("is_available"): 
+			
+			if object.call("is_available"):
+				#print("\tfound available")
+				return object
+		
+		# Use metadata if it doesn't have a function.
+		elif object.get_meta("available", false):
 			return object
+		
 	
 	#print("\tmaking new")
 	var new := _instance_scene.instantiate()
 	
 	_objects.append(new)
+	
+	## Use metadata if it doesn't have a function.
+	if not new.has_method("is_available"):
+		new.set_meta("available", false)
 	
 	# None found, return a new instance.
 	return new

@@ -32,15 +32,10 @@ func _on_body_entered(body :Node2D) -> void:
 	_player.transition(PlatformingPlayerState)
 	
 	## Slow the player down.
-	_player.velocity.x *= 0.2
+	_player.velocity.x /= 5.0
 	
 	_hit = true
 
 ## Spawning functions.
-var _available :bool = false
-func is_available() -> bool: return _available
-func despawn() -> void:
-	_available = true 
 func spawn() -> void:
-	_available = false
 	_hit = false

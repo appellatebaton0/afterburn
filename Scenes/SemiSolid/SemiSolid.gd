@@ -34,14 +34,6 @@ func regenerate() -> void:
 	_collider.position = Vector2(width, -HEIGHT) / 2.0
 	_shape.size = Vector2(width, HEIGHT)
 
-## Turn off the collider if holding down.
-func _input(event: InputEvent) -> void:
-	
-	if event.is_action_pressed("Down"):
-		_collider.disabled = true
-	elif event.is_action_released("Down"):
-		_collider.disabled = false
-
 func get_height() -> int:
 	return int(global_position.y / -HEIGHT)
 

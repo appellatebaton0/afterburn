@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bp0pnbrev0wpj"]
+
+[ext_resource type="Script" uid="uid://c7jvr7ejjfl5" path="res://Scenes/Drone/Drone.gd" id="1_62msg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t273c"]
+size = Vector2(596, 248)
+
+[sub_resource type="Gradient" id="Gradient_v68sl"]
+colors = PackedColorArray(0.71, 0.07100002, 0.07100002, 1, 1, 0.47933334, 0.29000002, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_62msg"]
+gradient = SubResource("Gradient_v68sl")
+width = 256
+height = 256
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qwukf"]
+size = Vector2(256, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
+size = Vector2(596, 29.5)
+
+[node name="Drone" type="CharacterBody2D" unique_id=1146437936]
+collision_layer = 64
+motion_mode = 1
+script = ExtResource("1_62msg")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=77327987]
+shape = SubResource("RectangleShape2D_t273c")
+one_way_collision = true
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1154165542]
+texture_repeat = 3
+texture = SubResource("GradientTexture2D_62msg")
+polygon = PackedVector2Array(298, -128, 298, 128, -298, 128, -298, -128)
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1590107175]
+position = Vector2(-429, 18)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=371418144]
+shape = SubResource("RectangleShape2D_qwukf")
+
+[node name="PlayerDetector" type="Area2D" parent="." unique_id=1342333690]
+position = Vector2(0, -129)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1174358302]
+position = Vector2(0, -7.25)
+shape = SubResource("RectangleShape2D_xf4i5")
+one_way_collision = true

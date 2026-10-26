@@ -13,6 +13,13 @@ class_name SlidingPlayerState extends DashingPlayerState
 
 func get_input_name(): return "Slide"
 
+func _player_physics_process(delta:float):
+	
+	super(delta)
+	
+	## Transition out to the platformer to jump.
+	_platformer.try_jump()
+
 func on_enter(..._args:Array) -> void:
 	toggle_hitboxes(default_hitboxes, false)
 	toggle_hitboxes(sliding_hitboxes, true)
@@ -32,7 +39,7 @@ func toggle_hitboxes(array :Array[Node], to :bool) -> void:
 	for node in array:
 		
 		if node is CollisionPolygon2D:
-			node.disabled = !to
+			node.set_deferred("disabled", !to)
 		
 		elif node is CollisionShape2D:
-			node.disabled = !to
+			node.set_deferred("disabled", !to)

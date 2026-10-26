@@ -2,6 +2,7 @@ class_name World extends Node2D
 ## Manages loading in sections of the world, and their contents.
 
 ## -- Constants -- ##
+#region
 
 # - Spawning Settings - #
 
@@ -14,6 +15,18 @@ const REGION_WIDTH := 64000.0
 # The +- variance in the region width.
 const REGION_WIDTH_VARIANCE := 6400.0
 
+# - Semisolid Spawn Settings.
+const SEMISOLID_DESPAWN_OFFSET := 36000. # How far behind the spawn boundary to despawn.
+const SEMISOLID_SPAWN_OFFSET   := 7600.0 # The spacing between semisolids.
+const SEMISOLID_SPAWN_VARIANCE := 4800.0 # The variance in the above.
+
+const SEMISOLID_WIDTH          := 7500.0 # How wide each semisolid is.
+const SEMISOLID_WIDTH_VARIANCE := 1600.0 # The variance in the above.
+const SEMISOLID_WIDTH_SNAP     := 640.0   # The step the semisolid's width snaps to.
+
+# - Obstacle Spawn Settings.
+const OBSTACLE_SPAWN_OFFSET   := 3600. # The spacing between obstacles.
+const OBSTACLE_SPAWN_VARIANCE := 1200.0 # The variance in the above.
 
 # - Preloads & Paths - #
 const REGION_PATH     := "res://Assets/Resources/Regions/"
@@ -21,23 +34,33 @@ const OBSTACLE_SCENE  := preload("res://Scenes/Obstacle/Obstacle.tscn")
 const CRYSTAL_SCENE   := preload("res://Scenes/Crystal/Crystal.tscn")
 const SEMISOLID_SCENE := preload("res://Scenes/SemiSolid/SemiSolid.tscn")
 const GROUND_SCENE    := preload("res://Scenes/Ground/Ground.tscn")
+const ROBOT_SCENE     := preload("res://Scenes/Robot/Robot.tscn")
+const DRONE_SCENE     := preload("res://Scenes/Drone/Drone.tscn")
+
+#endregion
 
 ## The bag for the possible regions
 @onready var region_bag :Bag
+
+@onready var backdrop_parallax :Parallax2D = $Backdrop
 
 ## The current RegionData stack, with an array for the data
 ## and one for the minimum and maximum bounds of the region.
 var _regions :Array[RegionData]
 var _bounds  :Array[Vector2]
 var _grounds :Array[Ground] # The ground for each region.
+var _backdrop_sets :Array[Array]
 
 ## The semisolids currently in the world.
 var _semisolids :Array[SemiSolid]
 
 ## - The queues for the objects that should spawn.
-@onready var _obstacle_queue := SpawnQueue.new(_setup_obstacle, OBSTACLE_SCENE)
-@onready var _crystal_queue  := SpawnQueue.new(_setup_crystal, CRYSTAL_SCENE)
-@onready var _semisolid_queue := SpawnQueue.new(_setup_semi_solid, SEMISOLID_SCENE, -1, 36000, 5200.0, 2300.0)
+@onready var _obstacle_queue  := SpawnQueue.new(_setup_obstacle, OBSTACLE_SCENE, -1, -1, OBSTACLE_SPAWN_OFFSET, OBSTACLE_SPAWN_VARIANCE)
+@onready var _crystal_queue   := SpawnQueue.new(_setup_crystal, CRYSTAL_SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 1.5)
+@onready var _robot_queue     := SpawnQueue.new(_setup_robot, ROBOT_SCENE)
+@onready var _drone_queue     := SpawnQueue.new(_setup_drone, DRONE_SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 1.3, -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 2.0)
+@onready var _semisolid_queue := SpawnQueue.new(_setup_semi_solid, SEMISOLID_SCENE, -1,
+	SEMISOLID_DESPAWN_OFFSET, SEMISOLID_SPAWN_OFFSET, SEMISOLID_SPAWN_VARIANCE)
 
 func _ready() -> void:
 	region_bag = Bag.new(load_region_set(), 1)
@@ -50,15 +73,20 @@ func _process(_delta: float) -> void:
 		
 		make_new_region()
 		
-		## Pop regions that are way off screen so we have less info
-		## to search through.
-		if _bounds.front().y < get_spawn_boundary() - SPAWN_OFFSET:
-			_bounds.pop_front()
-			_regions.pop_front()
-			_grounds.pop_front().queue_free()
+		if _bounds.size() != 0:
+		
+			## Pop regions that are way off screen so we have less info
+			## to search through.
+			if _bounds.front().y < get_spawn_boundary() - SPAWN_OFFSET:
+				_bounds.pop_front()
+				_regions.pop_front()
+				_grounds.pop_front().queue_free()
+				for sprite :Sprite2D in _backdrop_sets.pop_front():
+					sprite.queue_free()
 	
 	## Update all the spawning queues.
-	for queue:SpawnQueue in [_obstacle_queue, _crystal_queue, _semisolid_queue]:
+	for queue:SpawnQueue in [_obstacle_queue, _crystal_queue, 
+							_semisolid_queue, _robot_queue, _drone_queue]:
 		queue.update(get_spawn_boundary())
 	
 	
@@ -66,6 +94,8 @@ func _process(_delta: float) -> void:
 
 ## Makes a new region and adds it to the stack.
 func make_new_region() -> void:
+	if not region_bag: return
+	
 	# Get the new region from the bag.
 	var new_region :RegionData = region_bag.pick_item() 
 	
@@ -74,7 +104,7 @@ func make_new_region() -> void:
 		
 		# Add it to the stack.
 		var min_bound := get_current_bound().y
-		var max_bound := min_bound + REGION_WIDTH + (REGION_WIDTH_VARIANCE * 2 * (randf() - 0.5))
+		var max_bound := min_bound + vrand(REGION_WIDTH, REGION_WIDTH_VARIANCE)
 		
 		_regions.append(new_region)
 		_bounds.append(Vector2(min_bound, max_bound))
@@ -90,23 +120,47 @@ func make_new_region() -> void:
 		new_ground.global_position.x = min_bound
 		new_ground.width = max_bound - min_bound
 		
+		
+		var backdrop_set :Array[Sprite2D]
+		
+		# Add all the textures to the backdrop.
+		var texture_distance := min_bound * backdrop_parallax.scroll_scale.x
+		while texture_distance < max_bound * backdrop_parallax.scroll_scale.x:
+			var texture := new_region.backdrop_textures.pick_random() as Texture2D
+			
+			var width := texture.get_width()
+			var height := texture.get_height()
+			
+			var texture_node := Sprite2D.new()
+			texture_node.texture = texture
+			
+			backdrop_parallax.add_child(texture_node)
+			
+			texture_node.position.x = texture_distance + (width / 2.0)
+			texture_node.position.y = -height / 2.0
+			
+			texture_distance += width
+			
+			backdrop_set.append(texture_node)
+		
+		_backdrop_sets.append(backdrop_set)
+		
 		_grounds.append(new_ground)
 
 var colors :Dictionary[Vector2, Color]
 func _draw() -> void:
 	
 	draw_line(Vector2(get_spawn_boundary(), -800.0) - position, Vector2(get_spawn_boundary(), 800.0) - position, Color.BLUE, 20.0)
-
 	
-	#for bound in _bounds:
-		#var rect := Rect2(bound.x, -4000.0, bound.y - bound.x, 4000.0)
-		#
-		#rect.position -= position
-		#
-		#if not colors.has(bound):
-			#colors[bound] = Color(randf(), randf(), randf(), 0.5)
-		#
-		#draw_rect(rect, colors[bound])
+	for bound in _bounds:
+		var rect := Rect2(bound.x, -4000.0, bound.y - bound.x, 4000.0)
+		
+		rect.position -= position
+		
+		if not colors.has(bound):
+			colors[bound] = Color(randf(), randf(), randf(), 0.8)
+		
+		draw_rect(rect, colors[bound], false, 64.0)
 
 ## -- Setting Up Objects -- ##
 
@@ -187,12 +241,60 @@ func _setup_semi_solid(node :Node2D, distance :float) -> void:
 		node.position.y = SemiSolid.HEIGHT * -get_semisolid_low_height(distance, node)
 		
 		# Randomize the width.
-		node.width = 9800.0 + (randf() * 1200.0)
+		var width := vrand(SEMISOLID_WIDTH, SEMISOLID_WIDTH_VARIANCE)
+		
+		# Snap it.
+		width = roundf(width / SEMISOLID_WIDTH_SNAP) * SEMISOLID_WIDTH_SNAP
+		
+		# Update the semisolid.
+		node.width = width
 		
 		# Make sure the semisolid is stored, 
 		# for the helper functions that need it.
 		if not _semisolids.has(node):
 			_semisolids.append(node)
+
+## - Robots
+func _setup_robot(node :Node2D, distance :float):
+	
+	_ensure_parent(node)
+	
+	if node is Robot:
+		
+		# Place this atop a random semisolid at this distance.
+		var options :Array[int] = [-1]
+		
+		for height in get_semisolid_heights(distance, null, []):
+			
+			for i in height + 1:
+				options.append(height)
+		
+		var height = options.pick_random()
+		
+		# Set the position.
+		node.position.x = distance
+		node.position.y = (height + 1) * -SemiSolid.HEIGHT
+
+## - Drones
+func _setup_drone(node :Node2D, distance :float):
+	
+	_ensure_parent(node)
+	
+	if node is Drone:
+		
+		# Place this atop a random semisolid at this distance.
+		var options :Array[int] = [-1]
+		
+		for height in get_semisolid_heights(distance, null, []):
+			
+			for i in height + 1:
+				options.append(height)
+		
+		var height = options.pick_random()
+		
+		# Set the position.
+		node.position.x = distance
+		node.position.y = (height + 1.5) * -SemiSolid.HEIGHT
 
 ## -- Helper Functions -- ##
 
@@ -218,8 +320,9 @@ func get_current_region() -> RegionData:
 ## Get the current region's bound.
 func get_current_bound() -> Vector2:
 	if _bounds.is_empty(): 
-		#print("empty.")
-		return Vector2.ZERO
+		# Return a negative bound when there are none,
+		# so the regions are made behind the player's spawn.
+		return Vector2.ONE * -2000.0
 	return _bounds.back()
 
 ## Get the region at a given position.
@@ -242,9 +345,9 @@ func get_region_at(distance :float) -> RegionData:
 	return null
 
 ## Get the heights of the semisolids at a given point.
-func get_semisolid_heights(distance :float, ignore :SemiSolid = null) -> Array[int]:
+func get_semisolid_heights(distance :float, ignore :SemiSolid = null, base_heights :Array[int] = [-1]) -> Array[int]:
 	
-	var heights :Array[int]
+	var heights :Array[int] = base_heights
 	
 	for solid in _semisolids:
 		if solid == ignore: continue
@@ -258,6 +361,7 @@ func get_semisolid_heights(distance :float, ignore :SemiSolid = null) -> Array[i
 func get_random_semisolid_height(distance :float) -> int:
 	
 	# Just pick one from the options.
+	print("pick from ", get_semisolid_heights(distance))
 	var height = get_semisolid_heights(distance).pick_random()
 	
 	# No semisolids. Return -1.
@@ -319,3 +423,7 @@ func load_region_set() -> Array[RegionData]:
 		print("An error occurred when trying to access the path.")
 	
 	return arr
+
+## Random value ranging from base - variance to base + variance
+static func vrand(base :float, variance :float) -> float:
+	return base + randf_range(-variance, variance)

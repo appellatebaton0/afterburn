@@ -43,6 +43,11 @@ func _physics_process(delta: float) -> void:
 	# Process the physics frame.
 	move_and_slide() 
 
+func _input(event: InputEvent) -> void:
+	
+	## Toggle collision w/ the semisolids when pressing down.
+	if event.is_action_pressed("Down") or event.is_action_released("Down"):
+		collision_mask ^= 0b1000 # XOR with the layer.
 
 ## -- HELPER FUNCTIONS -- ##
 

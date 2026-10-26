@@ -6,7 +6,7 @@
 script = ExtResource("1_w7uug")
 energy = 2.5
 collection_radius = 450.0
-follow_radius = 700.0
+follow_radius = 680.0
 ease_radius = 1500.0
 
 [node name="Sprite" type="Polygon2D" parent="." unique_id=2031994981]

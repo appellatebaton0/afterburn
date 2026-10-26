@@ -57,8 +57,7 @@ func _player_physics_process(delta:float):
 		_player.velocity.y += get_gravity() * delta
 	
 	## Jumping. All leniencies handled by the input itself.
-	if _jump_input.just_pressed():
-		_player.velocity.y = -get_jump_force()
+	try_jump()
 	
 	# Transition to dashing if needed.
 	if _dash_state.just_pressed():
@@ -72,6 +71,18 @@ func _player_physics_process(delta:float):
 			_slide_state.reset_cooldown()
 	
 ## -- HELPER FUNCTIONS -- ##
+
+## If trying to jump, do that.
+func try_jump() -> bool:
+	if _jump_input.just_pressed():
+		
+		if not is_current():
+			_transition(self)
+		
+		_player.velocity.y = -get_jump_force()
+		
+		return true
+	return false
 
 ## Solve for the jump force using the jump height and time.
 func get_jump_force() -> float:

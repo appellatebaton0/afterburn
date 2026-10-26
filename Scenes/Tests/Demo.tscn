@@ -3,49 +3,67 @@
 [ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scripts/World.gd" id="1_ed6px"]
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="1_shrra"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_iomjq"]
-[ext_resource type="Texture2D" uid="uid://c0u5yyk32uk5e" path="res://Assets/Textures/DebugTexture.png" id="5_b5qtu"]
+
+[sub_resource type="Gradient" id="Gradient_bpysw"]
+colors = PackedColorArray(0.37667483, 0.08449999, 0.65, 1, 0.6025049, 0.38070002, 0.81, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
+gradient = SubResource("Gradient_bpysw")
+width = 256
+height = 256
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_ed6px"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eeywy"]
+gradient = SubResource("Gradient_ed6px")
+width = 256
+height = 256
 
 [node name="Demo" type="Node2D" unique_id=1091153653]
 script = ExtResource("1_ed6px")
 metadata/_edit_vertical_guides_ = [515.0]
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1203832892]
+[node name="Sky" type="Parallax2D" parent="." unique_id=626749778]
 z_index = -10
-repeat_size = Vector2(4096, 4096)
-repeat_times = 36
+scroll_scale = Vector2(0.6, 1)
+repeat_size = Vector2(6144, 0)
+repeat_times = 8
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=981762464]
-modulate = Color(1, 1, 1, 0.05882353)
-texture_filter = 1
-scale = Vector2(16, 16)
-texture = ExtResource("5_b5qtu")
+[node name="Sprite2D" type="Sprite2D" parent="Sky" unique_id=740494855]
+position = Vector2(0, -3072)
+scale = Vector2(24, 24)
+texture = SubResource("GradientTexture2D_xf4i5")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D" unique_id=1149321016]
-visible = false
-modulate = Color(1, 0, 0.015686275, 1)
-texture_filter = 1
-position = Vector2(2048, 0)
-scale = Vector2(4, 4)
-texture = ExtResource("5_b5qtu")
+[node name="Sprite2D2" type="Sprite2D" parent="Sky" unique_id=1941713136]
+position = Vector2(-70, -4791)
+scale = Vector2(8.910156, 1.8867188)
+texture = SubResource("GradientTexture2D_eeywy")
 
-[node name="Sprite2D3" type="Sprite2D" parent="Parallax2D" unique_id=1629972642]
-visible = false
-texture_filter = 1
-position = Vector2(-2048, 2048)
-scale = Vector2(4, 4)
-texture = ExtResource("5_b5qtu")
+[node name="Sprite2D3" type="Sprite2D" parent="Sky" unique_id=636940769]
+position = Vector2(1830.75, -3616.2502)
+scale = Vector2(5.908203, 1.3378925)
+texture = SubResource("GradientTexture2D_eeywy")
 
-[node name="Sprite2D4" type="Sprite2D" parent="Parallax2D" unique_id=2139930428]
-visible = false
-modulate = Color(1, 0, 0.015686275, 1)
-texture_filter = 1
-position = Vector2(0, 2048)
-scale = Vector2(4, 4)
-texture = ExtResource("5_b5qtu")
+[node name="Sprite2D4" type="Sprite2D" parent="Sky" unique_id=1809062977]
+position = Vector2(4878.375, -2473.3748)
+scale = Vector2(2.4814458, 1.2939463)
+texture = SubResource("GradientTexture2D_eeywy")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Sky" unique_id=1441638525]
+position = Vector2(1987.0002, -1650.0002)
+scale = Vector2(2.4814458, 1.2939463)
+texture = SubResource("GradientTexture2D_eeywy")
+
+[node name="Backdrop" type="Parallax2D" parent="." unique_id=1949294738]
+z_index = -10
+scroll_scale = Vector2(0.8, 1)
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("1_shrra")]
 z_index = 2
-position = Vector2(0, -260)
+position = Vector2(0, -632)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360 node_paths=PackedStringArray("target")]
 position = Vector2(0, -260)

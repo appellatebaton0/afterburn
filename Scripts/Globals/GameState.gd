@@ -63,7 +63,6 @@ func _update_distance_travelled() -> void:
 	# Distance travelled is just the furthest the player's gone.
 	distance_traveled = max(player.global_position.x, distance_traveled)
 
-
 # - Energy - # 
 
 var energy_remaining :float = 0.0   # How much energy the player has left.
