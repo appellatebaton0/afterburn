@@ -1,0 +1,20 @@
+<skeletons version="1" tgspath="Textures/Animations/SkateboardFinal/SkateboardFinal.xstage">
+ <skeleton name="Master-P">
+  <nodes>
+   <peg id="0" name="Master-P"/>
+   <peg id="1" name="BackWheel"/>
+   <read id="2" name="Back_Wheel" visible="true"/>
+   <peg id="3" name="FrontWheel-P"/>
+   <read id="4" name="Front_Wheel" visible="true"/>
+   <read id="5" name="Character" visible="true"/>
+  </nodes>
+  <links>
+   <link in="Top" out="0" port="0"/>
+   <link in="0" out="1" port="0"/>
+   <link in="1" out="2" port="0"/>
+   <link in="0" out="3" port="0"/>
+   <link in="3" out="4" port="0"/>
+   <link in="0" out="5" port="0"/>
+  </links>
+ </skeleton>
+</skeletons>
