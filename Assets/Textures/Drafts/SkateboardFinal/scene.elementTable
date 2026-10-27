@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<elements  source="Harmony Premium (Harmony Premium) version 27.0.0 build 25340 2026-06-18 11:38:11" version="2700" build="25340" date="Mon Oct 26 14:11:14 2026" timeMsec="1793041874908" username="3096205" realUsername="Claire Pond">
+ <element id="4" elementName="Character" elementFolder="Character" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements"/>
+ <element id="6" elementName="Back_Wheel" elementFolder="Back_Wheel" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements"/>
+ <element id="7" elementName="Front_Wheel" elementFolder="Front_Wheel" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements"/>
+ <element id="9" elementName="Fire" elementFolder="Fire.9" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements"/>
+</elements>
