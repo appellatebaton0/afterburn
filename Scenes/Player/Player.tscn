@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://b07inukeubcnh" path="res://Scripts/PlayerState/States/Platforming.gd" id="3_h54ih"]
 [ext_resource type="Script" uid="uid://bg04pjqtbdxp0" path="res://Scripts/PlayerState/States/Dashing.gd" id="4_ude3g"]
 [ext_resource type="Script" uid="uid://dph62otbitl2l" path="res://Scripts/PlayerState/States/Sliding.gd" id="5_jmcll"]
+[ext_resource type="Texture2D" uid="uid://dsntso4bl6244" path="res://Assets/Textures/ad.png" id="6_4wape"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
 size = Vector2(464, 512)
@@ -14,6 +15,49 @@ size = Vector2(464, 312)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
 size = Vector2(464, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t26db"]
+atlas = ExtResource("6_4wape")
+region = Rect2(0, 0, 332, 497)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fk5o5"]
+atlas = ExtResource("6_4wape")
+region = Rect2(332, 0, 332, 497)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_825xp"]
+atlas = ExtResource("6_4wape")
+region = Rect2(664, 0, 332, 497)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji083"]
+atlas = ExtResource("6_4wape")
+region = Rect2(996, 0, 332, 497)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0kmp4"]
+atlas = ExtResource("6_4wape")
+region = Rect2(1328, 0, 332, 497)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xf4i5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t26db")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fk5o5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_825xp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji083")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0kmp4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=689587883 node_paths=PackedStringArray("_default_state")]
 z_index = 3
@@ -25,6 +69,7 @@ script = ExtResource("1_ft8w5")
 _default_state = NodePath("States/PlatformingPlayerState")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=907439297]
+visible = false
 scale = Vector2(4, 4)
 texture = ExtResource("2_h54ih")
 
@@ -83,3 +128,10 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KeepSliding" unique_id=2000477437]
 shape = SubResource("RectangleShape2D_xf4i5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1550644533]
+position = Vector2(0, -239)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_xf4i5")
+autoplay = "default"
+frame_progress = 0.98710275
