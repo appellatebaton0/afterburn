@@ -1,0 +1,7 @@
+<drawingAnimations version="1">
+ <drawingAnimation name="Default" spritesheet="sheet_SpriteSheet">
+  <drawing name="Character" node="Character" drwId="1">
+   <drw skinId="0" name="Character_1.png" frame="1" repeat="156"/>
+  </drawing>
+ </drawingAnimation>
+</drawingAnimations>

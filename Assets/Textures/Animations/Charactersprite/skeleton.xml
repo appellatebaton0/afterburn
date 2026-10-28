@@ -1,0 +1,22 @@
+<skeletons version="1" tgspath="Textures/Animations/SpriteSheet/SpriteSheet.xstage">
+ <skeleton name="Master-P">
+  <nodes>
+   <peg id="0" name="Master-P"/>
+   <peg id="1" name="Front_Wheel-P"/>
+   <read id="2" name="Front_Wheel" visible="true"/>
+   <read id="3" name="Fire" visible="true"/>
+   <read id="4" name="Character" visible="true"/>
+   <peg id="5" name="Back_Wheel-P"/>
+   <read id="6" name="Back_Wheel" visible="true"/>
+  </nodes>
+  <links>
+   <link in="Top" out="0" port="0"/>
+   <link in="0" out="1" port="0"/>
+   <link in="1" out="2" port="0"/>
+   <link in="0" out="3" port="0"/>
+   <link in="0" out="4" port="0"/>
+   <link in="0" out="5" port="0"/>
+   <link in="5" out="6" port="0"/>
+  </links>
+ </skeleton>
+</skeletons>

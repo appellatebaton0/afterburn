@@ -1,0 +1,11 @@
+<spritesheets>
+ <spritesheet resolution="HD-Skateboard-Inventor-Fire" filename="spriteSheets/sheet_SpriteSheet-HD-Skateboard-Inventor-Fire.png" width="332" name="sheet_SpriteSheet" height="495">
+  <sprite scaleX="1" offsetY="9.1786671" name="Character_1.png" angleDegrees="0" scaleY="1" offsetX="88.51947" rect="0,0,332,495"/>
+ </spritesheet>
+ <spritesheet resolution="FullHD-Skateboard-Inventor-Fire" filename="spriteSheets/sheet_SpriteSheet-FullHD-Skateboard-Inventor-Fire.png" width="332" name="sheet_SpriteSheet" height="495">
+  <sprite scaleX="1" offsetY="9.1786671" name="Character_1.png" angleDegrees="0" scaleY="1" offsetX="88.51947" rect="0,0,332,495"/>
+ </spritesheet>
+ <spritesheet resolution="QuadHD-Skateboard-Inventor-Fire" filename="spriteSheets/sheet_SpriteSheet-QuadHD-Skateboard-Inventor-Fire.png" width="332" name="sheet_SpriteSheet" height="495">
+  <sprite scaleX="1" offsetY="9.1786671" name="Character_1.png" angleDegrees="0" scaleY="1" offsetX="88.51947" rect="0,0,332,495"/>
+ </spritesheet>
+</spritesheets>
