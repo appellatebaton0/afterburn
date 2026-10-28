@@ -1,9 +1,0 @@
-<drawingAnimations version="1">
- <drawingAnimation name="Default" spritesheet="sheet_pooooooo">
-  <drawing name="wheeliessss" node="wheeliessss" drwId="1">
-   <drw skinId="0" name="wheeliessss_1.png" frame="1" repeat="2"/>
-   <drw skinId="0" name="wheeliessss_2.png" frame="3" repeat="2"/>
-   <drw skinId="0" name="wheeliessss_3.png" frame="5" repeat="2"/>
-  </drawing>
- </drawingAnimation>
-</drawingAnimations>
