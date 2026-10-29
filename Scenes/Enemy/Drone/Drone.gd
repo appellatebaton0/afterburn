@@ -1,8 +1,7 @@
-class_name Drone extends CharacterBody2D
+class_name Drone extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
 @onready var detector :Area2D = $PlayerDetector
-@onready var area :Area2D = $Hurtbox
 
 ## The max speed the robot can run with.
 @export var max_speed := 2200.0
@@ -22,13 +21,6 @@ var _dir := 1.0
 
 func _ready() -> void: spawn()
 
-func _process(_delta: float) -> void:
-	
-	if area.has_overlapping_bodies() and GameState._in_run:
-		if GameState.player:
-			GameState.player.velocity = Vector2(-4800.0, -2400.0)
-		GameState.end_run()
-
 func _physics_process(delta: float) -> void:
 	
 	# Simple flying'
@@ -47,8 +39,8 @@ func _physics_process(delta: float) -> void:
 	
 	queue_redraw()
 	
-	if is_stood_on():
-		GameState.player.global_position.y = global_position.y - 384
+	#if is_stood_on():
+		#GameState.player.global_position.y = global_position.y - 384
 
 var ty :float
 func _draw() -> void:

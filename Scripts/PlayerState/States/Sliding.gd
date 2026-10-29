@@ -15,10 +15,16 @@ func get_input_name(): return "Slide"
 
 func _player_physics_process(delta:float):
 	
-	super(delta)
+	if not is_current(): return
 	
 	## Transition out to the platformer to jump.
 	_platformer.try_jump()
+	
+	super(delta)
+	
+
+func get_gravity() -> float:
+	return _platformer.get_gravity()
 
 func on_enter(..._args:Array) -> void:
 	toggle_hitboxes(default_hitboxes, false)

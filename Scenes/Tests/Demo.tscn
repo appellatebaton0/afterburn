@@ -63,7 +63,7 @@ scroll_scale = Vector2(0.8, 1)
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("1_shrra")]
 z_index = 2
-position = Vector2(0, -632)
+position = Vector2(0, -1291)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360 node_paths=PackedStringArray("target")]
 position = Vector2(0, -260)

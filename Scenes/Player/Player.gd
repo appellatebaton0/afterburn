@@ -14,6 +14,9 @@ var _current_state :PlayerState:
 # All the states this player's responsible for.
 var _states :Array[PlayerState]
 
+# The local copies of the states for each equipped gadget.
+var _local_gadgets :Array[Gadget]
+
 # When getting, if there's no given current 
 # state, use the default state instead.
 func get_current_state() -> PlayerState:
@@ -25,6 +28,20 @@ func _ready() -> void:
 	
 	# Make this the game-wide player.
 	GameState.player = self
+	
+	## Add the equipped gadgets.
+	for gadget in GameState.get_equipped_gadgets():
+		
+		print("Loading a copy of ", gadget)
+		
+		
+		if not gadget: 
+			_local_gadgets.append(null)
+			continue # Empty slot.
+		
+		var copy := gadget.duplicate() as Gadget
+		_local_gadgets.append(copy)
+		add_child(copy)
 	
 	## Find and register all the states.
 	if _states.is_empty():
@@ -48,6 +65,11 @@ func _input(event: InputEvent) -> void:
 	## Toggle collision w/ the semisolids when pressing down.
 	if event.is_action_pressed("Down") or event.is_action_released("Down"):
 		collision_mask ^= 0b1000 # XOR with the layer.
+	
+	## Try transitioning to gadgets
+	for idx in GameState.GADGET_EQUIP_LIMIT:
+		if event.is_action_pressed("Gadget" + str(idx + 1)):
+			transition(_local_gadgets[idx])
 
 ## -- HELPER FUNCTIONS -- ##
 
@@ -77,17 +99,25 @@ func transition(to:Variant, ...args:Array) -> void:
 	if _current_state:
 		_current_state.on_enter.callv(args)
 
-## Find a state by type (ex, PlatformingPlayerState).
-func find_state(type:GDScript) -> PlayerState:
+## Find a state by type (ex, PlatformingPlayerState) or direct comparison.
+func find_state(type :Variant) -> PlayerState:
 	
 	# Make sure there are states to draw from.
 	if _states.is_empty():
 		_states.assign(find_children("", "PlayerState"))
 	
+	
 	# Look in the _states.
 	for _state in _states:
-		if is_instance_of(_state, type):
-			return _state # Found one! Return it.
-	
+		
+		if type is GDScript:
+			if is_instance_of(_state, type):
+				return _state # Found one! Return it.
+		
+		# Found the state directly asked for.
+		# return it.
+		if _state == type:
+			return _state
+		
 	# Didn't find any of this type...
 	return null

@@ -1,7 +1,5 @@
-class_name Robot extends CharacterBody2D
+class_name Robot extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
-
-@onready var area :Area2D = $Hurtbox
 
 ## The max speed the robot can run with.
 @export var max_speed := 2200.0
@@ -12,11 +10,7 @@ class_name Robot extends CharacterBody2D
 ## The amount of gravity applied to this enemy.
 @export var gravity_scale := 1700.0
 
-func _process(_delta: float) -> void:
-	
-	if area.has_overlapping_bodies() and GameState._in_run:
-		GameState.player.velocity = Vector2(-4800.0, -2400.0)
-		GameState.end_run()
+const HEIGHT := 1024.
 
 func _physics_process(delta: float) -> void:
 	

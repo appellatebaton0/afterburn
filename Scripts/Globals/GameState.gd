@@ -1,12 +1,19 @@
 extends Node
 ## Stores global data about the player's progression and the game state.
 
+## -- Runs -- ##
+#region
+
 signal run_ended # Emitted when a run ends.
 signal run_began # Emitted when a run begins.
 
-# NOTE: Temporary debug for starting a run off-rip.
+# NOTE: TEMP STUFF
 func _ready() -> void:
+	# Temporary debug for starting a run off-rip.
 	start_run()
+	
+	# Temp for gadgets.
+	equip_gadget(preload("res://Scripts/PlayerState/States/Gadgets/TestGadget.gd").new())
 
 ## Start a new run.
 func start_run() -> void:
@@ -63,7 +70,7 @@ func _update_distance_travelled() -> void:
 	# Distance travelled is just the furthest the player's gone.
 	distance_traveled = max(player.global_position.x, distance_traveled)
 
-# - Energy - # 
+# - Energy - #
 
 var energy_remaining :float = 0.0   # How much energy the player has left.
 const MAX_ENERGY     :float = 20.0 # How much energy the player can have, total.
@@ -85,3 +92,74 @@ func _process(delta: float) -> void:
 	if _in_run:
 		_deplete_energy(delta)
 		_update_distance_travelled()
+
+#endregion
+
+## -- Gadgets -- ## 
+#region
+
+## The maximum number of gadgets the player can equip.
+const GADGET_EQUIP_LIMIT := 3
+
+## All the gadgets the player has unlocked thus far.
+var unlocked_gadgets :Array[Gadget]
+
+## The gadgets the player currently has equipped.
+var _equipped_gadgets :Array[Gadget]:
+	get = get_equipped_gadgets
+
+## Get the currently equipped gadgets.
+func get_equipped_gadgets() -> Array[Gadget]:
+	
+	# Make sure the array size is correct.
+	while _equipped_gadgets.size() < GADGET_EQUIP_LIMIT:
+		_equipped_gadgets.append(null)
+	
+	return _equipped_gadgets
+
+## Equip a new gadget, if possible. Returns
+## if the equip was successful.
+func equip_gadget(gadget :Gadget, slot :int = -1) -> bool:
+	
+	print("Equipping ", gadget)
+	
+	# No slot given, so we're gonna try
+	# to use the first open slot.
+	if slot == -1:
+		
+		for idx in GADGET_EQUIP_LIMIT:
+			
+			# Found an empty slot!
+			if _equipped_gadgets[idx] == null:
+				_equipped_gadgets[idx] = gadget
+				return true
+	
+	# Slot given, so try to equip there.
+	else:
+		# If it's empty, sucess!
+		if _equipped_gadgets[slot] == null:
+			_equipped_gadgets[slot] = gadget
+			return true
+		
+	
+	# Couldn't find a place to put it. Fail.
+	return true
+
+## Unequip a currently equipped gadget. Returns whether
+## the gadget was successfully unequipped.
+func unequip_gadget(gadget :Gadget) -> bool:
+	
+	# Not equipped, can't unequip.
+	if not _equipped_gadgets.has(gadget):
+		return false
+	
+	# Replace the provided gadget with 
+	# null in the array.
+	
+	var index := _equipped_gadgets.find(gadget)
+	
+	_equipped_gadgets[index] = null
+	
+	return true
+
+#endregion

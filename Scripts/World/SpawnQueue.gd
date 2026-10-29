@@ -41,7 +41,7 @@ func update(distance :float) -> void:
 		
 		var inst := find_instance()
 		
-		print("spawning new ", inst)
+		#print("spawning new ", inst)
 		
 		
 		# Do setup.

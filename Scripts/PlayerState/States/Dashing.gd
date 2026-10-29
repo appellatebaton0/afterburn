@@ -27,7 +27,10 @@ func _ready() -> void:
 func just_pressed() -> bool:
 	return _input.just_pressed()
 
-func _player_physics_process(_delta:float):
+func on_enter(..._args:Array) -> void:
+	_player.velocity.y = 0.0
+
+func _player_physics_process(delta:float):
 	
 	$"../../Label".text = str(_input.cooldown_remaining()) + "\n" + str(_player.velocity.x)
 	
@@ -40,7 +43,15 @@ func _player_physics_process(_delta:float):
 		return # Return so the velocity isn't set after the reset.
 	
 	# Do the dash movement.
-	_player.velocity = Vector2(_speed, 0.0)
+	_player.velocity.x = _speed
+	
+	# Gravity.
+	if not _player.is_on_floor():
+		_player.velocity.y += get_gravity() * delta
+	
+
+func get_gravity() -> float:
+	return -3000.0
 
 func should_stop() -> bool:
 	return _input.cooldown_remaining() <= _cooldown

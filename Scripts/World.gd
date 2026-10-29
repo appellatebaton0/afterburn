@@ -17,7 +17,7 @@ const REGION_WIDTH_VARIANCE := 6400.0
 
 # - Semisolid Spawn Settings.
 const SEMISOLID_DESPAWN_OFFSET := 36000. # How far behind the spawn boundary to despawn.
-const SEMISOLID_SPAWN_OFFSET   := 7600.0 # The spacing between semisolids.
+const SEMISOLID_SPAWN_OFFSET   := 5400.0 # The spacing between semisolids.
 const SEMISOLID_SPAWN_VARIANCE := 4800.0 # The variance in the above.
 
 const SEMISOLID_WIDTH          := 7500.0 # How wide each semisolid is.
@@ -25,8 +25,8 @@ const SEMISOLID_WIDTH_VARIANCE := 1600.0 # The variance in the above.
 const SEMISOLID_WIDTH_SNAP     := 640.0   # The step the semisolid's width snaps to.
 
 # - Obstacle Spawn Settings.
-const OBSTACLE_SPAWN_OFFSET   := 3600. # The spacing between obstacles.
-const OBSTACLE_SPAWN_VARIANCE := 1200.0 # The variance in the above.
+const OBSTACLE_SPAWN_OFFSET   := 5400. # The spacing between obstacles.
+const OBSTACLE_SPAWN_VARIANCE := 2000.0 # The variance in the above.
 
 # - Preloads & Paths - #
 const REGION_PATH     := "res://Assets/Resources/Regions/"
@@ -34,8 +34,8 @@ const OBSTACLE_SCENE  := preload("res://Scenes/Obstacle/Obstacle.tscn")
 const CRYSTAL_SCENE   := preload("res://Scenes/Crystal/Crystal.tscn")
 const SEMISOLID_SCENE := preload("res://Scenes/SemiSolid/SemiSolid.tscn")
 const GROUND_SCENE    := preload("res://Scenes/Ground/Ground.tscn")
-const ROBOT_SCENE     := preload("res://Scenes/Robot/Robot.tscn")
-const DRONE_SCENE     := preload("res://Scenes/Drone/Drone.tscn")
+const ROBOT_SCENE     := preload("res://Scenes/Enemy/Robot/Robot.tscn")
+const DRONE_SCENE     := preload("res://Scenes/Enemy/Drone/Drone.tscn")
 
 #endregion
 
@@ -57,8 +57,8 @@ var _semisolids :Array[SemiSolid]
 ## - The queues for the objects that should spawn.
 @onready var _obstacle_queue  := SpawnQueue.new(_setup_obstacle, OBSTACLE_SCENE, -1, -1, OBSTACLE_SPAWN_OFFSET, OBSTACLE_SPAWN_VARIANCE)
 @onready var _crystal_queue   := SpawnQueue.new(_setup_crystal, CRYSTAL_SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 1.5)
-@onready var _robot_queue     := SpawnQueue.new(_setup_robot, ROBOT_SCENE)
-@onready var _drone_queue     := SpawnQueue.new(_setup_drone, DRONE_SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 1.3, -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 2.0)
+@onready var _robot_queue     := SpawnQueue.new(_setup_robot, ROBOT_SCENE, -1, -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 2.6)
+@onready var _drone_queue     := SpawnQueue.new(_setup_drone, DRONE_SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 3.0, -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * 2.6)
 @onready var _semisolid_queue := SpawnQueue.new(_setup_semi_solid, SEMISOLID_SCENE, -1,
 	SEMISOLID_DESPAWN_OFFSET, SEMISOLID_SPAWN_OFFSET, SEMISOLID_SPAWN_VARIANCE)
 
@@ -273,7 +273,7 @@ func _setup_robot(node :Node2D, distance :float):
 		
 		# Set the position.
 		node.position.x = distance
-		node.position.y = (height + 1) * -SemiSolid.HEIGHT
+		node.position.y = (height) * -SemiSolid.HEIGHT - (Robot.HEIGHT / 2.0)
 
 ## - Drones
 func _setup_drone(node :Node2D, distance :float):
@@ -361,7 +361,7 @@ func get_semisolid_heights(distance :float, ignore :SemiSolid = null, base_heigh
 func get_random_semisolid_height(distance :float) -> int:
 	
 	# Just pick one from the options.
-	print("pick from ", get_semisolid_heights(distance))
+	#print("pick from ", get_semisolid_heights(distance))
 	var height = get_semisolid_heights(distance).pick_random()
 	
 	# No semisolids. Return -1.

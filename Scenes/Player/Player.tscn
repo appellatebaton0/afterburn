@@ -8,13 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://dsntso4bl6244" path="res://Assets/Textures/ad.png" id="6_4wape"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
-size = Vector2(464, 512)
+size = Vector2(464, 1024)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jmcll"]
-size = Vector2(464, 312)
+size = Vector2(464, 624)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
-size = Vector2(464, 200)
+size = Vector2(464, 400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t26db"]
 atlas = ExtResource("6_4wape")
@@ -77,7 +77,7 @@ texture = ExtResource("2_h54ih")
 shape = SubResource("RectangleShape2D_6cvyc")
 
 [node name="SlidingHitbox" type="CollisionShape2D" parent="." unique_id=996858556]
-position = Vector2(0, 100)
+position = Vector2(0, 200)
 shape = SubResource("RectangleShape2D_jmcll")
 disabled = true
 
@@ -85,7 +85,7 @@ disabled = true
 
 [node name="PlatformingPlayerState" type="Node" parent="States" unique_id=769170220]
 script = ExtResource("3_h54ih")
-move_speed = 2800.0
+move_speed = 3800.0
 move_floor_accel = 1520.0
 move_floor_friction = 2970.0
 move_air_accel = 990.0
@@ -99,9 +99,9 @@ metadata/_custom_type_script = "uid://b07inukeubcnh"
 
 [node name="DashingPlayerState" type="Node" parent="States" unique_id=265364388]
 script = ExtResource("4_ude3g")
-_time = 0.2
-_speed = 4900.0
-_cooldown = 1.0
+_time = 0.5
+_speed = 3800.0
+_cooldown = 0.8
 metadata/_custom_type_script = "uid://bg04pjqtbdxp0"
 
 [node name="SlidingPlayerState" type="Node" parent="States" unique_id=1311971248 node_paths=PackedStringArray("default_hitboxes", "sliding_hitboxes", "slide_continue_area")]
@@ -110,8 +110,8 @@ default_hitboxes = [NodePath("../../NormalHitbox")]
 sliding_hitboxes = [NodePath("../../SlidingHitbox")]
 slide_continue_area = NodePath("../../KeepSliding")
 _time = 0.4
-_speed = 4700.0
-_cooldown = 1.0
+_speed = 3800.0
+_cooldown = 0.1
 metadata/_custom_type_script = "uid://dph62otbitl2l"
 
 [node name="Label" type="Label" parent="." unique_id=532879031]
@@ -123,15 +123,14 @@ theme_override_font_sizes/font_size = 48
 text = "MOVE"
 
 [node name="KeepSliding" type="Area2D" parent="." unique_id=919024846]
-position = Vector2(0, -156)
+position = Vector2(0, -312)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KeepSliding" unique_id=2000477437]
 shape = SubResource("RectangleShape2D_xf4i5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1550644533]
-position = Vector2(0, -239)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
 autoplay = "default"
-frame_progress = 0.98710275
+frame_progress = 0.30849376

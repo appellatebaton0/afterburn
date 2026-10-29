@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bp0pnbrev0wpj"]
 
-[ext_resource type="Script" uid="uid://c7jvr7ejjfl5" path="res://Scenes/Drone/Drone.gd" id="1_62msg"]
+[ext_resource type="Script" uid="uid://c7jvr7ejjfl5" path="res://Scenes/Enemy/Drone/Drone.gd" id="1_62msg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t273c"]
 size = Vector2(596, 248)
@@ -14,7 +14,7 @@ width = 256
 height = 256
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qwukf"]
-size = Vector2(256, 192)
+size = Vector2(212, 125)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
 size = Vector2(596, 29.5)
@@ -39,6 +39,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=371418144]
+position = Vector2(22, -33.5)
 shape = SubResource("RectangleShape2D_qwukf")
 
 [node name="PlayerDetector" type="Area2D" parent="." unique_id=1342333690]
