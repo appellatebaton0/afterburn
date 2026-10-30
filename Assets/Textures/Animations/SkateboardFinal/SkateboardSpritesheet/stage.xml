@@ -1,9 +1,0 @@
-<stages version="1">
- <stage name="Default" unitWidth="511.999992" unitHeight="511.999992" resolutionWidth="512" resolutionHeight="512">
-  <skin skinId="0" name="none"/>
-  <node drwId="1" name="Character" groupId="0" skinId="0"/>
-  <node drwId="2" name="Front_Wheel" groupId="0" skinId="0"/>
-  <node drwId="3" name="Back_Wheel" groupId="0" skinId="0"/>
-  <play name="Default" skeleton="Master-P" animation="Default" drawingAnimation="Default" framerate="24" markerLength="155"/>
- </stage>
-</stages>

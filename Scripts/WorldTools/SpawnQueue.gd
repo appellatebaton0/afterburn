@@ -41,9 +41,6 @@ func update(distance :float) -> void:
 		
 		var inst := find_instance()
 		
-		#print("spawning new ", inst)
-		
-		
 		# Do setup.
 		_setup_callable.call(inst, _spawn_distance + (_spawn_variance * 2 * (randf() - 0.5)))
 		
