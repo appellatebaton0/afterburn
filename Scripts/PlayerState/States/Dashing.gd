@@ -42,11 +42,10 @@ func _player_physics_process(delta:float):
 		_transition(_platformer)
 		return # Return so the velocity isn't set after the reset.
 	
-	# Do the dash movement.
-	_player.velocity.x = _speed
+	_platformer.manage_accel(delta)
 	
 	# Gravity.
-	if not _player.is_on_floor():
+	if not _player.is_on_floor() or get_gravity() < 0:
 		_player.velocity.y += get_gravity() * delta
 	
 

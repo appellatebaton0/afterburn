@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cmc0bao5ggfdp"]
 
+[ext_resource type="Script" uid="uid://b42q6j76a1lx7" path="res://Scenes/UI/HUD/HUD.gd" id="1_r8yvt"]
 [ext_resource type="Script" uid="uid://rq4d4brf5yol" path="res://Scenes/UI/HUD/EnergyBar/EnergyBar.gd" id="1_x7teo"]
 
 [sub_resource type="Gradient" id="Gradient_jvg6e"]
@@ -8,6 +9,7 @@
 gradient = SubResource("Gradient_jvg6e")
 
 [node name="HUD" type="CanvasLayer" unique_id=1785747986]
+script = ExtResource("1_r8yvt")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1375459312]
 anchors_preset = 15

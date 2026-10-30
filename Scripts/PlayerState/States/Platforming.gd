@@ -40,17 +40,7 @@ func _player_physics_process(delta:float):
 	## Only do the platforming if this's the current state.
 	if not is_current(): return
 	
-	
-	## Accelerate towards the target move speed.
-	if _player.velocity.x < move_speed:
-		var accel := move_floor_accel if _player.is_on_floor() else move_air_accel
-		
-		_player.velocity.x = move_toward(_player.velocity.x, move_speed, accel * delta)
-	## Decelerate towards the target move speed.
-	else:
-		var friction := move_floor_friction if _player.is_on_floor() else move_air_friction
-		
-		_player.velocity.x = move_toward(_player.velocity.x, move_speed, friction * delta)
+	manage_accel(delta)
 	
 	## Gravity
 	if not _player.is_on_floor():
@@ -72,6 +62,20 @@ func _player_physics_process(delta:float):
 			#_slide_state.reset_cooldown()
 	
 ## -- HELPER FUNCTIONS -- ##
+
+## Manage the player's acceleration.
+func manage_accel(delta :float) -> void:
+	## Accelerate towards the target move speed.
+	if _player.velocity.x < move_speed:
+		var accel := move_floor_accel if _player.is_on_floor() else move_air_accel
+		
+		_player.velocity.x = move_toward(_player.velocity.x, move_speed, accel * delta)
+	## Decelerate towards the target move speed.
+	else:
+		var friction := move_floor_friction if _player.is_on_floor() else move_air_friction
+		
+		_player.velocity.x = move_toward(_player.velocity.x, move_speed, friction * delta)
+	
 
 ## If trying to jump, do that.
 func try_jump() -> bool:

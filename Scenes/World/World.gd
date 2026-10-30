@@ -8,7 +8,7 @@ class_name World extends Node2D
 
 # How far in front of the player to spawn things.
 # This should be offscreen
-const SPAWN_OFFSET := 12000.0
+const SPAWN_OFFSET := 19000.0
 
 # How long a region is.
 const REGION_WIDTH := 64000.0
@@ -41,8 +41,8 @@ const DRONE_SCENE     := preload("res://Scenes/Enemy/Drone/Drone.tscn")
 
 ## The bag for the possible regions
 @onready var region_bag :Bag
-
 @onready var backdrop_parallax :Parallax2D = $Backdrop
+@onready var game_over :GameOverScreen = $GameOver
 
 ## The current RegionData stack, with an array for the data
 ## and one for the minimum and maximum bounds of the region.
@@ -64,20 +64,35 @@ var _semisolids :Array[SemiSolid]
 
 func _ready() -> void:
 	region_bag = Bag.new(load_region_set(), 1)
+	
+	game_over.hide()
+	HUD.opacity = 1.0 
+	HUD.show()
+	
+	GameState.run_ended.connect(_on_run_end)
 
 func _process(_delta: float) -> void:
 	
+	
 	## The regions aren't guaranteed to be covering 
 	##  the whole screen - make a new region.
+	print(_bounds)
+	print(get_current_bound().x, " - ", get_spawn_boundary())
 	if get_current_bound().x < get_spawn_boundary():
+		
+		print("Making new")
 		
 		make_new_region()
 		
-		if _bounds.size() != 0:
+		print("Bound: ", get_spawn_boundary())
+		print("Under: ", get_spawn_boundary() - SPAWN_OFFSET)
+		
+		if _bounds.size() > 1:
 		
 			## Pop regions that are way off screen so we have less info
 			## to search through.
 			if _bounds.front().y < get_spawn_boundary() - SPAWN_OFFSET:
+				print("Despawning region @ ", _bounds.front().y)
 				_bounds.pop_front()
 				_regions.pop_front()
 				_grounds.pop_front().queue_free()
@@ -119,6 +134,8 @@ func make_new_region() -> void:
 		
 		new_ground.global_position.x = min_bound
 		new_ground.width = max_bound - min_bound
+		
+		print("Made new ground at ", min_bound, " to ", max_bound)
 		
 		
 		var backdrop_set :Array[Sprite2D]
@@ -162,7 +179,24 @@ func _draw() -> void:
 		
 		draw_rect(rect, colors[bound], false, 64.0)
 
+## Open the Game Over menu when the run ends.
+func _on_run_end() -> void:
+	
+	game_over.show()
+	game_over.opacity = 0.
+	
+	var tween := create_tween()
+	
+	tween.tween_property(game_over, "opacity", 1.0, 0.3)
+	tween.parallel().tween_property(HUD, "opacity", 0.0, 0.3)
+	tween.tween_callback(HUD.hide)
+	
+	await TransitionManager.custom_transition(tween)
+	
+	
+
 ## -- Setting Up Objects -- ##
+#region
 
 ## - Obstacles
 func _setup_obstacle(node :Node2D, distance :float) -> void:
@@ -296,7 +330,10 @@ func _setup_drone(node :Node2D, distance :float):
 		node.position.x = distance
 		node.position.y = (height + 1.5) * -SemiSolid.HEIGHT
 
+#endregion
+
 ## -- Helper Functions -- ##
+#region
 
 ## Ensures a node is a child of this one.
 func _ensure_parent(node :Node) -> void:
@@ -322,7 +359,7 @@ func get_current_bound() -> Vector2:
 	if _bounds.is_empty(): 
 		# Return a negative bound when there are none,
 		# so the regions are made behind the player's spawn.
-		return Vector2.ONE * -2000.0
+		return Vector2.ONE * -3000.0
 	return _bounds.back()
 
 ## Get the region at a given position.
@@ -427,3 +464,5 @@ func load_region_set() -> Array[RegionData]:
 ## Random value ranging from base - variance to base + variance
 static func vrand(base :float, variance :float) -> float:
 	return base + randf_range(-variance, variance)
+
+#endregion

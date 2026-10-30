@@ -28,8 +28,9 @@ func _on_body_entered(body :Node2D) -> void:
 	
 	var _player :Player = body
 	
-	## Put the player back in the platforming state.
-	_player.transition(PlatformingPlayerState)
+	## Put the player back in the default state.
+	if GameState.in_run:
+		_player.transition(PlatformingPlayerState)
 	
 	## Slow the player down.
 	_player.velocity.x /= 5.0

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cdtt3axsocyc6"]
 
-[ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scripts/World.gd" id="1_ed6px"]
-[ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="1_shrra"]
-[ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_iomjq"]
+[ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scenes/World/World.gd" id="1_5jr8x"]
+[ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="2_27jhl"]
+[ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_hveh7"]
+[ext_resource type="PackedScene" uid="uid://c2w6ivsuk30ll" path="res://Scenes/UI/GameOver/GameOver.tscn" id="4_87yka"]
 
 [sub_resource type="Gradient" id="Gradient_bpysw"]
 colors = PackedColorArray(0.37667483, 0.08449999, 0.65, 1, 0.6025049, 0.38070002, 0.81, 1)
@@ -22,8 +23,8 @@ gradient = SubResource("Gradient_ed6px")
 width = 256
 height = 256
 
-[node name="Demo" type="Node2D" unique_id=1091153653]
-script = ExtResource("1_ed6px")
+[node name="World" type="Node2D" unique_id=1091153653]
+script = ExtResource("1_5jr8x")
 metadata/_edit_vertical_guides_ = [515.0]
 
 [node name="Sky" type="Parallax2D" parent="." unique_id=626749778]
@@ -61,13 +62,14 @@ texture = SubResource("GradientTexture2D_eeywy")
 z_index = -10
 scroll_scale = Vector2(0.8, 1)
 
-[node name="Player" parent="." unique_id=689587883 instance=ExtResource("1_shrra")]
+[node name="Player" parent="." unique_id=689587883 instance=ExtResource("2_27jhl")]
 z_index = 2
 position = Vector2(0, -1291)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360 node_paths=PackedStringArray("target")]
 position = Vector2(0, -260)
-script = ExtResource("3_iomjq")
+script = ExtResource("3_hveh7")
 target = NodePath("../Player")
-screen_offset = Vector2(2200, -1270)
 view_distance_seconds = 4.0
+
+[node name="GameOver" parent="." unique_id=1618316372 instance=ExtResource("4_87yka")]

@@ -6,7 +6,32 @@ class_name Camera extends Camera2D
 @export var target :CharacterBody2D
 
 ## The ideal location of the player onscreen, as an offset from the bottom left corner.
-@export var screen_offset := Vector2(425, -250)
+@export var screen_offset := Vector2(2200, -1270)
+@export var dead_offset := Vector2(1100, -1200)
+var _offset :Vector2 = screen_offset
+
+## Get the offset of the camera from the corner of the player.
+func get_screen_offset(delta :float) -> Vector2:
+	
+	var to_offset :Vector2
+	
+	# If in the run, use the regular screen offset.
+	if GameState.in_run:
+		to_offset = screen_offset  
+	
+	# Otherwise, use the one for being dead.
+	else:
+		# The dead_offset's Y is relative to the player's Y.
+		to_offset = dead_offset - Vector2(0, GameState.player.global_position.y)
+	
+	# Get the T value.
+	var t := Utils.get_halflife_weight(1.5, delta)
+	
+	# Lerp to the target offset.
+	_offset = lerp(_offset, to_offset, t)
+	
+	# Return it.
+	return _offset
 
 ## Controls how far ahead of the player the camera shows. The camera shows where
 ## the player will be after this number of seconds.
@@ -17,7 +42,6 @@ var time := 0.0
 
 var t_zoom:Vector2
 func _process(delta: float) -> void:
-	
 	
 	if not target: 
 		global_position = Vector2.ZERO
@@ -46,7 +70,7 @@ func _process(delta: float) -> void:
 	
 	## Move the offset so the camera always shows the bottom left corner + the screen offset.
 	## NOTE: Lerping this causes the player to go offscreen when [zoom] changes too fast, so it's just set.
-	offset = (Vector2(0.5, -0.5) * rect.size) - screen_offset
+	offset = (Vector2(0.5, -0.5) * rect.size) - get_screen_offset(delta)
 	
 	queue_redraw()
 

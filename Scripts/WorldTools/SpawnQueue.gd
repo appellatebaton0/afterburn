@@ -81,20 +81,10 @@ func find_instance() -> Node2D:
 	# Look in the existing ones first.
 	# They have to have a [method available] to work.
 	for object in _objects:
-		
-		# Try to use the function.
-		if object.has_method("is_available"): 
-			
-			if object.call("is_available"):
-				#print("\tfound available")
-				return object
-		
-		# Use metadata if it doesn't have a function.
-		elif object.get_meta("available", false):
+		if is_obj_available(object):
 			return object
 		
 	
-	#print("\tmaking new")
 	var new := _instance_scene.instantiate()
 	
 	_objects.append(new)
@@ -106,6 +96,19 @@ func find_instance() -> Node2D:
 	# None found, return a new instance.
 	return new
 
+static func is_obj_available(object :Node) -> bool:
+	
+	# Try to use the function.
+	if object.has_method("is_available"): 
+		return object.call("is_available")
+	
+	# Use metadata if it doesn't have a function.
+	return object.get_meta("available", false)
+
 ## Returns whether a given object should be 'despawned'.
 func should_despawn(object :Node2D) -> bool:
-	return object.global_position.x < _spawn_distance - abs(_despawn_offset)
+	
+	var is_under_bound := object.global_position.x < _spawn_distance - absf(_despawn_offset)
+	var is_available := is_obj_available(object)
+	
+	return is_under_bound and is_available

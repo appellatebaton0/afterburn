@@ -7,6 +7,8 @@ extends Node
 signal run_ended # Emitted when a run ends.
 signal run_began # Emitted when a run begins.
 
+const WORLD_PATH := "res://Scenes/World/World.tscn"
+
 # NOTE: TEMP STUFF
 func _ready() -> void:
 	# Temporary debug for starting a run off-rip.
@@ -18,36 +20,48 @@ func _ready() -> void:
 ## Start a new run.
 func start_run() -> void:
 	
-	if _in_run: return
+	print("Checking")
 	
-	# Reset the distance travelled.
-	distance_traveled = 0.0
+	if in_run: return
+	if TransitionManager.is_transitioning(): return
+	
+	print("Starting")
+	
+	await TransitionManager.transition()
+	
+	if get_tree().current_scene.scene_file_path == WORLD_PATH:
+		get_tree().reload_current_scene()
+	else:
+		get_tree().change_scene_to_file(WORLD_PATH)
+	
+	run_began.emit()
+	
+	# Don't reset some things until the scene changes,
+	# otherwise the existing player will interfere.
+	await get_tree().scene_changed
 	
 	# Reset the player's energy.
 	energy_remaining = MAX_ENERGY
 	
 	# Mark the game as running.
-	_in_run = true
+	in_run = true
 	
-	await TransitionManager.transition()
-	get_tree().change_scene_to_file("res://Scenes/Tests/Demo.tscn")
-	
-	run_began.emit()
+	# Reset the distance travelled.
+	distance_traveled = 0.0
 
 ## Ends a run.
 func end_run() -> void:
 	
 	# Can't end a run if there isn't one.
-	if not _in_run: return
-	_in_run = false
+	if not in_run: return
+	in_run = false
 	
-	await TransitionManager.transition()
-	get_tree().change_scene_to_file("res://Scenes/UI/GameOver/GameOver.tscn")
+	player.transition(DeadPlayerState)
 	
 	run_ended.emit()
 
 # Whether the player is currently in a run.
-var _in_run :bool 
+var in_run :bool 
 
 # The current player.
 var player :Player
@@ -66,6 +80,7 @@ var distance_delta :float # How much the distance has changed since last update.
 ## Update the distance the player has travelled in this run.
 func _update_distance_travelled() -> void:
 	if not player: return
+	if not in_run: return
 	
 	# Distance travelled is just the furthest the player's gone.
 	distance_traveled = max(player.global_position.x, distance_traveled)
@@ -89,7 +104,7 @@ func _deplete_energy(delta :float) -> void:
 func _process(delta: float) -> void:
 	
 	# If we're in a run, do all the necessary maintenence.
-	if _in_run:
+	if in_run:
 		_deplete_energy(delta)
 		_update_distance_travelled()
 

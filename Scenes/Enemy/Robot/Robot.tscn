@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cefajo478k1oy"]
 
-[ext_resource type="Script" uid="uid://bpoibhhpbclik" path="res://Scenes/Enemy/Robot/Robot.gd" id="1_d8uwf"]
+[ext_resource type="Script" uid="uid://bpoibhhpbclik" path="res://Scenes/Enemy/Robot/Robot.gd" id="1_nhfx0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eeywy"]
 size = Vector2(486, 1024)
@@ -19,7 +19,7 @@ size = Vector2(256, 192)
 [node name="Robot" type="CharacterBody2D" unique_id=86132183]
 collision_layer = 32
 collision_mask = 9
-script = ExtResource("1_d8uwf")
+script = ExtResource("1_nhfx0")
 gravity_scale = 28800.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1517529707]

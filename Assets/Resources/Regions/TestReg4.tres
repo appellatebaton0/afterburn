@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="RegionData" format=3 uid="uid://cusip1j1hqnkl"]
 
-[ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/World/RegionData.gd" id="1_2dxcq"]
+[ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/WorldTools/RegionData.gd" id="1_2dxcq"]
 
 [sub_resource type="Gradient" id="Gradient_2dxcq"]
 offsets = PackedFloat32Array(0.009259259, 0.9876543)

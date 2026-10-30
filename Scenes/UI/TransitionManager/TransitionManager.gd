@@ -54,25 +54,23 @@ func transition(type :Type = Type.FADE, out_time := 0.5, in_time := 0.5):
 			
 			## Fade in.
 			_tween.tween_property(fade_overlay, "self_modulate:a", 0.0, in_time)
-			_tween.tween_callback(transition_finished.emit)
 	
 	_tween.tween_callback(overlay_toggle.hide)
+	_tween.tween_callback(transition_finished.emit)
 	
 	await transition_out
 
 ## Starts a transition, but allows the requestee to provide the implementation
-## of said transition via a callable. The signature is method(Tween), with the
-## tween being a copy of the TransitionManager's internal tween.
-func custom_transition(method :Callable):
-	
-	renew_tween()
+## of said transition via a tween.
+func custom_transition(use_tween :Tween):
 	
 	overlay_toggle.show()
 	transition_started.emit()
 	
-	method.call(_tween)
+	_tween = use_tween
 	
 	_tween.tween_callback(overlay_toggle.hide)
+	_tween.tween_callback(transition_finished.emit)
 	
 	await transition_out
 
