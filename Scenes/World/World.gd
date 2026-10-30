@@ -76,19 +76,26 @@ func _process(_delta: float) -> void:
 	
 	## The regions aren't guaranteed to be covering 
 	##  the whole screen - make a new region.
+	print(_bounds)
+	print(get_current_bound().x, " - ", get_spawn_boundary())
 	if get_current_bound().x < get_spawn_boundary():
 		
+		print("Making new")
+		
 		make_new_region()
+		
+		print("Bound: ", get_spawn_boundary())
+		print("Under: ", get_spawn_boundary() - SPAWN_OFFSET)
 		
 		if _bounds.size() > 1:
 		
 			## Pop regions that are way off screen so we have less info
 			## to search through.
 			if _bounds.front().y < get_spawn_boundary() - SPAWN_OFFSET:
+				print("Despawning region @ ", _bounds.front().y)
 				_bounds.pop_front()
 				_regions.pop_front()
 				_grounds.pop_front().queue_free()
-				
 				for sprite :Sprite2D in _backdrop_sets.pop_front():
 					sprite.queue_free()
 	

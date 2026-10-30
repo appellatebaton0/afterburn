@@ -1,0 +1,23 @@
+<spritesheets>
+ <spritesheet height="497" width="1660" name="sheet_SpriteSheet" filename="spriteSheets/sheet_SpriteSheet-HD-Skateboard-Inventor.png" resolution="HD-Skateboard-Inventor">
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_2.png" scaleX="1" offsetX="88.574936" rect="1328,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_4.png" scaleX="1" offsetX="88.574936" rect="996,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_6.png" scaleX="1" offsetX="88.574936" rect="664,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_7.png" scaleX="1" offsetX="88.574936" rect="332,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="9.3173332" name="Character_1.png" scaleX="1" offsetX="88.51947" rect="0,0,332,494"/>
+ </spritesheet>
+ <spritesheet height="497" width="1660" name="sheet_SpriteSheet" filename="spriteSheets/sheet_SpriteSheet-FullHD-Skateboard-Inventor.png" resolution="FullHD-Skateboard-Inventor">
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_2.png" scaleX="1" offsetX="88.574936" rect="1328,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_4.png" scaleX="1" offsetX="88.574936" rect="996,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_6.png" scaleX="1" offsetX="88.574936" rect="664,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_7.png" scaleX="1" offsetX="88.574936" rect="332,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="9.3173332" name="Character_1.png" scaleX="1" offsetX="88.51947" rect="0,0,332,494"/>
+ </spritesheet>
+ <spritesheet height="497" width="1660" name="sheet_SpriteSheet" filename="spriteSheets/sheet_SpriteSheet-QuadHD-Skateboard-Inventor.png" resolution="QuadHD-Skateboard-Inventor">
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_2.png" scaleX="1" offsetX="88.574936" rect="1328,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_4.png" scaleX="1" offsetX="88.574936" rect="996,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_6.png" scaleX="1" offsetX="88.574936" rect="664,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="8.2410669" name="Character_7.png" scaleX="1" offsetX="88.574936" rect="332,0,332,497"/>
+  <sprite angleDegrees="0" scaleY="1" offsetY="9.3173332" name="Character_1.png" scaleX="1" offsetX="88.51947" rect="0,0,332,494"/>
+ </spritesheet>
+</spritesheets>

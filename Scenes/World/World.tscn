@@ -70,7 +70,6 @@ position = Vector2(0, -1291)
 position = Vector2(0, -260)
 script = ExtResource("3_hveh7")
 target = NodePath("../Player")
-dead_offset = Vector2(1200, -1200)
 view_distance_seconds = 4.0
 
 [node name="GameOver" parent="." unique_id=1618316372 instance=ExtResource("4_87yka")]
