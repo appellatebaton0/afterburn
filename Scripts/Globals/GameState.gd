@@ -12,10 +12,14 @@ const WORLD_PATH := "res://Scenes/World/World.tscn"
 # NOTE: TEMP STUFF
 func _ready() -> void:
 	# Temporary debug for starting a run off-rip.
-	start_run()
+	#start_run()
 	
+	
+	print("Equipping initial")
 	# Temp for gadgets.
-	equip_gadget(preload("res://Scripts/PlayerState/States/Gadgets/TestGadget.gd").new())
+	var gad := preload("res://Scripts/PlayerState/States/Gadgets/TestGadget.gd").new()
+	unlock_gadget(gad, true)
+	equip_gadget(gad)
 
 ## Start a new run.
 func start_run() -> void:
@@ -108,10 +112,46 @@ func _process(delta: float) -> void:
 		_deplete_energy(delta)
 		_update_distance_travelled()
 
+func _physics_process(delta: float) -> void:
+	## Process all the special inputs.
+	BufferedInput.process_all(delta)
+
 #endregion
 
 ## -- Gadgets -- ## 
 #region
+
+# - Materials 
+
+signal materials_changed(to :int)
+
+## How many materials the player has.
+var materials := 10:
+	set(to):
+		materials = to
+		materials_changed.emit(to)
+
+## Add some amount to the material count.
+func gain_materials(count :int):
+	materials += count
+
+## Remove some amount from the material count if that 
+## amount exists, returning if it succeeds or not.
+func lose_materials(count :int) -> bool:
+	
+	if materials >= count:
+		materials -= count
+		return true
+	
+	return false
+
+# -
+
+ ## Something changed; a gadget was unlocked, equipped, unequipped.
+signal gadgets_changed
+
+## The path to all the gadget scripts.
+const GADGET_PATH := "res://Scripts/PlayerState/States/Gadgets/"
 
 ## The maximum number of gadgets the player can equip.
 const GADGET_EQUIP_LIMIT := 3
@@ -132,37 +172,80 @@ func get_equipped_gadgets() -> Array[Gadget]:
 	
 	return _equipped_gadgets
 
+## Returns if a gadget is equipped.
+func is_gadget_equipped(gadget :Gadget) -> bool:
+	return _equipped_gadgets.has(gadget)
+
+## Returns if a gadget can be equipped.
+func can_equip_gadget(gadget :Gadget) -> bool:
+	
+	## Already equipped, so no.
+	if is_gadget_equipped(gadget): return false
+	
+	## All the slots are filled, so no.
+	if find_empty_gadget_slot() == -1: return false
+	
+	## Otherwise, we're all good.
+	return true
+
 ## Equip a new gadget, if possible. Returns
 ## if the equip was successful.
 func equip_gadget(gadget :Gadget, slot :int = -1) -> bool:
 	
 	print("Equipping ", gadget)
 	
+	## Gadget's alr equipped; fail.
+	if is_gadget_equipped(gadget): 
+		print("\t failed, equipped.")
+		return false
+	
+	slot = find_empty_gadget_slot(slot)
+	
+	## Couldn't equip; no slots or the given is full.
+	if slot == -1: 
+		print("\t failed, full")
+		return false
+	
+	# Equip the gadget!
+	_equipped_gadgets[slot] = gadget
+	
+	# Tell the world!
+	gadgets_changed.emit()
+	
+	# Return a success.
+	return true
+
+## Finds an empty gadget slot, or returns if a given one is empty.
+func find_empty_gadget_slot(slot :int = -1) -> int:
+	
 	# No slot given, so we're gonna try
 	# to use the first open slot.
 	if slot == -1:
 		
+		print("Looking for empty slot")
 		for idx in GADGET_EQUIP_LIMIT:
+			
+			print("\t", idx, ": ", _equipped_gadgets[idx])
 			
 			# Found an empty slot!
 			if _equipped_gadgets[idx] == null:
-				_equipped_gadgets[idx] = gadget
-				return true
+				return idx
 	
-	# Slot given, so try to equip there.
+	# Slot given, so try there.
 	else:
 		# If it's empty, sucess!
 		if _equipped_gadgets[slot] == null:
-			_equipped_gadgets[slot] = gadget
-			return true
+			return slot
 		
 	
 	# Couldn't find a place to put it. Fail.
-	return true
+	return -1
 
 ## Unequip a currently equipped gadget. Returns whether
 ## the gadget was successfully unequipped.
 func unequip_gadget(gadget :Gadget) -> bool:
+	
+	print("- UNEQUIPPING ", gadget)
 	
 	# Not equipped, can't unequip.
 	if not _equipped_gadgets.has(gadget):
@@ -175,6 +258,95 @@ func unequip_gadget(gadget :Gadget) -> bool:
 	
 	_equipped_gadgets[index] = null
 	
+	gadgets_changed.emit()
+	
 	return true
+
+## Unlock some gadget.
+func unlock_gadget(gadget :Gadget, force := false) -> void:
+	
+	## If this gadget is already unlocked, skip.
+	if unlocked_gadgets.has(gadget): return
+	
+	## Make sure there are none of the same class unlocked.
+	for check_gadget in unlocked_gadgets:
+		var script :Script = check_gadget.get_script()
+		
+		# No script? Impossible, but don't check this gadget.
+		if not script: continue
+		
+		## Same class; skip.
+		if is_instance_of(gadget, script): return
+	
+	## Try to pay the cost; return if not enough materials.
+	if not force and not lose_materials(gadget.get_material_cost()): return
+	
+	## Unlock the given gadget.
+	unlocked_gadgets.append(gadget)
+	
+	## Tell the world.
+	gadgets_changed.emit()
+
+## Returns all the gadgets the player can possibly obtain.
+func get_gadgets() -> Array[Gadget]:
+	
+	print("Starting get: ", unlocked_gadgets)
+	
+	## Start w/ all the unlocked gadgets.
+	var gadgets :Array[Gadget]
+	gadgets.assign(unlocked_gadgets)
+	
+	## Load an instance of the rest from the directory.
+	var dir = DirAccess.open(GADGET_PATH)
+	
+	if dir:
+		dir.list_dir_begin()
+		var file_name = dir.get_next()
+		while file_name != "":
+			
+			## Found a file in the directory;
+			if !dir.current_is_dir():
+				
+				
+				print("FP: ", GADGET_PATH + file_name)
+				## Make sure this gadget doesn't have an instance yet.
+				for gadget in gadgets:
+					print("\tChecking ", gadget, " against ", file_name)
+					var this_script :Script = gadget.get_script()
+					
+					# Shouldn't happen, but we'll make sure there's a script on the gadget.
+					if not this_script: continue 
+					
+					# If this path matches the script of the gadget, skip.
+					if this_script.resource_path == GADGET_PATH + file_name:
+						print("\t\tFound, skipping.")
+						file_name = dir.get_next()
+						continue
+				
+				## Load an instance of this gadget, and add it to the list.
+				
+				
+				# Load the script.
+				var script :Script = load(GADGET_PATH + file_name)
+				
+				## Only load an instance if this script is a script (it can also be a uid)
+				
+				if script:
+					print(script)
+					
+					# Make an instance.
+					var instance :Gadget = script.new()
+					
+					# Add it to the list to return.
+					gadgets.append(instance)
+			file_name = dir.get_next()
+	else:
+		print("An error occurred when trying to access the gadget path: ", GADGET_PATH)
+	
+	print("GADGETS: ", gadgets)
+	
+	print("Ending get: ", unlocked_gadgets)
+	
+	return gadgets
 
 #endregion

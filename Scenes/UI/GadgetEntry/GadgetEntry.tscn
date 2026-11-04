@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cxomp3vyvkiw0"]
+
+[ext_resource type="Script" uid="uid://dxd37obt0obqm" path="res://Scenes/UI/GadgetEntry/GadgetEntry.gd" id="1_edv1u"]
+[ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="1_kh4sn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioi65"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+
+[node name="GadgetEntry" type="PanelContainer" unique_id=1512321930]
+theme_override_styles/panel = SubResource("StyleBoxFlat_ioi65")
+script = ExtResource("1_edv1u")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1140325616]
+layout_mode = 2
+theme_override_constants/separation = 140
+
+[node name="IconOutline" type="Panel" parent="HBoxContainer" unique_id=220307748]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer/IconOutline" unique_id=1869937294]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StaminaCost" type="ProgressBar" parent="HBoxContainer" unique_id=1190900890]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 3.0
+step = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="MaterialCounter" parent="HBoxContainer" unique_id=1456381718 instance=ExtResource("1_kh4sn")]
+layout_mode = 2
+size_flags_vertical = 4
+use_material_count = false
+value = 863
+texture_size = 32
+font_size = 22
+
+[node name="Activate" type="Button" parent="HBoxContainer" unique_id=963824795]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+text = "Craft"

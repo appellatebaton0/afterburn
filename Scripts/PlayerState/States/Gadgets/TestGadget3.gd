@@ -1,0 +1,13 @@
+class_name TestGadget3 extends Gadget
+
+func get_texture() -> Texture2D:  return null
+func get_gadget_name() -> String: return "Test Gadget"
+func get_material_cost() -> int:  return 3
+func get_stamina_cost() -> int: return 0
+
+func get_cooldown() -> float: return 10.0
+func get_duration() -> float: return 3.0
+
+func _player_physics_process(_delta:float):
+	
+	_player.velocity.y = (randf() - 0.5) * 800.0

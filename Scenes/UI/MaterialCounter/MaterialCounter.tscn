@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://0fnkg4l71ynx"]
+
+[ext_resource type="Script" uid="uid://c8rxqvwu6v7mh" path="res://Scenes/UI/MaterialCounter/MaterialCounter.gd" id="1_kmw2b"]
+
+[sub_resource type="Gradient" id="Gradient_h6mq5"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
+gradient = SubResource("Gradient_h6mq5")
+
+[node name="MaterialCounter" type="HBoxContainer" unique_id=1456381718]
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/separation = 12
+script = ExtResource("1_kmw2b")
+texture_size = 28
+digits = 5
+
+[node name="Texture" type="TextureRect" parent="." unique_id=511897620]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = SubResource("GradientTexture2D_xf4i5")
+expand_mode = 1
+
+[node name="Count" type="Label" parent="." unique_id=1527045662]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "00000"

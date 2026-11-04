@@ -76,8 +76,8 @@ func _process(_delta: float) -> void:
 	
 	## The regions aren't guaranteed to be covering 
 	##  the whole screen - make a new region.
-	print(_bounds)
-	print(get_current_bound().x, " - ", get_spawn_boundary())
+	#print(_bounds)
+	#print(get_current_bound().x, " - ", get_spawn_boundary())
 	if get_current_bound().x < get_spawn_boundary():
 		
 		print("Making new")

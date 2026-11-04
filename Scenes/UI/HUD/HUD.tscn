@@ -9,6 +9,7 @@
 gradient = SubResource("Gradient_jvg6e")
 
 [node name="HUD" type="CanvasLayer" unique_id=1785747986]
+visible = false
 script = ExtResource("1_r8yvt")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1375459312]
