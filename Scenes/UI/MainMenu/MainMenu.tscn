@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bcpoyo07f1jsw"]
+
+[ext_resource type="Script" uid="uid://8ea16ln07r8r" path="res://Scenes/UI/MainMenu/MainMenu.gd" id="1_les83"]
+
+[node name="MainMenu" type="Control" unique_id=273101881]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_les83")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1221195306]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=563891568]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=307033465]
+custom_minimum_size = Vector2(270, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "start"
+
+[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=59237830]
+custom_minimum_size = Vector2(270, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "settings"
+
+[node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=885925586]
+custom_minimum_size = Vector2(270, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "quit"

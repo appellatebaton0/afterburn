@@ -2,7 +2,11 @@
 class_name GameOverScreen extends CanvasLayer
 
 @onready var main := $MarginContainer
-@onready var retry_button := $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Replay
+
+## The buttons that lead to other screens.
+@onready var retry_button   :Button = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Replay
+@onready var gadgets_button :Button = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Gadgets
+@onready var home_button    :Button = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Home
 
 @export var opacity :float = 0.0:
 	set(to):
@@ -19,3 +23,12 @@ func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	
 	retry_button.pressed.connect(GameState.start_run)
+	gadgets_button.pressed.connect(_exit.bind(preload("res://Scenes/UI/GadgetScreen/GadgetScreen.tscn")))
+	home_button.pressed.connect(_exit.bind(preload("res://Scenes/UI/MainMenu/MainMenu.tscn")))
+
+## Transition out of this scene to a given one.
+func _exit(to :PackedScene):
+	
+	await TransitionManager.transition()
+	
+	get_tree().change_scene_to_packed(to)

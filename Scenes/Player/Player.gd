@@ -29,28 +29,36 @@ func _ready() -> void:
 	# Make this the game-wide player.
 	GameState.player = self
 	
+	# Clear out the states list.
+	_states.clear()
+	
 	## Add the equipped gadgets.
 	for gadget in GameState.get_equipped_gadgets():
-		
-		print("Loading a copy of ", gadget)
-		
 		
 		if not gadget: 
 			_local_gadgets.append(null)
 			continue # Empty slot.
 		
 		var copy := gadget.duplicate() as Gadget
+		
 		_local_gadgets.append(copy)
+		
 		add_child(copy)
+		
+		_states.append(copy) # Add the copy to the list.
 	
-	## Find and register all the states.
-	if _states.is_empty():
-		_states.assign(find_children("", "PlayerState"))
+	## Find and register all the other states.
+	for state :PlayerState in find_children("", "PlayerState"):
+		_states.append(state)
 
 func _physics_process(delta: float) -> void:
 	
+	#print("Processing")
+	
 	# Process all the states.
 	for _state in _states:
+		
+		#print("\t", _state.get_script().get_global_name())
 		
 		# INFO: We don't filter for the current state, so states can run
 		# processing even when inactive, if needed.

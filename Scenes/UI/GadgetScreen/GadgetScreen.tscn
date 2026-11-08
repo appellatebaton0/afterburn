@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://bpomxokc2nqk3"]
 
-[ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="1_q44ol"]
-[ext_resource type="Script" uid="uid://c32d4ju5jjah6" path="res://Scenes/UI/Gadgets/Gadgets.gd" id="1_sq76x"]
+[ext_resource type="Script" uid="uid://c32d4ju5jjah6" path="res://Scenes/UI/GadgetScreen/GadgetScreen.gd" id="1_gulsc"]
+[ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="2_fpfrq"]
 
-[node name="Gadgets" type="ColorRect" unique_id=1740933825]
+[node name="GadgetScreen" type="ColorRect" unique_id=1740933825]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.16862746, 0.011764706, 0.011764706, 1)
-script = ExtResource("1_sq76x")
+script = ExtResource("1_gulsc")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1274590242]
 layout_mode = 1
@@ -47,7 +47,7 @@ theme_override_font_sizes/font_size = 25
 text = "Gadgets"
 horizontal_alignment = 1
 
-[node name="MaterialCounter" parent="MarginContainer/VBoxContainer2/TitleBar" unique_id=1456381718 instance=ExtResource("1_q44ol")]
+[node name="MaterialCounter" parent="MarginContainer/VBoxContainer2/TitleBar" unique_id=1456381718 instance=ExtResource("2_fpfrq")]
 layout_mode = 2
 
 [node name="EntryBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=30398189]

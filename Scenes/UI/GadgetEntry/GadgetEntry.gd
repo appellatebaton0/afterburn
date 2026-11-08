@@ -1,10 +1,11 @@
 class_name GadgetEntry extends PanelContainer
 ## An entry for a gadget on the gadget screen.
 
-@onready var icon          :TextureRect     = $HBoxContainer/IconOutline/Icon
-@onready var stamina_cost  :ProgressBar     = $HBoxContainer/StaminaCost
-@onready var material_cost :MaterialCounter = $HBoxContainer/MaterialCounter
-@onready var button        :Button          = $HBoxContainer/Activate
+@onready var icon       :TextureRect     = $HBoxContainer/IconOutline/Icon
+@onready var name_label :Label           = $HBoxContainer/Name
+@onready var stam_cost  :ProgressBar     = $HBoxContainer/StaminaCost
+@onready var mat_cost   :MaterialCounter = $HBoxContainer/MaterialCounter
+@onready var button     :Button          = $HBoxContainer/Activate
 
 ## The gadget being displayed.
 var gadget :Gadget:
@@ -23,9 +24,10 @@ func set_gadget(to :Gadget):
 	
 	## Update all the display controls with the new value.
 	if gadget:
-		icon.texture        = gadget.get_texture()          # Icon texture
-		stamina_cost.value  = gadget.get_stamina_cost() + 1 # Stamina cost
-		material_cost.value = gadget.get_material_cost()    # Material cost
+		icon.texture    = gadget.get_texture()          # Icon texture
+		stam_cost.value = gadget.get_stamina_cost() + 1 # Stamina cost
+		mat_cost.value  = gadget.get_material_cost()    # Material cost
+		name_label.text = gadget.get_gadget_name()      # Gadget name
 		
 	update_button_state()
 
