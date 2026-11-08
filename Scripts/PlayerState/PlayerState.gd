@@ -16,6 +16,12 @@ func on_exit() -> void: pass
 # but before move_and_slide. Good for deciding velocity.
 func _player_physics_process(_delta:float): pass
 
+## MISC
+
+# Overridable function that defines when a player can
+# pass through semisolids during this state.
+func can_pass_semisolids() -> bool:
+	return Input.is_action_pressed("Down")
 
 ## -- HELPER FUNCTIONS -- ##
 

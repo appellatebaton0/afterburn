@@ -46,5 +46,9 @@ func on_enter(..._args:Array) -> void:
 func can_end() -> bool:
 	return true
 
+## Returns the time remaining on this gadget's cooldown
+func remaining_cooldown() -> float:
+	return _timer 
+
 #func _to_string() -> String:
 	#return (get_script() as Script).get_global_name()

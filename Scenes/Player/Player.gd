@@ -53,7 +53,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	#print("Processing")
+	update_semisolid_collision()
 	
 	# Process all the states.
 	for _state in _states:
@@ -68,16 +68,35 @@ func _physics_process(delta: float) -> void:
 	# Process the physics frame.
 	move_and_slide() 
 
-func _input(event: InputEvent) -> void:
+func update_semisolid_collision() -> void:
 	
-	## Toggle collision w/ the semisolids when pressing down.
-	if event.is_action_pressed("Down") or event.is_action_released("Down"):
-		collision_mask ^= 0b1000 # XOR with the layer.
+	## Do a bunch of overcomplicated bitwise
+	## operations to make the current state
+	## decide whether the player collides w/
+	## semisolids.
+	
+	# A full int of 1s.
+	var layer := (1 << 32) - 1
+	
+	# If the state says we pass through, disable
+	# the bit for the semisolid layer.
+	if _current_state and _current_state.can_pass_semisolids():
+		layer ^= 0b1000
+	
+	# Turn on the semi solid layer.
+	collision_mask = collision_mask | (0b1000)
+	
+	# AND with the layer, setting the bit to its correct value.
+	collision_mask = collision_mask & layer
+
+func _input(event: InputEvent) -> void:
 	
 	## Try transitioning to gadgets
 	for idx in GameState.GADGET_EQUIP_LIMIT:
-		if event.is_action_pressed("Gadget" + str(idx + 1)):
-			transition(_local_gadgets[idx])
+		var gadget := _local_gadgets[idx]
+		
+		if event.is_action_pressed("Gadget" + str(idx + 1)) and gadget.remaining_cooldown() <= 0.0:
+			transition(gadget)
 
 ## -- HELPER FUNCTIONS -- ##
 
@@ -129,3 +148,20 @@ func find_state(type :Variant) -> PlayerState:
 		
 	# Didn't find any of this type...
 	return null
+
+
+func binary(integer :int) -> String:
+	
+	var index  := 1
+	var string := ""
+	
+	for i in 32:
+		
+		if integer & index:
+			string = "1" + string
+		else:
+			string = "0" + string
+		
+		index *= 2
+	
+	return string

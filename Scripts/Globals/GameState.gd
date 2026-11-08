@@ -17,7 +17,7 @@ func _ready() -> void:
 	
 	print("Equipping initial")
 	# Temp for gadgets.
-	var gad := preload("res://Scripts/PlayerState/States/Gadgets/TestGadget.gd").new()
+	var gad := preload("res://Scripts/PlayerState/States/Gadgets/Turbo.gd").new()
 	unlock_gadget(gad, true)
 	equip_gadget(gad)
 
