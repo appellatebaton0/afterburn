@@ -16,7 +16,7 @@ script = ExtResource("1_edv1u")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1140325616]
 layout_mode = 2
-theme_override_constants/separation = 80
+theme_override_constants/separation = 70
 
 [node name="IconOutline" type="Panel" parent="HBoxContainer" unique_id=220307748]
 custom_minimum_size = Vector2(50, 50)
@@ -31,10 +31,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Name" type="Label" parent="HBoxContainer" unique_id=173605173]
-custom_minimum_size = Vector2(130, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-text = "GadgetName"
+text = "Lightning Rod"
 horizontal_alignment = 1
 
 [node name="StaminaCost" type="ProgressBar" parent="HBoxContainer" unique_id=1190900890]

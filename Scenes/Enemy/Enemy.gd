@@ -1,4 +1,4 @@
-class_name Enemy extends CharacterBody2D
+@abstract class_name Enemy extends CharacterBody2D
 ## The base class for the enemies.
 
 @onready var area :Area2D = $Hurtbox
@@ -21,8 +21,17 @@ func _process(_delta: float) -> void:
 		else:
 			GameState.player.velocity = Vector2(-4800.0, -2400.0)
 			GameState.end_run()
-		
-		
 
 func despawn() -> void:
 	_hit = false
+
+## Kill this enemy.
+func kill() -> bool:
+	
+	if _hit: return false
+	
+	## WARNING: Placeholder, just makes the enemy 
+	## inable to hit the player.
+	_hit = true
+	
+	return true

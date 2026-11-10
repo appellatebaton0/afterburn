@@ -9,7 +9,7 @@ colors = PackedColorArray(0.048600003, 0.115019985, 0.27, 1, 1, 0.18, 0.18, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ghvdq"]
 gradient = SubResource("Gradient_2dxcq")
 width = 1024
-height = 2560
+height = 50
 
 [sub_resource type="Gradient" id="Gradient_ghvdq"]
 offsets = PackedFloat32Array(0.009259259, 0.9876543)

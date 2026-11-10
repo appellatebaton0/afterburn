@@ -27,6 +27,9 @@ func make_gadget_entries() -> void:
 ## Go back to the main menu.
 func _exit() -> void:
 	
+	## Save any changes to the equipped gadgets.
+	SaveSystem.save_game()
+	
 	await TransitionManager.transition()
 	
 	get_tree().change_scene_to_packed(preload("res://Scenes/UI/MainMenu/MainMenu.tscn"))

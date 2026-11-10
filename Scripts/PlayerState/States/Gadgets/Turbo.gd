@@ -29,7 +29,7 @@ func can_pass_semisolids() -> bool:
 func get_texture() -> Texture2D:  return null
 func get_gadget_name() -> String: return "Turbo"
 func get_material_cost() -> int:  return 3
-func get_stamina_cost() -> int: return 0
+func get_energy_step() -> int: return 0
 
 func get_cooldown() -> float: return 18.0
 func get_duration() -> float: return 9.0

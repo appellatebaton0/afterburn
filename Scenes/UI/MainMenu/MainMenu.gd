@@ -15,6 +15,6 @@ func _ready() -> void:
 func _quit() -> void:
 	
 	## Save first.
-	# ...
+	SaveSystem.save_game()
 	
 	get_tree().quit()

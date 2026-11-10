@@ -16,7 +16,7 @@ height = 256
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
 size = Vector2(256, 192)
 
-[node name="Robot" type="CharacterBody2D" unique_id=86132183]
+[node name="Robot" type="CharacterBody2D" unique_id=86132183 groups=["Enemy"]]
 collision_layer = 32
 collision_mask = 9
 script = ExtResource("1_nhfx0")

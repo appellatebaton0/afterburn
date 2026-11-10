@@ -25,7 +25,7 @@ func set_gadget(to :Gadget):
 	## Update all the display controls with the new value.
 	if gadget:
 		icon.texture    = gadget.get_texture()          # Icon texture
-		stam_cost.value = gadget.get_stamina_cost() + 1 # Stamina cost
+		stam_cost.value = gadget.get_energy_step() + 1 # Stamina cost
 		mat_cost.value  = gadget.get_material_cost()    # Material cost
 		name_label.text = gadget.get_gadget_name()      # Gadget name
 		

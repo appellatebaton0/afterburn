@@ -6,7 +6,6 @@ class_name DashingPlayerState extends PlayerState
 
 @export_group("Movement")
 @export var _time :float ## How long the dash lasts.
-@export var _speed :float ## How fast the player moves during the dash.
 @export var _cooldown :float ## How long the player has to wait before they can dash again.
 
 #endregion

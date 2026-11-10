@@ -3,7 +3,7 @@ class_name Gadget extends PlayerState
 ## The abstract class for gadgets, which are functionally
 ## just [PlayerState]
 
-const STAMINA_STEPS := [1, 3, 6]
+const ENERGY_STEPS :Array[float] = [1., 3., 6.]
 
 ## Get the texture icon for this gadget.
 @abstract func get_texture() -> Texture2D
@@ -14,8 +14,8 @@ const STAMINA_STEPS := [1, 3, 6]
 ## Get how many materials it costs to craft this gadget.
 @abstract func get_material_cost() -> int
 
-## Get what step of stamina it costs to use this gadget.
-@abstract func get_stamina_cost() -> int
+## Get what step of energy it costs to use this gadget. See ENERGY_STEPS.
+@abstract func get_energy_step() -> int
 
 ## Get the cooldown for this gadget.
 @abstract func get_cooldown() -> float
@@ -49,6 +49,10 @@ func can_end() -> bool:
 ## Returns the time remaining on this gadget's cooldown
 func remaining_cooldown() -> float:
 	return _timer 
+
+## Returns the amount of energy it costs to use this gadget.
+func get_energy_cost() -> float:
+	return ENERGY_STEPS[get_energy_step()]
 
 #func _to_string() -> String:
 	#return (get_script() as Script).get_global_name()

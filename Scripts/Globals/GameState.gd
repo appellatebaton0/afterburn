@@ -9,17 +9,9 @@ signal run_began # Emitted when a run begins.
 
 const WORLD_PATH := "res://Scenes/World/World.tscn"
 
-# NOTE: TEMP STUFF
 func _ready() -> void:
-	# Temporary debug for starting a run off-rip.
-	#start_run()
-	
-	
-	print("Equipping initial")
-	# Temp for gadgets.
-	var gad := preload("res://Scripts/PlayerState/States/Gadgets/Turbo.gd").new()
-	unlock_gadget(gad, true)
-	equip_gadget(gad)
+	## Register this with the save system.
+	SaveSystem.register_saveable("GameState", save, load_state)
 
 ## Start a new run.
 func start_run() -> void:
@@ -62,6 +54,9 @@ func end_run() -> void:
 	
 	player.transition(DeadPlayerState)
 	
+	## Update the distance highscore.
+	distance_highscore = maxf(distance_highscore, distance_traveled)
+	
 	run_ended.emit()
 
 # Whether the player is currently in a run.
@@ -80,6 +75,8 @@ var distance_traveled :float: # How far the player has gone.
 		# Set the variable to what it should be.
 		distance_traveled = to
 var distance_delta :float # How much the distance has changed since last update.
+
+var distance_highscore :float # The farthest the player has gone.
 
 ## Update the distance the player has travelled in this run.
 func _update_distance_travelled() -> void:
@@ -307,6 +304,11 @@ func get_gadgets() -> Array[Gadget]:
 			## Found a file in the directory;
 			if !dir.current_is_dir():
 				
+				## Make sure it's actually a script.
+				if not file_name.ends_with(".gd"):
+					file_name = dir.get_next()
+					continue
+				
 				
 				print("FP: ", GADGET_PATH + file_name)
 				## Make sure this gadget doesn't have an instance yet.
@@ -349,4 +351,72 @@ func get_gadgets() -> Array[Gadget]:
 	
 	return gadgets
 
+## Find an existing instance of a gadget by its script's path.
+## If none, makes a new one.
+func find_gadget(path :String) -> Gadget:
+	
+	for gadget in get_gadgets():
+		
+		var script :Script = gadget.get_script()
+		
+		if script.resource_path == path:
+			return gadget
+	
+	return load(path).new()
+
 #endregion
+
+
+## The save function for the game state. 
+## See res://Scripts/Globals/SaveSystem.gd
+func save() -> Dictionary[String, Variant]:
+	
+	# Store the distance and the materials.
+	var dict :Dictionary[String, Variant] = {
+		"distance_highscore": distance_highscore,
+		"materials":          materials
+	}
+	
+	# Save the unlocked/equipped gadgets.
+	for list in ["unlocked_gadgets", "_equipped_gadgets"]:
+		
+		# Figure out the paths for all the gadgets in this list.
+		var gadget_paths :Array[String]
+		
+		for gadget :Gadget in get(list):
+			if not gadget: continue
+			
+			var script :Script = gadget.get_script()
+			
+			gadget_paths.append(script.resource_path)
+		
+		# Store them.
+		dict[list] = gadget_paths
+	
+	# Return this save data.
+	return dict
+
+## The load function for the game state. 
+## See res://Scripts/Globals/SaveSystem.gd
+func load_state(data :Dictionary[String, Variant]) -> void:
+	
+	## Load each key.
+	for key in data:
+		
+		var value = data[key]
+		
+		match key:
+			
+			## Load the basic stats by just setting 'em.
+			"distance_highscore":
+				distance_highscore = value
+			"materials":
+				materials = value
+			
+			## Unlock and equip the gadgets that are.
+			"unlocked_gadgets":
+				for path :String in value:
+					unlock_gadget(find_gadget(path))
+			"_equipped_gadgets":
+				for path :String in value:
+					equip_gadget(find_gadget(path))

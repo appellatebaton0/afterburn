@@ -9,7 +9,11 @@ class_name Player extends CharacterBody2D
 
 # The player's current state.
 var _current_state :PlayerState:
-	get = get_current_state
+	get = get_current_state,
+	set = scs
+func scs(to):
+	_current_state = to
+	print("current state now ", _current_state.get_script().get_global_name())
 
 # All the states this player's responsible for.
 var _states :Array[PlayerState]
@@ -24,10 +28,15 @@ func get_current_state() -> PlayerState:
 		return _current_state
 	return _default_state
 
-func _ready() -> void:
-	
+func _exit_tree() -> void:
+	for gadget in _local_gadgets:
+		remove_child(gadget)
+
+func _enter_tree() -> void:
 	# Make this the game-wide player.
 	GameState.player = self
+
+func _ready() -> void:
 	
 	# Clear out the states list.
 	_states.clear()
@@ -35,17 +44,15 @@ func _ready() -> void:
 	## Add the equipped gadgets.
 	for gadget in GameState.get_equipped_gadgets():
 		
-		if not gadget: 
+		if not gadget:
 			_local_gadgets.append(null)
 			continue # Empty slot.
 		
-		var copy := gadget.duplicate() as Gadget
+		_local_gadgets.append(gadget)
 		
-		_local_gadgets.append(copy)
+		add_child(gadget)
 		
-		add_child(copy)
-		
-		_states.append(copy) # Add the copy to the list.
+		_states.append(gadget) # Add the copy to the list.
 	
 	## Find and register all the other states.
 	for state :PlayerState in find_children("", "PlayerState"):
@@ -95,8 +102,21 @@ func _input(event: InputEvent) -> void:
 	for idx in GameState.GADGET_EQUIP_LIMIT:
 		var gadget := _local_gadgets[idx]
 		
-		if event.is_action_pressed("Gadget" + str(idx + 1)) and gadget.remaining_cooldown() <= 0.0:
-			transition(gadget)
+		if not gadget: continue
+		
+		
+		## Make sure player's trying to transition.
+		if not event.is_action_pressed("Gadget" + str(idx + 1)): continue
+		## Make sure the gadget isn't on cooldown.
+		if gadget.remaining_cooldown() > 0: continue
+		## Make sure the player's alive.
+		if is_instance_of(_current_state, DeadPlayerState): continue 
+		## Make sure the player has enough energy.
+		if gadget.get_energy_cost() > GameState.energy_remaining: continue
+		
+		GameState.change_energy(-gadget.get_energy_cost())
+		
+		transition(gadget)
 
 ## -- HELPER FUNCTIONS -- ##
 

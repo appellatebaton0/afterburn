@@ -29,6 +29,9 @@ func _ready() -> void:
 ## Transition out of this scene to a given one.
 func _exit(to :PackedScene):
 	
+	## Save any distance highscore / material gathering.
+	SaveSystem.save_game()
+	
 	await TransitionManager.transition()
 	
 	get_tree().change_scene_to_packed(to)

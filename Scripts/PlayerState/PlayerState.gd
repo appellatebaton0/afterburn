@@ -1,7 +1,10 @@
 @abstract class_name PlayerState extends Node
 ## Defines and implements a state the player can be in.
 
-@onready var _player :Player = find_player() ## The player this is a state for.
+ ## The player this is a state for.
+var _player :Player:
+	get():
+		return GameState.player
 
 ## TRANSITION DETECTION
 
@@ -27,6 +30,7 @@ func can_pass_semisolids() -> bool:
 
 ## Whether this state is the current one.
 func is_current() -> bool:
+	if not _player: return false
 	return _player.get_current_state() == self
 
 ## Pushes out a transition request to the player.
@@ -38,16 +42,5 @@ func _transition(to:Variant, ...args:Array) -> void:
 ## Pulls in the state finder from the player.
 ## Also for simpler state code.
 func find_state(type:GDScript) -> PlayerState:
+	print(GameState.player)
 	return _player.find_state(type)
-
-## Find the player this state belongs to, by looking recursively up the tree.
-func find_player(with:Node = self, depth := 5) -> Player:
-	
-	if with == null: return null # This isn't a valid node, return null.
-	if depth <= 0:   return null # Too far up the SceneTree, return null
-	
-	## Found one! Return it.
-	if is_instance_of(with, Player): return with
-	
-	# Failed, try again with the current node's parent.
-	return find_player(with.get_parent(), depth - 1)
