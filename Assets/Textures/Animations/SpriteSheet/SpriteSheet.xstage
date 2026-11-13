@@ -1,7 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project  source="Harmony Premium (Harmony Premium) version 27.0.0 build 25340 2026-06-18 11:38:11" version="2700" build="25340" date="Tue Oct 27 14:16:38 2026" timeMsec="1793128598863" username="3125446" realUsername="Nina Hunt" creator="harmony">
+<project  source="Harmony Premium (Harmony Premium) version 27.0.0 build 25340 2026-06-18 11:38:11" version="2700" build="25340" date="Wed Oct 28 13:58:40 2026" timeMsec="1793213920855" username="3096205" realUsername="Claire Pond" creator="harmony">
  <elements>
-  <element id="4" elementName="Character" elementFolder="Character" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements">
+  <element id="10" elementName="Front_Wheel" elementFolder="Front_Wheel.10" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements">
+   <drawings>
+    <dwg name="1"/>
+   </drawings>
+  </element>
+  <element id="11" elementName="Fire" elementFolder="Fire.11" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements">
+   <drawings>
+    <dwg name="1"/>
+    <dwg name="4"/>
+    <dwg name="2"/>
+    <dwg name="5"/>
+    <dwg name="3"/>
+    <dwg name="6"/>
+    <dwg name="7"/>
+    <dwg name="8"/>
+    <dwg name="9"/>
+    <dwg name="10"/>
+    <dwg name="11"/>
+   </drawings>
+  </element>
+  <element id="12" elementName="Character" elementFolder="Character.12" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements">
    <drawings>
     <dwg name="1"/>
     <dwg name="2"/>
@@ -10,6 +30,11 @@
     <dwg name="5"/>
     <dwg name="6"/>
     <dwg name="7"/>
+   </drawings>
+  </element>
+  <element id="13" elementName="Back_Wheel" elementFolder="Back_Wheel.13" pixmapFormat="2" scanType="2" fieldChart="12" vectorType="2" rootFolder="elements">
+   <drawings>
+    <dwg name="1"/>
    </drawings>
   </element>
  </elements>
@@ -32,14 +57,125 @@
  </options>
  <timelineMarkers/>
  <scenes>
-  <scene name="Top" id="0c4ea6a00a3842ca" nbframes="155" startFrame="1" stopFrame="155">
+  <scene name="Top" id="0c4ea6a00a3842ca" nbframes="156" startFrame="1" stopFrame="156">
    <columns>
-    <column type="0" name="Character" displayOrder="0" width="100" anonymous="true" id="4">
-     <elementSeq exposures="1-24,55-70" val="1" id="4"/>
-     <elementSeq exposures="25-26,53-54,71-72,153-155" val="4" id="4"/>
-     <elementSeq exposures="27-28,29-30,31-32,33-34,45-46,47-48,49-50,51-52,73-74,75-76,77-78,79-80,145-146,147-148,149-150,151-152" val="2" id="4"/>
-     <elementSeq exposures="35-36,43-44,81-82,143-144" val="7" id="4"/>
-     <elementSeq exposures="37-42,83-142" val="6" id="4"/>
+    <column type="2" name="ATV-0CAD51528E7C863CA872E57E" anonymous="true" displayOrder="0">
+     <infoX width="100"/>
+     <infoY width="100"/>
+     <infoZ width="100"/>
+     <infoVelocity width="100"/>
+     <path3D useVeloX="true" useVeloY="true" useVeloZ="true" constantZ="false">
+      <points>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="17"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="31"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="33"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="47"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="49"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="63"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="65"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="79"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="81"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="97"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="111"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="113"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="127"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="129"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="143"/>
+       <pt val="-0.055927656072162074,0.057748660164530813,0" lockedInTime="145"/>
+      </points>
+     </path3D>
+     <velocity type="3" name="ATV-0C3651C991640CC2620EE905" displayOrder="0" width="100" anonymous="true">
+      <step val="1" start="1" stop="1"/>
+      <noFrames/>
+      <points version="2">
+       <pt constSeg="false" x="17" yLocal="0" y="0"/>
+       <pt constSeg="false" x="31" yLocal="0.10937499999999852" y="0.10937499999999852"/>
+       <pt constSeg="false" x="33" yLocal="0.12499999999999865" y="0.12499999999999865"/>
+       <pt constSeg="false" x="47" yLocal="0.23437499999999717" y="0.23437499999999717"/>
+       <pt constSeg="false" x="49" yLocal="0.2499999999999965" y="0.2499999999999965"/>
+       <pt constSeg="false" x="63" yLocal="0.35937499999999595" y="0.35937499999999595"/>
+       <pt constSeg="false" x="65" yLocal="0.37499999999999689" y="0.37499999999999689"/>
+       <pt constSeg="false" x="79" yLocal="0.48437499999999706" y="0.48437499999999706"/>
+       <pt constSeg="false" x="81" yLocal="0.499999999999998" y="0.499999999999998"/>
+       <pt constSeg="false" x="97" yLocal="0.62499999999999667" y="0.62499999999999667"/>
+       <pt constSeg="false" x="111" yLocal="0.73437499999999678" y="0.73437499999999678"/>
+       <pt constSeg="false" x="113" yLocal="0.74999999999999778" y="0.74999999999999778"/>
+       <pt constSeg="false" x="127" yLocal="0.85937499999999789" y="0.85937499999999789"/>
+       <pt constSeg="false" x="129" yLocal="0.87499999999999889" y="0.87499999999999889"/>
+       <pt constSeg="false" x="143" yLocal="0.984374999999999" y="0.984374999999999"/>
+       <pt constSeg="false" x="145" yLocal="1" y="1"/>
+      </points>
+     </velocity>
+    </column>
+    <column type="3" name="ATV-0C6651998E6386F5A872E581" color="#C7C6BBFF" displayOrder="0" width="100" anonymous="true">
+     <step val="1" start="1" stop="1"/>
+     <noFrames/>
+     <points version="2">
+      <pt constSeg="true" x="15,31,47,63,79,95,111,127,143" yLocal="-617.875773531493" y="-617.875773531493"/>
+      <pt constSeg="true" x="13,29,45,61,77,93,109,125,141" yLocal="-554.50922047449342" y="-554.50922047449342"/>
+      <pt constSeg="true" x="11,27,43,59,75,91,107,123,139,155" yLocal="-519.0959648373082" y="-519.0959648373082"/>
+      <pt constSeg="true" x="9,25,41,57,73,89,105,121,137,153" yLocal="-458.33728442736623" y="-458.33728442736623"/>
+      <pt constSeg="true" x="7,23,39,55,71,87,103,119,135,151" yLocal="-400.02058802499556" y="-400.02058802499556"/>
+      <pt constSeg="true" x="5,21,37,53,69,85,101,117,133,149" yLocal="-356.64195971375625" y="-356.64195971375625"/>
+      <pt constSeg="true" x="3,19,35,51,67,83,99,115,131,147" yLocal="-308.43256627097867" y="-308.43256627097867"/>
+      <pt constSeg="true" x="1,17,33,49,65,81,97,113,129,145" yLocal="-276.40750743802187" y="-276.40750743802187"/>
+     </points>
+    </column>
+    <column type="3" name="ATV-0C2051DF8EE48694A872E583" color="#C7C6BBFF" displayOrder="0" width="100" anonymous="true">
+     <step val="1" start="1" stop="1"/>
+     <noFrames/>
+     <points version="2">
+      <pt constSeg="false" x="17,31,33,47,49,63,65,79,81,97,111,113,127,129,143,145" yLocal="1" y="1"/>
+     </points>
+    </column>
+    <column type="3" name="ATV-0C4951B68E0C8688A872E585" color="#C7C6BBFF" displayOrder="0" width="100" anonymous="true">
+     <step val="1" start="1" stop="1"/>
+     <noFrames/>
+     <points version="2">
+      <pt constSeg="false" x="17,31,33,47,49,63,65,79,81,97,111,113,127,129,143,145" yLocal="1" y="1"/>
+     </points>
+    </column>
+    <column type="3" name="ATV-0CF951068E29863FA872E587" color="#C7C6BBFF" displayOrder="0" width="100" anonymous="true">
+     <step val="1" start="1" stop="1"/>
+     <noFrames/>
+     <points version="2">
+      <pt constSeg="false" x="17,31,33,47,49,63,65,79,81,97,111,113,127,129,143,145" yLocal="0" y="0"/>
+     </points>
+    </column>
+    <column type="0" name="ATV-0CD751288E6386CBA872E589" color="#FFFFFFFF" displayOrder="0" width="100" anonymous="true" id="10">
+     <elementSeq exposures="1-156" val="1" id="10"/>
+    </column>
+    <column type="0" name="ATV-0C2551DA8EA586FDA872E58C" color="#FFFFFFFF" displayOrder="0" width="100" anonymous="true" id="11">
+     <elementSeq exposures="1-2,27-28,53-54,79-80,105-106,131-132" val="1" id="11"/>
+     <elementSeq exposures="3,29,55,81,107,133" val="4" id="11"/>
+     <elementSeq exposures="4,23,24,30,49,50,56,75,76,82,101,102,108,127,128,134,153,154" val="2" id="11"/>
+     <elementSeq exposures="5,31,57,83,109,135" val="5" id="11"/>
+     <elementSeq exposures="6,21,22,32,47,48,58,73,74,84,99,100,110,125,126,136,151,152" val="3" id="11"/>
+     <elementSeq exposures="7-8,19-20,33-34,45-46,59-60,71-72,85-86,97-98,111-112,123-124,137-138,149-150" val="6" id="11"/>
+     <elementSeq exposures="9-10,17,18,35-36,43,44,61-62,69,70,87-88,95,96,113-114,121,122,139-140,147,148" val="7" id="11"/>
+     <elementSeq exposures="11-12,15,16,37-38,41,42,63-64,67,68,89-90,93,94,115-116,119,120,141-142,145,146" val="8" id="11"/>
+     <elementSeq exposures="13-14,39-40,65-66,91-92,117-118,143-144" val="9" id="11"/>
+     <elementSeq exposures="25-26,51-52,77-78,103-104,129-130,155-156" val="10" id="11"/>
+    </column>
+    <column type="0" name="ATV-0CC751388E3C8638A872E58F" color="#FFFFFFFF" displayOrder="0" width="100" anonymous="true" id="12">
+     <elementSeq exposures="1-156" val="1" id="12"/>
+    </column>
+    <column type="3" name="ATV-0C71518E8E188658A872E592" color="#C7C6BBFF" displayOrder="0" width="100" anonymous="true">
+     <step val="1" start="1" stop="1"/>
+     <noFrames/>
+     <points version="2">
+      <pt constSeg="true" x="15,31,47,63,79,95,111,127,143" yLocal="-377.96982943123493" y="-377.96982943123493"/>
+      <pt constSeg="true" x="13,29,45,61,77,93,109,125,141" yLocal="-318.39876171519569" y="-318.39876171519569"/>
+      <pt constSeg="true" x="11,27,43,59,75,91,107,123,139,155" yLocal="-286.39259342479937" y="-286.39259342479937"/>
+      <pt constSeg="true" x="9,25,41,57,73,89,105,121,137,153" yLocal="-212.93226606235078" y="-212.93226606235078"/>
+      <pt constSeg="true" x="7,23,39,55,71,87,103,119,135,151" yLocal="-169.20528391901072" y="-169.20528391901072"/>
+      <pt constSeg="true" x="5,21,37,53,69,85,101,117,133,149" yLocal="-117.69898525546706" y="-117.69898525546706"/>
+      <pt constSeg="true" x="3,19,35,51,67,83,99,115,131,147" yLocal="-72.796584665674231" y="-72.796584665674231"/>
+      <pt constSeg="true" x="1,17,33,49,65,81,97,113,129,145" yLocal="-29.256973952708709" y="-29.256973952708709"/>
+     </points>
+    </column>
+    <column type="0" name="ATV-0C2651D98E8786EFA872E594" color="#FFFFFFFF" displayOrder="0" width="100" anonymous="true" id="13">
+     <elementSeq exposures="1-156" val="1" id="13"/>
     </column>
    </columns>
    <options>
@@ -50,7 +186,7 @@
      <collapsed val="false"/>
     </options>
     <nodeslist>
-     <module type="COMPOSITE" name="Composite" pos="-8,32,1" publishUnderTab="Composite">
+     <module type="COMPOSITE" name="Composite" pos="-8,32,7" publishUnderTab="Composite">
       <options>
        <collapsed val="false"/>
        <version val="1"/>
@@ -69,13 +205,13 @@
        <mergeVector val="false"/>
       </attrs>
      </module>
-     <module type="DISPLAY" name="Display" pos="62,96,3" publishUnderTab="Display">
+     <module type="DISPLAY" name="Display" pos="62,96,10" publishUnderTab="Display">
       <options>
        <collapsed val="false"/>
        <version val="1"/>
       </options>
      </module>
-     <module type="WRITE" name="Write" pos="-69,96,2" publishUnderTab="Write">
+     <module type="WRITE" name="Write" pos="-69,96,9" publishUnderTab="Write">
       <options>
        <collapsed val="false"/>
        <version val="1"/>
@@ -108,7 +244,70 @@
        <cleanUpPartitionFolders val="true"/>
       </attrs>
      </module>
-     <module type="READ" name="Character" pos="158,-158,4" publishUnderTab="Lineart">
+     <module type="PEG" name="Front_Wheel-P_1" pos="-172,-238,5" publishUnderTab="Front_Wheel-P">
+      <options>
+       <collapsed val="false"/>
+       <version val="1"/>
+      </options>
+      <attrs>
+       <enable3d val="false"/>
+       <faceCamera val="false"/>
+       <cameraAlignment val="NO_CAMERA_ALIGNMENT"/>
+       <position>
+        <separate val="false"/>
+        <attr3dpath col="ATV-0CAD51528E7C863CA872E57E"/>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </position>
+       <scale>
+        <separate val="true"/>
+        <inFields val="false"/>
+        <xy val="1" defaultValue="1"/>
+        <x val="1" defaultValue="1" col="ATV-0C2051DF8EE48694A872E583"/>
+        <y val="1" defaultValue="1" col="ATV-0C4951B68E0C8688A872E585"/>
+        <z val="1" defaultValue="1"/>
+       </scale>
+       <rotation>
+        <separate val="false"/>
+        <anglex val="0" defaultValue="0"/>
+        <angley val="0" defaultValue="0"/>
+        <anglez val="0" defaultValue="0" col="ATV-0C6651998E6386F5A872E581"/>
+       </rotation>
+       <angle val="0" defaultValue="0" col="ATV-0C6651998E6386F5A872E581"/>
+       <skew val="0" defaultValue="0" col="ATV-0CF951068E29863FA872E587"/>
+       <pivot>
+        <x val="6.0860917293568502" defaultValue="0"/>
+        <y val="-11.224291628608121" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </pivot>
+       <splineOffset>
+        <x val="0.055927656072162074" defaultValue="0"/>
+        <y val="-0.057748660164530813" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </splineOffset>
+       <ignoreParentPegScaling val="false"/>
+       <disableFieldRendering val="false"/>
+       <depth val="0"/>
+       <enableMinMaxAngle val="false"/>
+       <minAngle val="-360" defaultValue="-360"/>
+       <maxAngle val="360" defaultValue="360"/>
+       <nailForChildren val="false"/>
+       <ikHoldOrientation val="false"/>
+       <ikHoldX val="false"/>
+       <ikHoldY val="false"/>
+       <ikExcluded val="false"/>
+       <ikCanRotate val="true"/>
+       <ikCanTranslateX val="false"/>
+       <ikCanTranslateY val="false"/>
+       <ikBoneX val="0.20000000000000001" defaultValue="0.20000000000000001"/>
+       <ikBoneY val="0" defaultValue="0"/>
+       <ikStiffness val="1" defaultValue="1"/>
+       <groupAtNetworkBuilding val="false"/>
+       <addCompositeToGroup val="true"/>
+      </attrs>
+     </module>
+     <module type="READ" name="Front_Wheel_1" pos="-118,-59,8" publishUnderTab="Front_Wheel">
       <options>
        <collapsed val="false"/>
        <version val="1"/>
@@ -168,7 +367,7 @@
        <ikStiffness val="1" defaultValue="1"/>
        <drawing>
         <elementMode val="true"/>
-        <element col="Character">
+        <element col="ATV-0CD751288E6386CBA872E589">
          <layer val=""/>
         </element>
         <customName>
@@ -222,11 +421,486 @@
        <useFileUnits val="true"/>
       </attrs>
      </module>
+     <module type="READ" name="Fire_1" pos="11,-86,6" publishUnderTab="Fire">
+      <options>
+       <collapsed val="false"/>
+       <version val="1"/>
+      </options>
+      <attrs>
+       <enable3d val="false"/>
+       <faceCamera val="false"/>
+       <cameraAlignment val="NO_CAMERA_ALIGNMENT"/>
+       <offset>
+        <separate val="true"/>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </offset>
+       <scale>
+        <separate val="true"/>
+        <inFields val="false"/>
+        <xy val="1" defaultValue="1"/>
+        <x val="1" defaultValue="1"/>
+        <y val="1" defaultValue="1"/>
+        <z val="1" defaultValue="1"/>
+       </scale>
+       <rotation>
+        <separate val="false"/>
+        <anglex val="0" defaultValue="0"/>
+        <angley val="0" defaultValue="0"/>
+        <anglez val="0" defaultValue="0"/>
+       </rotation>
+       <angle val="0" defaultValue="0"/>
+       <skew val="0" defaultValue="0"/>
+       <pivot>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </pivot>
+       <splineOffset>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </splineOffset>
+       <ignoreParentPegScaling val="false"/>
+       <disableFieldRendering val="false"/>
+       <depth val="0"/>
+       <enableMinMaxAngle val="false"/>
+       <minAngle val="-360" defaultValue="-360"/>
+       <maxAngle val="360" defaultValue="360"/>
+       <nailForChildren val="false"/>
+       <ikHoldOrientation val="false"/>
+       <ikHoldX val="false"/>
+       <ikHoldY val="false"/>
+       <ikExcluded val="false"/>
+       <ikCanRotate val="true"/>
+       <ikCanTranslateX val="false"/>
+       <ikCanTranslateY val="false"/>
+       <ikBoneX val="0.20000000000000001" defaultValue="0.20000000000000001"/>
+       <ikBoneY val="0" defaultValue="0"/>
+       <ikStiffness val="1" defaultValue="1"/>
+       <drawing>
+        <elementMode val="true"/>
+        <element col="ATV-0C2551DA8EA586FDA872E58C">
+         <layer val=""/>
+        </element>
+        <customName>
+         <name val=""/>
+         <extension val="tga"/>
+         <fieldChart val="12" defaultValue="12"/>
+        </customName>
+       </drawing>
+       <readOverlay val="true"/>
+       <readLineArt val="true"/>
+       <readColorArt val="true"/>
+       <readUnderlay val="true"/>
+       <overlayArtDrawingMode val="VectorDrawingMode"/>
+       <lineArtDrawingMode val="VectorDrawingMode"/>
+       <colorArtDrawingMode val="VectorDrawingMode"/>
+       <underlayArtDrawingMode val="VectorDrawingMode"/>
+       <pencilLineDeformationPreserveThickness val="false"/>
+       <pencilLineDeformationQuality val="Low"/>
+       <pencilLineDeformationSmooth val="1"/>
+       <pencilLineDeformationFitError val="3" defaultValue="3"/>
+       <readColor val="true"/>
+       <readTransparency val="true"/>
+       <colorTransformation val="Linear"/>
+       <colorSpace val="sRGB"/>
+       <applyMatteToColor val="N"/>
+       <enableLineTexture val="true"/>
+       <antialiasingQuality val="HIGH"/>
+       <antialiasingExponent val="1" defaultValue="1"/>
+       <opacity val="100" defaultValue="100"/>
+       <textureFilter val="NEAREST_FILTERED"/>
+       <adjustPencilThickness val="false"/>
+       <normalLineArtThickness val="true"/>
+       <zoomIndependentLineArtThickness val="zoomIndependent"/>
+       <multLineArtThickness val="1" defaultValue="1"/>
+       <addLineArtThickness val="0" defaultValue="0"/>
+       <minLineArtThickness val="0" defaultValue="0"/>
+       <maxLineArtThickness val="0" defaultValue="0"/>
+       <useDrawingPivot val="APPLY_ON_READ_TRANSFORM"/>
+       <flipHor val="false"/>
+       <flipVert val="false"/>
+       <turnBeforeAlignment val="false"/>
+       <noClipping val="false"/>
+       <xClipFactor val="0"/>
+       <yClipFactor val="0"/>
+       <alignmentRule val="CENTER_FIRST_PAGE"/>
+       <morphingVelo val="0" defaultValue="0"/>
+       <canAnimate val="true"/>
+       <tileHorizontal val="false"/>
+       <tileVertical val="false"/>
+       <framerate val="24" defaultValue="-1"/>
+       <useFileUnits val="true"/>
+      </attrs>
+     </module>
+     <module type="READ" name="Character_1" pos="133,-301,4" publishUnderTab="Character">
+      <options>
+       <collapsed val="false"/>
+       <version val="1"/>
+      </options>
+      <attrs>
+       <enable3d val="false"/>
+       <faceCamera val="false"/>
+       <cameraAlignment val="NO_CAMERA_ALIGNMENT"/>
+       <offset>
+        <separate val="true"/>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </offset>
+       <scale>
+        <separate val="true"/>
+        <inFields val="false"/>
+        <xy val="1" defaultValue="1"/>
+        <x val="1" defaultValue="1"/>
+        <y val="1" defaultValue="1"/>
+        <z val="1" defaultValue="1"/>
+       </scale>
+       <rotation>
+        <separate val="false"/>
+        <anglex val="0" defaultValue="0"/>
+        <angley val="0" defaultValue="0"/>
+        <anglez val="0" defaultValue="0"/>
+       </rotation>
+       <angle val="0" defaultValue="0"/>
+       <skew val="0" defaultValue="0"/>
+       <pivot>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </pivot>
+       <splineOffset>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </splineOffset>
+       <ignoreParentPegScaling val="false"/>
+       <disableFieldRendering val="false"/>
+       <depth val="0"/>
+       <enableMinMaxAngle val="false"/>
+       <minAngle val="-360" defaultValue="-360"/>
+       <maxAngle val="360" defaultValue="360"/>
+       <nailForChildren val="false"/>
+       <ikHoldOrientation val="false"/>
+       <ikHoldX val="false"/>
+       <ikHoldY val="false"/>
+       <ikExcluded val="false"/>
+       <ikCanRotate val="true"/>
+       <ikCanTranslateX val="false"/>
+       <ikCanTranslateY val="false"/>
+       <ikBoneX val="0.20000000000000001" defaultValue="0.20000000000000001"/>
+       <ikBoneY val="0" defaultValue="0"/>
+       <ikStiffness val="1" defaultValue="1"/>
+       <drawing>
+        <elementMode val="true"/>
+        <element col="ATV-0CC751388E3C8638A872E58F">
+         <layer val=""/>
+        </element>
+        <customName>
+         <name val=""/>
+         <extension val="tga"/>
+         <fieldChart val="12" defaultValue="12"/>
+        </customName>
+       </drawing>
+       <readOverlay val="true"/>
+       <readLineArt val="true"/>
+       <readColorArt val="true"/>
+       <readUnderlay val="true"/>
+       <overlayArtDrawingMode val="VectorDrawingMode"/>
+       <lineArtDrawingMode val="VectorDrawingMode"/>
+       <colorArtDrawingMode val="VectorDrawingMode"/>
+       <underlayArtDrawingMode val="VectorDrawingMode"/>
+       <pencilLineDeformationPreserveThickness val="false"/>
+       <pencilLineDeformationQuality val="Low"/>
+       <pencilLineDeformationSmooth val="1"/>
+       <pencilLineDeformationFitError val="3" defaultValue="3"/>
+       <readColor val="true"/>
+       <readTransparency val="true"/>
+       <colorTransformation val="Linear"/>
+       <colorSpace val="sRGB"/>
+       <applyMatteToColor val="N"/>
+       <enableLineTexture val="true"/>
+       <antialiasingQuality val="HIGH"/>
+       <antialiasingExponent val="1" defaultValue="1"/>
+       <opacity val="100" defaultValue="100"/>
+       <textureFilter val="NEAREST_FILTERED"/>
+       <adjustPencilThickness val="false"/>
+       <normalLineArtThickness val="true"/>
+       <zoomIndependentLineArtThickness val="zoomIndependent"/>
+       <multLineArtThickness val="1" defaultValue="1"/>
+       <addLineArtThickness val="0" defaultValue="0"/>
+       <minLineArtThickness val="0" defaultValue="0"/>
+       <maxLineArtThickness val="0" defaultValue="0"/>
+       <useDrawingPivot val="APPLY_ON_READ_TRANSFORM"/>
+       <flipHor val="false"/>
+       <flipVert val="false"/>
+       <turnBeforeAlignment val="false"/>
+       <noClipping val="false"/>
+       <xClipFactor val="0"/>
+       <yClipFactor val="0"/>
+       <alignmentRule val="CENTER_FIRST_PAGE"/>
+       <morphingVelo val="0" defaultValue="0"/>
+       <canAnimate val="true"/>
+       <tileHorizontal val="false"/>
+       <tileVertical val="false"/>
+       <framerate val="24" defaultValue="-1"/>
+       <useFileUnits val="true"/>
+      </attrs>
+     </module>
+     <module type="PEG" name="Back_Wheel-P_1" pos="300,-285,2" publishUnderTab="Back_Wheel-P">
+      <options>
+       <collapsed val="false"/>
+       <version val="1"/>
+      </options>
+      <attrs>
+       <enable3d val="false"/>
+       <faceCamera val="false"/>
+       <cameraAlignment val="NO_CAMERA_ALIGNMENT"/>
+       <position>
+        <separate val="false"/>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </position>
+       <scale>
+        <separate val="true"/>
+        <inFields val="false"/>
+        <xy val="1" defaultValue="1"/>
+        <x val="1" defaultValue="1"/>
+        <y val="1" defaultValue="1"/>
+        <z val="1" defaultValue="1"/>
+       </scale>
+       <rotation>
+        <separate val="false"/>
+        <anglex val="0" defaultValue="0"/>
+        <angley val="0" defaultValue="0"/>
+        <anglez val="0" defaultValue="0" col="ATV-0C71518E8E188658A872E592"/>
+       </rotation>
+       <angle val="0" defaultValue="0" col="ATV-0C71518E8E188658A872E592"/>
+       <skew val="0" defaultValue="0"/>
+       <pivot>
+        <x val="1.5556603037816936" defaultValue="0"/>
+        <y val="-11.158566794439654" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </pivot>
+       <splineOffset>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </splineOffset>
+       <ignoreParentPegScaling val="false"/>
+       <disableFieldRendering val="false"/>
+       <depth val="0"/>
+       <enableMinMaxAngle val="false"/>
+       <minAngle val="-360" defaultValue="-360"/>
+       <maxAngle val="360" defaultValue="360"/>
+       <nailForChildren val="false"/>
+       <ikHoldOrientation val="false"/>
+       <ikHoldX val="false"/>
+       <ikHoldY val="false"/>
+       <ikExcluded val="false"/>
+       <ikCanRotate val="true"/>
+       <ikCanTranslateX val="false"/>
+       <ikCanTranslateY val="false"/>
+       <ikBoneX val="0.20000000000000001" defaultValue="0.20000000000000001"/>
+       <ikBoneY val="0" defaultValue="0"/>
+       <ikStiffness val="1" defaultValue="1"/>
+       <groupAtNetworkBuilding val="false"/>
+       <addCompositeToGroup val="true"/>
+      </attrs>
+     </module>
+     <module type="READ" name="Back_Wheel_1" pos="286,-179,3" publishUnderTab="Back_Wheel">
+      <options>
+       <collapsed val="false"/>
+       <version val="1"/>
+      </options>
+      <attrs>
+       <enable3d val="false"/>
+       <faceCamera val="false"/>
+       <cameraAlignment val="NO_CAMERA_ALIGNMENT"/>
+       <offset>
+        <separate val="true"/>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </offset>
+       <scale>
+        <separate val="true"/>
+        <inFields val="false"/>
+        <xy val="1" defaultValue="1"/>
+        <x val="1" defaultValue="1"/>
+        <y val="1" defaultValue="1"/>
+        <z val="1" defaultValue="1"/>
+       </scale>
+       <rotation>
+        <separate val="false"/>
+        <anglex val="0" defaultValue="0"/>
+        <angley val="0" defaultValue="0"/>
+        <anglez val="0" defaultValue="0"/>
+       </rotation>
+       <angle val="0" defaultValue="0"/>
+       <skew val="0" defaultValue="0"/>
+       <pivot>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </pivot>
+       <splineOffset>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </splineOffset>
+       <ignoreParentPegScaling val="false"/>
+       <disableFieldRendering val="false"/>
+       <depth val="0"/>
+       <enableMinMaxAngle val="false"/>
+       <minAngle val="-360" defaultValue="-360"/>
+       <maxAngle val="360" defaultValue="360"/>
+       <nailForChildren val="false"/>
+       <ikHoldOrientation val="false"/>
+       <ikHoldX val="false"/>
+       <ikHoldY val="false"/>
+       <ikExcluded val="false"/>
+       <ikCanRotate val="true"/>
+       <ikCanTranslateX val="false"/>
+       <ikCanTranslateY val="false"/>
+       <ikBoneX val="0.20000000000000001" defaultValue="0.20000000000000001"/>
+       <ikBoneY val="0" defaultValue="0"/>
+       <ikStiffness val="1" defaultValue="1"/>
+       <drawing>
+        <elementMode val="true"/>
+        <element col="ATV-0C2651D98E8786EFA872E594">
+         <layer val=""/>
+        </element>
+        <customName>
+         <name val=""/>
+         <extension val="tga"/>
+         <fieldChart val="12" defaultValue="12"/>
+        </customName>
+       </drawing>
+       <readOverlay val="true"/>
+       <readLineArt val="true"/>
+       <readColorArt val="true"/>
+       <readUnderlay val="true"/>
+       <overlayArtDrawingMode val="VectorDrawingMode"/>
+       <lineArtDrawingMode val="VectorDrawingMode"/>
+       <colorArtDrawingMode val="VectorDrawingMode"/>
+       <underlayArtDrawingMode val="VectorDrawingMode"/>
+       <pencilLineDeformationPreserveThickness val="false"/>
+       <pencilLineDeformationQuality val="Low"/>
+       <pencilLineDeformationSmooth val="1"/>
+       <pencilLineDeformationFitError val="3" defaultValue="3"/>
+       <readColor val="true"/>
+       <readTransparency val="true"/>
+       <colorTransformation val="Linear"/>
+       <colorSpace val="sRGB"/>
+       <applyMatteToColor val="N"/>
+       <enableLineTexture val="true"/>
+       <antialiasingQuality val="HIGH"/>
+       <antialiasingExponent val="1" defaultValue="1"/>
+       <opacity val="100" defaultValue="100"/>
+       <textureFilter val="NEAREST_FILTERED"/>
+       <adjustPencilThickness val="false"/>
+       <normalLineArtThickness val="true"/>
+       <zoomIndependentLineArtThickness val="zoomIndependent"/>
+       <multLineArtThickness val="1" defaultValue="1"/>
+       <addLineArtThickness val="0" defaultValue="0"/>
+       <minLineArtThickness val="0" defaultValue="0"/>
+       <maxLineArtThickness val="0" defaultValue="0"/>
+       <useDrawingPivot val="APPLY_ON_READ_TRANSFORM"/>
+       <flipHor val="false"/>
+       <flipVert val="false"/>
+       <turnBeforeAlignment val="false"/>
+       <noClipping val="false"/>
+       <xClipFactor val="0"/>
+       <yClipFactor val="0"/>
+       <alignmentRule val="CENTER_FIRST_PAGE"/>
+       <morphingVelo val="0" defaultValue="0"/>
+       <canAnimate val="true"/>
+       <tileHorizontal val="false"/>
+       <tileVertical val="false"/>
+       <framerate val="24" defaultValue="-1"/>
+       <useFileUnits val="true"/>
+      </attrs>
+     </module>
+     <module type="PEG" name="Master-P_1" pos="57,-441,1" publishUnderTab="Master-P">
+      <options>
+       <collapsed val="false"/>
+       <version val="1"/>
+      </options>
+      <attrs>
+       <enable3d val="false"/>
+       <faceCamera val="false"/>
+       <cameraAlignment val="NO_CAMERA_ALIGNMENT"/>
+       <position>
+        <separate val="false"/>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </position>
+       <scale>
+        <separate val="true"/>
+        <inFields val="false"/>
+        <xy val="1" defaultValue="1"/>
+        <x val="1" defaultValue="1"/>
+        <y val="1" defaultValue="1"/>
+        <z val="1" defaultValue="1"/>
+       </scale>
+       <rotation>
+        <separate val="false"/>
+        <anglex val="0" defaultValue="0"/>
+        <angley val="0" defaultValue="0"/>
+        <anglez val="0" defaultValue="0"/>
+       </rotation>
+       <angle val="0" defaultValue="0"/>
+       <skew val="0" defaultValue="0"/>
+       <pivot>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </pivot>
+       <splineOffset>
+        <x val="0" defaultValue="0"/>
+        <y val="0" defaultValue="0"/>
+        <z val="0" defaultValue="0"/>
+       </splineOffset>
+       <ignoreParentPegScaling val="false"/>
+       <disableFieldRendering val="false"/>
+       <depth val="0"/>
+       <enableMinMaxAngle val="false"/>
+       <minAngle val="-360" defaultValue="-360"/>
+       <maxAngle val="360" defaultValue="360"/>
+       <nailForChildren val="false"/>
+       <ikHoldOrientation val="false"/>
+       <ikHoldX val="false"/>
+       <ikHoldY val="false"/>
+       <ikExcluded val="false"/>
+       <ikCanRotate val="true"/>
+       <ikCanTranslateX val="false"/>
+       <ikCanTranslateY val="false"/>
+       <ikBoneX val="0.20000000000000001" defaultValue="0.20000000000000001"/>
+       <ikBoneY val="0" defaultValue="0"/>
+       <ikStiffness val="1" defaultValue="1"/>
+       <groupAtNetworkBuilding val="false"/>
+       <addCompositeToGroup val="true"/>
+      </attrs>
+     </module>
     </nodeslist>
     <linkedlist>
      <link out="Composite" in="Display"/>
      <link out="Composite" in="Write"/>
-     <link out="Character" in="Composite"/>
+     <link out="Front_Wheel-P_1" in="Front_Wheel_1" inport="0"/>
+     <link out="Front_Wheel_1" in="Composite" inport="3"/>
+     <link out="Fire_1" in="Composite" inport="2"/>
+     <link out="Character_1" in="Composite" inport="1"/>
+     <link out="Back_Wheel-P_1" in="Back_Wheel_1" inport="0"/>
+     <link out="Back_Wheel_1" in="Composite" inport="0"/>
+     <link out="Master-P_1" in="Character_1" inport="0"/>
+     <link out="Master-P_1" in="Fire_1" inport="0"/>
+     <link out="Master-P_1" in="Front_Wheel-P_1"/>
+     <link out="Master-P_1" in="Back_Wheel-P_1"/>
     </linkedlist>
    </rootgroup>
    <unconnectedComposite>
@@ -274,7 +948,7 @@
  </timeline>
  <metas>
   <meta type="checksumValidation" name="checksumValidation" creator="Harmony Premium" version="1.0">
-   <value data="6A00000000000000030325467F529B9BDFFA35278DE92AAAA9E4F402D801121456C9382D6EA54FC2EB112C8306C502D33DC3761F4CB9D5D46C501CE20DAE507BBBE05BD1517963E1C74C2880B706C376469C08DBF3C384AED4C0727F64D48CDA8CB1E5F85644B34ACE29478C10384B8491646B0200002D2D2D2D2D424547494E2043455254494649434154452D2D2D2D2D0A4D4949426E444343415157674177494241674943424E49774451594A4B6F5A496876634E4151454642514177506A454C4D416B474131554542684D43513045780A447A414E42674E5642416754426C46315A574A6C597A45654D4277474131554541784D5662476C6A5A57357A5A58497564473976626D4A7662323075593239740A4D423458445449324D446B794E7A45344D7A597A4E316F5844544D324D446B794E5445344D7A597A4E316F774C54454C4D416B474131554542684D43513045780A486A416342674E5642414D4D46564E47587A41774D55394C4D4441774D444259533256764E466C42524442634D413047435371475349623344514542415155410A413073414D4567435151444A434251666A624E5475694B324D315A5868544E372B7967724974755646444D364A4731514344374B6759636D64685253596443620A59554D53666A666738436F307859634D556C336E45353246536239734855766A41674D42414145774451594A4B6F5A496876634E4151454642514144675945410A434661656369337941794B5452656D432B6A396C71796B654D735036557445394A463531326139315168384E634D6D646845724E7672734371625657566930770A537249727958316D61703135652F4448574A4F73365250593567534332536D534A39622F7954314D366C6D3856307765633069496A61715A4C614A6A414838770A68444533397A612F657535727A7075654145794C695170536D63687A666166667444795842623172496D493D0A2D2D2D2D2D454E442043455254494649434154452D2D2D2D2D0A400000000570FEAEE82531EBF24389547A87E04959377448EE5AC2F676490FBB5537249C0A7CC0F8476D429A490FBEDB885379B3609CCAC86ADD867C57907730F62E62F0"/>
+   <value data="6A00000000000000030311724B66AFAFEBCE0113B9DD1E9E9DD0C036EC35262062FD0C195A917BF6DF2518B732F136E709F7422B788DE1E0586428D6399A644F8FD46FE5654D57D5F3781CB48332F74272A83CEFC7F7B09AE0F4464B50E0B8EEB885D1CC6270877EFA1D73B8240C7FB0A5506B0200002D2D2D2D2D424547494E2043455254494649434154452D2D2D2D2D0A4D4949426E444343415157674177494241674943424E49774451594A4B6F5A496876634E4151454642514177506A454C4D416B474131554542684D43513045780A447A414E42674E5642416754426C46315A574A6C597A45654D4277474131554541784D5662476C6A5A57357A5A58497564473976626D4A7662323075593239740A4D423458445449324D446B794E7A45344D7A597A4E316F5844544D324D446B794E5445344D7A597A4E316F774C54454C4D416B474131554542684D43513045780A486A416342674E5642414D4D46564E47587A41774D55394C4D4441774D444259533256764E466C42524442634D413047435371475349623344514542415155410A413073414D4567435151444A434251666A624E5475694B324D315A5868544E372B7967724974755646444D364A4731514344374B6759636D64685253596443620A59554D53666A666738436F307859634D556C336E45353246536239734855766A41674D42414145774451594A4B6F5A496876634E4151454642514144675945410A434661656369337941794B5452656D432B6A396C71796B654D735036557445394A463531326139315168384E634D6D646845724E7672734371625657566930770A537249727958316D61703135652F4448574A4F73365250593567534332536D534A39622F7954314D366C6D3856307765633069496A61715A4C614A6A414838770A68444533397A612F657535727A7075654145794C695170536D63687A666166667444795842623172496D493D0A2D2D2D2D2D454E442043455254494649434154452D2D2D2D2D0A40000000A78F1E7C7B1F52BB0F401F2B25BF43E0A46B17C11D1FAEE61C0EEA0852265B127CBFFE4B307F5D6BE78C20876AC32F9D1250FA42087C433857E8362FA0F85040"/>
   </meta>
  </metas>
 </project>
