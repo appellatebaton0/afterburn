@@ -2,6 +2,7 @@ class_name TestGadget3 extends Gadget
 
 func get_texture() -> Texture2D:  return null
 func get_gadget_name() -> String: return "Test Gadget"
+func get_gadget_desc() -> String: return ""
 func get_material_cost() -> int:  return 3
 func get_energy_step() -> int: return 0
 

@@ -19,9 +19,11 @@ func _player_physics_process(_delta:float):
 				GameState.change_energy(1.0)
 
 func get_texture() -> Texture2D:  return null
-func get_gadget_name() -> String: return "Turbo"
+func get_gadget_name() -> String: return "Sapper"
 func get_material_cost() -> int:  return 3
 func get_energy_step() -> int: return 2
+func get_gadget_desc() -> String:
+	return "This gadget will sap energy away from any nearby enemies, decommissioning them."
 
 func get_cooldown() -> float: return 18.0
 func get_duration() -> float: return 9.0

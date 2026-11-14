@@ -123,7 +123,7 @@ func _physics_process(delta: float) -> void:
 signal materials_changed(to :int)
 
 ## How many materials the player has.
-var materials := 10:
+var materials := 20:
 	set(to):
 		materials = to
 		materials_changed.emit(to)
@@ -168,6 +168,15 @@ func get_equipped_gadgets() -> Array[Gadget]:
 		_equipped_gadgets.append(null)
 	
 	return _equipped_gadgets
+
+## Get the number of filled slots in the equipped gadgets.
+func get_full_gadget_slots() -> int:
+	var count := 0
+	
+	for gadget in _equipped_gadgets:
+		if gadget != null: count += 1
+	
+	return count
 
 ## Returns if a gadget is equipped.
 func is_gadget_equipped(gadget :Gadget) -> bool:

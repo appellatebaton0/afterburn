@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bun0w0044p7bw"]
+
+[ext_resource type="Script" uid="uid://ddaolxxbxpocp" path="res://Scenes/UI/GadgetScreen/GadgetOverview/GadgetOverview.gd" id="1_ongww"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mopje"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.6, 0.6, 0.6, 0.27058825)
+corner_radius_top_left = 25
+corner_radius_top_right = 5
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 5
+corner_detail = 1
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_dhcmq"]
+color = Color(0.1296, 0.138, 0.18, 1)
+thickness = 5
+
+[node name="GadgetOverview" type="PanelContainer" unique_id=386773317]
+custom_minimum_size = Vector2(500, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_mopje")
+script = ExtResource("1_ongww")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1258746961]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1194276539]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "// GADGET NAME"
+horizontal_alignment = 1
+
+[node name="IconContainer" type="PanelContainer" parent="VBoxContainer" unique_id=416289381]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Icon" type="TextureRect" parent="VBoxContainer/IconContainer" unique_id=2069641282]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=2021451088]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_dhcmq")
+
+[node name="Description" type="Label" parent="VBoxContainer" unique_id=1688723801]
+custom_minimum_size = Vector2(300, 127)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Insert some description for how this gadget works, and what the player can actually feckin' do with it.
+We'll support
+5 lines of description max (too many)."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer" unique_id=1829598845]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_dhcmq")
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1119492017]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ButtonLabel" type="RichTextLabel" parent="VBoxContainer/Button" unique_id=350978309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+bbcode_enabled = true
+text = "Craft ([img=20x20]res://Assets/Textures/icon.svg[/img] 15)"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

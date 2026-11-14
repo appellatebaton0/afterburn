@@ -3,8 +3,9 @@ class_name GadgetsScreen extends ColorRect
 
 const ENTRY_SCENE := preload("res://Scenes/UI/GadgetEntry/GadgetEntry.tscn")
 
-@onready var entry_box := $MarginContainer/VBoxContainer2/EntryBox
-@onready var back_button :Button = $MarginContainer/VBoxContainer2/TitleBar/Back
+@onready var entry_box   :VBoxContainer  = $MarginContainer/VBoxContainer2/HBoxContainer/ScrollContainer/PanelContainer/EntryBox
+@onready var back_button :Button         = $MarginContainer/VBoxContainer2/TitleBar/Back
+@onready var overview    :GadgetOverview = $MarginContainer/VBoxContainer2/HBoxContainer/GadgetOverview
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,6 +24,9 @@ func make_gadget_entries() -> void:
 		instance.gadget = gadget
 		
 		entry_box.add_child(instance)
+		
+		## Connect pressing this instance to updating the overview.
+		instance.pressed.connect(overview.set_gadget.bind(gadget))
 
 ## Go back to the main menu.
 func _exit() -> void:

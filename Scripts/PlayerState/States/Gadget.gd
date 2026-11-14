@@ -3,13 +3,16 @@ class_name Gadget extends PlayerState
 ## The abstract class for gadgets, which are functionally
 ## just [PlayerState]
 
-const ENERGY_STEPS :Array[float] = [1., 3., 6.]
+const ENERGY_STEPS :Array[float] = [0.,0.,0.]#[1., 3., 6.]
 
 ## Get the texture icon for this gadget.
 @abstract func get_texture() -> Texture2D
 
 ## Get the name of this gadget.
 @abstract func get_gadget_name() -> String
+
+## Get the description for this gadget.
+@abstract func get_gadget_desc() -> String
 
 ## Get how many materials it costs to craft this gadget.
 @abstract func get_material_cost() -> int
