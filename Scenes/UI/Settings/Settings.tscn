@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://jgniuyjgevyi"]
+
+[ext_resource type="Script" uid="uid://dkakvajfae1hn" path="res://Scenes/UI/Settings/Settings.gd" id="1_35ta1"]
+[ext_resource type="PackedScene" uid="uid://b8kc2wnmqhfm5" path="res://Scenes/UI/Settings/VolumeSlider/VolumeSlider.tscn" id="1_k8a8l"]
+[ext_resource type="PackedScene" uid="uid://uyo5gsl0fxi" path="res://Scenes/UI/Settings/WindowMode/WindowMode.tscn" id="3_7wo11"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhcmq"]
+content_margin_left = 40.0
+content_margin_top = 40.0
+content_margin_right = 40.0
+content_margin_bottom = 40.0
+bg_color = Color(0.15294118, 0.17254902, 0.21960784, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.08235294, 0.09803922, 0.14117648, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_dhcmq"]
+content_margin_bottom = 12.0
+color = Color(0.058000006, 0.069199994, 0.1, 1)
+thickness = 5
+
+[node name="Settings" type="PanelContainer" unique_id=224005176]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dhcmq")
+script = ExtResource("1_35ta1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=775992984]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=296152185]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=255104299]
+custom_minimum_size = Vector2(450, 25)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/separator = SubResource("StyleBoxLine_dhcmq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1279254553]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=1684866670]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Audio"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VBoxContainer" unique_id=1185693853]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VolumeSlider" parent="VBoxContainer/VBoxContainer/VBoxContainer" unique_id=930823866 instance=ExtResource("1_k8a8l")]
+layout_mode = 2
+bus = "Master"
+
+[node name="VolumeSlider2" parent="VBoxContainer/VBoxContainer/VBoxContainer" unique_id=1708383297 instance=ExtResource("1_k8a8l")]
+layout_mode = 2
+bus = "Music"
+
+[node name="VolumeSlider3" parent="VBoxContainer/VBoxContainer/VBoxContainer" unique_id=1792026751 instance=ExtResource("1_k8a8l")]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=949228925]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Display"
+horizontal_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/VBoxContainer" unique_id=146217993]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WindowMode" parent="VBoxContainer/VBoxContainer/VBoxContainer2" unique_id=1453583591 instance=ExtResource("3_7wo11")]
+layout_mode = 2

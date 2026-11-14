@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://uyo5gsl0fxi"]
+
+[ext_resource type="Script" uid="uid://dnwvyovc66ff7" path="res://Scenes/UI/Settings/WindowMode/WindowMode.gd" id="1_6d6oh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cwpl"]
+content_margin_left = 15.0
+content_margin_top = 5.0
+content_margin_right = 15.0
+content_margin_bottom = 5.0
+bg_color = Color(0.10980392, 0.10980392, 0.14901961, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 1
+
+[node name="WindowMode" type="PanelContainer" unique_id=1453583591]
+custom_minimum_size = Vector2(400, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_6cwpl")
+script = ExtResource("1_6d6oh")
+
+[node name="BusName" type="Label" parent="." unique_id=1290029933]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 22
+text = "Window Mode"
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=38023755]
+layout_mode = 2
+size_flags_horizontal = 8
+selected = 2
+item_count = 5
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+popup/item_1/text = "Minimized"
+popup/item_1/id = 1
+popup/item_2/text = "Maximized"
+popup/item_2/id = 2
+popup/item_3/text = "Fullscreen"
+popup/item_3/id = 3
+popup/item_4/text = "Exclusive Fullscreen"
+popup/item_4/id = 4

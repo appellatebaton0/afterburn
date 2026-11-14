@@ -21,7 +21,12 @@ func register_saveable(id :String, save_method :Callable, load_method :Callable)
 	
 	## Load the data immediately, in case we're out of date somehow.
 	if _dict.has(id):
-		load_method.call(_dict[id])
+		
+		var data :Dictionary[String, Variant]
+		data.assign(_dict[id])
+		
+		print(_dict[id], " -> ", data.get_typed_key_class_name(), ", ", data.get_typed_value_class_name())
+		load_method.call(data)
 
 ## Load when the game starts.
 func _ready() -> void: load_game()

@@ -34,6 +34,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "start"
 
+[node name="Gadgets" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1840372867]
+custom_minimum_size = Vector2(270, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "gadgets"
+
 [node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=59237830]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
