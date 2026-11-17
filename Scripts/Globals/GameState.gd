@@ -9,6 +9,10 @@ signal run_began # Emitted when a run begins.
 
 const WORLD_PATH := "res://Scenes/World/World.tscn"
 
+## Alias for the loaded World, if there is one.
+var world :World:
+	get(): return get_tree().get_first_node_in_group("World")
+
 func _ready() -> void:
 	## Register this with the save system.
 	SaveSystem.register_listener("GameState", save, load_state)

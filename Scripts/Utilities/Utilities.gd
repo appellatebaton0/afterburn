@@ -19,3 +19,7 @@ static func digitize(value :int, digits :int) -> String:
 		string = "0" + string
 	
 	return string
+
+## Random value ranging from base - variance to base + variance
+static func vrand(base :float, variance :float) -> float:
+	return base + randf_range(-variance, variance)

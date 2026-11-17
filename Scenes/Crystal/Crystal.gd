@@ -4,6 +4,12 @@ class_name Crystal extends Node2D
 
 ## The height of the crystal.
 const HEIGHT := 364.0
+const SCENE := preload("res://Scenes/Crystal/Crystal.tscn")
+const START_FACTOR  := 1.5 # How much farther, as a multiplier, crystals start spawning.
+
+## Get the queue for spawning crystals.
+static func get_queue() -> SpawnQueue:
+	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * START_FACTOR)
 
 signal collected # Emits when the crystal is collected.
 
@@ -132,4 +138,16 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, collection_radius, Color(1, 0.0, 0.0, 0.4), false, 45.0)
 	draw_circle(Vector2.ZERO, follow_radius,     Color(0, 1.0, 0.0, 0.4), false, 45.0)
 	draw_circle(Vector2.ZERO, ease_radius,       Color(1, 1.0, 0.0, 0.4), false, 45.0)
+
+## Set up this crystal at some distance.
+func setup(distance :float) -> void:
 	
+	if not GameState.world: return
+	
+	# Figure out how high to place this to be atop
+	# a random semisolid at this distance.
+	var semisolid_offset := -SemiSolid.HEIGHT - GameState.world.get_random_semisolid_height(distance)
+	
+	# Place it where it should be.
+	position.x = distance
+	position.y = -Crystal.HEIGHT + semisolid_offset

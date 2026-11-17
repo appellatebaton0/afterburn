@@ -2,6 +2,22 @@
 class_name SemiSolid extends StaticBody2D
 ## A semisolid of a given width, and in a given region.
 
+## -- Const Settings -- ##
+
+const WIDTH          := 7500.0 # How wide each semisolid is.
+const HEIGHT         := 800.0  # How tall each semisolid is.
+const WIDTH_VARIANCE := 1600.0 # The variance in the above.
+const WIDTH_SNAP     := 640.0  # The step the semisolid's width snaps to.
+const SCENE          := preload("res://Scenes/SemiSolid/SemiSolid.tscn")
+
+const DESPAWN_OFFSET := 36000. # How far behind the spawn boundary to despawn.
+const SPAWN_OFFSET   := 5400.0 # The spacing between semisolids.
+const SPAWN_VARIANCE := 4800.0 # The variance in the above.
+
+## Make a queue for SemiSolids.
+static func get_queue() -> SpawnQueue:
+	return SpawnQueue.new(SCENE, -1, DESPAWN_OFFSET, SPAWN_OFFSET, SPAWN_VARIANCE)
+
 @onready var _polygon :Polygon2D = $Polygon
 
 @onready var _collider :CollisionShape2D = $Collider
@@ -12,7 +28,7 @@ class_name SemiSolid extends StaticBody2D
 		width = to
 		regenerate()
 
-const HEIGHT := 800.0
+
 
 func _ready() -> void:
 	_shape = _collider.shape.duplicate()
@@ -42,7 +58,24 @@ var _available :bool = false
 func is_available() -> bool: return _available
 func despawn() -> void:
 	_available = true 
-func spawn() -> void:
+
+## Set up this semisolid at a distance.
+func setup(distance :float) -> void:
+	
+	if not GameState.world: return
+	
+	# Place it where it goes; SemiSolids stack 
+	# atop each other.
+	global_position.x = distance
+	global_position.y = SemiSolid.HEIGHT * -GameState.world.get_semisolid_low_height(distance, self)
+	
+	# Randomize the width, and snap it.
+	width = roundf(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP) * WIDTH_SNAP
+	
+	# Make sure the semisolid is stored, 
+	# for the helper functions that need it.
+	GameState.world.store_semisolid(self)
+	
 	_available = false
 	
 	z_index = -1 - get_height()

@@ -15,17 +15,13 @@ var _spawn_variance :float
 var _despawn_offset :float
 ## The scene used to make a new instance.
 var _instance_scene :PackedScene
-## The Callable to set up a given instance.
-var _setup_callable :Callable
 ## How far apart objects spawn.
 var _offset :float
 ## The pool of spawned objects.
 var _objects :Array[Node2D]
 
-func _init(setup_callable :Callable,   instance_scene  :PackedScene,
-		   spawn_distance :float = -1, despawn_offset :float = -1, 
-		   spawn_offset   :float = -1, spawn_variance :float = -1) -> void:
-	_setup_callable = setup_callable
+func _init(instance_scene  :PackedScene, spawn_distance :float = -1, 
+		   despawn_offset :float = -1,   spawn_offset   :float = -1, spawn_variance :float = -1) -> void:
 	_spawn_distance = spawn_distance if spawn_distance != -1 else DEFAULT_SPAWN_DISTANCE
 	_despawn_offset = despawn_offset if despawn_offset != -1 else _spawn_distance * 3.0
 	_spawn_variance = spawn_variance if spawn_variance != -1 else DEFAULT_SPAWN_VARIANCE
@@ -41,14 +37,12 @@ func update(distance :float) -> void:
 		
 		var inst := find_instance()
 		
-		#print("spawning new ", inst)
+		# Setup the parent.
+		GameState.world.ensure_parent(inst)
 		
-		
-		# Do setup.
-		_setup_callable.call(inst, _spawn_distance + (_spawn_variance * 2 * (randf() - 0.5)))
-		
-		if inst.has_method("spawn"):
-			inst.call("spawn")
+		# Do other general setup.
+		if inst.has_method("setup"):
+			inst.call("setup", _spawn_distance + (_spawn_variance * 2 * (randf() - 0.5)))
 		
 		if not inst.has_method("is_available"):
 			inst.set_meta("available", false)

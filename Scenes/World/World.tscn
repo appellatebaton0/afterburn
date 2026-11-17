@@ -23,7 +23,7 @@ gradient = SubResource("Gradient_ed6px")
 width = 256
 height = 256
 
-[node name="World" type="Node2D" unique_id=1091153653]
+[node name="World" type="Node2D" unique_id=1091153653 groups=["World"]]
 script = ExtResource("1_5jr8x")
 metadata/_edit_vertical_guides_ = [515.0]
 

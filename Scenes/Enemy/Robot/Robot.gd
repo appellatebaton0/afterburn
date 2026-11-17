@@ -1,6 +1,13 @@
 class_name Robot extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
+## -- Const Settings -- ##
+const OFFSET_FACTOR := 2.6 # How much farther apart, as a multiplier, robots are than default.
+const SCENE := preload("res://Scenes/Enemy/Robot/Robot.tscn")
+
+static func get_queue() -> SpawnQueue:
+	return SpawnQueue.new(SCENE, -1, -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * OFFSET_FACTOR)
+
 ## The max speed the robot can run with.
 @export var max_speed := 2200.0
 
@@ -26,6 +33,24 @@ func _physics_process(delta: float) -> void:
 	# Move 'n slide!
 	move_and_slide()
 
-## Spawning functions.
-func spawn() -> void:
+
+## Set up this robot at a distance.
+func setup(distance :float) -> void:
+	
+	if not GameState.world: return
+	
+	# Place this atop a random semisolid at this distance.
+	var options :Array[int] = [-1]
+	
+	for height in GameState.world.get_semisolid_heights(distance, null, []):
+		
+		for i in height + 1:
+			options.append(height)
+	
+	var height = options.pick_random()
+	
+	# Set the position.
+	position.x = distance
+	position.y = (height) * -SemiSolid.HEIGHT - (HEIGHT / 2.0)
+	
 	velocity = Vector2.ZERO 

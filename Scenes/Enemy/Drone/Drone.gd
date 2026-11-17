@@ -1,6 +1,16 @@
 class_name Drone extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
+## -- Const Settings -- ##
+const START_FACTOR  := 3.0 # How much farther, as a multiplier, drones start spawning.
+const OFFSET_FACTOR := 2.6 # How much farther apart, as a multiplier, drones are than default.
+const SCENE := preload("res://Scenes/Enemy/Drone/Drone.tscn")
+
+## Get a queue for Drones.
+static func get_queue() -> SpawnQueue:
+	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * START_FACTOR,
+		   -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * OFFSET_FACTOR)
+
 @onready var detector :Area2D = $PlayerDetector
 
 ## The max speed the robot can run with.
@@ -18,8 +28,6 @@ class_name Drone extends Enemy
 var _anchor_y := 0.0
 
 var _dir := 1.0
-
-func _ready() -> void: spawn()
 
 func _physics_process(delta: float) -> void:
 	
@@ -47,12 +55,29 @@ func _draw() -> void:
 	draw_line(Vector2(-10000.0, ty - position.y), Vector2(10000.0, ty - position.y), Color.FIREBRICK, 15.0)
 
 
-## Spawning functions.
-func spawn() -> void:
-	velocity = Vector2.ZERO 
-	_anchor_y = global_position.y
-	global_position.y += amplitude
-
 ## Returns whether the player is standing on the drone.
 func is_stood_on() -> bool:
 	return detector.has_overlapping_bodies() and GameState.player and GameState.player.velocity.y <= 0
+
+## Set up this drone at a distance.
+func setup(distance :float) -> void:
+	
+	if not GameState.world: return
+	
+	# Place this atop a random semisolid at this distance.
+	var options :Array[int] = [-1]
+	
+	for height in GameState.world.get_semisolid_heights(distance, null, []):
+		
+		for i in height + 1:
+			options.append(height)
+	
+	var height = options.pick_random()
+	
+	# Set the position.
+	global_position.x = distance
+	global_position.y = (height + 1.5) * -SemiSolid.HEIGHT
+	
+	velocity = Vector2.ZERO 
+	_anchor_y = global_position.y
+	global_position.y += amplitude
