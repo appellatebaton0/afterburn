@@ -11,7 +11,7 @@ const WORLD_PATH := "res://Scenes/World/World.tscn"
 
 func _ready() -> void:
 	## Register this with the save system.
-	SaveSystem.register_saveable("GameState", save, load_state)
+	SaveSystem.register_listener("GameState", save, load_state)
 
 ## Start a new run.
 func start_run() -> void:

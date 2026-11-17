@@ -14,10 +14,26 @@ var _dict :Dictionary[String, Dictionary]
 var _savers  :Dictionary[String, Callable]
 var _loaders :Dictionary[String, Callable]
 
-## Register a function to save/load some piece of data.
-func register_saveable(id :String, save_method :Callable, load_method :Callable):
-	_savers[id]  = save_method
-	_loaders[id] = load_method
+## Load when the game starts.
+func _ready() -> void: load_game()
+
+## -- DICTIONARY INTERACTION -- ##
+
+## Register a global function to save/load some piece of data.
+## Using 'set' as a dummy callable since 'null' is disallowed.
+func register_listener(id :String, save_method :Callable = set, load_method :Callable = set):
+	if save_method != set: _savers[id]  = save_method
+	if load_method != set: _loaders[id] = load_method
+	
+	## Load the data immediately, in case we're out of date somehow.
+	try_load(id)
+
+## Try to load the save data for one id.
+func try_load(id :String) -> void:
+	
+	if not _loaders.has(id): return # No loader.
+	
+	var load_method :Callable = _loaders[id]
 	
 	## Load the data immediately, in case we're out of date somehow.
 	if _dict.has(id):
@@ -28,8 +44,32 @@ func register_saveable(id :String, save_method :Callable, load_method :Callable)
 		print(_dict[id], " -> ", data.get_typed_key_class_name(), ", ", data.get_typed_value_class_name())
 		load_method.call(data)
 
-## Load when the game starts.
-func _ready() -> void: load_game()
+## Updates the save data for a single section of the file.
+## The user is responsible for saving this update to file if [autosave] is off.
+func save_id_data(id :String, data :Dictionary, autosave := true) -> void:
+	_dict[id] = data
+	
+	if autosave:
+		save_game()
+
+## Updates the save data for a single line in a single section of the file.
+## Ex, id = "A", key = "B" saves to "A": {"B" = value}
+## The user is responsible for saving this update to file if [autosave] is off.
+func save_key_data(id :String, key :String, value :Variant, autosave := true):
+	
+	var existing_data := _dict[id] if _dict.has(id) else {}
+	
+	existing_data[key] = value
+	
+	save_id_data(id, existing_data, autosave)
+
+## Get the save data for a given key.
+func get_save_data(id :String) -> Dictionary:
+	if not _dict.has(id): return {}
+	
+	return _dict[id]
+
+## -- FILE INTERACTION -- ##
 
 ## Save the game to the SAVE_PATH.
 func save_game() -> void:
@@ -58,7 +98,6 @@ func save_game() -> void:
 	
 	## Tell the world we're done.
 	saved.emit()
-	
 
 ## Load the game from SAVE_PATH.
 func load_game() -> void:

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://u6cl43gr50kw"
-path="res://.godot/imported/sheet_pooooooo-HD-Skateboard-Inventor.png-e7cb30768d7637128e8a0272320ef10b.ctex"
+uid="uid://cvdf3dtiurdcq"
+path="res://.godot/imported/PlayerIdle.png-dd8f7f4f777b94fc8311137af424d98a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/sheet_pooooooo-HD-Skateboard-Inventor.png"
-dest_files=["res://.godot/imported/sheet_pooooooo-HD-Skateboard-Inventor.png-e7cb30768d7637128e8a0272320ef10b.ctex"]
+source_file="res://Assets/Textures/Player/PlayerIdle.png"
+dest_files=["res://.godot/imported/PlayerIdle.png-dd8f7f4f777b94fc8311137af424d98a.ctex"]
 
 [params]
 

@@ -36,4 +36,4 @@ func _exit() -> void:
 	
 	await TransitionManager.transition()
 	
-	get_tree().change_scene_to_packed(preload("res://Scenes/UI/MainMenu/MainMenu.tscn"))
+	get_tree().change_scene_to_file("res://Scenes/UI/MainMenu/MainMenu.tscn")

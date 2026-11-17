@@ -5,8 +5,9 @@
 [ext_resource type="Script" uid="uid://b07inukeubcnh" path="res://Scripts/PlayerState/States/Platforming.gd" id="3_h54ih"]
 [ext_resource type="Script" uid="uid://bg04pjqtbdxp0" path="res://Scripts/PlayerState/States/Dashing.gd" id="4_ude3g"]
 [ext_resource type="Script" uid="uid://dph62otbitl2l" path="res://Scripts/PlayerState/States/Sliding.gd" id="5_jmcll"]
-[ext_resource type="Texture2D" uid="uid://dsntso4bl6244" path="res://Assets/Textures/ad.png" id="6_4wape"]
 [ext_resource type="Script" uid="uid://ngkcvqswhjj2" path="res://Scripts/PlayerState/States/Dead.gd" id="6_t26db"]
+[ext_resource type="Texture2D" uid="uid://b2h0v3ta6xc4k" path="res://Assets/Textures/Player/PlayerDash.png" id="7_fk5o5"]
+[ext_resource type="Texture2D" uid="uid://cvdf3dtiurdcq" path="res://Assets/Textures/Player/PlayerIdle.png" id="8_825xp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
 size = Vector2(464, 1024)
@@ -17,46 +18,56 @@ size = Vector2(464, 624)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
 size = Vector2(464, 400)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t26db"]
-atlas = ExtResource("6_4wape")
-region = Rect2(0, 0, 332, 497)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fk5o5"]
-atlas = ExtResource("6_4wape")
-region = Rect2(332, 0, 332, 497)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_825xp"]
-atlas = ExtResource("6_4wape")
-region = Rect2(664, 0, 332, 497)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ji083"]
-atlas = ExtResource("6_4wape")
-region = Rect2(996, 0, 332, 497)
+atlas = ExtResource("7_fk5o5")
+region = Rect2(0, 0, 1048, 1008)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0kmp4"]
-atlas = ExtResource("6_4wape")
-region = Rect2(1328, 0, 332, 497)
+atlas = ExtResource("7_fk5o5")
+region = Rect2(1048, 0, 1048, 1008)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5acl"]
+atlas = ExtResource("7_fk5o5")
+region = Rect2(2096, 0, 1048, 1008)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epg6k"]
+atlas = ExtResource("7_fk5o5")
+region = Rect2(3144, 0, 1048, 1008)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0u84n"]
+atlas = ExtResource("8_825xp")
+region = Rect2(14656, 0, 916, 1040)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xf4i5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t26db")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fk5o5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_825xp")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_ji083")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0kmp4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5acl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epg6k")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0u84n")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"slide",
 "speed": 5.0
 }]
 
@@ -101,7 +112,6 @@ metadata/_custom_type_script = "uid://b07inukeubcnh"
 [node name="Dashing" type="Node" parent="States" unique_id=265364388]
 script = ExtResource("4_ude3g")
 _time = 0.5
-_speed = 3800.0
 _cooldown = 0.8
 metadata/_custom_type_script = "uid://bg04pjqtbdxp0"
 
@@ -111,7 +121,6 @@ default_hitboxes = [NodePath("../../NormalHitbox")]
 sliding_hitboxes = [NodePath("../../SlidingHitbox")]
 slide_continue_area = NodePath("../../KeepSliding")
 _time = 0.4
-_speed = 3800.0
 _cooldown = 0.1
 metadata/_custom_type_script = "uid://dph62otbitl2l"
 
@@ -135,7 +144,7 @@ collision_layer = 0
 shape = SubResource("RectangleShape2D_xf4i5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1550644533]
-scale = Vector2(2, 2)
+position = Vector2(-166, 0)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
-autoplay = "default"
-frame_progress = 0.089148246
+animation = &"idle"
+autoplay = "idle"

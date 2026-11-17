@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://meq2nv6h4j2g"
-path="res://.godot/imported/sheet_SpriteSheet-QuadHD-Skateboard-Fire.png-e6dd7ef29ac4470f87ab3886453d0911.ctex"
+uid="uid://dj5a30xtyxjtw"
+path="res://.godot/imported/Crystal.png-c7d331896bd3f0a21552838ba6a97451.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/sheet_SpriteSheet-QuadHD-Skateboard-Fire.png"
-dest_files=["res://.godot/imported/sheet_SpriteSheet-QuadHD-Skateboard-Fire.png-e6dd7ef29ac4470f87ab3886453d0911.ctex"]
+source_file="res://Assets/Textures/Crystal.png"
+dest_files=["res://.godot/imported/Crystal.png-c7d331896bd3f0a21552838ba6a97451.ctex"]
 
 [params]
 

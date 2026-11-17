@@ -86,3 +86,11 @@ theme_override_constants/separation = 8
 
 [node name="WindowMode" parent="VBoxContainer/VBoxContainer/VBoxContainer2" unique_id=1453583591 instance=ExtResource("3_7wo11")]
 layout_mode = 2
+
+[node name="Back" type="Button" parent="." unique_id=1022821216]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Back"

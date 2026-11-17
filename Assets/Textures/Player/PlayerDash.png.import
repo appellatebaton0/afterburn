@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsntso4bl6244"
-path="res://.godot/imported/ad.png-5b699391b1b72c05e00d7cf957d46cb9.ctex"
+uid="uid://b2h0v3ta6xc4k"
+path="res://.godot/imported/PlayerDash.png-422eca5e29862219cea38885e6f22170.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/ad.png"
-dest_files=["res://.godot/imported/ad.png-5b699391b1b72c05e00d7cf957d46cb9.ctex"]
+source_file="res://Assets/Textures/Player/PlayerDash.png"
+dest_files=["res://.godot/imported/PlayerDash.png-422eca5e29862219cea38885e6f22170.ctex"]
 
 [params]
 
