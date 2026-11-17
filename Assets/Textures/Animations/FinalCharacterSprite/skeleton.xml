@@ -1,0 +1,12 @@
+<skeletons version="1" tgspath="Textures/Animations/SpriteSheet/SpriteSheet.xstage">
+ <skeleton name="Master-P_1">
+  <nodes>
+   <peg id="0" name="Master-P_1"/>
+   <read id="1" name="bake_Milo"/>
+  </nodes>
+  <links>
+   <link in="Top" out="0" port="0"/>
+   <link in="0" out="1" port="0"/>
+  </links>
+ </skeleton>
+</skeletons>
