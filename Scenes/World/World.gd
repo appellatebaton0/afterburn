@@ -39,7 +39,7 @@ var _semisolids :Array[SemiSolid]
 
 ## - The queues for the objects that should spawn.
 @onready var _queued_classes :Array[GDScript] = [
-	Obstacle, Crystal, Robot, Drone, SemiSolid
+	Obstacle, Crystal, Robot, Drone, SemiSolid, MaterialPile
 ]
 
 var _queues :Array[SpawnQueue]

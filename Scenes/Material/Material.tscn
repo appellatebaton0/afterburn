@@ -18,6 +18,8 @@ fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 
 [node name="MaterialPile" type="Area2D" unique_id=1154223182]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_7rw7k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726396639]
