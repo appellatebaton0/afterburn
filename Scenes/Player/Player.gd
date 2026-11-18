@@ -2,6 +2,8 @@ class_name Player extends CharacterBody2D
 ## The main player controller. Implements 
 ## whatever the current PlayerState is.
 
+@onready var anim_player := $AnimatedSprite2D
+
 ## -- State Management -- ##
 
 # The state the player's in by default.
@@ -68,6 +70,8 @@ func _physics_process(delta: float) -> void:
 		# processing even when inactive, if needed.
 		
 		_state._player_physics_process(delta)
+	
+	anim_player.play(_current_state.get_animation_name())
 	
 	# Process the physics frame.
 	move_and_slide() 

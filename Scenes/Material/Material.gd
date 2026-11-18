@@ -12,7 +12,6 @@ const SPAWN_VARIANCE := 16000.0 # The variance in the above.
 static func get_queue() -> SpawnQueue:
 	return SpawnQueue.new(SCENE, SPAWN_DISTANCE, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
 
-
 ## How many actual materials collecting this pile gives the player.
 @export var worth := 1
 

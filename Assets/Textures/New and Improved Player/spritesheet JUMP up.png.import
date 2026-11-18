@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bk4x1bbhnt1jv"
-path="res://.godot/imported/idle1.png-c313c159cf65e493583ded138820e064.ctex"
+uid="uid://bhi26egirvj3x"
+path="res://.godot/imported/spritesheet JUMP up.png-2b963988c1ba15fb9e25d1e658fe2bd5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/New and Improved Player/idle1.png"
-dest_files=["res://.godot/imported/idle1.png-c313c159cf65e493583ded138820e064.ctex"]
+source_file="res://Assets/Textures/New and Improved Player/spritesheet JUMP up.png"
+dest_files=["res://.godot/imported/spritesheet JUMP up.png-2b963988c1ba15fb9e25d1e658fe2bd5.ctex"]
 
 [params]
 

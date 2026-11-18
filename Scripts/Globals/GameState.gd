@@ -48,6 +48,9 @@ func start_run() -> void:
 	
 	# Reset the distance travelled.
 	distance_traveled = 0.0
+	
+	# Reset the materials gathered.
+	materials_this_run = 0
 
 ## Ends a run.
 func end_run() -> void:
@@ -117,10 +120,6 @@ func _physics_process(delta: float) -> void:
 	## Process all the special inputs.
 	BufferedInput.process_all(delta)
 
-#func _input(_event: InputEvent) -> void:
-	#gain_materials(1)
-	#print("GaIN")
-
 #endregion
 
 ## -- Gadgets -- ## 
@@ -136,9 +135,13 @@ var materials := 20:
 		materials = to
 		materials_changed.emit(to)
 
+## How many materials the player's gathered this run.
+var materials_this_run := 0
+
 ## Add some amount to the material count.
 func gain_materials(count :int):
 	materials += count
+	materials_this_run += count
 
 ## Remove some amount from the material count if that 
 ## amount exists, returning if it succeeds or not.

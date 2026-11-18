@@ -75,7 +75,9 @@ func manage_accel(delta :float) -> void:
 		var friction := move_floor_friction if _player.is_on_floor() else move_air_friction
 		
 		_player.velocity.x = move_toward(_player.velocity.x, move_speed, friction * delta)
-	
+
+func get_animation_name() -> String:
+	return "Idle"
 
 ## If trying to jump, do that.
 func try_jump() -> bool:

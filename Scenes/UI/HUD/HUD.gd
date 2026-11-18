@@ -23,8 +23,8 @@ func _ready() -> void:
 	hide()
 	
 	pause_button .pressed.connect(open_pause_menu)
-	resume_button.pressed.connect(close_pause_menu)
-	quit_button  .pressed.connect(GameState.end_run)
+	resume_button.pressed.connect(close_pause_menu.bind(false))
+	quit_button  .pressed.connect(close_pause_menu.bind(true))
 
 func open_pause_menu() -> void:
 	
@@ -51,12 +51,15 @@ func open_pause_menu() -> void:
 	
 	TransitionManager.custom_transition(tween)
 
-func close_pause_menu() -> void:
+func close_pause_menu(kill_player :bool) -> void:
 	
 	## No transitioning whilest already transitioning.
 	if TransitionManager.is_transitioning(): return
 	
 	var tween :Tween = TransitionManager.renew_tween().set_trans(Tween.TRANS_SINE)
+	
+	
+	tween.tween_callback(func(): get_tree().paused = false)
 	
 	pause_popup.offset_transform_scale    = Vector2.ONE
 	pause_popup.offset_transform_rotation = 0.0
@@ -68,6 +71,9 @@ func close_pause_menu() -> void:
 	tween.parallel().tween_property(pause_popup, "offset_transform_rotation", PI, 0.2)
 	
 	tween.tween_callback(pause_popup.hide)
-	tween.tween_callback(func(): get_tree().paused = false)
 	
 	TransitionManager.custom_transition(tween)
+	
+	if kill_player:
+		await TransitionManager.transition_finished
+		GameState.end_run()

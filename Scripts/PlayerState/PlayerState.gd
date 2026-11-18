@@ -6,6 +6,9 @@ var _player :Player:
 	get():
 		return GameState.player
 
+func get_animation_name() -> String:
+	return "Idle"
+
 ## TRANSITION DETECTION
 
 # Ran when transitioning to this state, with optional arguments.

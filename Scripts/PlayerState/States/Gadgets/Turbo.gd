@@ -26,7 +26,7 @@ func _player_physics_process(delta:float):
 func can_pass_semisolids() -> bool:
 	return true
 
-func get_texture() -> Texture2D:  return null
+func get_texture() -> Texture2D:  return preload("res://Assets/Textures/icon.svg")
 func get_gadget_name() -> String: return "Turbo"
 func get_material_cost() -> int:  return 3
 func get_energy_step() -> int: return 0

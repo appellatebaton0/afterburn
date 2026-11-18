@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1d8ttoc1m6c5"
-path="res://.godot/imported/spritesheet NEWidle.png-f501f8752274c7c377b4a2da169b0883.ctex"
+uid="uid://icawxcv7b58p"
+path="res://.godot/imported/spritesheet DASH.png-5fbd094b044f3af4472bb208d93ef5b0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/New and Improved Player/spritesheet NEWidle.png"
-dest_files=["res://.godot/imported/spritesheet NEWidle.png-f501f8752274c7c377b4a2da169b0883.ctex"]
+source_file="res://Assets/Textures/New and Improved Player/spritesheet DASH.png"
+dest_files=["res://.godot/imported/spritesheet DASH.png-5fbd094b044f3af4472bb208d93ef5b0.ctex"]
 
 [params]
 

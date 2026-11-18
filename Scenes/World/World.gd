@@ -25,7 +25,6 @@ const GROUND_SCENE    := preload("res://Scenes/Ground/Ground.tscn")
 ## The bag for the possible regions
 @onready var region_bag :Bag
 @onready var backdrop_parallax :Parallax2D = $Backdrop
-@onready var game_over :GameOverScreen = $GameOver
 
 ## The current RegionData stack, with an array for the data
 ## and one for the minimum and maximum bounds of the region.
@@ -47,11 +46,8 @@ var _queues :Array[SpawnQueue]
 func _ready() -> void:
 	region_bag = Bag.new(load_region_set(), 1)
 	
-	game_over.hide()
 	HUD.opacity = 1.0 
 	HUD.show()
-	
-	GameState.run_ended.connect(_on_run_end)
 	
 	# Make all the spawning queues.
 	for class_script in _queued_classes:
@@ -164,20 +160,6 @@ func _draw() -> void:
 			colors[bound] = Color(randf(), randf(), randf(), 0.8)
 		
 		draw_rect(rect, colors[bound], false, 64.0)
-
-## Open the Game Over menu when the run ends.
-func _on_run_end() -> void:
-	
-	game_over.show()
-	game_over.opacity = 0.
-	
-	var tween := create_tween()
-	
-	tween.tween_property(game_over, "opacity", 1.0, 0.3)
-	tween.parallel().tween_property(HUD, "opacity", 0.0, 0.3)
-	tween.tween_callback(HUD.hide)
-	
-	await TransitionManager.custom_transition(tween)
 
 #endregion
 

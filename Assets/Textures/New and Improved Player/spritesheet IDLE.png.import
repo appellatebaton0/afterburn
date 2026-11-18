@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btf644e5ibtp8"
-path="res://.godot/imported/spritesheet (NEW1slide.png-2102f024dd25241e1892a1dfd0c9e018.ctex"
+uid="uid://feow1kkp5j2"
+path="res://.godot/imported/spritesheet IDLE.png-138350e9851bb99985ca32b59c8109c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/New and Improved Player/spritesheet (NEW1slide.png"
-dest_files=["res://.godot/imported/spritesheet (NEW1slide.png-2102f024dd25241e1892a1dfd0c9e018.ctex"]
+source_file="res://Assets/Textures/New and Improved Player/spritesheet IDLE.png"
+dest_files=["res://.godot/imported/spritesheet IDLE.png-138350e9851bb99985ca32b59c8109c5.ctex"]
 
 [params]
 

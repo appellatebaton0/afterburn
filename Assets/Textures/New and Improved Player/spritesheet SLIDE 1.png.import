@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dym8884bqs3ft"
-path="res://.godot/imported/dash1.png-c48ab8b098b223f882fda4ed8589f4d1.ctex"
+uid="uid://csu5al8i0dxu1"
+path="res://.godot/imported/spritesheet SLIDE 1.png-d72e24c90022317cee48d00dfb993673.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/New and Improved Player/dash1.png"
-dest_files=["res://.godot/imported/dash1.png-c48ab8b098b223f882fda4ed8589f4d1.ctex"]
+source_file="res://Assets/Textures/New and Improved Player/spritesheet SLIDE 1.png"
+dest_files=["res://.godot/imported/spritesheet SLIDE 1.png-d72e24c90022317cee48d00dfb993673.ctex"]
 
 [params]
 
