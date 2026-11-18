@@ -1,9 +1,73 @@
 extends CanvasLayer
-## The 
+## The heads-up-display for being in a run.
 
-@onready var main := $MarginContainer
+## Define Control nodes.
+@onready var main := $HUD
+@onready var pause_button :Button = $HUD/PauseButton
+@onready var gadget_buttons :Array[Button] = [
+	$MarginContainer/GadgetBox/GadgetButton,
+	$MarginContainer/GadgetBox/GadgetButton2,
+	$MarginContainer/GadgetBox/GadgetButton3
+]
+@onready var energy_bar := $MarginContainer/EnergyBar
+@onready var pause_popup   :ColorRect = $PauseScreen
+@onready var resume_button :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Resume
+@onready var quit_button   :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Quit
 
 @export var opacity :float = 0.0:
 	set(to):
 		main.modulate.a = to
 		opacity = to
+
+func _ready() -> void:
+	hide()
+	
+	pause_button .pressed.connect(open_pause_menu)
+	resume_button.pressed.connect(close_pause_menu)
+	quit_button  .pressed.connect(GameState.end_run)
+
+func open_pause_menu() -> void:
+	
+	## No transitioning whilest already transitioning.
+	if TransitionManager.is_transitioning(): return
+	
+	## Stop the pause menu from opening while the player's dead.
+	if not GameState.in_run: return
+	
+	var tween :Tween = TransitionManager.renew_tween().set_trans(Tween.TRANS_SINE)
+	
+	pause_popup.offset_transform_scale    = Vector2.ZERO
+	pause_popup.offset_transform_rotation = 0.0
+	
+	tween.tween_callback(func(): get_tree().paused = true)
+	
+	tween.tween_callback(pause_popup.show)
+	
+	tween.tween_property(pause_popup, "offset_transform_scale", Vector2.ONE * 1.1, 0.2)
+	#tween.parallel().tween_property(pause_popup, "offset_transform_rotation", 0.05, 0.2)
+
+	tween.tween_property(pause_popup, "offset_transform_scale", Vector2.ONE, 0.05)
+	#tween.parallel().tween_property(pause_popup, "offset_transform_rotation", 0.0, 0.05)
+	
+	TransitionManager.custom_transition(tween)
+
+func close_pause_menu() -> void:
+	
+	## No transitioning whilest already transitioning.
+	if TransitionManager.is_transitioning(): return
+	
+	var tween :Tween = TransitionManager.renew_tween().set_trans(Tween.TRANS_SINE)
+	
+	pause_popup.offset_transform_scale    = Vector2.ONE
+	pause_popup.offset_transform_rotation = 0.0
+	
+	tween.tween_property(pause_popup, "offset_transform_scale", Vector2.ONE * 1.1, 0.05)
+	#tween.parallel().tween_property(pause_popup, "offset_transform_rotation", 0.05, 0.05)
+
+	tween.tween_property(pause_popup, "offset_transform_scale", Vector2.ZERO, 0.2)
+	tween.parallel().tween_property(pause_popup, "offset_transform_rotation", PI, 0.2)
+	
+	tween.tween_callback(pause_popup.hide)
+	tween.tween_callback(func(): get_tree().paused = false)
+	
+	TransitionManager.custom_transition(tween)

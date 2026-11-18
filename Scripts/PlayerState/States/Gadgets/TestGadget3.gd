@@ -11,4 +11,6 @@ func get_duration() -> float: return 3.0
 
 func _player_physics_process(_delta:float):
 	
+	if not is_current(): return
+	
 	_player.velocity.y = (randf() - 0.5) * 800.0

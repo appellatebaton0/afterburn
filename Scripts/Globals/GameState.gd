@@ -117,6 +117,10 @@ func _physics_process(delta: float) -> void:
 	## Process all the special inputs.
 	BufferedInput.process_all(delta)
 
+#func _input(_event: InputEvent) -> void:
+	#gain_materials(1)
+	#print("GaIN")
+
 #endregion
 
 ## -- Gadgets -- ## 
@@ -145,6 +149,8 @@ func lose_materials(count :int) -> bool:
 		return true
 	
 	return false
+
+
 
 # -
 
@@ -322,11 +328,8 @@ func get_gadgets() -> Array[Gadget]:
 					file_name = dir.get_next()
 					continue
 				
-				
-				print("FP: ", GADGET_PATH + file_name)
 				## Make sure this gadget doesn't have an instance yet.
 				for gadget in gadgets:
-					print("\tChecking ", gadget, " against ", file_name)
 					var this_script :Script = gadget.get_script()
 					
 					# Shouldn't happen, but we'll make sure there's a script on the gadget.
@@ -334,7 +337,6 @@ func get_gadgets() -> Array[Gadget]:
 					
 					# If this path matches the script of the gadget, skip.
 					if this_script.resource_path == GADGET_PATH + file_name:
-						print("\t\tFound, skipping.")
 						file_name = dir.get_next()
 						continue
 				
@@ -357,10 +359,6 @@ func get_gadgets() -> Array[Gadget]:
 			file_name = dir.get_next()
 	else:
 		print("An error occurred when trying to access the gadget path: ", GADGET_PATH)
-	
-	print("GADGETS: ", gadgets)
-	
-	print("Ending get: ", unlocked_gadgets)
 	
 	return gadgets
 
@@ -433,3 +431,4 @@ func load_state(data :Dictionary[String, Variant]) -> void:
 			"_equipped_gadgets":
 				for path :String in value:
 					equip_gadget(find_gadget(path))
+				print("Equipped gadgets now \n ", _equipped_gadgets)

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bw7ktrauxfyii"]
+
+[ext_resource type="Script" uid="uid://dxjf3f8ftxufn" path="res://Scenes/UI/HUD/DistanceTracker/DistanceTracker.gd" id="1_x4tg4"]
+
+[node name="DistanceTracker" type="VBoxContainer" unique_id=1340458685]
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 0
+script = ExtResource("1_x4tg4")
+
+[node name="DistanceTravelled" type="Label" parent="." unique_id=1999824340]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "00000m"
+horizontal_alignment = 1
+
+[node name="NewBest" type="RichTextLabel" parent="." unique_id=1180515069]
+layout_mode = 2
+size_flags_horizontal = 4
+bbcode_enabled = true
+text = "[rainbow speed=0.4][wave freq=5]NEW BEST"
+fit_content = true
+autowrap_mode = 0

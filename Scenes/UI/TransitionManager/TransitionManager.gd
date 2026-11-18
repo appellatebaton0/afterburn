@@ -25,13 +25,14 @@ func _set_transitioning(to :bool) -> void:
 ## The tween used for the current transition.
 var _tween :Tween
 ## Kill and restart the transition tween.
-func renew_tween(leave_dead := false) -> void:
+func renew_tween(leave_dead := false) -> Tween:
 	# Kill the tween if it's running.
 	if _tween and _tween.is_running():
 		_tween.kill()
 	# Create a new tween!
 	if !leave_dead:
 		_tween = create_tween()
+	return _tween
 
 ## Starts a transition with the given specifications. This function can be
 ## awaited to run code when the transition is completely faded out.

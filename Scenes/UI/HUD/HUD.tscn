@@ -2,17 +2,42 @@
 
 [ext_resource type="Script" uid="uid://b42q6j76a1lx7" path="res://Scenes/UI/HUD/HUD.gd" id="1_r8yvt"]
 [ext_resource type="Script" uid="uid://rq4d4brf5yol" path="res://Scenes/UI/HUD/EnergyBar/EnergyBar.gd" id="1_x7teo"]
+[ext_resource type="PackedScene" uid="uid://kisys2l0kdr1" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.tscn" id="3_3odev"]
+[ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="3_e5u8r"]
+[ext_resource type="PackedScene" uid="uid://bw7ktrauxfyii" path="res://Scenes/UI/HUD/DistanceTracker/DistanceTracker.tscn" id="5_w2wgr"]
+[ext_resource type="Shader" uid="uid://bkvd4ootafdnn" path="res://Shaders/Blur.gdshader" id="6_g3ad5"]
 
 [sub_resource type="Gradient" id="Gradient_jvg6e"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
 gradient = SubResource("Gradient_jvg6e")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xf4i5"]
+shader = ExtResource("6_g3ad5")
+shader_parameter/lod = 2.000000095
+shader_parameter/fade = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf4i5"]
+content_margin_left = 50.0
+content_margin_top = 40.0
+content_margin_right = 50.0
+content_margin_bottom = 40.0
+bg_color = Color(0, 0, 0, 0.43137255)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0, 0, 0, 0.69411767)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
 [node name="HUD" type="CanvasLayer" unique_id=1785747986]
-visible = false
+process_mode = 3
 script = ExtResource("1_r8yvt")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1375459312]
+[node name="HUD" type="MarginContainer" parent="." unique_id=1375459312]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -23,14 +48,15 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="PauseButton" type="Button" parent="MarginContainer" unique_id=299194169]
+[node name="PauseButton" type="Button" parent="HUD" unique_id=299194169]
 custom_minimum_size = Vector2(45, 45)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+focus_mode = 0
 text = "||"
 
-[node name="EnergyBar" type="ProgressBar" parent="MarginContainer" unique_id=2095634229]
+[node name="EnergyBar" type="ProgressBar" parent="HUD" unique_id=2095634229]
 custom_minimum_size = Vector2(35, 400)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -40,7 +66,7 @@ fill_mode = 3
 show_percentage = false
 script = ExtResource("1_x7teo")
 
-[node name="GadgetBox" type="HBoxContainer" parent="MarginContainer" unique_id=55703289]
+[node name="GadgetBox" type="HBoxContainer" parent="HUD" unique_id=55703289]
 custom_minimum_size = Vector2(250, 60)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -48,59 +74,102 @@ size_flags_vertical = 8
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="GadgetButton" type="Button" parent="MarginContainer/GadgetBox" unique_id=612135688]
-custom_minimum_size = Vector2(60, 60)
+[node name="GadgetButton" parent="HUD/GadgetBox" unique_id=268799002 instance=ExtResource("3_3odev")]
 layout_mode = 2
-focus_mode = 0
-text = "Gad1"
 
-[node name="GadgetButton2" type="Button" parent="MarginContainer/GadgetBox" unique_id=1204297154]
-custom_minimum_size = Vector2(60, 60)
+[node name="GadgetButton2" parent="HUD/GadgetBox" unique_id=374829370 instance=ExtResource("3_3odev")]
 layout_mode = 2
-focus_mode = 0
-text = "Gad2"
+index = 1
 
-[node name="GadgetButton3" type="Button" parent="MarginContainer/GadgetBox" unique_id=359908918]
-custom_minimum_size = Vector2(60, 60)
+[node name="GadgetButton3" parent="HUD/GadgetBox" unique_id=876913194 instance=ExtResource("3_3odev")]
 layout_mode = 2
-focus_mode = 0
-text = "Gad3"
+index = 2
 
-[node name="DistanceTracker" type="Control" parent="MarginContainer" unique_id=218779860]
-custom_minimum_size = Vector2(650, 30)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/DistanceTracker" unique_id=1338463489]
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.22, 0.22, 0.22, 0.5137255)
-
-[node name="MaterialBox" type="VBoxContainer" parent="MarginContainer" unique_id=2022268846]
+[node name="MaterialBox" type="VBoxContainer" parent="HUD" unique_id=2022268846]
+visible = false
 custom_minimum_size = Vector2(90, 200)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 
-[node name="MaterialToast" type="HBoxContainer" parent="MarginContainer/MaterialBox" unique_id=1870690180]
+[node name="MaterialToast" type="HBoxContainer" parent="HUD/MaterialBox" unique_id=1870690180]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/MaterialBox/MaterialToast" unique_id=1802012305]
+[node name="Label" type="Label" parent="HUD/MaterialBox/MaterialToast" unique_id=1802012305]
 layout_mode = 2
 theme_override_font_sizes/font_size = 33
 text = "+"
 horizontal_alignment = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/MaterialBox/MaterialToast" unique_id=1415489975]
+[node name="TextureRect" type="TextureRect" parent="HUD/MaterialBox/MaterialToast" unique_id=1415489975]
 layout_mode = 2
 texture = SubResource("GradientTexture2D_xf4i5")
 expand_mode = 3
 stretch_mode = 4
+
+[node name="Materials" type="VBoxContainer" parent="HUD" unique_id=2055440748]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="MaterialCounter" parent="HUD/Materials" unique_id=1456381718 instance=ExtResource("3_e5u8r")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DistanceTracker" parent="HUD" unique_id=1340458685 instance=ExtResource("5_w2wgr")]
+layout_mode = 2
+
+[node name="PauseScreen" type="ColorRect" parent="." unique_id=1642310278]
+material = SubResource("ShaderMaterial_xf4i5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+
+[node name="PanelContainer" type="PanelContainer" parent="PauseScreen" unique_id=339337201]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -100.0
+offset_right = 250.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen/PanelContainer" unique_id=480880096]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="Label" type="Label" parent="PauseScreen/PanelContainer/VBoxContainer" unique_id=1438655051]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PauseScreen/PanelContainer/VBoxContainer" unique_id=933385920]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Resume" type="Button" parent="PauseScreen/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1444335297]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "RESUME"
+
+[node name="Quit" type="Button" parent="PauseScreen/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2138532871]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "QUIT"

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://kisys2l0kdr1"]
+
+[ext_resource type="Script" uid="uid://dh54c3cm3jgqa" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.gd" id="1_wx0du"]
+
+[sub_resource type="Gradient" id="Gradient_wx0du"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wx0du"]
+gradient = SubResource("Gradient_wx0du")
+
+[node name="GadgetButton" type="Button" unique_id=268799002]
+custom_minimum_size = Vector2(60, 60)
+focus_mode = 0
+icon = SubResource("GradientTexture2D_wx0du")
+expand_icon = true
+script = ExtResource("1_wx0du")
+
+[node name="Duration" type="ProgressBar" parent="." unique_id=2025372598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 1.0
+value = 1.0
+fill_mode = 3
+show_percentage = false

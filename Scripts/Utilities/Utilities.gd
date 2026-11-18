@@ -23,3 +23,8 @@ static func digitize(value :int, digits :int) -> String:
 ## Random value ranging from base - variance to base + variance
 static func vrand(base :float, variance :float) -> float:
 	return base + randf_range(-variance, variance)
+
+const UNITS_PER_METER := 440.0
+## Turn any given distance into 'meters' via a constant.
+static func to_meters(units :float) -> float:
+	return units / UNITS_PER_METER

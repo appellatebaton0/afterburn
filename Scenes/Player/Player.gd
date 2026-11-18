@@ -64,9 +64,6 @@ func _physics_process(delta: float) -> void:
 	
 	# Process all the states.
 	for _state in _states:
-		
-		#print("\t", _state.get_script().get_global_name())
-		
 		# INFO: We don't filter for the current state, so states can run
 		# processing even when inactive, if needed.
 		
@@ -104,21 +101,32 @@ func _input(event: InputEvent) -> void:
 		
 		if not gadget: continue
 		
-		
 		## Make sure player's trying to transition.
 		if not event.is_action_pressed("Gadget" + str(idx + 1)): continue
-		## Make sure the gadget isn't on cooldown.
-		if gadget.remaining_cooldown() > 0: continue
-		## Make sure the player's alive.
-		if is_instance_of(_current_state, DeadPlayerState): continue 
-		## Make sure the player has enough energy.
-		if gadget.get_energy_cost() > GameState.energy_remaining: continue
 		
-		GameState.change_energy(-gadget.get_energy_cost())
-		
-		transition(gadget)
+		activate_gadget(gadget)
 
 ## -- HELPER FUNCTIONS -- ##
+
+func activate_gadget(gadget :Gadget) -> void:
+	
+	if not gadget: return
+	
+	## Make sure the gadget isn't on cooldown.
+	if gadget.remaining_cooldown() > 0: return
+	
+	## Make sure the player's alive.
+	if is_instance_of(_current_state, DeadPlayerState): return
+	
+	## Make sure the player has enough energy.
+	if gadget.get_energy_cost() > GameState.energy_remaining: return
+	
+	## Make sure we're not *already* mid gadget.
+	if _current_state is Gadget: return
+	
+	GameState.change_energy(-gadget.get_energy_cost())
+	
+	transition(gadget)
 
 ## Transition from this state to some other state. Takes in a
 ## GDScript Class (like PlatformingPlayerState) or a state object.
