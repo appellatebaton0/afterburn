@@ -19,7 +19,7 @@ var _input :CooldownInput
 func get_input_name() -> String: return "Dash"
 
 func _ready() -> void:
-	_input = CooldownInput.new(get_input_name(), 0.1, _cooldown + _time)
+	_input = CooldownInput.new(get_input_name(), 0.1, _cooldown + _time, false)
 
 func get_animation_name() -> String:
 	return "Dash"

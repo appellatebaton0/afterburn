@@ -76,7 +76,7 @@ func manage_accel(delta :float) -> void:
 		_player.velocity.x = move_toward(_player.velocity.x, move_speed, friction * delta)
 
 func get_default_animation() -> String:
-	if _player.is_on_floor():
+	if _player.is_on_floor() or abs(_player.velocity.y) < 870.0:
 		return "Idle"
 	
 	if _player.velocity.y < 0.0:

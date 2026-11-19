@@ -13,7 +13,7 @@ class_name SlidingPlayerState extends DashingPlayerState
 
 func get_input_name(): return "Slide"
 
-func get_animation_name() -> String:
+func get_default_animation() -> String:
 	return "Slide"
 
 func _player_physics_process(delta:float):

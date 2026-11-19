@@ -1,20 +1,21 @@
 [gd_resource type="Resource" script_class="RegionData" format=3 uid="uid://belmnc8leo1a6"]
 
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/WorldTools/RegionData.gd" id="1_8jj5y"]
+[ext_resource type="Texture2D" uid="uid://csu5al8i0dxu1" path="res://Assets/Textures/New and Improved Player/spritesheet SLIDE 1.png" id="1_exa0w"]
 
 [sub_resource type="Gradient" id="Gradient_8jj5y"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bpysw"]
 gradient = SubResource("Gradient_8jj5y")
-width = 6144
-height = 2560
+width = 5880
+height = 4000
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_8jj5y"]
 gradient = SubResource("Gradient_8jj5y")
-width = 7986
-height = 3328
+width = 20
+height = 1660
 
 [resource]
 script = ExtResource("1_8jj5y")
-backdrop_textures = Array[Texture2D]([SubResource("GradientTexture2D_bpysw"), SubResource("GradientTexture2D_8jj5y")])
+backdrop_textures = Array[Texture2D]([SubResource("GradientTexture2D_bpysw"), SubResource("GradientTexture2D_8jj5y"), ExtResource("1_exa0w")])
 metadata/_custom_type_script = "uid://c2e5mnop47wg1"

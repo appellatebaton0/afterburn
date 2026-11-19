@@ -144,7 +144,7 @@ func setup(distance :float) -> void:
 	
 	# Figure out how high to place this to be atop
 	# a random semisolid at this distance.
-	var semisolid_offset := -SemiSolid.HEIGHT - GameState.world.get_random_semisolid_height(distance)
+	var semisolid_offset := -SemiSolid.HEIGHT * (GameState.world.get_random_semisolid_height(distance) + 1)
 	
 	# Place it where it should be.
 	position.x = distance

@@ -752,6 +752,7 @@ animation = &"Down"
 autoplay = "Idle"
 
 [node name="Label" type="Label" parent="." unique_id=532879031]
+visible = false
 offset_left = -168.0
 offset_top = -375.0
 offset_right = -128.0

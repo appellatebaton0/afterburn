@@ -1,5 +1,28 @@
+@tool
 class_name World extends Node2D
 ## Manages loading in sections of the world, and their contents.
+
+@export_tool_button("Try Generation") var try_get := func():
+	## The regions aren't guaranteed to be covering 
+	##  the whole screen - make a new region.
+	if get_current_bound().x < get_spawn_boundary():
+		
+		make_new_region()
+		
+		if _bounds.size() > 1:
+		
+			## Pop regions that are way off screen so we have less info
+			## to search through.
+			if _bounds.front().y < get_spawn_boundary() - SPAWN_OFFSET:
+				_bounds.pop_front()
+				_regions.pop_front()
+				_grounds.pop_front().queue_free()
+				for sprite :Sprite2D in _backdrop_sets.pop_front():
+					sprite.queue_free()
+	
+	## Update all the spawning queues.
+	for queue:SpawnQueue in _queues:
+		queue.update(get_spawn_boundary())
 
 ## -- Constants -- ##
 #region
@@ -9,6 +32,9 @@ class_name World extends Node2D
 # How far in front of the player to spawn things.
 # This should be offscreen
 const SPAWN_OFFSET := 19000.0
+
+# How much the textures of region backdrops get scaled up.
+const BACKDROP_SCALAR := 1.0
 
 # How long a region is.
 const REGION_WIDTH := 64000.0
@@ -23,7 +49,6 @@ const GROUND_SCENE    := preload("res://Scenes/Ground/Ground.tscn")
 #endregion
 
 ## The bag for the possible regions
-@onready var region_bag :Bag
 @onready var backdrop_parallax :Parallax2D = $Backdrop
 
 ## The current RegionData stack, with an array for the data
@@ -44,8 +69,6 @@ var _semisolids :Array[SemiSolid]
 var _queues :Array[SpawnQueue]
 
 func _ready() -> void:
-	region_bag = Bag.new(load_region_set(), 1)
-	
 	HUD.opacity = 1.0 
 	HUD.show()
 	
@@ -56,6 +79,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	
+	if Engine.is_editor_hint(): return
 	
 	## The regions aren't guaranteed to be covering 
 	##  the whole screen - make a new region.
@@ -83,10 +107,10 @@ func _process(_delta: float) -> void:
 
 ## Makes a new region and adds it to the stack.
 func make_new_region() -> void:
-	if not region_bag: return
+	if not GameState.region_bag: return
 	
 	# Get the new region from the bag.
-	var new_region :RegionData = region_bag.pick_item() 
+	var new_region :RegionData = GameState.region_bag.pick_item() 
 	
 	if new_region:
 		
@@ -115,11 +139,12 @@ func make_new_region() -> void:
 		while texture_distance < max_bound * backdrop_parallax.scroll_scale.x:
 			var texture := new_region.backdrop_textures.pick_random() as Texture2D
 			
-			var width := texture.get_width()
-			var height := texture.get_height()
+			var width := texture.get_width() * BACKDROP_SCALAR
+			var height := texture.get_height() * BACKDROP_SCALAR
 			
 			var texture_node := Sprite2D.new()
 			texture_node.texture = texture
+			texture_node.scale = Vector2.ONE * BACKDROP_SCALAR
 			
 			backdrop_parallax.add_child(texture_node)
 			
@@ -259,7 +284,7 @@ func get_spawn_boundary() -> float:
 	return GameState.distance_traveled + SPAWN_OFFSET
 
 ## Get all the possible regions.
-func load_region_set() -> Array[RegionData]:
+static func load_region_set() -> Array[RegionData]:
 	
 	var arr :Array[RegionData]
 	var dir = DirAccess.open(REGION_PATH)

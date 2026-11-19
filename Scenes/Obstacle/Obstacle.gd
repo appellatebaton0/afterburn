@@ -3,14 +3,15 @@ class_name Obstacle extends Area2D
 ## the player to slow down.
 
 ## -- Const Settings -- ##
-const HALF_WIDTH     := 296.0 # How far this obstacle goes in the x direction, both ways. For snapping.
-const SPAWN_OFFSET   := 5400. # The spacing between obstacles.
-const SPAWN_VARIANCE := 2000.0 # The variance in the above.
-const SCENE          := preload("res://Scenes/Obstacle/Obstacle.tscn")
+const HALF_WIDTH        := 296.0 # How far this obstacle goes in the x direction, both ways. For snapping.
+const SPAWN_OFFSET      := 5400. # The spacing between obstacles.
+const SPAWN_DIST_FACTOR := 5.0 # A multiplier on the distance before the first obstacle.
+const SPAWN_VARIANCE    := 2000.0 # The variance in the above.
+const SCENE             := preload("res://Scenes/Obstacle/Obstacle.tscn")
 
 ## Make a queue for Obstacles.
 static func get_queue() -> SpawnQueue:
-	return SpawnQueue.new(SCENE, -1, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
+	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_DIST_FACTOR, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
 
 @onready var anim_player :AnimatedSprite2D   = $Sprite
 @onready var collider    :CollisionPolygon2D = $Collider

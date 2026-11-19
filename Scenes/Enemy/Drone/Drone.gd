@@ -2,7 +2,7 @@ class_name Drone extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
 ## -- Const Settings -- ##
-const START_FACTOR  := 3.0 # How much farther, as a multiplier, drones start spawning.
+const START_FACTOR  := 13.0 # How much farther, as a multiplier, drones start spawning.
 const OFFSET_FACTOR := 2.6 # How much farther apart, as a multiplier, drones are than default.
 const SCENE := preload("res://Scenes/Enemy/Drone/Drone.tscn")
 

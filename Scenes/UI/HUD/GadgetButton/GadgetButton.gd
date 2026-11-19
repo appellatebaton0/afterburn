@@ -1,8 +1,6 @@
 class_name GadgetButton extends Button
 ## A button that reflects the state and allows the usage of an equipped gadget.
 
-@onready var duration_bar :ProgressBar = $Duration
-
 @export var index := 0 ## The index in GameState's equipped gadgets this is for.
 
 var _gadget :Gadget:
@@ -23,20 +21,28 @@ func update_display() -> void:
 	
 	icon = _gadget.get_texture()
 
+func _ready() -> void:
+	material = material.duplicate(true)
+
 func _pressed() -> void:
 	GameState.player.activate_gadget(_gadget)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	
 	if not _gadget: return
 	
-	## If the gadget is running, show the remaining *duration*,
-	## otherwise show the cooldown if there is one.
-	if _gadget.is_current():
-		duration_bar.max_value = _gadget.get_duration()
-	else:
-		duration_bar.max_value = _gadget.get_cooldown()
+	if material is ShaderMaterial:
 	
-	duration_bar.value = _gadget.remaining_cooldown()
+		var _from :float = material.get_shader_parameter("threshold")
+		var _goal :float
+		
+		## If the gadget is running, show the remaining *duration*,
+		## otherwise show the cooldown if there is one.
+		if _gadget.is_current():
+			_goal = 1.0 - _gadget.remaining_cooldown() / _gadget.get_duration()
+		else:
+			_goal = _gadget.remaining_cooldown() / _gadget.get_cooldown()
+		
+		material.set_shader_parameter("threshold", lerp(_from, _goal, Utils.get_halflife_weight(0.3, delta)))
 	
-	disabled = duration_bar.value > 0
+	disabled = _gadget.remaining_cooldown() > 0

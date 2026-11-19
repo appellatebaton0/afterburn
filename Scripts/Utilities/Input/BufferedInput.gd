@@ -29,6 +29,9 @@ var _outgoing_buffer :float # The buffer going out of the input. Like coyote tim
 var _incoming_timer := 0.0
 var _outgoing_timer := 0.0
 
+# Whether to use just_pressed or pressed.
+var _use_just :bool
+
 ## Reset the incoming buffer timer.
 func restart_incoming() -> void:
 	_incoming_timer = _incoming_buffer
@@ -47,7 +50,7 @@ func just_pressed() -> bool:
 var _outgoing_condition :Callable # The condition used for the outgoing buffer.
 
 ## Make a BufferedInput.
-func _init(input:StringName, condition:Callable, incoming_buffer := 0.1, outgoing_buffer := 0.1) -> void:
+func _init(input:StringName, condition:Callable, incoming_buffer := 0.1, outgoing_buffer := 0.1, use_just := true) -> void:
 	
 	# Pass all the variables out.
 	
@@ -57,6 +60,8 @@ func _init(input:StringName, condition:Callable, incoming_buffer := 0.1, outgoin
 	_outgoing_buffer = outgoing_buffer
 	
 	_outgoing_condition = condition
+	
+	_use_just = use_just
 	
 	# Add to the static array.
 	_inputs.append(self)
@@ -86,7 +91,7 @@ func process(delta:float) -> void:
 	## Check if either timer needs to restart.
 	
 	# The incoming timer restarts on input.
-	if Input.is_action_just_pressed(_input):
+	if Input.call("is_action_just_pressed" if _use_just else "is_action_pressed", _input):
 		restart_incoming()
 	# The outgoing timer restarts on the condition.
 	if _outgoing_condition.call():

@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b42q6j76a1lx7" path="res://Scenes/UI/HUD/HUD.gd" id="1_r8yvt"]
 [ext_resource type="Script" uid="uid://rq4d4brf5yol" path="res://Scenes/UI/HUD/EnergyBar/EnergyBar.gd" id="1_x7teo"]
+[ext_resource type="Texture2D" uid="uid://djel2vevulob0" path="res://Assets/Textures/Icons/Pause.svg" id="2_jnphn"]
 [ext_resource type="PackedScene" uid="uid://kisys2l0kdr1" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.tscn" id="3_3odev"]
 [ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="3_e5u8r"]
+[ext_resource type="Texture2D" uid="uid://ddkagkmu4kx2x" path="res://Assets/Textures/UI/EnergyBar/Under.png" id="3_oly71"]
+[ext_resource type="Texture2D" uid="uid://crq1bc30kully" path="res://Assets/Textures/UI/EnergyBar/Progress.png" id="4_deutb"]
+[ext_resource type="Texture2D" uid="uid://77fvucmc5pny" path="res://Assets/Textures/UI/EnergyBar/Warning.png" id="4_u3yje"]
 [ext_resource type="PackedScene" uid="uid://bw7ktrauxfyii" path="res://Scenes/UI/HUD/DistanceTracker/DistanceTracker.tscn" id="5_w2wgr"]
 [ext_resource type="Shader" uid="uid://bkvd4ootafdnn" path="res://Shaders/Blur.gdshader" id="6_g3ad5"]
 
@@ -49,22 +53,26 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="PauseButton" type="Button" parent="HUD" unique_id=299194169]
-custom_minimum_size = Vector2(45, 45)
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 focus_mode = 0
-text = "||"
+icon = ExtResource("2_jnphn")
+expand_icon = true
 
-[node name="EnergyBar" type="ProgressBar" parent="HUD" unique_id=2095634229]
+[node name="EnergyBar" type="TextureProgressBar" parent="HUD" unique_id=1386284392]
 custom_minimum_size = Vector2(35, 400)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-value = 50.0
+step = 0.01
+value = 10.0
 fill_mode = 3
-show_percentage = false
+texture_under = ExtResource("3_oly71")
+texture_progress = ExtResource("4_deutb")
 script = ExtResource("1_x7teo")
+danger_texture = ExtResource("4_u3yje")
 
 [node name="GadgetBox" type="HBoxContainer" parent="HUD" unique_id=55703289]
 custom_minimum_size = Vector2(250, 60)
@@ -121,6 +129,7 @@ size_flags_vertical = 3
 layout_mode = 2
 
 [node name="PauseScreen" type="ColorRect" parent="." unique_id=1642310278]
+visible = false
 material = SubResource("ShaderMaterial_xf4i5")
 anchors_preset = 15
 anchor_right = 1.0

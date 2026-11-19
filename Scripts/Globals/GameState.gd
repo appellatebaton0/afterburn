@@ -13,6 +13,10 @@ const WORLD_PATH := "res://Scenes/World/World.tscn"
 var world :World:
 	get(): return get_tree().get_first_node_in_group("World")
 
+## The bag of RegionData to load new regions from. Put here so it 
+## loads once w/ the game, since the textures are hefty.
+@onready var region_bag := Bag.new(World.load_region_set(), 1)
+
 func _ready() -> void:
 	## Register this with the save system.
 	SaveSystem.register_listener("GameState", save, load_state)
@@ -36,11 +40,11 @@ func start_run() -> void:
 	# otherwise the existing player will interfere.
 	await get_tree().scene_changed
 	
-	# Reset the player's energy.
-	energy_remaining = MAX_ENERGY
-	
 	# Mark the game as running.
 	in_run = true
+	
+	# Reset the player's energy.
+	energy_remaining = MAX_ENERGY
 	
 	# Reset the distance travelled.
 	distance_traveled = 0.0
@@ -92,9 +96,14 @@ func _update_distance_travelled() -> void:
 # - Energy - #
 
 var energy_remaining :float = 0.0   # How much energy the player has left.
-const MAX_ENERGY     :float = 20.0 # How much energy the player can have, total.
+const MAX_ENERGY     :float = 13.0 # How much energy the player can have, total.
 
 func change_energy(amount :float) -> void:
+	
+	## Can only change energy whilest in a run 
+	## (no gaining energy once the player's already dead).
+	if not in_run: return
+	
 	energy_remaining = clampf(energy_remaining + amount, 0.0, MAX_ENERGY)
 	
 	# If energy just hit zero, end the run.

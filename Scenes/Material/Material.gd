@@ -4,13 +4,13 @@ class_name MaterialPile extends Area2D
 ## The height of the crystal.
 const HEIGHT := 512.0
 const SCENE := preload("res://Scenes/Material/Material.tscn")
-const SPAWN_DISTANCE := 32000.0 # How far from the start piles start spawning.
-const SPAWN_OFFSET := 86000.0 # How far apart the piles are.
-const SPAWN_VARIANCE := 16000.0 # The variance in the above.
+const SPAWN_DISTANCE_FACTOR := 24.0 # How far from the start piles start spawning, as a multiplier.
+const SPAWN_OFFSET := 126000.0 # How far apart the piles are.
+const SPAWN_VARIANCE := 20000.0 # The variance in the above.
 
 ## Get the queue for spawning crystals.
 static func get_queue() -> SpawnQueue:
-	return SpawnQueue.new(SCENE, SPAWN_DISTANCE, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
+	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_DISTANCE_FACTOR, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
 
 ## How many actual materials collecting this pile gives the player.
 @export var worth := 1

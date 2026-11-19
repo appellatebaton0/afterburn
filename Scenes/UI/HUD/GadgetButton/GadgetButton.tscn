@@ -2,27 +2,84 @@
 
 [ext_resource type="Script" uid="uid://dh54c3cm3jgqa" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.gd" id="1_wx0du"]
 
-[sub_resource type="Gradient" id="Gradient_wx0du"]
+[sub_resource type="Shader" id="Shader_wx0du"]
+code = "shader_type canvas_item;
+
+uniform float threshold = 0.0;
+
+uniform sampler2D overlay_texture;
+uniform float overlay_opacity = 0.0;
+
+uniform sampler2D border_texture;
+uniform float border_width = 0.5;
+
+uniform float amplitude = 0.3;
+uniform float speed = 0.5;
+uniform float frequency = 1.3;
+
+// Stretches the threshold so the wave is fully offscreen
+// at 0.0 and fully covering at 1.0. Accounts for amplitude.
+float get_threshold()
+{
+	return (1. + 2. * (amplitude + border_width)) * ((1. - threshold) - 0.5) + 0.5;
+}
+
+void fragment()
+{
+	
+	float height = amplitude * sin((frequency * UV.x) + (speed * TIME));
+	
+	height += get_threshold();
+	
+	if (height < UV.y)
+	{
+		if (abs(height - UV.y) < border_width)
+		{
+			COLOR = mix(COLOR, texture(border_texture, UV), overlay_opacity);
+		}
+		else
+		{
+			COLOR = mix(COLOR, texture(overlay_texture, UV), overlay_opacity);
+		}
+		
+		
+	}
+}"
+
+[sub_resource type="Gradient" id="Gradient_ibs17"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wx0du"]
+gradient = SubResource("Gradient_ibs17")
+
+[sub_resource type="Gradient" id="Gradient_5gtjq"]
+offsets = PackedFloat32Array(0.0061099795)
+colors = PackedColorArray(0.09, 0.09, 0.09, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5gtjq"]
+gradient = SubResource("Gradient_5gtjq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lsviu"]
+shader = SubResource("Shader_wx0du")
+shader_parameter/threshold = 0.51
+shader_parameter/overlay_texture = SubResource("GradientTexture2D_5gtjq")
+shader_parameter/overlay_opacity = 0.73
+shader_parameter/border_texture = SubResource("GradientTexture2D_wx0du")
+shader_parameter/border_width = 0.08
+shader_parameter/amplitude = 0.03
+shader_parameter/speed = 5.01
+shader_parameter/frequency = 10.44
+
+[sub_resource type="Gradient" id="Gradient_wx0du"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t7pd1"]
 gradient = SubResource("Gradient_wx0du")
 
 [node name="GadgetButton" type="Button" unique_id=268799002]
+material = SubResource("ShaderMaterial_lsviu")
 custom_minimum_size = Vector2(60, 60)
 focus_mode = 0
-icon = SubResource("GradientTexture2D_wx0du")
+icon = SubResource("GradientTexture2D_t7pd1")
 expand_icon = true
 script = ExtResource("1_wx0du")
-
-[node name="Duration" type="ProgressBar" parent="." unique_id=2025372598]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-max_value = 1.0
-value = 1.0
-fill_mode = 3
-show_percentage = false

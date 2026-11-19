@@ -1,8 +1,11 @@
-class_name EnergyBar extends ProgressBar
+class_name EnergyBar extends TextureProgressBar
 ## The bar that displays the player's remaining energy.
 
+@export var danger_texture :Texture2D
+@onready var normal_texture := texture_progress
+
 # The easing applied to the remaining energy. See get_eased_energy.
-const EASING := 0.88 
+const EASING := 0.8
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,6 +14,16 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# Update the value of the progressbar.
 	value = get_eased_energy()
+	
+	texture_progress = normal_texture
+	if GameState.energy_remaining < GameState.MAX_ENERGY * 0.4:
+		
+		
+		var remaining_blink := value / (GameState.MAX_ENERGY * 0.4)
+		
+		if int(remaining_blink * 18) % 2 == 0 or remaining_blink < 0.3:
+			texture_progress = danger_texture
+		
 
 ## Returns the energy remaining, with it eased a little bit
 ## so the energy seems to go down slower as it nears zero, to

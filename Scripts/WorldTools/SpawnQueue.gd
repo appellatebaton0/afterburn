@@ -32,7 +32,7 @@ func update(distance :float) -> void:
 	
 	## If we should spawn a new one, do that,
 	## and set it up.
-	if should_spawn(distance):
+	while should_spawn(distance):
 		
 		
 		var inst := find_instance()

@@ -7,7 +7,7 @@ size = Vector2(512, 512)
 
 [sub_resource type="Gradient" id="Gradient_7rw7k"]
 offsets = PackedFloat32Array(0.5, 0.5)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+colors = PackedColorArray(0.5921569, 0.6117647, 0.8, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_eeywy"]
 gradient = SubResource("Gradient_7rw7k")

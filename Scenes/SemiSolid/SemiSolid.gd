@@ -14,6 +14,8 @@ const DESPAWN_OFFSET := 36000. # How far behind the spawn boundary to despawn.
 const SPAWN_OFFSET   := 5400.0 # The spacing between semisolids.
 const SPAWN_VARIANCE := 4800.0 # The variance in the above.
 
+const BAR_WIDTH := 25.0
+
 ## Make a queue for SemiSolids.
 static func get_queue() -> SpawnQueue:
 	return SpawnQueue.new(SCENE, -1, DESPAWN_OFFSET, SPAWN_OFFSET, SPAWN_VARIANCE)
@@ -42,7 +44,7 @@ func regenerate() -> void:
 		await ready
 	
 	# Regenerate the polygon.
-	var new_poly := [Vector2.DOWN * HEIGHT * 5, Vector2(width, HEIGHT * 5), Vector2(width, 0.0), Vector2.ZERO]
+	var new_poly := [Vector2(-BAR_WIDTH, HEIGHT * 5.), Vector2(width + BAR_WIDTH, HEIGHT * 5), Vector2(width + BAR_WIDTH, 0.0), Vector2(-BAR_WIDTH, 0.)]
 	
 	_polygon.polygon = new_poly
 	
@@ -66,7 +68,7 @@ func setup(distance :float) -> void:
 	
 	# Place it where it goes; SemiSolids stack 
 	# atop each other.
-	global_position.x = distance
+	global_position.x = round(distance / WIDTH_SNAP) * WIDTH_SNAP
 	global_position.y = SemiSolid.HEIGHT * -GameState.world.get_semisolid_low_height(distance, self)
 	
 	# Randomize the width, and snap it.

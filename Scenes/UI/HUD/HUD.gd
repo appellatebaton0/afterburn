@@ -4,11 +4,6 @@ extends CanvasLayer
 ## Define Control nodes.
 @onready var main := $HUD
 @onready var pause_button :Button = $HUD/PauseButton
-@onready var gadget_buttons :Array[Button] = [
-	$MarginContainer/GadgetBox/GadgetButton,
-	$MarginContainer/GadgetBox/GadgetButton2,
-	$MarginContainer/GadgetBox/GadgetButton3
-]
 @onready var energy_bar := $MarginContainer/EnergyBar
 @onready var pause_popup   :ColorRect = $PauseScreen
 @onready var resume_button :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Resume
@@ -19,6 +14,8 @@ extends CanvasLayer
 		main.modulate.a = to
 		opacity = to
 
+var _pause_menu_open := false
+
 func _ready() -> void:
 	hide()
 	
@@ -27,6 +24,9 @@ func _ready() -> void:
 	quit_button  .pressed.connect(close_pause_menu.bind(true))
 
 func open_pause_menu() -> void:
+	
+	if _pause_menu_open: return
+	_pause_menu_open = true
 	
 	## No transitioning whilest already transitioning.
 	if TransitionManager.is_transitioning(): return
@@ -53,6 +53,9 @@ func open_pause_menu() -> void:
 
 func close_pause_menu(kill_player :bool) -> void:
 	
+	if not _pause_menu_open: return
+	_pause_menu_open = false
+	
 	## No transitioning whilest already transitioning.
 	if TransitionManager.is_transitioning(): return
 	
@@ -77,3 +80,7 @@ func close_pause_menu(kill_player :bool) -> void:
 	if kill_player:
 		await TransitionManager.transition_finished
 		GameState.end_run()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and visible:
+		open_pause_menu() if not _pause_menu_open else close_pause_menu(false)
