@@ -41,7 +41,6 @@ func try_load(id :String) -> void:
 		var data :Dictionary[String, Variant]
 		data.assign(_dict[id])
 		
-		print(_dict[id], " -> ", data.get_typed_key_class_name(), ", ", data.get_typed_value_class_name())
 		load_method.call(data)
 
 ## Updates the save data for a single section of the file.

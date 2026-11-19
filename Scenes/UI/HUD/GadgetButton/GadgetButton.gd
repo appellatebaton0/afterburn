@@ -24,7 +24,6 @@ func update_display() -> void:
 	icon = _gadget.get_texture()
 
 func _pressed() -> void:
-	print("Activatin' ", _gadget)
 	GameState.player.activate_gadget(_gadget)
 
 func _process(_delta: float) -> void:

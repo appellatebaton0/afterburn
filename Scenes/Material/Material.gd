@@ -22,17 +22,11 @@ func _ready() -> void:
 
 func _on_body_entered(body :Node) -> void:
 	
-	print("HIT!")
-	
 	## Make sure this pile is still up for collection.
 	if SpawnQueue.is_obj_available(self) or _collected: return
 	
-	print(0)
-	
 	## Make sure the incoming body is actually the player.
 	if not body is Player: return
-	
-	print(1)
 	
 	## Collect the materials.
 	
@@ -40,8 +34,6 @@ func _on_body_entered(body :Node) -> void:
 	GameState.gain_materials(worth)
 	
 	hide() # TODO: Replace with minor animation.
-	
-	print("Collected.")
 
 ## Set up this crystal at some distance.
 func setup(distance :float) -> void:

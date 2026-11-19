@@ -74,7 +74,6 @@ func transition(type :Type = Type.LINE, await_scene_change := true, out_time := 
 			_tween.tween_callback(transition_out.emit)
 			
 			if await_scene_change:
-				print("awaiting.")
 				_tween.tween_await(get_tree().scene_changed)
 				_tween.tween_await(get_tree().current_scene.ready)
 			

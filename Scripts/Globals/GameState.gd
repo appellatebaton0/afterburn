@@ -20,12 +20,8 @@ func _ready() -> void:
 ## Start a new run.
 func start_run() -> void:
 	
-	print("Checking")
-	
 	if in_run: return
 	if TransitionManager.is_transitioning(): return
-	
-	print("Starting")
 	
 	await TransitionManager.transition()
 	
@@ -211,18 +207,14 @@ func can_equip_gadget(gadget :Gadget) -> bool:
 ## if the equip was successful.
 func equip_gadget(gadget :Gadget, slot :int = -1) -> bool:
 	
-	print("Equipping ", gadget)
-	
 	## Gadget's alr equipped; fail.
 	if is_gadget_equipped(gadget): 
-		print("\t failed, equipped.")
 		return false
 	
 	slot = find_empty_gadget_slot(slot)
 	
 	## Couldn't equip; no slots or the given is full.
 	if slot == -1: 
-		print("\t failed, full")
 		return false
 	
 	# Equip the gadget!
@@ -241,10 +233,7 @@ func find_empty_gadget_slot(slot :int = -1) -> int:
 	# to use the first open slot.
 	if slot == -1:
 		
-		print("Looking for empty slot")
 		for idx in GADGET_EQUIP_LIMIT:
-			
-			print("\t", idx, ": ", _equipped_gadgets[idx])
 			
 			# Found an empty slot!
 			if _equipped_gadgets[idx] == null:
@@ -263,8 +252,6 @@ func find_empty_gadget_slot(slot :int = -1) -> int:
 ## Unequip a currently equipped gadget. Returns whether
 ## the gadget was successfully unequipped.
 func unequip_gadget(gadget :Gadget) -> bool:
-	
-	print("- UNEQUIPPING ", gadget)
 	
 	# Not equipped, can't unequip.
 	if not _equipped_gadgets.has(gadget):
@@ -309,8 +296,6 @@ func unlock_gadget(gadget :Gadget, force := false) -> void:
 ## Returns all the gadgets the player can possibly obtain.
 func get_gadgets() -> Array[Gadget]:
 	
-	print("Starting get: ", unlocked_gadgets)
-	
 	## Start w/ all the unlocked gadgets.
 	var gadgets :Array[Gadget]
 	gadgets.assign(unlocked_gadgets)
@@ -352,7 +337,6 @@ func get_gadgets() -> Array[Gadget]:
 				## Only load an instance if this script is a script (it can also be a uid)
 				
 				if script:
-					print(script)
 					
 					# Make an instance.
 					var instance :Gadget = script.new()
@@ -434,4 +418,3 @@ func load_state(data :Dictionary[String, Variant]) -> void:
 			"_equipped_gadgets":
 				for path :String in value:
 					equip_gadget(find_gadget(path))
-				print("Equipped gadgets now \n ", _equipped_gadgets)

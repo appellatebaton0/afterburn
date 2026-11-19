@@ -57,5 +57,4 @@ func _transition(to:Variant, ...args:Array) -> void:
 # Pulls in the state finder from the player.
 # Also for simpler state code.
 func find_state(type:GDScript) -> PlayerState:
-	print(GameState.player)
 	return _player.find_state(type)

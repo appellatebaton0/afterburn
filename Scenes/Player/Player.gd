@@ -11,11 +11,7 @@ class_name Player extends CharacterBody2D
 
 # The player's current state.
 var _current_state :PlayerState:
-	get = get_current_state,
-	set = scs
-func scs(to):
-	_current_state = to
-	print("current state now ", _current_state.get_script().get_global_name())
+	get = get_current_state
 
 # All the states this player's responsible for.
 var _states :Array[PlayerState]

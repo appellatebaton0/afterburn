@@ -9,5 +9,4 @@ func _ready() -> void:
 	selector.item_selected.connect(_item_selected)
 
 func _item_selected(index:int):
-	print("! -> ", index)
 	DisplayServer.window_set_mode(index as DisplayServer.WindowMode)

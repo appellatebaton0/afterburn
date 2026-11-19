@@ -18,5 +18,4 @@ func cooldown_remaining() -> float:
 	return _outgoing_timer
 
 func reset_cooldown() -> void:
-	print("reset")
 	_outgoing_timer = 0.0

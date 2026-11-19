@@ -12,13 +12,9 @@ func _player_physics_process(delta:float):
 	
 	if not is_current(): return
 	
-	print("Runnin' Turbio")
-	
 	_player.velocity.x = move_toward(_player.velocity.x, _move_speed, delta * _move_accel)
 	
 	var vert_dir := Input.get_axis("Jump", "Down")
-	
-	print("dir: ", vert_dir)
 	
 	_player.velocity.y = move_toward(_player.velocity.y, vert_dir * _vert_speed, delta * _vert_accel)
 

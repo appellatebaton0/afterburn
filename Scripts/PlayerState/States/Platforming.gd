@@ -36,7 +36,6 @@ class_name PlatformingPlayerState extends PlayerState
 
 func _player_physics_process(delta:float):
 	
-	#print(_player._current_state)
 	## Only do the platforming if this's the current state.
 	if not is_current(): return
 	

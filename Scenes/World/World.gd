@@ -59,23 +59,15 @@ func _process(_delta: float) -> void:
 	
 	## The regions aren't guaranteed to be covering 
 	##  the whole screen - make a new region.
-	#print(_bounds)
-	#print(get_current_bound().x, " - ", get_spawn_boundary())
 	if get_current_bound().x < get_spawn_boundary():
 		
-		print("Making new")
-		
 		make_new_region()
-		
-		print("Bound: ", get_spawn_boundary())
-		print("Under: ", get_spawn_boundary() - SPAWN_OFFSET)
 		
 		if _bounds.size() > 1:
 		
 			## Pop regions that are way off screen so we have less info
 			## to search through.
 			if _bounds.front().y < get_spawn_boundary() - SPAWN_OFFSET:
-				print("Despawning region @ ", _bounds.front().y)
 				_bounds.pop_front()
 				_regions.pop_front()
 				_grounds.pop_front().queue_free()
@@ -96,7 +88,6 @@ func make_new_region() -> void:
 	# Get the new region from the bag.
 	var new_region :RegionData = region_bag.pick_item() 
 	
-	#print(new_region)
 	if new_region:
 		
 		# Add it to the stack.
@@ -116,9 +107,6 @@ func make_new_region() -> void:
 		
 		new_ground.global_position.x = min_bound
 		new_ground.width = max_bound - min_bound
-		
-		print("Made new ground at ", min_bound, " to ", max_bound)
-		
 		
 		var backdrop_set :Array[Sprite2D]
 		
@@ -234,7 +222,6 @@ func get_semisolid_heights(distance :float, ignore :SemiSolid = null, base_heigh
 func get_random_semisolid_height(distance :float) -> int:
 	
 	# Just pick one from the options.
-	#print("pick from ", get_semisolid_heights(distance))
 	var height = get_semisolid_heights(distance).pick_random()
 	
 	# No semisolids. Return -1.

@@ -112,8 +112,6 @@ func collect() -> void:
 	
 	if _collected: return
 	
-	print("collected.")
-	
 	## Tell the GameState we got some energy.
 	GameState.change_energy(energy)
 	

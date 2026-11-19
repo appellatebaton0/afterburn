@@ -53,8 +53,6 @@ func setup(distance :float) -> void:
 	## Set the values necessary from the region.
 	if region and not region.obstacle_pool.is_empty():
 		
-		#print("updating!?")
-		
 		# Get a random pair from the pool.
 		var key :SpriteFrames = region.obstacle_pool.keys().pick_random()
 		var value :PackedVector2Array = region.obstacle_pool[key]
