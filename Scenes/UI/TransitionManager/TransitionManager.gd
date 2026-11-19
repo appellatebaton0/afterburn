@@ -10,9 +10,11 @@ signal transition_finished # Emitted when the transition is over.
 @onready var overlay_toggle :Control = $OverlayToggle
 ## The ColorRect used for the classic fade.
 @onready var fade_overlay :ColorRect = $OverlayToggle/FadeOverlay
+## The material used for the lined fade.
+@onready var line_material :ShaderMaterial = $OverlayToggle/LineOverlay.material
 
 ## The options for the preset transitions.
-enum Type {FADE}
+enum Type {FADE, LINE}
 
 var _in_transition := false:
 	get = is_transitioning,
@@ -36,7 +38,7 @@ func renew_tween(leave_dead := false) -> Tween:
 
 ## Starts a transition with the given specifications. This function can be
 ## awaited to run code when the transition is completely faded out.
-func transition(type :Type = Type.FADE, out_time := 0.25, in_time := 0.55):
+func transition(type :Type = Type.LINE, await_scene_change := true, out_time := 0.35, in_time := 0.55):
 	
 	if not is_node_ready():
 		await ready
@@ -55,8 +57,29 @@ func transition(type :Type = Type.FADE, out_time := 0.25, in_time := 0.55):
 			_tween.tween_property(fade_overlay, "self_modulate:a", 1.0, out_time)
 			_tween.tween_callback(transition_out.emit)
 			
+			if await_scene_change:
+				await get_tree().scene_changed
+			
 			## Fade in.
 			_tween.tween_property(fade_overlay, "self_modulate:a", 0.0, in_time)
+		Type.LINE: # Do the lined transition.
+			
+			_tween.set_trans(Tween.TRANS_SINE)
+			
+			var set_threshold := func(a):
+				line_material.set_shader_parameter("threshold", a)
+			
+			## Fade out.
+			_tween.tween_method(set_threshold, 0.0, 0.5, out_time)
+			_tween.tween_callback(transition_out.emit)
+			
+			if await_scene_change:
+				print("awaiting.")
+				_tween.tween_await(get_tree().scene_changed)
+				_tween.tween_await(get_tree().current_scene.ready)
+			
+			## Fade in.
+			_tween.tween_method(set_threshold, 0.5, 1.0, out_time)
 	
 	_tween.tween_callback(overlay_toggle.hide)
 	_tween.tween_callback(transition_finished.emit)
