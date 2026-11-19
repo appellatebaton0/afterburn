@@ -1,18 +1,17 @@
 [gd_resource type="Resource" script_class="RegionData" format=3 uid="uid://cusip1j1hqnkl"]
 
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/WorldTools/RegionData.gd" id="1_2dxcq"]
-[ext_resource type="Texture2D" uid="uid://csu5al8i0dxu1" path="res://Assets/Textures/New and Improved Player/spritesheet SLIDE 1.png" id="1_ghvdq"]
 
-[sub_resource type="Gradient" id="Gradient_ghvdq"]
-offsets = PackedFloat32Array(0.009259259, 0.9876543)
-colors = PackedColorArray(0.048600003, 0.115019985, 0.27, 1, 1, 0.18, 0.18, 1)
+[sub_resource type="Gradient" id="Gradient_8jj5y"]
+offsets = PackedFloat32Array(0, 0.9684015, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_k130y"]
-gradient = SubResource("Gradient_ghvdq")
-width = 51
-height = 192
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2dxcq"]
+gradient = SubResource("Gradient_8jj5y")
+width = 5880
+height = 4000
 
 [resource]
 script = ExtResource("1_2dxcq")
-backdrop_textures = Array[Texture2D]([ExtResource("1_ghvdq"), SubResource("GradientTexture2D_k130y")])
+backdrop_textures = Array[Texture2D]([SubResource("GradientTexture2D_2dxcq")])
 metadata/_custom_type_script = "uid://c2e5mnop47wg1"

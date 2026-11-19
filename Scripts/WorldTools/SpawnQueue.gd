@@ -42,13 +42,13 @@ func update(distance :float, world :World) -> void:
 		
 		# Do other general setup.
 		if inst.has_method("setup"):
-			inst.call("setup", _spawn_distance + (_spawn_variance * 2 * (randf() - 0.5)), world)
+			inst.call("setup", _spawn_distance, world)
 		
 		if not inst.has_method("is_available"):
 			inst.set_meta("available", false)
 		
 		# Update distance.
-		_spawn_distance += _offset
+		_spawn_distance += _offset + (_spawn_variance * 2 * (randf() - 0.5))
 		
 	## Make sure none of the existing objects should be despawned.
 	## the objects have to have [method despawn] to work.

@@ -36,15 +36,15 @@ func _on_body_entered(body :Node) -> void:
 	hide() # TODO: Replace with minor animation.
 
 ## Set up this crystal at some distance.
-func setup(distance :float) -> void:
+func setup(distance :float, world :World) -> void:
 	
-	if not GameState.world: return
+	if not world: return
 	
 	# Place this atop a random semisolid at this distance.
-	var height := GameState.world.get_random_semisolid_height(distance)
+	var height := world.get_random_semisolid_height(distance)
 	
 	# Find said semisolid.
-	var solid := GameState.world.find_semisolid(distance, height)
+	var solid := world.find_semisolid(distance, height)
 	
 	# Default the position to the distance.
 	position.x = distance

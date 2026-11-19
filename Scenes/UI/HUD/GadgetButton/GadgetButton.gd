@@ -3,15 +3,7 @@ class_name GadgetButton extends Button
 
 @export var index := 0 ## The index in GameState's equipped gadgets this is for.
 
-var _gadget :Gadget:
-	get():
-		
-		if not GameState.is_gadget_equipped(_gadget) \
-		or _gadget == null:
-			_gadget = GameState.get_equipped_gadgets()[index]
-			update_display()
-		
-		return _gadget
+var _gadget :Gadget
 
 func update_display() -> void:
 	
@@ -22,12 +14,21 @@ func update_display() -> void:
 	icon = _gadget.get_texture()
 
 func _ready() -> void:
+	
+	#print(GameState.get_equipped_gadgets())
+	
 	material = material.duplicate(true)
 
 func _pressed() -> void:
 	GameState.player.activate_gadget(_gadget)
 
 func _process(delta: float) -> void:
+	
+	if _gadget == null or not GameState.is_gadget_equipped(_gadget):
+			_gadget = GameState.get_equipped_gadgets()[index]
+			
+			if _gadget:
+				update_display()
 	
 	if not _gadget: return
 	

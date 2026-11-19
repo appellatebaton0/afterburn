@@ -6,15 +6,7 @@ class_name GadgetIcon extends PanelContainer
 
 @onready var rect :TextureRect = $TextureRect
 
-var _gadget :Gadget:
-	get():
-		
-		if not GameState.is_gadget_equipped(_gadget) \
-		or _gadget == null:
-			_gadget = GameState.get_equipped_gadgets()[index]
-			update_display()
-		
-		return _gadget
+var _gadget :Gadget
 
 func update_display() -> void:
 	
@@ -25,4 +17,5 @@ func update_display() -> void:
 	rect.texture = _gadget.get_texture()
 
 func _ready() -> void:
+	_gadget = GameState.get_equipped_gadgets()[index]
 	update_display()

@@ -198,6 +198,7 @@ func get_full_gadget_slots() -> int:
 
 ## Returns if a gadget is equipped.
 func is_gadget_equipped(gadget :Gadget) -> bool:
+	if gadget == null: return false
 	return _equipped_gadgets.has(gadget)
 
 ## Returns if a gadget can be equipped.
@@ -228,6 +229,9 @@ func equip_gadget(gadget :Gadget, slot :int = -1) -> bool:
 	
 	# Equip the gadget!
 	_equipped_gadgets[slot] = gadget
+	
+	# Make sure it's unlocked.
+	unlock_gadget(gadget, true)
 	
 	# Tell the world!
 	gadgets_changed.emit()
@@ -427,3 +431,7 @@ func load_state(data :Dictionary[String, Variant]) -> void:
 			"_equipped_gadgets":
 				for path :String in value:
 					equip_gadget(find_gadget(path))
+	
+	print("Upon load finished, decided that; ")
+	print("Unlocks = ", unlocked_gadgets)
+	print("Equips = ", _equipped_gadgets)

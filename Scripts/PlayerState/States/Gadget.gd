@@ -58,4 +58,4 @@ func get_energy_cost() -> float:
 	return ENERGY_STEPS[get_energy_step()]
 
 func _to_string() -> String:
-	return (get_script() as Script).get_global_name()
+	return (get_script() as Script).get_global_name() + ":" + str(get_instance_id()).right(3)
