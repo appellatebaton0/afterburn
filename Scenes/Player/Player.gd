@@ -2,7 +2,7 @@ class_name Player extends CharacterBody2D
 ## The main player controller. Implements 
 ## whatever the current PlayerState is.
 
-@onready var anim_player := $AnimatedSprite2D
+@onready var anim_player :AnimatedSprite2D = $AnimatedSprite2D
 
 ## -- State Management -- ##
 
@@ -71,7 +71,10 @@ func _physics_process(delta: float) -> void:
 		
 		_state._player_physics_process(delta)
 	
-	anim_player.play(_current_state.get_animation_name())
+	# Update the animation if not running a oneshot.
+	var current_anim_loop_mode := anim_player.sprite_frames.get_animation_loop_mode(anim_player.animation)
+	if current_anim_loop_mode != SpriteFrames.LoopMode.LOOP_NONE:
+		anim_player.play(_current_state.get_default_animation())
 	
 	# Process the physics frame.
 	move_and_slide() 
@@ -150,6 +153,9 @@ func transition(to:Variant, ...args:Array) -> void:
 	# Exit the current state.
 	if _current_state:
 		_current_state.on_exit()
+		
+		if _current_state.get_exit_animation() != "":
+			anim_player.play(_current_state.get_exit_animation())
 	
 	# Change the state.
 	_current_state = to
@@ -157,6 +163,9 @@ func transition(to:Variant, ...args:Array) -> void:
 	# Enter the new state.
 	if _current_state:
 		_current_state.on_enter.callv(args)
+		
+		if _current_state.get_enter_animation() != "":
+			anim_player.play(_current_state.get_enter_animation())
 
 ## Find a state by type (ex, PlatformingPlayerState) or direct comparison.
 func find_state(type :Variant) -> PlayerState:

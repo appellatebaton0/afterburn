@@ -6,8 +6,20 @@ var _player :Player:
 	get():
 		return GameState.player
 
-func get_animation_name() -> String:
+## ANIMATION DEFINITION
+
+# The default animation whilest in this state.
+func get_default_animation() -> String:
 	return "Idle"
+
+# The oneshot animation played when entering this state.
+func get_enter_animation() -> String:
+	return ""
+
+# The oneshot animation played when exiting this state.
+# The incoming state's get_enter_state will override this if it exists.
+func get_exit_animation() -> String:
+	return ""
 
 ## TRANSITION DETECTION
 
@@ -31,19 +43,19 @@ func can_pass_semisolids() -> bool:
 
 ## -- HELPER FUNCTIONS -- ##
 
-## Whether this state is the current one.
+# Whether this state is the current one.
 func is_current() -> bool:
 	if not _player: return false
 	return _player.get_current_state() == self
 
-## Pushes out a transition request to the player.
-## Purely for more simple state code.
+# Pushes out a transition request to the player.
+# Purely for more simple state code.
 func _transition(to:Variant, ...args:Array) -> void:
 	# Call the function of the same name on the player, with the same args.
 	_player.transition.callv([to] + args) # Callv supports trailing args.
 
-## Pulls in the state finder from the player.
-## Also for simpler state code.
+# Pulls in the state finder from the player.
+# Also for simpler state code.
 func find_state(type:GDScript) -> PlayerState:
 	print(GameState.player)
 	return _player.find_state(type)

@@ -76,8 +76,14 @@ func manage_accel(delta :float) -> void:
 		
 		_player.velocity.x = move_toward(_player.velocity.x, move_speed, friction * delta)
 
-func get_animation_name() -> String:
-	return "Idle"
+func get_default_animation() -> String:
+	if _player.is_on_floor():
+		return "Idle"
+	
+	if _player.velocity.y < 0.0:
+		return "Up"
+	
+	return "Down"
 
 ## If trying to jump, do that.
 func try_jump() -> bool:
