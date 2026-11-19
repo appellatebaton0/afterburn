@@ -2,27 +2,31 @@
 class_name World extends Node2D
 ## Manages loading in sections of the world, and their contents.
 
+var _editor_bound:float
 @export_tool_button("Try Generation") var try_get := func():
+
+	while _bounds.size() > 0:
+		_bounds.pop_front()
+		_regions.pop_front()
+		_grounds.pop_front().queue_free()
+		for sprite :Sprite2D in _backdrop_sets.pop_front():
+			sprite.queue_free()
+	
+	_editor_bound = 100000.
+	
 	## The regions aren't guaranteed to be covering 
 	##  the whole screen - make a new region.
-	if get_current_bound().x < get_spawn_boundary():
+	
+	while get_current_bound().x < get_spawn_boundary():
 		
 		make_new_region()
 		
-		if _bounds.size() > 1:
-		
-			## Pop regions that are way off screen so we have less info
-			## to search through.
-			if _bounds.front().y < get_spawn_boundary() - SPAWN_OFFSET:
-				_bounds.pop_front()
-				_regions.pop_front()
-				_grounds.pop_front().queue_free()
-				for sprite :Sprite2D in _backdrop_sets.pop_front():
-					sprite.queue_free()
-	
-	## Update all the spawning queues.
+	### Update all the spawning queues.
 	for queue:SpawnQueue in _queues:
-		queue.update(get_spawn_boundary())
+		print("Updating ", queue, " -> ", get_spawn_boundary())
+		queue.update(get_spawn_boundary(), self)
+	
+	print(_grounds.size())
 
 ## -- Constants -- ##
 #region
@@ -76,6 +80,9 @@ func _ready() -> void:
 	for class_script in _queued_classes:
 		if class_script.has_script_method("get_queue"):
 			_queues.append(class_script.call("get_queue"))
+	
+	if Engine.is_editor_hint():
+		try_get.call()
 
 func _process(_delta: float) -> void:
 	
@@ -100,17 +107,17 @@ func _process(_delta: float) -> void:
 	
 	## Update all the spawning queues.
 	for queue:SpawnQueue in _queues:
-		queue.update(get_spawn_boundary())
+		queue.update(get_spawn_boundary(), self)
 	
 	
 	queue_redraw()
 
 ## Makes a new region and adds it to the stack.
 func make_new_region() -> void:
-	if not GameState.region_bag: return
+	#if not GameState.region_bag: return
 	
 	# Get the new region from the bag.
-	var new_region :RegionData = GameState.region_bag.pick_item() 
+	var new_region :RegionData = GameState.region_bag.pick_item() if not Engine.is_editor_hint() else load_region_set().pick_random()
 	
 	if new_region:
 		
@@ -281,6 +288,10 @@ func find_semisolid(distance :float, height :int) -> SemiSolid:
 ## Gets the position of the boundary at which Objects
 ## spawn into the world.
 func get_spawn_boundary() -> float:
+	
+	if Engine.is_editor_hint():
+		return _editor_bound
+	
 	return GameState.distance_traveled + SPAWN_OFFSET
 
 ## Get all the possible regions.

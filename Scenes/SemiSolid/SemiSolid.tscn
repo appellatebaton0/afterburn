@@ -19,6 +19,7 @@ texture = ExtResource("2_jinns")
 polygon = PackedVector2Array(-25, 4000, 999.99, 4000, 999.99, 0, -25, 0)
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=650954314]
+visible = false
 position = Vector2(499.995, -400)
 shape = SubResource("RectangleShape2D_5xawf")
 one_way_collision = true

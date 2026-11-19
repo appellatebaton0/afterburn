@@ -1,3 +1,4 @@
+@tool
 class_name Drone extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
@@ -30,6 +31,7 @@ var _anchor_y := 0.0
 var _dir := 1.0
 
 func _physics_process(delta: float) -> void:
+	if Engine.is_editor_hint(): return
 	
 	# Simple flying'
 	velocity.x = move_toward(velocity.x, -max_speed, acceleration * delta)
@@ -60,14 +62,14 @@ func is_stood_on() -> bool:
 	return detector.has_overlapping_bodies() and GameState.player and GameState.player.velocity.y <= 0
 
 ## Set up this drone at a distance.
-func setup(distance :float) -> void:
+func setup(distance :float, world :World) -> void:
 	
-	if not GameState.world: return
+	if not world: return
 	
 	# Place this atop a random semisolid at this distance.
 	var options :Array[int] = [-1]
 	
-	for height in GameState.world.get_semisolid_heights(distance, null, []):
+	for height in world.get_semisolid_heights(distance, null, []):
 		
 		for i in height + 1:
 			options.append(height)

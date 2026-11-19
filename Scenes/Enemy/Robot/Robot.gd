@@ -1,3 +1,4 @@
+@tool
 class_name Robot extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
@@ -22,6 +23,8 @@ const HEIGHT := 1024.
 
 func _physics_process(delta: float) -> void:
 	
+	if Engine.is_editor_hint(): return
+	
 	# Simple gravity.
 	if not is_on_floor():
 		velocity += Vector2.DOWN * gravity_scale * delta
@@ -36,14 +39,14 @@ func _physics_process(delta: float) -> void:
 
 
 ## Set up this robot at a distance.
-func setup(distance :float) -> void:
+func setup(distance :float, world :World) -> void:
 	
-	if not GameState.world: return
+	if not world: return
 	
 	# Place this atop a random semisolid at this distance.
 	var options :Array[int] = [-1]
 	
-	for height in GameState.world.get_semisolid_heights(distance, null, []):
+	for height in world.get_semisolid_heights(distance, null, []):
 		
 		for i in height + 1:
 			options.append(height)

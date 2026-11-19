@@ -62,21 +62,19 @@ func despawn() -> void:
 	_available = true 
 
 ## Set up this semisolid at a distance.
-func setup(distance :float) -> void:
-	
-	if not GameState.world: return
+func setup(distance :float, world :World) -> void:
 	
 	# Place it where it goes; SemiSolids stack 
 	# atop each other.
 	global_position.x = round(distance / WIDTH_SNAP) * WIDTH_SNAP
-	global_position.y = SemiSolid.HEIGHT * -GameState.world.get_semisolid_low_height(distance, self)
+	global_position.y = SemiSolid.HEIGHT * -world.get_semisolid_low_height(distance, self)
 	
 	# Randomize the width, and snap it.
 	width = roundf(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP) * WIDTH_SNAP
 	
 	# Make sure the semisolid is stored, 
 	# for the helper functions that need it.
-	GameState.world.store_semisolid(self)
+	world.store_semisolid(self)
 	
 	_available = false
 	

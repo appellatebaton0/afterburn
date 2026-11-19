@@ -1,3 +1,4 @@
+@tool
 class_name Obstacle extends Area2D
 ## An obstacle the player should avoid. Hitting it causes
 ## the player to slow down.
@@ -44,12 +45,12 @@ func _on_body_entered(body :Node2D) -> void:
 
 
 ## Set up this obstacle at a distance.
-func setup(distance :float) -> void:
+func setup(distance :float, world :World) -> void:
 	
-	if not GameState.world: return
+	if not world: return
 
 	# Get the region this obstacle's in.
-	var region := GameState.world.get_region_at(distance)
+	var region := world.get_region_at(distance)
 	
 	## Set the values necessary from the region.
 	if region and not region.obstacle_pool.is_empty():
@@ -63,10 +64,10 @@ func setup(distance :float) -> void:
 		collider.polygon = value
 	
 	# Place this atop a random semisolid at this distance.
-	var height := GameState.world.get_random_semisolid_height(distance)
+	var height := world.get_random_semisolid_height(distance)
 	
 	# Find said semisolid.
-	var solid := GameState.world.find_semisolid(distance, height)
+	var solid := world.find_semisolid(distance, height)
 	
 	# Default the position to the distance.
 	position.x = distance

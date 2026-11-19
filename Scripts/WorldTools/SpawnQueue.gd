@@ -28,7 +28,7 @@ func _init(instance_scene  :PackedScene, spawn_distance :float = -1,
 	_offset         = spawn_offset   if spawn_offset   != -1 else DEFAULT_SPAWN_DISTANCE
 	_instance_scene = instance_scene 
 
-func update(distance :float) -> void:
+func update(distance :float, world :World) -> void:
 	
 	## If we should spawn a new one, do that,
 	## and set it up.
@@ -38,11 +38,11 @@ func update(distance :float) -> void:
 		var inst := find_instance()
 		
 		# Setup the parent.
-		GameState.world.ensure_parent(inst)
+		world.ensure_parent(inst)
 		
 		# Do other general setup.
 		if inst.has_method("setup"):
-			inst.call("setup", _spawn_distance + (_spawn_variance * 2 * (randf() - 0.5)))
+			inst.call("setup", _spawn_distance + (_spawn_variance * 2 * (randf() - 0.5)), world)
 		
 		if not inst.has_method("is_available"):
 			inst.set_meta("available", false)
