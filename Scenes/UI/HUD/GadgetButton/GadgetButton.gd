@@ -9,6 +9,7 @@ func update_display() -> void:
 	
 	if not _gadget: 
 		icon = null
+		material.set_shader_parameter("threshold", 1.0)
 		return
 	
 	icon = _gadget.get_texture()
@@ -25,11 +26,10 @@ func _pressed() -> void:
 func _process(delta: float) -> void:
 	
 	if _gadget == null or not GameState.is_gadget_equipped(_gadget):
-			_gadget = GameState.get_equipped_gadgets()[index]
-			
-			if _gadget:
-				update_display()
-	
+		_gadget = GameState.get_equipped_gadgets()[index]
+		
+		update_display()
+
 	if not _gadget: return
 	
 	if material is ShaderMaterial:

@@ -4,15 +4,15 @@ class_name SemiSolid extends StaticBody2D
 
 ## -- Const Settings -- ##
 
-const WIDTH          := 6400.0 # How wide each semisolid is.
-const WIDTH_VARIANCE := 4500.0 # The variance in the above.
+const WIDTH          := 4400.0 # How wide each semisolid is.
+const WIDTH_VARIANCE := 4000.0 # The variance in the above.
 const WIDTH_SNAP     := 640.0  # The step the semisolid's width snaps to.
 const HEIGHT         := 800.0  # How tall each semisolid is.
 const SCENE          := preload("res://Scenes/SemiSolid/SemiSolid.tscn")
 
 const DESPAWN_OFFSET := 36000. # How far behind the spawn boundary to despawn.
-const SPAWN_OFFSET   := 3500.0 # The spacing between semisolids.
-const SPAWN_VARIANCE := 6000.0 # The variance in the above.
+const SPAWN_OFFSET   := 3750.0 # The spacing between semisolids.
+const SPAWN_VARIANCE := 5700.0 # The variance in the above.
 
 const BAR_WIDTH := 25.0
 
