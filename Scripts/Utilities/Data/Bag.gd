@@ -1,4 +1,4 @@
-class_name Bag extends RefCounted
+class_name Bag extends List
 ## A simple helper for a bag, where every time an item is retrieved it's
 ## removed.
 

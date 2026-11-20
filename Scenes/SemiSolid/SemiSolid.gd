@@ -4,21 +4,24 @@ class_name SemiSolid extends StaticBody2D
 
 ## -- Const Settings -- ##
 
-const WIDTH          := 4400.0 # How wide each semisolid is.
-const WIDTH_VARIANCE := 4000.0 # The variance in the above.
+const WIDTH          := 6400.0 # How wide each semisolid is.
+const WIDTH_VARIANCE := 2800.0 # The variance in the above.
 const WIDTH_SNAP     := 640.0  # The step the semisolid's width snaps to.
 const HEIGHT         := 800.0  # How tall each semisolid is.
 const SCENE          := preload("res://Scenes/SemiSolid/SemiSolid.tscn")
 
 const DESPAWN_OFFSET := 36000. # How far behind the spawn boundary to despawn.
-const SPAWN_OFFSET   := 3750.0 # The spacing between semisolids.
-const SPAWN_VARIANCE := 5700.0 # The variance in the above.
+const SPAWN_OFFSET   := 3550.0 # The spacing between semisolids.
+const SPAWN_VARIANCE := 4000.0 # The variance in the above.
+
+## The highest stack of SemiSolids allowed.
+const MAX_HEIGHT_INDEX := 3
 
 const BAR_WIDTH := 25.0
 
 ## Make a queue for SemiSolids.
 static func get_queue() -> SpawnQueue:
-	return SpawnQueue.new(SCENE, -1, DESPAWN_OFFSET, SPAWN_OFFSET, SPAWN_VARIANCE)
+	return SingleSpawnQueue.new(SCENE, -1, DESPAWN_OFFSET, SPAWN_OFFSET, SPAWN_VARIANCE)
 
 @onready var _polygon :Polygon2D = $Polygon
 
@@ -64,18 +67,25 @@ func despawn() -> void:
 ## Set up this semisolid at a distance.
 func setup(distance :float, world :World) -> void:
 	
-	# Place it where it goes; SemiSolids stack 
-	# atop each other.
-	global_position.x = round(distance / WIDTH_SNAP) * WIDTH_SNAP
-	global_position.y = SemiSolid.HEIGHT * -world.get_semisolid_low_height(distance, self)
+	var height_index := world.get_semisolid_low_height(distance, self)
 	
-	# Randomize the width, and snap it.
-	width = roundf(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP) * WIDTH_SNAP
+	if height_index < MAX_HEIGHT_INDEX:
 	
-	# Make sure the semisolid is stored, 
-	# for the helper functions that need it.
-	world.store_semisolid(self)
+		# Place it where it goes; SemiSolids stack 
+		# atop each other.
+		global_position.x = round(distance / WIDTH_SNAP) * WIDTH_SNAP
+		global_position.y = SemiSolid.HEIGHT * -height_index
+		
+		# Randomize the width, and snap it.
+		width = roundf(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP) * WIDTH_SNAP
+		
+		# Make sure the semisolid is stored, 
+		# for the helper functions that need it.
+		world.store_semisolid(self)
+		
+		_available = false
+		
+		z_index = -1 - get_height()
 	
-	_available = false
-	
-	z_index = -1 - get_height()
+	else:
+		_available = true

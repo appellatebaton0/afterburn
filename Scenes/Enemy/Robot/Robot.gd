@@ -8,7 +8,7 @@ const OFFSET_FACTOR := 2.6 # How much farther apart, as a multiplier, robots are
 const SCENE := preload("res://Scenes/Enemy/Robot/Robot.tscn")
 
 static func get_queue() -> SpawnQueue:
-	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_FACTOR, -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * OFFSET_FACTOR)
+	return SingleSpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_FACTOR, -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * OFFSET_FACTOR)
 
 ## The max speed the robot can run with.
 @export var max_speed := 2200.0

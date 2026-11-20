@@ -12,7 +12,7 @@ const SCENE             := preload("res://Scenes/Obstacle/Obstacle.tscn")
 
 ## Make a queue for Obstacles.
 static func get_queue() -> SpawnQueue:
-	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_DIST_FACTOR, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
+	return SingleSpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_DIST_FACTOR, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
 
 @onready var anim_player :AnimatedSprite2D   = $Sprite
 @onready var collider    :CollisionPolygon2D = $Collider

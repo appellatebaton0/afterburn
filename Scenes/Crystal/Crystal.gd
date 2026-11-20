@@ -9,7 +9,7 @@ const START_FACTOR  := 1.5 # How much farther, as a multiplier, crystals start s
 
 ## Get the queue for spawning crystals.
 static func get_queue() -> SpawnQueue:
-	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * START_FACTOR)
+	return SingleSpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * START_FACTOR)
 
 signal collected # Emits when the crystal is collected.
 

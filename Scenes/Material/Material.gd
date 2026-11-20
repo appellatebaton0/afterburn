@@ -10,7 +10,7 @@ const SPAWN_VARIANCE := 20000.0 # The variance in the above.
 
 ## Get the queue for spawning crystals.
 static func get_queue() -> SpawnQueue:
-	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_DISTANCE_FACTOR, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
+	return SingleSpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_DISTANCE_FACTOR, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
 
 ## How many actual materials collecting this pile gives the player.
 @export var worth := 1

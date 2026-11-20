@@ -1,4 +1,4 @@
-class_name SpawnQueue extends RefCounted
+@abstract class_name SpawnQueue extends RefCounted
 ## A minor data-storing class that recognizes when to spawn something new
 ## based on distance travelled.
 
@@ -13,20 +13,21 @@ var _spawn_variance :float
 ## The offset from the _spawn_distance that objects 
 ## are despawned at. Negative.
 var _despawn_offset :float
-## The scene used to make a new instance.
-var _instance_scene :PackedScene
 ## How far apart objects spawn.
 var _offset :float
 ## The pool of spawned objects.
 var _objects :Array[Node2D]
 
-func _init(instance_scene  :PackedScene, spawn_distance :float = -1, 
-		   despawn_offset :float = -1,   spawn_offset   :float = -1, spawn_variance :float = -1) -> void:
+## Some default stuff all SpawnQueues need.
+func _init(spawn_distance :float = -1, despawn_offset :float = -1,   
+		   spawn_offset   :float = -1, spawn_variance :float = -1) -> void:
 	_spawn_distance = spawn_distance if spawn_distance != -1 else DEFAULT_SPAWN_DISTANCE
 	_despawn_offset = despawn_offset if despawn_offset != -1 else _spawn_distance * 3.0
 	_spawn_variance = spawn_variance if spawn_variance != -1 else DEFAULT_SPAWN_VARIANCE
 	_offset         = spawn_offset   if spawn_offset   != -1 else DEFAULT_SPAWN_DISTANCE
-	_instance_scene = instance_scene 
+
+## Get a PackedScene used to make a new scene.
+@abstract func get_instance_scene() -> PackedScene
 
 func update(distance :float, world :World) -> void:
 	
@@ -70,8 +71,6 @@ func should_spawn(dist :float) -> bool:
 ## Find a usuable instance of the object.
 func find_instance() -> Node2D:
 	
-	
-	
 	# Look in the existing ones first.
 	# They have to have a [method available] to work.
 	for object in _objects:
@@ -79,7 +78,7 @@ func find_instance() -> Node2D:
 			return object
 		
 	
-	var new := _instance_scene.instantiate()
+	var new := get_instance_scene().instantiate()
 	
 	_objects.append(new)
 	

@@ -9,7 +9,7 @@ const SCENE := preload("res://Scenes/Enemy/Drone/Drone.tscn")
 
 ## Get a queue for Drones.
 static func get_queue() -> SpawnQueue:
-	return SpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * START_FACTOR,
+	return SingleSpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * START_FACTOR,
 		   -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * OFFSET_FACTOR)
 
 @onready var detector :Area2D = $PlayerDetector
