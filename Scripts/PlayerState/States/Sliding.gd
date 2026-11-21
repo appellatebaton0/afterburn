@@ -1,4 +1,4 @@
-class_name SlidingPlayerState extends DashingPlayerState
+class_name SlidingPlayerState extends TemporaryPlayerState
 ## Allows the [Player] to slide with a lower vertical hitbox when they
 ## press the sliding input. This is just dashing with a hitbox change.
 
@@ -21,27 +21,29 @@ func _player_physics_process(delta:float):
 	if not is_current(): return
 	
 	## Transition out to the platformer to jump.
-	_platformer.try_jump()
+	_return_state.try_jump()
+	_return_state.manage_gravity(delta)
 	
 	super(delta)
 	
 
 func get_gravity() -> float:
-	return _platformer.get_gravity()
+	return _return_state.get_gravity()
 
-func on_enter(..._args:Array) -> void:
+func on_enter(...args:Array) -> void:
 	toggle_hitboxes(default_hitboxes, false)
 	toggle_hitboxes(sliding_hitboxes, true)
+	
+	super(args)
 
 func on_exit(..._args:Array) -> void:
-	
 	toggle_hitboxes(default_hitboxes, true)
 	toggle_hitboxes(sliding_hitboxes, false)
-	
-	super()
 
 func should_stop() -> bool:
-	return _input.cooldown_remaining() <= _cooldown and not slide_continue_area.has_overlapping_bodies()
+	# Inserts checking for something above the player, w/ a failsafe
+	# so the ceiling border doesn't keep the player sliding for eternity.
+	return _input.cooldown_remaining() <= _cooldown and not (slide_continue_area.has_overlapping_bodies() and _player.global_position.y < 4100.0)
 
 func toggle_hitboxes(array :Array[Node], to :bool) -> void:
 	

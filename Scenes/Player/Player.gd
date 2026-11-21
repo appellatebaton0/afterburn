@@ -49,7 +49,6 @@ func _ready() -> void:
 	## Free any unequipped gadget PlayerStates.
 	for gadget in GameState.get_gadgets():
 		if not GameState.is_gadget_equipped(gadget) and gadget.state:
-			print("Freeing ", gadget)
 			_states.erase(gadget.state)
 			gadget.state.queue_free()
 #endregion
@@ -140,8 +139,6 @@ func _input(event: InputEvent) -> void:
 ## Activate one of the gadgets this player has equipped.
 func activate_gadget(gadget :Gadget) -> void:
 	
-	print("Activating ", gadget)
-	
 	if not gadget: return
 	
 	## Make sure the gadget isn't on cooldown.
@@ -158,8 +155,6 @@ func activate_gadget(gadget :Gadget) -> void:
 	
 	GameState.change_energy(-gadget.get_energy_cost())
 	
-	print("Changing to ", gadget)
-	
 	transition(gadget)
 
 ## Transition from this state to some other state. Takes in a
@@ -175,7 +170,6 @@ func transition(to:Variant, ...args:Array) -> void:
 	
 	# Turn a Gadget into a PlayerState.
 	if to is Gadget:
-		print("Turning ", to , " into ", to.state)
 		to = to.state
 	
 	if not is_instance_of(to, PlayerState): return # Not a PlayerState...
@@ -184,10 +178,10 @@ func transition(to:Variant, ...args:Array) -> void:
 	
 	# Exit the current state.
 	if _current_state:
-		_current_state.on_exit()
+		_current_state.on_exit.callv(args)
 		
 		if _current_state.gadget_data:
-			_current_state.gadget_data.on_exit()
+			_current_state.gadget_data.on_exit.callv(args)
 		
 		if _current_state.get_exit_animation() != "":
 			anim_player.play(_current_state.get_exit_animation())
@@ -200,7 +194,7 @@ func transition(to:Variant, ...args:Array) -> void:
 		_current_state.on_enter.callv(args)
 		
 		if _current_state.gadget_data:
-			_current_state.gadget_data.on_enter()
+			_current_state.gadget_data.on_enter.callv(args)
 		
 		if _current_state.get_enter_animation() != "":
 			anim_player.play(_current_state.get_enter_animation())

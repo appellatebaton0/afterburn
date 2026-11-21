@@ -26,10 +26,10 @@ func get_exit_animation() -> String:
 
 ## TRANSITION DETECTION
 
-# Ran when transitioning to this state, with optional arguments.
+# Ran when transitioning to this state, with optional arguments passed through [transition].
 func on_enter(..._args:Array) -> void: pass 
-# Ran when transitioning from this state.
-func on_exit() -> void: pass
+# Ran when transitioning from this state, with the args passed to on_enter.
+func on_exit(..._args:Array) -> void: pass
 
 ## PROCESSING
 
@@ -80,3 +80,6 @@ func _transition(to:Variant, ...args:Array) -> void:
 # Also for simpler state code.
 func find_state(type:GDScript) -> PlayerState:
 	return _player.find_state(type)
+
+func _to_string() -> String:
+	return (get_script() as Script).get_global_name() + ":" + str(get_instance_id()).right(3)

@@ -1,0 +1,58 @@
+@abstract class_name TemporaryPlayerState extends PlayerState
+## A state that's transitioned to temporarily, and returns to the original
+## after some period of time. *Separate* from Gadgets, this is for
+## Dashing and Sliding.
+
+#region -- SETTINGS -- ##
+
+@export_group("Time")
+@export var _time :float ## How long the state lasts.
+@export var _cooldown :float ## How long the player has to wait before they can transition here again.
+
+#endregion
+
+## The state to return to at the end of the dash.
+var _return_state :PlatformingPlayerState:
+	get():
+		if not _return_state:
+			return find_state(PlatformingPlayerState)
+		return _return_state
+
+## The input wrapper for the input.
+@onready var _input :CooldownInput = CooldownInput.new(get_input_name(), 0.1, _cooldown + _time)
+
+## The name of the input used for the cooldown; overridable.
+@abstract func get_input_name() -> String
+
+# Push out the just_pressed function for other
+# classes' transitioning.
+func just_pressed() -> bool:
+	return _input.just_pressed()
+
+## Figure out the state to return to.
+func on_enter(...args:Array) -> void:
+	
+	# Takes in the state to return to as an argument. Done as a queue so
+	# arrays get parsed correctly (since super.callv doesn't work, 
+	# subclasses will pass up args in an array)
+	var queue := args
+	while queue.size() > 0:
+		var item = queue.pop_front()
+		if item is PlatformingPlayerState:
+			_return_state = item
+		elif item is Array:
+			queue.append_array(item)
+
+func _player_physics_process(_delta:float):
+	
+	if not is_current(): return
+	
+	# If the distance's been travelled, transition back.
+	if should_stop():
+		_transition(_return_state)
+
+func should_stop() -> bool:
+	return _input.cooldown_remaining() <= _cooldown
+
+func reset_cooldown() -> void:
+	_input.reset_cooldown()

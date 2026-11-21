@@ -46,7 +46,14 @@ func _init() -> void:
 # Bits of code added somewhere within the PlayerState's functionality.
 
 ## Reset the cooldown when the gadget ends.
-func on_exit() -> void:
+func on_exit(args :Array) -> void:
+	
+	# If the exit is marked to be temporary,
+	# don't go on cooldown.
+	for arg in args:
+		if arg == "Temporary":
+			return
+	
 	_timer.start(cooldown)
 
 ## Start the duration when the gadget starts.

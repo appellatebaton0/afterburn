@@ -90,17 +90,18 @@ expand_mode = 1
 [node name="Name" type="Label" parent="HBoxContainer" unique_id=173605173]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 20
 text = "Lightning Rod"
 horizontal_alignment = 1
 
 [node name="Spacer" type="Control" parent="HBoxContainer" unique_id=608478703]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="StaminaCost" type="ProgressBar" parent="HBoxContainer" unique_id=1190900890]
-visible = false
 custom_minimum_size = Vector2(60, 20)
 layout_mode = 2
 size_flags_vertical = 4
@@ -118,15 +119,6 @@ use_material_count = false
 value = 863
 texture_size = 24
 font_size = 19
-
-[node name="Activate" type="Button" parent="HBoxContainer" unique_id=963824795]
-visible = false
-custom_minimum_size = Vector2(150, 30)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_font_sizes/font_size = 20
-text = "Craft"
 
 [node name="Label" type="Label" parent="HBoxContainer" unique_id=866299427]
 layout_mode = 2

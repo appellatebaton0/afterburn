@@ -1,58 +1,33 @@
-class_name DashingPlayerState extends PlayerState
+class_name DashingPlayerState extends TemporaryPlayerState
 ## Allows the [Player] to dash a certain distance. While dashing,
 ## the [Player] is unaffected by gravity and moves faster.
 
-#region -- SETTINGS -- ##
-
-@export_group("Movement")
-@export var _time :float ## How long the dash lasts.
-@export var _cooldown :float ## How long the player has to wait before they can dash again.
-
-#endregion
-
-@onready var _platformer :PlatformingPlayerState = find_state(PlatformingPlayerState)
-
-## The input wrapper for the dashing input.
-var _input :CooldownInput
+## Dashing has inverted gravity.
+@export var gravity := -3000.0
 
 ## The name of the input used for the cooldown; overridable.
 func get_input_name() -> String: return "Dash"
 
-func _ready() -> void:
-	_input = CooldownInput.new(get_input_name(), 0.1, _cooldown + _time)
-
 func get_animation_name() -> String:
 	return "Dash"
 
-# Push out the just_pressed function for other
-# classes' transitioning.
-func just_pressed() -> bool:
-	return _input.just_pressed()
-
-func on_enter(..._args:Array) -> void:
+func on_enter(...args:Array) -> void:
+	
 	_player.velocity.y = 0.0
+	
+	super(args)
 
 func _player_physics_process(delta:float):
 	
-	$"../../Label".text = str(_input.cooldown_remaining()) + "\n" + str(_player.velocity.x)
-	
-	
 	if not is_current(): return
 	
-	# If the distance's been travelled, transition back.
-	if should_stop():
-		_transition(_platformer)
-		return # Return so the velocity isn't set after the reset.
-	
-	_platformer.manage_accel(delta)
+	_return_state.manage_accel(delta)
 	
 	# Gravity.
-	if not _player.is_on_floor() or get_gravity() < 0:
-		_player.velocity.y += get_gravity() * delta
+	_player.velocity.y += gravity * delta
 	
+	super(delta)
 
-func get_gravity() -> float:
-	return -3000.0
 
 func should_stop() -> bool:
 	return _input.cooldown_remaining() <= _cooldown

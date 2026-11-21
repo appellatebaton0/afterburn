@@ -3,19 +3,19 @@ class_name PlatformingPlayerState extends PlayerState
 
 #region ## -- SETTINGS -- ##
 
-@export_group("Movement")
+@export_group("Movement", "move_")
 @export var move_speed :float ## The fastest the player can be going.
 
 ## How fast the player's speed goes [] towards [member movespeed] while on the floor.
-@export_subgroup("Floor")
+@export_subgroup("Floor", "move_floor_")
 @export var move_floor_accel :float ## Up.
 @export var move_floor_friction :float ## Down.
 ## How fast the player's speed goes [] towards [member movespeed] while midair.
-@export_subgroup("Air")
+@export_subgroup("Air", "move_air_")
 @export var move_air_accel :float ## Up.
 @export var move_air_friction :float ## Down.
 
-@export_group("Jumping & Gravity")
+@export_group("Jumping & Gravity", "jump_")
 @export var jump_coyote_time :float ## How long the player can still jump after leaving the ground.
 @export var jump_buffering   :float ## How long the jump input is remembered after it's pressed.
 @export var jump_height      :float ## How high the player jumps, in units.
@@ -40,25 +40,18 @@ func _player_physics_process(delta:float):
 	if not is_current(): return
 	
 	manage_accel(delta)
-	
-	## Gravity
-	if not _player.is_on_floor():
-		_player.velocity.y += get_gravity() * delta
+	manage_gravity(delta)
 	
 	## Jumping. All leniencies handled by the input itself.
 	try_jump()
 	
 	# Transition to dashing if needed.
 	if _dash_state.just_pressed():
-		_transition(_dash_state)
+		_transition(_dash_state, self)
 	
 	# Transition to sliding if needed (and possible)
 	if _slide_state.just_pressed():
-		_transition(_slide_state)
-		#if _player.is_on_floor():
-			#
-		#else:
-			#_slide_state.reset_cooldown()
+		_transition(_slide_state, self)
 	
 ## -- HELPER FUNCTIONS -- ##
 
@@ -74,6 +67,11 @@ func manage_accel(delta :float) -> void:
 		var friction := move_floor_friction if _player.is_on_floor() else move_air_friction
 		
 		_player.velocity.x = move_toward(_player.velocity.x, move_speed, friction * delta)
+
+## Manage the player's gravity.
+func manage_gravity(delta :float) -> void:
+	if not _player.is_on_floor():
+		_player.velocity.y += get_gravity() * delta
 
 func get_default_animation() -> String:
 	if _player.is_on_floor() or abs(_player.velocity.y) < 870.0:

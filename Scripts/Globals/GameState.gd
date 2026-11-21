@@ -139,7 +139,7 @@ func _physics_process(delta: float) -> void:
 signal materials_changed(to :int)
 
 ## How many materials the player has.
-var materials := 20:
+var materials := 0:
 	set(to):
 		materials = to
 		materials_changed.emit(to)
@@ -418,7 +418,3 @@ func load_state(data :Dictionary[String, Variant]) -> void:
 			"equipped_gadgets":
 				for path :String in value:
 					equip_gadget(find_gadget(path))
-	
-	print("Upon load finished, decided that; ")
-	print("Unlocks = ", "")
-	print("Equips = ", _equipped_gadgets)
