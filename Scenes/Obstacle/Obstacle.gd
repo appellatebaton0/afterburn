@@ -32,16 +32,10 @@ func _on_body_entered(body :Node2D) -> void:
 	# Already hit, don't do it again.
 	if _hit: return
 	
-	var _player :Player = body
+	# Tell the player it's hit.
+	body.hit(body)
 	
-	## Put the player back in the default state.
-	if GameState.in_run:
-		_player.transition(PlatformingPlayerState)
-	
-	## Slow the player down.
-	_player.velocity.x /= 5.0
-	
-	_hit = true
+	_hit = true # Register the hit.
 
 
 ## Set up this obstacle at a distance.

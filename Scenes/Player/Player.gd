@@ -26,6 +26,8 @@ func get_current_state() -> PlayerState:
 		return _current_state
 	return _default_state
 
+# Catch the gadget nodes and remove them before
+# freeing, so those don't get freed.
 func _exit_tree() -> void:
 	for gadget in _local_gadgets:
 		remove_child(gadget)
@@ -111,6 +113,11 @@ func _input(event: InputEvent) -> void:
 
 ## -- HELPER FUNCTIONS -- ##
 
+## Take damage (passed onto the current state).
+func hit(by :Node) -> void:
+	_current_state.on_hit(by)
+
+## Activate one of the gadgets this player has equipped.
 func activate_gadget(gadget :Gadget) -> void:
 	
 	if not gadget: return

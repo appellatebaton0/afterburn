@@ -41,6 +41,19 @@ func _player_physics_process(_delta:float): pass
 func can_pass_semisolids() -> bool:
 	return Input.is_action_pressed("Down")
 
+# Overridable function that determines how the player handles
+# getting hit whilest in this state.
+func on_hit(by :Node) -> void:
+	# Fly backwards and end the run when hitting an Enemy.
+	if by is Enemy:
+		_player.velocity = Vector2(-4800.0, -2400.0)
+		GameState.end_run()
+	
+	# Obstacles just slow the player down.
+	elif by is Obstacle:
+		
+		_player.velocity.x /= 5.0
+
 ## -- HELPER FUNCTIONS -- ##
 
 # Whether this state is the current one.

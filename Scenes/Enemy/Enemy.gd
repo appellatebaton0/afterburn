@@ -6,21 +6,25 @@
 var _hit := false
 
 func _process(_delta: float) -> void:
+	try_hit()
+
+## Try to hit any players in the hurtbox.
+func try_hit() -> void:
 	
-	if area.has_overlapping_bodies() and not _hit:
+	# Already hit someone; can't anymore
+	if _hit: return
+	
+	# Look in the overlapping bodies for a player to hit.
+	for body in area.get_overlapping_bodies():
 		
-		if not GameState.player: return
+		# Found a player to hit! Do that.
+		if body is Player:
 		
-		_hit = true
-		
-		# Player was using a gadget, so just gadget break.
-		if GameState.player.get_current_state() is Gadget:
-			GameState.player.transition(PlatformingPlayerState)
-		
-		# Player wasn't, so kill 'em.
-		else:
-			GameState.player.velocity = Vector2(-4800.0, -2400.0)
-			GameState.end_run()
+			body.hit(self)
+			
+			# Can only hit once per spawn.
+			_hit = true
+			break 
 
 func despawn() -> void:
 	_hit = false
