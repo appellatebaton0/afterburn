@@ -33,9 +33,9 @@ func _on_body_entered(body :Node2D) -> void:
 	if _hit: return
 	
 	# Tell the player it's hit.
-	body.hit(body)
+	if body.hit(self):
 	
-	_hit = true # Register the hit.
+		_hit = true # Register the hit.
 
 
 ## Set up this obstacle at a distance.

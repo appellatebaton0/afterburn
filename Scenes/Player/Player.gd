@@ -5,9 +5,10 @@ class_name Player extends CharacterBody2D
 @onready var anim_player :AnimatedSprite2D = $AnimatedSprite2D
 
 ## -- State Management -- ##
+#region
 
 # The state the player's in by default.
-@export var _default_state :PlayerState
+@export var default_state :PlayerState
 
 # The player's current state.
 var _current_state :PlayerState:
@@ -24,7 +25,7 @@ var _local_gadgets :Array[Gadget]
 func get_current_state() -> PlayerState:
 	if _current_state:
 		return _current_state
-	return _default_state
+	return default_state
 
 # Catch the gadget nodes and remove them before
 # freeing, so those don't get freed.
@@ -57,7 +58,27 @@ func _ready() -> void:
 	## Find and register all the other states.
 	for state :PlayerState in find_children("", "PlayerState"):
 		_states.append(state)
+#endregion
 
+## -- Damage & Invincibility -- ##
+
+# How much longer the player is invincible for.
+var _invincibility_timer := 0.0
+
+func set_invincibility(amount :float):
+	_invincibility_timer = max(_invincibility_timer, amount)
+
+## Take damage (passed onto the current state).
+func hit(by :Node) -> bool:
+	if _invincibility_timer <= 0:
+		set_invincibility(1.5)
+		return _current_state.on_hit(by)
+	return false
+
+## -- Updating State -- ##
+#region
+
+# General Processing
 func _physics_process(delta: float) -> void:
 	
 	update_semisolid_collision()
@@ -69,6 +90,10 @@ func _physics_process(delta: float) -> void:
 		
 		_state._player_physics_process(delta)
 	
+	# Update the invincibility timer.
+	_invincibility_timer = move_toward(_invincibility_timer, 0.0, delta)
+	modulate.a = 1.0 if _invincibility_timer <= 0 else 0.7
+	
 	# Update the animation if not running a oneshot.
 	var current_anim_loop_mode := anim_player.sprite_frames.get_animation_loop_mode(anim_player.animation)
 	if current_anim_loop_mode != SpriteFrames.LoopMode.LOOP_NONE:
@@ -77,6 +102,7 @@ func _physics_process(delta: float) -> void:
 	# Process the physics frame.
 	move_and_slide() 
 
+# SemiSolid Passthrough
 func update_semisolid_collision() -> void:
 	
 	## Do a bunch of overcomplicated bitwise
@@ -98,6 +124,7 @@ func update_semisolid_collision() -> void:
 	# AND with the layer, setting the bit to its correct value.
 	collision_mask = collision_mask & layer
 
+# Gadget Transitioning
 func _input(event: InputEvent) -> void:
 	
 	## Try transitioning to gadgets
@@ -111,11 +138,10 @@ func _input(event: InputEvent) -> void:
 		
 		activate_gadget(gadget)
 
-## -- HELPER FUNCTIONS -- ##
+#endregion
 
-## Take damage (passed onto the current state).
-func hit(by :Node) -> void:
-	_current_state.on_hit(by)
+## -- Helper Functions -- ##
+#region
 
 ## Activate one of the gadgets this player has equipped.
 func activate_gadget(gadget :Gadget) -> void:
@@ -193,7 +219,7 @@ func find_state(type :Variant) -> PlayerState:
 	# Didn't find any of this type...
 	return null
 
-
+## Turns an integer into a string of it in binary (2 -> 10, etc)
 func binary(integer :int) -> String:
 	
 	var index  := 1
@@ -209,3 +235,5 @@ func binary(integer :int) -> String:
 		index *= 2
 	
 	return string
+
+#endregion

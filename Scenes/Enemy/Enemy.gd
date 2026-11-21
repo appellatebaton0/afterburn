@@ -19,12 +19,13 @@ func try_hit() -> void:
 		
 		# Found a player to hit! Do that.
 		if body is Player:
-		
-			body.hit(self)
 			
-			# Can only hit once per spawn.
-			_hit = true
-			break 
+			# Make sure the hit's a success.
+			if body.hit(self):
+			
+				# Can only hit once per spawn.
+				_hit = true
+				break 
 
 func despawn() -> void:
 	_hit = false

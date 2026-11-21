@@ -6,19 +6,19 @@ class_name Gadget extends PlayerState
 const ENERGY_STEPS :Array[float] = [0.,0.,0.]#[1., 3., 6.]
 
 ## The state to transition to when this gadget 
-## gets cancelled. Platformer by default.
+## gets cancelled.
 @export var cancel_state :PlayerState:
 	get(): # Getter does the default value, to avoid making a _ready function in an abstract.
 		if cancel_state == null:
-			return find_state(PlatformingPlayerState)
+			return _player.default_state
 		return cancel_state
 
 ## The state to transition to when this gadget ends
-## naturally. Platformer by default.
+## naturally.
 @export var end_state :PlayerState:
 	get(): # Getter does the default value, to avoid making a _ready function in an abstract.
 		if end_state == null:
-			return find_state(PlatformingPlayerState)
+			return _player.default_state
 		return end_state
 
 ## Gadgets have a bunch of necessary extra cosmetic / functionality data
@@ -51,7 +51,9 @@ func on_enter(..._args:Array) -> void:
 	_timer = get_duration()
 
 ## Gadgets break early when they get hit.
-func on_hit(_by :Node) -> void: cancel()
+func on_hit(_by :Node) -> bool: 
+	cancel()
+	return true
 
 ## Break out of this gadget into some given state (default Platformer).
 ## Common use case is for when the player gets hit.
