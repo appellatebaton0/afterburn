@@ -1,4 +1,4 @@
-class_name TestGadget4 extends Gadget
+class_name TestGadget4 extends PlayerState
 
 func get_texture() -> Texture2D:  return null
 func get_gadget_name() -> String: return "Test Gadget"

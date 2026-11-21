@@ -1,4 +1,4 @@
-class_name SapperGadget extends Gadget
+class_name SapperGadget extends PlayerState
 ## Simplified platformer, where the player will sap
 ## energy from the robots if they get in range.
 

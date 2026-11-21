@@ -6,6 +6,9 @@ var _player :Player:
 	get():
 		return GameState.player
 
+## The Gadget data for this state, if there is any.
+var gadget_data :Gadget
+
 ## ANIMATION DEFINITION
 
 # The default animation whilest in this state.
@@ -44,6 +47,10 @@ func can_pass_semisolids() -> bool:
 # Overridable function that determines how the player handles
 # getting hit whilest in this state. Returns whether the hit was a success.
 func on_hit(by :Node) -> bool:
+	
+	# Allow gadgets to catch hits with their own behavior.
+	if gadget_data:
+		return gadget_data.on_hit()
 	
 	# Fly backwards and end the run when hitting an Enemy.
 	if by is Enemy:

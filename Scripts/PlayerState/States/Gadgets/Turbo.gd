@@ -1,12 +1,12 @@
-class_name TurboGadget extends Gadget
+class_name TurboGadget extends PlayerState
 ## The player moves faster than normal, and without gravity;
 ## Use Up & Down to move vertically.
 
 var _move_speed := 4700.
 var _move_accel := 2800.
 
-var _vert_speed := 2700.
-var _vert_accel := 8000.
+var _vert_speed := 2500.
+var _vert_accel := 22000.
 
 func _player_physics_process(delta:float):
 	

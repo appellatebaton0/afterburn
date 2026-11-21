@@ -24,10 +24,10 @@ func set_gadget(to :Gadget):
 	
 	## Update all the display controls with the new value.
 	if gadget:
-		icon_tex.texture    = gadget.get_texture()     # Icon texture
-		stam_cost.value = gadget.get_energy_step() + 1 # Stamina cost
-		mat_cost.value  = gadget.get_material_cost()   # Material cost
-		name_label.text = gadget.get_gadget_name()     # Gadget name
+		icon_tex.texture    = gadget.texture     # Icon texture
+		stam_cost.value = gadget.energy_step + 1 # Stamina cost
+		mat_cost.value  = gadget.material_cost   # Material cost
+		name_label.text = gadget.gadget_name     # Gadget name
 		
 	update_button_state()
 
@@ -47,7 +47,7 @@ func update_button_state(..._args :Array) -> void:
 	
 	## If this gadget's unlocked, the button is a toggle for equipping,
 	## that only disables if not equipped and all slots are full.
-	if unlocked():
+	if gadget and gadget.is_unlocked():
 		var equipped := GameState.is_gadget_equipped(gadget)
 		
 		button.disabled = not (equipped or GameState.can_equip_gadget(gadget))
@@ -59,7 +59,7 @@ func update_button_state(..._args :Array) -> void:
 	else:
 		
 		if gadget:
-			button.disabled = GameState.materials < gadget.get_material_cost()
+			button.disabled = GameState.materials < gadget.material_cost
 		else:
 			button.disabled = true
 		
@@ -69,7 +69,7 @@ func update_button_state(..._args :Array) -> void:
 func _on_button_pressed() -> void:
 	
 	## If this gadget is unlocked, we're trying to equip/unequip it.
-	if unlocked():
+	if gadget and gadget.is_unlocked():
 		
 		## Already equipped - unequip.
 		if GameState.is_gadget_equipped(gadget):
@@ -85,6 +85,3 @@ func _on_button_pressed() -> void:
 	
 	## Update the button's state since something's definitely changed.
 	update_button_state()
-
-func unlocked() -> bool:
-	return GameState.unlocked_gadgets.has(gadget)

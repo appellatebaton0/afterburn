@@ -17,21 +17,12 @@ var _current_state :PlayerState:
 # All the states this player's responsible for.
 var _states :Array[PlayerState]
 
-# The local copies of the states for each equipped gadget.
-var _local_gadgets :Array[Gadget]
-
 # When getting, if there's no given current 
 # state, use the default state instead.
 func get_current_state() -> PlayerState:
 	if _current_state:
 		return _current_state
 	return default_state
-
-# Catch the gadget nodes and remove them before
-# freeing, so those don't get freed.
-func _exit_tree() -> void:
-	for gadget in _local_gadgets:
-		remove_child(gadget)
 
 func _enter_tree() -> void:
 	# Make this the game-wide player.
@@ -42,22 +33,25 @@ func _ready() -> void:
 	# Clear out the states list.
 	_states.clear()
 	
-	## Add the equipped gadgets.
-	for gadget in GameState.get_equipped_gadgets():
-		
-		if not gadget:
-			_local_gadgets.append(null)
-			continue # Empty slot.
-		
-		_local_gadgets.append(gadget)
-		
-		add_child(gadget)
-		
-		_states.append(gadget) # Add the copy to the list.
-	
 	## Find and register all the other states.
 	for state :PlayerState in find_children("", "PlayerState"):
 		_states.append(state)
+	
+	## Add the equipped gadgets.
+	for gadget in GameState.get_gadgets():
+		
+		if gadget == null: continue
+		
+		for state in _states:
+			# Try to register this gadget to this state.
+			gadget.register_state(state)
+	
+	## Free any unequipped gadget PlayerStates.
+	for gadget in GameState.get_gadgets():
+		if not GameState.is_gadget_equipped(gadget) and gadget.state:
+			print("Freeing ", gadget)
+			_states.erase(gadget.state)
+			gadget.state.queue_free()
 #endregion
 
 ## -- Damage & Invincibility -- ##
@@ -129,7 +123,7 @@ func _input(event: InputEvent) -> void:
 	
 	## Try transitioning to gadgets
 	for idx in GameState.GADGET_EQUIP_LIMIT:
-		var gadget := _local_gadgets[idx]
+		var gadget := GameState.get_equipped_gadgets()[idx]
 		
 		if not gadget: continue
 		
@@ -146,6 +140,8 @@ func _input(event: InputEvent) -> void:
 ## Activate one of the gadgets this player has equipped.
 func activate_gadget(gadget :Gadget) -> void:
 	
+	print("Activating ", gadget)
+	
 	if not gadget: return
 	
 	## Make sure the gadget isn't on cooldown.
@@ -158,9 +154,11 @@ func activate_gadget(gadget :Gadget) -> void:
 	if gadget.get_energy_cost() > GameState.energy_remaining: return
 	
 	## Make sure we're not *already* mid gadget.
-	if _current_state is Gadget: return
+	if _current_state.gadget_data != null: return
 	
 	GameState.change_energy(-gadget.get_energy_cost())
+	
+	print("Changing to ", gadget)
 	
 	transition(gadget)
 
@@ -175,6 +173,11 @@ func transition(to:Variant, ...args:Array) -> void:
 	if to is GDScript:
 		to = find_state(to)
 	
+	# Turn a Gadget into a PlayerState.
+	if to is Gadget:
+		print("Turning ", to , " into ", to.state)
+		to = to.state
+	
 	if not is_instance_of(to, PlayerState): return # Not a PlayerState...
 	
 	## Do the actual transition.
@@ -182,6 +185,9 @@ func transition(to:Variant, ...args:Array) -> void:
 	# Exit the current state.
 	if _current_state:
 		_current_state.on_exit()
+		
+		if _current_state.gadget_data:
+			_current_state.gadget_data.on_exit()
 		
 		if _current_state.get_exit_animation() != "":
 			anim_player.play(_current_state.get_exit_animation())
@@ -192,6 +198,9 @@ func transition(to:Variant, ...args:Array) -> void:
 	# Enter the new state.
 	if _current_state:
 		_current_state.on_enter.callv(args)
+		
+		if _current_state.gadget_data:
+			_current_state.gadget_data.on_enter()
 		
 		if _current_state.get_enter_animation() != "":
 			anim_player.play(_current_state.get_enter_animation())

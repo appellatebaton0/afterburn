@@ -17,6 +17,7 @@ func _ready() -> void:
 ## Make an entry in the container for each gadget the player can have.
 func make_gadget_entries() -> void:
 	
+	
 	for gadget in GameState.get_gadgets():
 		
 		var instance :GadgetEntry = ENTRY_SCENE.instantiate()

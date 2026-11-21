@@ -14,7 +14,7 @@ func update_display() -> void:
 		rect.texture = null
 		return
 	
-	rect.texture = _gadget.get_texture()
+	rect.texture = _gadget.texture
 
 func _ready() -> void:
 	_gadget = GameState.get_equipped_gadgets()[index]

@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dph62otbitl2l" path="res://Scripts/PlayerState/States/Sliding.gd" id="5_jmcll"]
 [ext_resource type="Script" uid="uid://ngkcvqswhjj2" path="res://Scripts/PlayerState/States/Dead.gd" id="6_t26db"]
 [ext_resource type="Texture2D" uid="uid://icawxcv7b58p" path="res://Assets/Textures/New and Improved Player/spritesheet DASH.png" id="7_fk5o5"]
+[ext_resource type="Script" uid="uid://ckkteb031wjkw" path="res://Scripts/PlayerState/States/Gadgets/Turbo.gd" id="7_i5acl"]
 [ext_resource type="Texture2D" uid="uid://feow1kkp5j2" path="res://Assets/Textures/New and Improved Player/spritesheet IDLE.png" id="8_825xp"]
 [ext_resource type="Texture2D" uid="uid://3i5jnpt1rom" path="res://Assets/Textures/New and Improved Player/spritesheet JUMP DOWN.png" id="8_i5acl"]
 [ext_resource type="Texture2D" uid="uid://bs7oj1l07k1oh" path="res://Assets/Textures/New and Improved Player/spritesheet slide DOWN.png" id="10_0kmp4"]
@@ -715,13 +716,19 @@ metadata/_custom_type_script = "uid://dph62otbitl2l"
 script = ExtResource("6_t26db")
 metadata/_custom_type_script = "uid://ngkcvqswhjj2"
 
+[node name="Gadgets" type="Node" parent="States" unique_id=1599350663]
+
+[node name="Turbo" type="Node" parent="States/Gadgets" unique_id=2028665844]
+script = ExtResource("7_i5acl")
+metadata/_custom_type_script = "uid://ckkteb031wjkw"
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1550644533]
 position = Vector2(-241, 0)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
 animation = &"Slide"
 autoplay = "Idle"
-frame_progress = 0.72882414
+frame_progress = 0.87866324
 
 [node name="Label" type="Label" parent="." unique_id=532879031]
 visible = false

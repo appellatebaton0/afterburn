@@ -84,8 +84,10 @@ func setup(distance :float, world :World) -> void:
 		world.store_semisolid(self)
 		
 		_available = false
+		show()
 		
 		z_index = -1 - get_height()
 	
 	else:
 		_available = true
+		hide()

@@ -12,7 +12,7 @@ func update_display() -> void:
 		material.set_shader_parameter("threshold", 1.0)
 		return
 	
-	icon = _gadget.get_texture()
+	icon = _gadget.texture
 
 func _ready() -> void:
 	
@@ -39,10 +39,10 @@ func _process(delta: float) -> void:
 		
 		## If the gadget is running, show the remaining *duration*,
 		## otherwise show the cooldown if there is one.
-		if _gadget.is_current():
-			_goal = 1.0 - _gadget.remaining_cooldown() / _gadget.get_duration()
+		if _gadget.state and _gadget.state.is_current():
+			_goal = 1.0 - _gadget.remaining_cooldown() / _gadget.duration
 		else:
-			_goal = _gadget.remaining_cooldown() / _gadget.get_cooldown()
+			_goal = _gadget.remaining_cooldown() / _gadget.cooldown
 		
 		material.set_shader_parameter("threshold", lerp(_from, _goal, Utils.get_halflife_weight(0.3, delta)))
 	

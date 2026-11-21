@@ -64,6 +64,10 @@ func end_run() -> void:
 	## Update the distance highscore.
 	distance_highscore = maxf(distance_highscore, distance_traveled)
 	
+	## Reset all the gadgets' cooldowns.
+	for gadget in get_gadgets():
+		gadget.reset_cooldown()
+	
 	run_ended.emit()
 
 # Whether the player is currently in a run.
@@ -158,21 +162,19 @@ func lose_materials(count :int) -> bool:
 	
 	return false
 
-
-
-# -
+# - Gadgets
 
  ## Something changed; a gadget was unlocked, equipped, unequipped.
 signal gadgets_changed
 
 ## The path to all the gadget scripts.
-const GADGET_PATH := "res://Scripts/PlayerState/States/Gadgets/"
+const GADGET_PATH := "res://Assets/Resources/Gadgets/"
 
 ## The maximum number of gadgets the player can equip.
 const GADGET_EQUIP_LIMIT := 3
 
-## All the gadgets the player has unlocked thus far.
-var unlocked_gadgets :Array[Gadget]
+## All the possible gadgets.
+@onready var _gadgets := create_gadgets()
 
 ## The gadgets the player currently has equipped.
 var _equipped_gadgets :Array[Gadget]:
@@ -285,35 +287,21 @@ func unequip_gadget(gadget :Gadget) -> bool:
 func unlock_gadget(gadget :Gadget, force := false) -> void:
 	
 	## If this gadget is already unlocked, skip.
-	if unlocked_gadgets.has(gadget): return
+	if gadget and gadget.is_unlocked(): return
 	
-	## Make sure there are none of the same class unlocked.
-	for check_gadget in unlocked_gadgets:
-		var script :Script = check_gadget.get_script()
-		
-		# No script? Impossible, but don't check this gadget.
-		if not script: continue
-		
-		## Same class; skip.
-		if is_instance_of(gadget, script): return
-	
-	## Try to pay the cost; return if not enough materials.
-	if not force and not lose_materials(gadget.get_material_cost()): return
+	## Try to pay the cost (if not forcing); return if not enough materials.
+	if not force and not lose_materials(gadget.material_cost): return
 	
 	## Unlock the given gadget.
-	unlocked_gadgets.append(gadget)
+	gadget.unlock()
 	
 	## Tell the world.
 	gadgets_changed.emit()
 
-## Returns all the gadgets the player can possibly obtain.
-func get_gadgets() -> Array[Gadget]:
-	
-	## Start w/ all the unlocked gadgets.
+func create_gadgets() -> Array[Gadget]:
 	var gadgets :Array[Gadget]
-	gadgets.assign(unlocked_gadgets)
 	
-	## Load an instance of the rest from the directory.
+	## Load an instance of the options from the directory.
 	var dir = DirAccess.open(GADGET_PATH)
 	
 	if dir:
@@ -324,43 +312,28 @@ func get_gadgets() -> Array[Gadget]:
 			## Found a file in the directory;
 			if !dir.current_is_dir():
 				
-				## Make sure it's actually a script.
-				if not file_name.ends_with(".gd"):
+				## Make sure it's actually a Resource.
+				if not file_name.ends_with(".tres"):
 					file_name = dir.get_next()
 					continue
 				
-				## Make sure this gadget doesn't have an instance yet.
-				for gadget in gadgets:
-					var this_script :Script = gadget.get_script()
-					
-					# Shouldn't happen, but we'll make sure there's a script on the gadget.
-					if not this_script: continue 
-					
-					# If this path matches the script of the gadget, skip.
-					if this_script.resource_path == GADGET_PATH + file_name:
-						file_name = dir.get_next()
-						continue
-				
 				## Load an instance of this gadget, and add it to the list.
 				
+				# Load the gadget.
+				var gadget :Resource = load(GADGET_PATH + file_name)
 				
-				# Load the script.
-				var script :Script = load(GADGET_PATH + file_name)
+				# Only add to the list if this is a Gadget.
+				if gadget is Gadget: gadgets.append(gadget)
 				
-				## Only load an instance if this script is a script (it can also be a uid)
-				
-				if script:
-					
-					# Make an instance.
-					var instance :Gadget = script.new()
-					
-					# Add it to the list to return.
-					gadgets.append(instance)
 			file_name = dir.get_next()
 	else:
 		print("An error occurred when trying to access the gadget path: ", GADGET_PATH)
 	
 	return gadgets
+
+## Returns all the gadgets the player can possibly obtain.
+func get_gadgets() -> Array[Gadget]:
+	return _gadgets
 
 ## Find an existing instance of a gadget by its script's path.
 ## If none, makes a new one.
@@ -375,6 +348,16 @@ func find_gadget(path :String) -> Gadget:
 	
 	return load(path).new()
 
+## Get all the gadgets currently unlocked.
+func get_unlocked_gadgets() -> Array[Gadget]:
+	var gadgets :Array[Gadget]
+	
+	for gadget in _gadgets:
+		if gadget and gadget.is_unlocked():
+			gadgets.append(gadget)
+	
+	return gadgets
+
 #endregion
 
 
@@ -385,16 +368,20 @@ func save() -> Dictionary[String, Variant]:
 	# Store the distance and the materials.
 	var dict :Dictionary[String, Variant] = {
 		"distance_highscore": distance_highscore,
-		"materials":          materials
+		"materials":          materials,
+		
+		# Temp storage
+		"unlocked_gadgets": get_unlocked_gadgets(),
+		"equipped_gadgets": _equipped_gadgets
 	}
 	
-	# Save the unlocked/equipped gadgets.
-	for list in ["unlocked_gadgets", "_equipped_gadgets"]:
+	# Turn the gadget lists into paths instead of instances.
+	for item in ["unlocked_gadgets", "equipped_gadgets"]:
 		
 		# Figure out the paths for all the gadgets in this list.
 		var gadget_paths :Array[String]
 		
-		for gadget :Gadget in get(list):
+		for gadget :Gadget in dict[item]:
 			if not gadget: continue
 			
 			var script :Script = gadget.get_script()
@@ -402,7 +389,7 @@ func save() -> Dictionary[String, Variant]:
 			gadget_paths.append(script.resource_path)
 		
 		# Store them.
-		dict[list] = gadget_paths
+		dict[item] = gadget_paths
 	
 	# Return this save data.
 	return dict
@@ -428,10 +415,10 @@ func load_state(data :Dictionary[String, Variant]) -> void:
 			"unlocked_gadgets":
 				for path :String in value:
 					unlock_gadget(find_gadget(path))
-			"_equipped_gadgets":
+			"equipped_gadgets":
 				for path :String in value:
 					equip_gadget(find_gadget(path))
 	
 	print("Upon load finished, decided that; ")
-	print("Unlocks = ", unlocked_gadgets)
+	print("Unlocks = ", "")
 	print("Equips = ", _equipped_gadgets)
