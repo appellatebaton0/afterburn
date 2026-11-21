@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gadget" format=3 uid="uid://dedtmisw0e181"]
+
+[ext_resource type="Script" uid="uid://bofr6hix73wda" path="res://Scripts/Gadget/Gadget.gd" id="1_5kj8r"]
+[ext_resource type="Script" uid="uid://c326ut0k8etmm" path="res://Scripts/PlayerState/States/Gadgets/RocketBooster.gd" id="2_5kj8r"]
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="3_wkqi1"]
+
+[resource]
+script = ExtResource("1_5kj8r")
+gadget_name = "Rocket Booster"
+gadget_desc = "Activate rocket boosters on the bottom of your skateboard to slow your descent and jump higher while active."
+texture = ExtResource("3_wkqi1")
+material_cost = 0
+cooldown = 15.0
+duration = 12.0
+state_class = ExtResource("2_5kj8r")
+metadata/_custom_type_script = "uid://bofr6hix73wda"

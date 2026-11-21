@@ -16,11 +16,11 @@ class_name PlatformingPlayerState extends PlayerState
 @export var move_air_friction :float ## Down.
 
 @export_group("Jumping & Gravity", "jump_")
-@export var jump_coyote_time :float ## How long the player can still jump after leaving the ground.
-@export var jump_buffering   :float ## How long the jump input is remembered after it's pressed.
+@export var jump_coyote_time :float = 0.1 ## How long the player can still jump after leaving the ground.
+@export var jump_buffering   :float = 0.1 ## How long the jump input is remembered after it's pressed.
 @export var jump_height      :float ## How high the player jumps, in units.
-@export var jump_up_time     :float ## How long the player stays in the air, in seconds.
-@export var jump_down_time   :float ## How long the player stays in the air, in seconds.
+@export var jump_up_time     :float = 0.8 ## How long the player stays in the air, in seconds.
+@export var jump_down_time   :float = 0.9 ## How long the player stays in the air, in seconds.
 
 #endregion
 
@@ -100,8 +100,8 @@ func get_jump_force() -> float:
 	return (4.0 * jump_height) / get_jump_time()
 ## Solve for the gravity using the jump force and time.
 func get_gravity() -> float:
-	# Simplified from '-get_jump_force() / (0.5 * jump_time)'
-	return (8 * jump_height) / (get_jump_time() * get_jump_time())
+	# Simplified from '-get_jump_force() / (0.5 * get_jump_time())'
+	return (8.0 * jump_height) / (get_jump_time() ** 2.0)
 ## Figure out which jump time to use for calculations.
 func get_jump_time() -> float:
 	return jump_up_time if _player.velocity.y <= 0 else jump_down_time

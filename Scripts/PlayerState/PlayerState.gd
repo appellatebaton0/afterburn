@@ -50,7 +50,7 @@ func on_hit(by :Node) -> bool:
 	
 	# Allow gadgets to catch hits with their own behavior.
 	if gadget_data:
-		return gadget_data.on_hit()
+		return gadget_data.on_hit(by)
 	
 	# Fly backwards and end the run when hitting an Enemy.
 	if by is Enemy:

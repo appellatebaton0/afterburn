@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		
 		## If the gadget is running, show the remaining *duration*,
 		## otherwise show the cooldown if there is one.
-		if _gadget.state and _gadget.state.is_current():
+		if _gadget.state and _gadget.is_active():
 			_goal = 1.0 - _gadget.remaining_cooldown() / _gadget.duration
 		else:
 			_goal = _gadget.remaining_cooldown() / _gadget.cooldown

@@ -13,7 +13,7 @@ func _player_physics_process(delta:float):
 	manage_accel(delta)
 	
 	if _slide_state.just_pressed():
-		_transition(_slide_state, self, "Temporary")
+		_transition(_slide_state, self)
 	
 	manage_gravity(delta)
 

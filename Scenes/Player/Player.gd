@@ -64,8 +64,9 @@ func set_invincibility(amount :float):
 ## Take damage (passed onto the current state).
 func hit(by :Node) -> bool:
 	if _invincibility_timer <= 0:
-		set_invincibility(1.5)
-		return _current_state.on_hit(by)
+		if _current_state.on_hit(by):
+			set_invincibility(1.5)
+			return true
 	return false
 
 ## -- Updating State -- ##
@@ -176,12 +177,14 @@ func transition(to:Variant, ...args:Array) -> void:
 	
 	## Do the actual transition.
 	
+	var _from := _current_state
+	
 	# Exit the current state.
 	if _current_state:
-		_current_state.on_exit.callv(args)
+		_current_state.on_exit.callv([_from, to] + args)
 		
 		if _current_state.gadget_data:
-			_current_state.gadget_data.on_exit.callv(args)
+			_current_state.gadget_data.on_exit.callv([_from, to] + args)
 		
 		if _current_state.get_exit_animation() != "":
 			anim_player.play(_current_state.get_exit_animation())
@@ -191,10 +194,10 @@ func transition(to:Variant, ...args:Array) -> void:
 	
 	# Enter the new state.
 	if _current_state:
-		_current_state.on_enter.callv(args)
+		_current_state.on_enter.callv([_from, to] + args)
 		
 		if _current_state.gadget_data:
-			_current_state.gadget_data.on_enter.callv(args)
+			_current_state.gadget_data.on_enter.callv([_from, to] + args)
 		
 		if _current_state.get_enter_animation() != "":
 			anim_player.play(_current_state.get_enter_animation())

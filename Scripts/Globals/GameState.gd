@@ -286,8 +286,11 @@ func unequip_gadget(gadget :Gadget) -> bool:
 ## Unlock some gadget.
 func unlock_gadget(gadget :Gadget, force := false) -> void:
 	
+	## If the instance is invalid, skip.
+	if not gadget: return
+	
 	## If this gadget is already unlocked, skip.
-	if gadget and gadget.is_unlocked(): return
+	if gadget.is_unlocked(): return
 	
 	## Try to pay the cost (if not forcing); return if not enough materials.
 	if not force and not lose_materials(gadget.material_cost): return
@@ -339,14 +342,13 @@ func get_gadgets() -> Array[Gadget]:
 ## If none, makes a new one.
 func find_gadget(path :String) -> Gadget:
 	
-	for gadget in get_gadgets():
-		
-		var script :Script = gadget.get_script()
-		
-		if script.resource_path == path:
-			return gadget
+	if path == "": return null
 	
-	return load(path).new()
+	for gadget in get_gadgets():
+		if gadget.resource_path == path:
+			return gadget
+
+	return load(path)
 
 ## Get all the gadgets currently unlocked.
 func get_unlocked_gadgets() -> Array[Gadget]:
@@ -375,18 +377,18 @@ func save() -> Dictionary[String, Variant]:
 		"equipped_gadgets": _equipped_gadgets
 	}
 	
-	# Turn the gadget lists into paths instead of instances.
+	# Turn the gadget lists into gadget resource paths instead of instances.
 	for item in ["unlocked_gadgets", "equipped_gadgets"]:
 		
 		# Figure out the paths for all the gadgets in this list.
 		var gadget_paths :Array[String]
 		
 		for gadget :Gadget in dict[item]:
+			print("saving ", gadget)
 			if not gadget: continue
 			
-			var script :Script = gadget.get_script()
-			
-			gadget_paths.append(script.resource_path)
+			print("\t appended ", gadget.resource_path)
+			gadget_paths.append(gadget.resource_path)
 		
 		# Store them.
 		dict[item] = gadget_paths

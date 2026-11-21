@@ -22,14 +22,21 @@ const ENERGY_STEPS :Array[float] = [0.,0.,0.]#[1., 3., 6.]
 @export_group("")
 @export var state_class :GDScript
 
+enum BREAK_TYPE {NONE, ENEMIES_ONLY, OBSTACLES_ONLY, BOTH}
+var _break_types :Array[Array] = [[], [Enemy], [Obstacle], [Enemy, Obstacle]]
+@export var break_type := BREAK_TYPE.BOTH
+
 ## Whether this gadget is unlocked.
 var _unlocked := false
-
 
 ## The timer used for the duration and cooldown.
 ## Marks the end point of whatever duration it's 
 ## representing right now.
 var _timer :Timer
+
+## Whether this gadget is currently active.
+var _active := false
+func is_active() -> bool: return _active
 
 ## The state this is currently tacked onto.
 var state :PlayerState:
@@ -46,26 +53,41 @@ func _init() -> void:
 # Bits of code added somewhere within the PlayerState's functionality.
 
 ## Reset the cooldown when the gadget ends.
-func on_exit(args :Array) -> void:
+func on_exit(...args :Array) -> void:
 	
 	# If the exit is marked to be temporary,
 	# don't go on cooldown.
 	for arg in args:
-		if arg == "Temporary":
+		if arg is TemporaryPlayerState:
 			return
 	
 	_timer.start(cooldown)
+	_active = false
 
 ## Start the duration when the gadget starts.
-func on_enter() -> void:
+func on_enter(...args :Array) -> void:
+	
+	# If the enter is marked to be temporary,
+	# don't reset the duration.
+	for arg in args:
+		if arg is TemporaryPlayerState:
+			return
+	
 	_timer.start(duration)
+	_active = true
 
 ## Break out of the gadget when hit.
-func on_hit() -> bool:
+func on_hit(by :Node) -> bool:
 	
-	cancel()
+	var _types :Array[GDScript]
+	_types.assign(_break_types[break_type as int])
 	
-	return true
+	for type in _types:
+		if is_instance_of(by, type):
+			cancel()
+			return true
+	
+	return false
 
 ## Register some state as the one this gadget is tacked onto.
 func register_state(to :PlayerState) -> bool:
@@ -83,7 +105,7 @@ func register_state(to :PlayerState) -> bool:
 ## Cancel the gadget and return to the default state.
 func cancel() -> void:
 	if not state: return
-	if not state.is_current(): return
+	if not GameState.player.get_current_state() is TemporaryPlayerState and not state.is_current(): return
 	GameState.player.transition(GameState.player.default_state)
 
 ## Unlock this gadget.
