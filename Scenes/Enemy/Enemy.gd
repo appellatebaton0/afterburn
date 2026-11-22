@@ -30,6 +30,9 @@ func try_hit() -> void:
 func despawn() -> void:
 	_hit = false
 
+func is_dead() -> bool:
+	return _hit
+
 ## Kill this enemy.
 func kill() -> bool:
 	

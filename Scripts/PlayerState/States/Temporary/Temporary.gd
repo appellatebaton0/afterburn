@@ -56,3 +56,7 @@ func should_stop() -> bool:
 
 func reset_cooldown() -> void:
 	_input.reset_cooldown()
+
+## Delegate hits to the return state.
+func on_hit(by :Node) -> bool:
+	return _return_state.on_hit(by)

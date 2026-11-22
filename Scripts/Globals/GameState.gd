@@ -384,10 +384,8 @@ func save() -> Dictionary[String, Variant]:
 		var gadget_paths :Array[String]
 		
 		for gadget :Gadget in dict[item]:
-			print("saving ", gadget)
 			if not gadget: continue
 			
-			print("\t appended ", gadget.resource_path)
 			gadget_paths.append(gadget.resource_path)
 		
 		# Store them.
@@ -416,7 +414,7 @@ func load_state(data :Dictionary[String, Variant]) -> void:
 			## Unlock and equip the gadgets that are.
 			"unlocked_gadgets":
 				for path :String in value:
-					unlock_gadget(find_gadget(path))
+					unlock_gadget(find_gadget(path), true)
 			"equipped_gadgets":
 				for path :String in value:
 					equip_gadget(find_gadget(path))

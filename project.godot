@@ -42,6 +42,7 @@ folder_colors={
 
 Enemy=""
 World=""
+Crystal="A crystal the player can collect."
 
 [input]
 

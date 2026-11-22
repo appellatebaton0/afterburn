@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gadget" format=3 uid="uid://du4m1b7ldx3s"]
+
+[ext_resource type="Script" uid="uid://bofr6hix73wda" path="res://Scripts/Gadget/Gadget.gd" id="1_drlrn"]
+[ext_resource type="Script" uid="uid://dp3thicpsrpsp" path="res://Scripts/PlayerState/States/Gadgets/Sapper.gd" id="2_drlrn"]
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="3_l2d5y"]
+
+[resource]
+script = ExtResource("1_drlrn")
+gadget_name = "Sapper"
+gadget_desc = "Saps the energy from nearby robots, disabling them and giving you an energy and speed boost."
+texture = ExtResource("3_l2d5y")
+material_cost = 2
+cooldown = 30.0
+duration = 20.0
+state_class = ExtResource("2_drlrn")
+metadata/_custom_type_script = "uid://bofr6hix73wda"

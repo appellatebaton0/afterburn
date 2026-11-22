@@ -102,6 +102,7 @@ size_flags_horizontal = 3
 mouse_filter = 2
 
 [node name="StaminaCost" type="ProgressBar" parent="HBoxContainer" unique_id=1190900890]
+visible = false
 custom_minimum_size = Vector2(60, 20)
 layout_mode = 2
 size_flags_vertical = 4

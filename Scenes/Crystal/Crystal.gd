@@ -51,8 +51,16 @@ var _follow_speed := follow_starting_speed
 enum State {STILL, EASING, FOLLOWING}
 var _state := State.STILL
 
+func get_state() -> State:
+	return _state
+func set_state(to :State):
+	_state = to
+
 ## Whether this crystal's been collected already.
 var _collected := false
+
+func is_collected() -> bool: 
+	return _collected
 
 func _process(delta: float) -> void:
 	

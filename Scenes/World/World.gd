@@ -104,6 +104,9 @@ func _process(_delta: float) -> void:
 	
 	## Update all the spawning queues.
 	for queue:SpawnQueue in _queues:
+		if not queue:
+			print("!?: ", queue)
+			continue
 		queue.update(get_spawn_boundary(), self)
 	
 	

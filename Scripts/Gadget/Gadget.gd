@@ -120,7 +120,8 @@ func is_unlocked() -> bool:
 ## Returns whether a state is of this gadget's class.
 func is_state_valid(value :PlayerState) -> bool:
 	if state_class == null: return false
-	return is_instance_of(value, state_class)
+	print("\t\t", state_class.get_global_name(), " v ", value.get_script().get_global_name())
+	return state_class.get_global_name() == value.get_script().get_global_name()
 
 ## Returns the time remaining on this gadget's cooldown, in seconds.
 func remaining_cooldown() -> float:

@@ -3,7 +3,7 @@ class_name Drone extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
 ## -- Const Settings -- ##
-const START_FACTOR  := 13.0 # How much farther, as a multiplier, drones start spawning.
+const START_FACTOR  := 14.0 # How much farther, as a multiplier, drones start spawning.
 const OFFSET_FACTOR := 2.6 # How much farther apart, as a multiplier, drones are than default.
 const SCENE := preload("res://Scenes/Enemy/Drone/Drone.tscn")
 
@@ -49,8 +49,6 @@ func _physics_process(delta: float) -> void:
 	
 	queue_redraw()
 	
-	#if is_stood_on():
-		#GameState.player.global_position.y = global_position.y - 384
 
 var ty :float
 func _draw() -> void:

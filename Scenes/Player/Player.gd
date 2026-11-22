@@ -47,8 +47,11 @@ func _ready() -> void:
 			gadget.register_state(state)
 	
 	## Free any unequipped gadget PlayerStates.
+	print("Equips: ", GameState.get_equipped_gadgets())
 	for gadget in GameState.get_gadgets():
+		print("Checking ", gadget)
 		if not GameState.is_gadget_equipped(gadget) and gadget.state:
+			print("\tNot equipped. Freeing ", gadget.state)
 			_states.erase(gadget.state)
 			gadget.state.queue_free()
 #endregion

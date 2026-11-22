@@ -19,7 +19,7 @@ size = Vector2(212, 125)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
 size = Vector2(596, 29.5)
 
-[node name="Drone" type="CharacterBody2D" unique_id=1146437936]
+[node name="Drone" type="CharacterBody2D" unique_id=1146437936 groups=["Enemy"]]
 collision_layer = 64
 motion_mode = 1
 script = ExtResource("1_62msg")
