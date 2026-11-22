@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bglciiuyapwl0"]
+
+[ext_resource type="PackedScene" uid="uid://bp0pnbrev0wpj" path="res://Scenes/Enemy/Drones/DroneBasic.tscn" id="1_eh5p7"]
+
+[sub_resource type="Gradient" id="Gradient_eh5p7"]
+colors = PackedColorArray(0.14819999, 0.20462003, 0.39, 1, 0.38, 0.5246668, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bqa35"]
+gradient = SubResource("Gradient_eh5p7")
+width = 255
+height = 255
+
+[node name="DroneWave" unique_id=1146437936 instance=ExtResource("1_eh5p7")]
+speed = Vector2(-1800, 20)
+size = 4
+frequency = 0.03
+
+[node name="Polygon2D" parent="." index="1" unique_id=1154165542]
+texture = SubResource("GradientTexture2D_bqa35")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bp0pnbrev0wpj"]
 
-[ext_resource type="Script" uid="uid://c7jvr7ejjfl5" path="res://Scenes/Enemy/Drone/Drone.gd" id="1_62msg"]
+[ext_resource type="Script" uid="uid://c7jvr7ejjfl5" path="res://Scenes/Enemy/Drones/Drone.gd" id="1_e687l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t273c"]
 size = Vector2(596, 248)
@@ -16,13 +16,13 @@ height = 256
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qwukf"]
 size = Vector2(212, 125)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
-size = Vector2(596, 29.5)
-
 [node name="Drone" type="CharacterBody2D" unique_id=1146437936 groups=["Enemy"]]
 collision_layer = 64
 motion_mode = 1
-script = ExtResource("1_62msg")
+script = ExtResource("1_e687l")
+speed = Vector2(-1600, 10)
+size = 1
+frequency = 0.15
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=77327987]
 shape = SubResource("RectangleShape2D_t273c")
@@ -34,20 +34,9 @@ texture = SubResource("GradientTexture2D_62msg")
 polygon = PackedVector2Array(298, -128, 298, 128, -298, 128, -298, -128)
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1590107175]
-position = Vector2(-429, 18)
+position = Vector2(-406, -7)
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=371418144]
-position = Vector2(22, -33.5)
+[node name="Collider" type="CollisionShape2D" parent="Hurtbox" unique_id=371418144]
 shape = SubResource("RectangleShape2D_qwukf")
-
-[node name="PlayerDetector" type="Area2D" parent="." unique_id=1342333690]
-position = Vector2(0, -129)
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1174358302]
-position = Vector2(0, -7.25)
-shape = SubResource("RectangleShape2D_xf4i5")
-one_way_collision = true

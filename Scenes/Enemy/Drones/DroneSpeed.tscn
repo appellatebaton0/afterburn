@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bppd4rmyvvn4p"]
+
+[ext_resource type="PackedScene" uid="uid://bp0pnbrev0wpj" path="res://Scenes/Enemy/Drones/DroneBasic.tscn" id="1_k0mlr"]
+
+[sub_resource type="Gradient" id="Gradient_k0mlr"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hbj6f"]
+gradient = SubResource("Gradient_k0mlr")
+width = 90
+
+[node name="DroneSpeed" unique_id=1146437936 instance=ExtResource("1_k0mlr")]
+speed = Vector2(-3200, 30)
+frequency = 0.04
+
+[node name="Polygon2D" parent="." index="1" unique_id=1154165542]
+texture = SubResource("GradientTexture2D_hbj6f")
