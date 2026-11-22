@@ -25,7 +25,6 @@ height = 256
 
 [node name="World" type="Node2D" unique_id=1091153653 groups=["World"]]
 script = ExtResource("1_5jr8x")
-metadata/_edit_vertical_guides_ = [515.0]
 
 [node name="Sky" type="Parallax2D" parent="." unique_id=626749778]
 z_index = -10

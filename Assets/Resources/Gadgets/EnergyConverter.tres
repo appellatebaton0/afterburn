@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gadget" format=3 uid="uid://b2587pmjmj64t"]
+
+[ext_resource type="Script" uid="uid://bofr6hix73wda" path="res://Scripts/Gadget/Gadget.gd" id="1_vvavk"]
+[ext_resource type="Script" uid="uid://bq182d3glklje" path="res://Scripts/PlayerState/States/Gadgets/EnergyConverter.gd" id="2_vvavk"]
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="3_f4c3g"]
+
+[resource]
+script = ExtResource("1_vvavk")
+gadget_name = "Energy Converter"
+gadget_desc = "Temporarily turn into a ball of pure Energy, and move up and down to gain speed."
+texture = ExtResource("3_f4c3g")
+material_cost = 0
+cooldown = 30.0
+duration = 20.0
+state_class = ExtResource("2_vvavk")
+metadata/_custom_type_script = "uid://bofr6hix73wda"

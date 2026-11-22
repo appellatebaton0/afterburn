@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 	## NOTE: Lerping this causes the player to go offscreen when [zoom] changes too fast, so it's just set.
 	offset = (Vector2(0.5, -0.5) * rect.size) - get_screen_offset(delta)
 	
-	queue_redraw()
+	#queue_redraw()
 
 ## Get the bounds of what the camera is showing.
 static func get_camera_rect(with :Node) -> Rect2:
@@ -106,17 +106,17 @@ func get_target_zoom() -> Vector2:
 	# Turn the float into a vector; the zoom axes are always the same.
 	return _target_zoom * Vector2.ONE
 
-func _draw() -> void:
-	var rect := get_camera_rect(self)
-	
-	rect.position -= position
-	
-	if target:
-		var a := to_local(target.global_position)
-		draw_line(a + 10000 * Vector2.UP, a + 10000 * Vector2.DOWN, Color.RED, 8.0)
-		
-		draw_rect(rect, Color.RED, false, 17.0)
-		
-		draw_line(Vector2(next_x, -100.0) - position, Vector2(next_x, 100) - position, Color.AQUA, 5.0)
-		
-		draw_circle(Vector2(target.global_position.x + (target.velocity.x * view_distance_seconds), 0) - position, 20.0, Color.REBECCA_PURPLE, false, 10.0)
+#func _draw() -> void:
+	#var rect := get_camera_rect(self)
+	#
+	#rect.position -= position
+	#
+	#if target:
+		#var a := to_local(target.global_position)
+		#draw_line(a + 10000 * Vector2.UP, a + 10000 * Vector2.DOWN, Color.RED, 8.0)
+		#
+		#draw_rect(rect, Color.RED, false, 17.0)
+		#
+		#draw_line(Vector2(next_x, -100.0) - position, Vector2(next_x, 100) - position, Color.AQUA, 5.0)
+		#
+		#draw_circle(Vector2(target.global_position.x + (target.velocity.x * view_distance_seconds), 0) - position, 20.0, Color.REBECCA_PURPLE, false, 10.0)

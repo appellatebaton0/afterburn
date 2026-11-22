@@ -83,3 +83,14 @@ func find_state(type:GDScript) -> PlayerState:
 
 func _to_string() -> String:
 	return (get_script() as Script).get_global_name() + ":" + str(get_instance_id()).right(3)
+
+## Toggle some set of hitboxes to some state.
+func toggle_hitboxes(array :Array[Node], to :bool) -> void:
+	
+	for node in array:
+		
+		if node is CollisionPolygon2D:
+			node.set_deferred("disabled", !to)
+		
+		elif node is CollisionShape2D:
+			node.set_deferred("disabled", !to)

@@ -106,4 +106,8 @@ func tick_down(delta :float) -> void:
 
 ## If both timers are over zero, this input is pressed this frame.
 func _is_pressed() -> bool:
+	
+	if _input == "Down":
+		print(_incoming_timer, " + ", _outgoing_timer)
+	
 	return _incoming_timer > 0.0 and _outgoing_timer > 0.0

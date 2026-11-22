@@ -23,10 +23,7 @@ var _editor_bound:float
 		
 	### Update all the spawning queues.
 	for queue:SpawnQueue in _queues:
-		print("Updating ", queue, " -> ", get_spawn_boundary())
 		queue.update(get_spawn_boundary(), self)
-	
-	print(_grounds.size())
 
 ## -- Constants -- ##
 #region
@@ -166,20 +163,20 @@ func make_new_region() -> void:
 		
 		_grounds.append(new_ground)
 
-var colors :Dictionary[Vector2, Color]
-func _draw() -> void:
-	
-	draw_line(Vector2(get_spawn_boundary(), -800.0) - position, Vector2(get_spawn_boundary(), 800.0) - position, Color.BLUE, 20.0)
-	
-	for bound in _bounds:
-		var rect := Rect2(bound.x, -4000.0, bound.y - bound.x, 4000.0)
-		
-		rect.position -= position
-		
-		if not colors.has(bound):
-			colors[bound] = Color(randf(), randf(), randf(), 0.8)
-		
-		draw_rect(rect, colors[bound], false, 64.0)
+#var colors :Dictionary[Vector2, Color]
+#func _draw() -> void:
+	#
+	#draw_line(Vector2(get_spawn_boundary(), -800.0) - position, Vector2(get_spawn_boundary(), 800.0) - position, Color.BLUE, 20.0)
+	#
+	#for bound in _bounds:
+		#var rect := Rect2(bound.x, -4000.0, bound.y - bound.x, 4000.0)
+		#
+		#rect.position -= position
+		#
+		#if not colors.has(bound):
+			#colors[bound] = Color(randf(), randf(), randf(), 0.8)
+		#
+		#draw_rect(rect, colors[bound], false, 64.0)
 
 #endregion
 

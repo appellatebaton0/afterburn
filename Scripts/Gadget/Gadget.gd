@@ -84,6 +84,7 @@ func on_hit(by :Node) -> bool:
 	
 	for type in _types:
 		if is_instance_of(by, type):
+			print("Break.")
 			cancel()
 			return true
 	

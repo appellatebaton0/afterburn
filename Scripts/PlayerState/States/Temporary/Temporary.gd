@@ -11,7 +11,7 @@
 
 #endregion
 
-## The state to return to at the end of the dash.
+## The state to return to at the end of the state. Has to be a PlatformingPlayerState.
 var _return_state :PlatformingPlayerState:
 	get():
 		if not _return_state:

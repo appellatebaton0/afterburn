@@ -11,14 +11,19 @@
 [ext_resource type="Texture2D" uid="uid://feow1kkp5j2" path="res://Assets/Textures/New and Improved Player/spritesheet IDLE.png" id="8_825xp"]
 [ext_resource type="Script" uid="uid://c326ut0k8etmm" path="res://Scripts/PlayerState/States/Gadgets/RocketBooster.gd" id="8_epg6k"]
 [ext_resource type="Texture2D" uid="uid://3i5jnpt1rom" path="res://Assets/Textures/New and Improved Player/spritesheet JUMP DOWN.png" id="8_i5acl"]
+[ext_resource type="Script" uid="uid://do3rqap4ldxos" path="res://Scripts/PlayerState/States/Gadgets/NitroSwitch.gd" id="9_0u84n"]
 [ext_resource type="Texture2D" uid="uid://bs7oj1l07k1oh" path="res://Assets/Textures/New and Improved Player/spritesheet slide DOWN.png" id="10_0kmp4"]
+[ext_resource type="Script" uid="uid://bq182d3glklje" path="res://Scripts/PlayerState/States/Gadgets/EnergyConverter.gd" id="10_esmjy"]
 [ext_resource type="Texture2D" uid="uid://bhi26egirvj3x" path="res://Assets/Textures/New and Improved Player/spritesheet JUMP up.png" id="12_epg6k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
 size = Vector2(464, 1024)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmcll"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_esmjy"]
 size = Vector2(464, 624)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmcll"]
+size = Vector2(128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ji083"]
 atlas = ExtResource("7_fk5o5")
@@ -676,9 +681,15 @@ texture = ExtResource("2_h54ih")
 
 [node name="NormalHitbox" type="CollisionShape2D" parent="." unique_id=197781797]
 shape = SubResource("RectangleShape2D_6cvyc")
+debug_color = Color(0.7019608, 0, 0, 0.41960785)
 
 [node name="SlidingHitbox" type="CollisionShape2D" parent="." unique_id=996858556]
 position = Vector2(0, 200)
+shape = SubResource("RectangleShape2D_esmjy")
+disabled = true
+debug_color = Color(0, 0.59607846, 0.7019608, 0)
+
+[node name="EnergyHitbox" type="CollisionShape2D" parent="." unique_id=1168890633]
 shape = SubResource("RectangleShape2D_jmcll")
 disabled = true
 
@@ -738,13 +749,37 @@ jump_up_time = 0.7
 jump_down_time = 0.92
 metadata/_custom_type_script = "uid://c326ut0k8etmm"
 
+[node name="NitroSwitchState" type="Node" parent="States/Gadgets" unique_id=738092551]
+script = ExtResource("9_0u84n")
+initial_boost = 700.0
+exit_slowdown = 0.65
+move_speed = 8000.0
+move_floor_accel = 500.0
+move_floor_friction = 1300.0
+move_air_accel = 300.0
+move_air_friction = 1300.0
+jump_height = 1150.0
+jump_up_time = 1.2
+jump_down_time = 1.1
+metadata/_custom_type_script = "uid://do3rqap4ldxos"
+
+[node name="EnergyConverterState" type="Node" parent="States/Gadgets" unique_id=2032590856 node_paths=PackedStringArray("default_hitboxes", "energy_hitboxes")]
+script = ExtResource("10_esmjy")
+transfer_time = 0.2
+max_speed = 6400.0
+accel = 200.0
+friction = 500.0
+switch_boost = 350.0
+default_hitboxes = [NodePath("../../../NormalHitbox")]
+energy_hitboxes = [NodePath("../../../EnergyHitbox")]
+metadata/_custom_type_script = "uid://bq182d3glklje"
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1550644533]
 position = Vector2(-241, 0)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
-animation = &"Slide"
+animation = &"Up"
 autoplay = "Idle"
-frame_progress = 0.87866324
 
 [node name="Label" type="Label" parent="." unique_id=532879031]
 visible = false
@@ -762,3 +797,4 @@ collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KeepSliding" unique_id=2000477437]
 shape = SubResource("RectangleShape2D_xf4i5")
+debug_color = Color(0, 0.59607846, 0.7019608, 0)

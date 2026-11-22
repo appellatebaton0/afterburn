@@ -57,6 +57,7 @@ func _player_physics_process(delta:float):
 
 ## Manage the player's acceleration.
 func manage_accel(delta :float) -> void:
+	
 	## Accelerate towards the target move speed.
 	if _player.velocity.x < move_speed:
 		var accel := move_floor_accel if _player.is_on_floor() else move_air_accel

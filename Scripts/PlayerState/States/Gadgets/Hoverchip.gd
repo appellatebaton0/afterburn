@@ -1,4 +1,4 @@
-class_name Hoverchip extends PlatformingPlayerState
+class_name HoverchipState extends PlatformingPlayerState
 ## The player moves faster than normal, and can freely 
 ## navigate vertically without gravity.
 

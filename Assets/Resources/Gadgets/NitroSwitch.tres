@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Gadget" format=3 uid="uid://cdmgh5wk6akgd"]
+
+[ext_resource type="Script" uid="uid://bofr6hix73wda" path="res://Scripts/Gadget/Gadget.gd" id="1_py6oy"]
+[ext_resource type="Script" uid="uid://do3rqap4ldxos" path="res://Scripts/PlayerState/States/Gadgets/NitroSwitch.gd" id="2_py6oy"]
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="3_2rhwf"]
+
+[resource]
+script = ExtResource("1_py6oy")
+gadget_name = "Nitro Switch"
+gadget_desc = "Activate to nearly remove your speed limits, and use your Dash and Slide to gain tremendous speed!"
+texture = ExtResource("3_2rhwf")
+material_cost = 0
+cooldown = 30.0
+duration = 20.0
+state_class = ExtResource("2_py6oy")
+metadata/_custom_type_script = "uid://bofr6hix73wda"

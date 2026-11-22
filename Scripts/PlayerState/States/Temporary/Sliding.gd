@@ -23,6 +23,7 @@ func _player_physics_process(delta:float):
 	## Transition out to the platformer to jump.
 	_return_state.try_jump()
 	_return_state.manage_gravity(delta)
+	_return_state.manage_accel(delta)
 	
 	super(delta)
 	
@@ -44,13 +45,3 @@ func should_stop() -> bool:
 	# Inserts checking for something above the player, w/ a failsafe
 	# so the ceiling border doesn't keep the player sliding for eternity.
 	return _input.cooldown_remaining() <= _cooldown and not (slide_continue_area.has_overlapping_bodies() and _player.global_position.y < 4100.0)
-
-func toggle_hitboxes(array :Array[Node], to :bool) -> void:
-	
-	for node in array:
-		
-		if node is CollisionPolygon2D:
-			node.set_deferred("disabled", !to)
-		
-		elif node is CollisionShape2D:
-			node.set_deferred("disabled", !to)
