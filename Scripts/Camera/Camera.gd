@@ -8,30 +8,6 @@ class_name Camera extends Camera2D
 ## The ideal location of the player onscreen, as an offset from the bottom left corner.
 @export var screen_offset := Vector2(2200, -1270)
 @export var dead_offset := Vector2(1100, -1200)
-var _offset :Vector2 = screen_offset
-
-## Get the offset of the camera from the corner of the player.
-func get_screen_offset(delta :float) -> Vector2:
-	
-	var to_offset :Vector2
-	
-	# If in the run, use the regular screen offset.
-	if GameState.in_run:
-		to_offset = screen_offset  
-	
-	# Otherwise, use the one for being dead.
-	else:
-		# The dead_offset's Y is relative to the player's Y.
-		to_offset = dead_offset - Vector2(0, GameState.player.global_position.y)
-	
-	# Get the T value.
-	var t := Utils.get_halflife_weight(1.5, delta)
-	
-	# Lerp to the target offset.
-	_offset = lerp(_offset, to_offset, t)
-	
-	# Return it.
-	return _offset
 
 ## Controls how far ahead of the player the camera shows. The camera shows where
 ## the player will be after this number of seconds.
@@ -39,20 +15,20 @@ func get_screen_offset(delta :float) -> Vector2:
 
 var next_x := 0.0
 var time := 0.0
+var _offset :Vector2 = screen_offset
 
-var t_zoom:Vector2
+# Make this the game-wide camera.
+func _init() -> void:
+	GameState.camera = self
+
 func _process(delta: float) -> void:
 	
 	if not target: 
 		global_position = Vector2.ZERO
 		return
 	
-	## TEST: Data for the visual line that shows the camera is showing 
-	## the correct distance based on [view_distance_seconds]
-	time += delta
-	if time > view_distance_seconds:
-		time = 0.0
-		next_x = target.global_position.x + (target.velocity.x * view_distance_seconds)
+	for item in _camera_shakes:
+		item.update(delta)
 	
 	# Get some frame-independed weights for lerping. (Halfway to goal after 0.1 seconds).
 	var t := Utils.get_halflife_weight(0.5, delta)
@@ -70,25 +46,98 @@ func _process(delta: float) -> void:
 	
 	## Move the offset so the camera always shows the bottom left corner + the screen offset.
 	## NOTE: Lerping this causes the player to go offscreen when [zoom] changes too fast, so it's just set.
-	offset = (Vector2(0.5, -0.5) * rect.size) - get_screen_offset(delta)
+	offset = (Vector2(0.5, -0.5) * rect.size) - get_screen_offset(delta) + get_shake_offset()
+
+## -- Camera Shake -- ## 
+
+## Camera shake is stored as.
+var _camera_shakes :Array[CameraShake]
+
+class CameraShake extends RefCounted:
+	var _duration :float # How long the shake lasts.
+	var _severity :float # How strong the shake is.
+	var _interval :float # The interval between the shake updating.
+	var _remaints :float # The remaining time in the timer for the above.
+	var _vector :Vector2 # The last calculated vector of this shake's offset.
 	
-	#queue_redraw()
+	func _init(duration :float, severity :float, interval :float) -> void:
+		restart(duration, severity, interval)
+	
+	func restart(duration :float, severity :float, interval :float) -> void:
+		_duration = duration
+		_severity = severity
+		_interval = interval
+		_remaints = _interval
+		_update_vector()
+	
+	func update(delta :float) -> void:
+		
+		if is_done(): return
+		
+		_duration = move_toward(_duration, 0.0, delta)
+		_remaints = move_toward(_remaints, 0.0, delta)
+		
+		if _remaints == 0.0:
+			_update_vector()
+			
+			_remaints = _interval
+	
+	func is_done() -> bool:
+		return _duration <= 0.0
+	
+	func _update_vector() -> void:
+		_vector = (Vector2(randf(), randf()) - (Vector2.ONE * 0.5)) * 2. * _severity
+		print("\tRV -> ", _vector)
+	
+	func get_vector() -> Vector2:
+		return _vector
+	
+	func compare(to :CameraShake):
+		return _severity > to._severity
+	
+	func _to_string() -> String:
+		return str(_duration) + ":" + str(_severity)
+
+static func shake(duration :float, severity :float, interval :float, camera :Camera = GameState.camera):
+	
+	# Use existing ones.
+	#for item in camera._camera_shakes:
+		#if item.is_done():
+			#item.restart(duration, severity, interval)
+			#return
+	
+	var new := CameraShake.new(duration, severity, interval)
+	camera._camera_shakes.append(new)
+
+## Get the current strongest shake, and return a vector with its severity.
+## also, tick down all the timers.
+func get_shake_offset() -> Vector2:
+	
+	var best :CameraShake = null
+	
+	for item in _camera_shakes:
+		if item.is_done(): continue
+		
+		if best == null or item.compare(best):
+			best = item
+	
+	# No camera shakes, no offset.
+	if not best: return Vector2.ZERO
+	
+	print("best: ", best.get_vector())
+	return best.get_vector() 
+
+## -- Helper Functions -- ##
 
 ## Get the bounds of what the camera is showing.
-static func get_camera_rect(with :Node) -> Rect2:
-	var cam :Camera2D
+static func get_camera_rect(with :Camera = GameState.camera) -> Rect2:
 	
-	if with is Camera2D:
-		cam = with
-	else:
-		cam = with.get_viewport().get_camera_2d()
+	var rect := with.get_viewport_rect()
 	
-	var rect := cam.get_viewport_rect()
-	
-	rect.size /= (cam.zoom)
+	rect.size /= (with.zoom)
 	rect.position -= (rect.size / 2)
 	
-	rect.position += (cam.position + cam.offset)
+	rect.position += (with.position + with.offset)
 	
 	return rect
 
@@ -120,3 +169,26 @@ func get_target_zoom() -> Vector2:
 		#draw_line(Vector2(next_x, -100.0) - position, Vector2(next_x, 100) - position, Color.AQUA, 5.0)
 		#
 		#draw_circle(Vector2(target.global_position.x + (target.velocity.x * view_distance_seconds), 0) - position, 20.0, Color.REBECCA_PURPLE, false, 10.0)
+
+## Get the offset of the camera from the corner of the player.
+func get_screen_offset(delta :float) -> Vector2:
+	
+	var to_offset :Vector2
+	
+	# If in the run, use the regular screen offset.
+	if GameState.in_run:
+		to_offset = screen_offset  
+	
+	# Otherwise, use the one for being dead.
+	else:
+		# The dead_offset's Y is relative to the player's Y.
+		to_offset = dead_offset - Vector2(0, GameState.player.global_position.y)
+	
+	# Get the T value.
+	var t := Utils.get_halflife_weight(1.5, delta)
+	
+	# Lerp to the target offset.
+	_offset = lerp(_offset, to_offset, t)
+	
+	# Return it.
+	return _offset

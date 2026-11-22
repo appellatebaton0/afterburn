@@ -76,6 +76,9 @@ var in_run :bool
 # The current player.
 var player :Player
 
+# The current camera.
+var camera :Camera
+
 # - Distance - #
 
 var distance_traveled :float: # How far the player has gone.
