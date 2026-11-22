@@ -66,9 +66,16 @@ func on_hit(by :Node) -> bool:
 ## -- HELPER FUNCTIONS -- ##
 
 # Whether this state is the current one.
-func is_current() -> bool:
+func is_current(_recursive := false) -> bool:
+	
 	if not _player: return false
-	return _player.get_current_state() == self
+	
+	var current := _player.get_current_state()
+	
+	if _recursive and current is TemporaryPlayerState:
+		return current == self or current.get_return() == self
+	
+	return current == self
 
 # Pushes out a transition request to the player.
 # Purely for more simple state code.

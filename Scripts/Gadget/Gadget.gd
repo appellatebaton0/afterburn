@@ -35,8 +35,8 @@ var _unlocked := false
 var _timer :Timer
 
 ## Whether this gadget is currently active.
-var _active := false
-func is_active() -> bool: return _active
+func is_active() -> bool: 
+	return state and state.is_current(true)
 
 ## The state this is currently tacked onto.
 var state :PlayerState:
@@ -62,7 +62,6 @@ func on_exit(...args :Array) -> void:
 			return
 	
 	_timer.start(cooldown)
-	_active = false
 
 ## Start the duration when the gadget starts.
 func on_enter(...args :Array) -> void:
@@ -74,7 +73,6 @@ func on_enter(...args :Array) -> void:
 			return
 	
 	_timer.start(duration)
-	_active = true
 
 ## Break out of the gadget when hit.
 func on_hit(by :Node) -> bool:

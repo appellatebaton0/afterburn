@@ -18,6 +18,9 @@ var _return_state :PlatformingPlayerState:
 			return find_state(PlatformingPlayerState)
 		return _return_state
 
+func get_return() -> PlatformingPlayerState:
+	return _return_state
+
 ## The input wrapper for the input.
 @onready var _input :CooldownInput = CooldownInput.new(get_input_name(), 0.1, _cooldown + _time)
 
