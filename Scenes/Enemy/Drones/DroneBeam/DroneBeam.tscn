@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://t0gv3bppd3rq"]
+
+[ext_resource type="PackedScene" uid="uid://bp0pnbrev0wpj" path="res://Scenes/Enemy/Drones/DroneBasic.tscn" id="1_e8g6t"]
+[ext_resource type="Script" uid="uid://yupa1x07lg0r" path="res://Scenes/Enemy/Drones/DroneBeam/DroneBeam.gd" id="2_fl82d"]
+
+[sub_resource type="Gradient" id="Gradient_efl7r"]
+offsets = PackedFloat32Array(0, 0.6566667)
+colors = PackedColorArray(0.057999976, 0.29, 0, 1, 0.19999993, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n5q56"]
+gradient = SubResource("Gradient_efl7r")
+width = 255
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jy5cg"]
+size = Vector2(10600, 125)
+
+[node name="DroneBeam" unique_id=1146437936 instance=ExtResource("1_e8g6t")]
+script = ExtResource("2_fl82d")
+warning_offset = 2.0
+start_offset = 0.5
+end_offset = 0.5
+speed = Vector2(-3000, 10)
+size = 0
+frequency = 0.0
+
+[node name="Beam" type="Polygon2D" parent="." index="0" unique_id=1819006696]
+position = Vector2(2, 0)
+polygon = PackedVector2Array(0, 62, 0, -62, -10600, -62, -10600, 62)
+
+[node name="Polygon2D" parent="." index="2" unique_id=1154165542]
+texture = SubResource("GradientTexture2D_n5q56")
+
+[node name="BeamCollider" type="CollisionShape2D" parent="Hurtbox" parent_id_path=PackedInt32Array(1590107175) index="1" unique_id=844730355]
+position = Vector2(-10600, 0)
+shape = SubResource("RectangleShape2D_jy5cg")
+disabled = true
+
+[node name="Warning" type="Label" parent="." index="4" unique_id=1610753296]
+offset_right = 328.0
+offset_bottom = 811.0
+theme_override_font_sizes/font_size = 595
+text = "!!"

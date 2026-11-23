@@ -9,7 +9,7 @@ const SCENES :Dictionary[Variant, int] = {
 	preload("res://Scenes/Enemy/Drones/DroneBasic.tscn"): 0,
 	preload("res://Scenes/Enemy/Drones/DroneSpeed.tscn"): 0,
 	preload("res://Scenes/Enemy/Drones/DroneWave.tscn"): 0,
-	preload("res://Scenes/Enemy/Drones/DroneBeam.tscn"): 3
+	preload("res://Scenes/Enemy/Drones/DroneBeam/DroneBeam.tscn"): 3
 	}
 
 ## Get a queue for Drones.
@@ -35,7 +35,7 @@ static func get_queue() -> SpawnQueue:
 var _amplitude :float
 var _from :float
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	
 	if Engine.is_editor_hint(): return
 	
@@ -97,7 +97,7 @@ func regenerate_wave() -> void:
 		queue_redraw()
 
 func get_new_offset() -> int:
-	return randi_range(0, 4 - size) 
+	return randi_range(0, SemiSolid.MAX_HEIGHT_INDEX + 1 - size) 
 
 func get_wave_height(at :float) -> float:
 	return (_amplitude * sin(deg_to_rad(frequency * at))) + _from + _amplitude

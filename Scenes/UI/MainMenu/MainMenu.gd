@@ -20,6 +20,8 @@ func _quit() -> void:
 	## Save first.
 	SaveSystem.save_game()
 	
+	print("quitting...")
+	
 	get_tree().quit()
 
 ## Leave the main menu for another scene, like the Gadgets menu.

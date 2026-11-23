@@ -76,7 +76,10 @@ func _ready() -> void:
 	# Make all the spawning queues.
 	for class_script in _queued_classes:
 		if class_script.has_script_method("get_queue"):
-			_queues.append(class_script.call("get_queue"))
+			print("adding queue from ", class_script)
+			var new_queue :SpawnQueue = class_script.call("get_queue")
+			_queues.append(new_queue)
+			print("\t->", new_queue)
 	
 	if Engine.is_editor_hint():
 		try_get.call()

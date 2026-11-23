@@ -54,8 +54,8 @@ colors = PackedColorArray(0, 0, 0, 1)
 gradient = SubResource("Gradient_ibs17")
 
 [sub_resource type="Gradient" id="Gradient_5gtjq"]
-offsets = PackedFloat32Array(0.0061099795)
-colors = PackedColorArray(0.09, 0.09, 0.09, 1)
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.03, 0.03, 0.03, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5gtjq"]
 gradient = SubResource("Gradient_5gtjq")
@@ -64,10 +64,10 @@ gradient = SubResource("Gradient_5gtjq")
 shader = SubResource("Shader_wx0du")
 shader_parameter/threshold = 0.51
 shader_parameter/overlay_texture = SubResource("GradientTexture2D_5gtjq")
-shader_parameter/overlay_opacity = 0.73
+shader_parameter/overlay_opacity = 0.82
 shader_parameter/border_texture = SubResource("GradientTexture2D_wx0du")
-shader_parameter/border_width = 0.08
-shader_parameter/amplitude = 0.03
+shader_parameter/border_width = 0.04
+shader_parameter/amplitude = 0.01
 shader_parameter/speed = 5.01
 shader_parameter/frequency = 10.44
 

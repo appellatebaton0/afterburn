@@ -87,7 +87,6 @@ class CameraShake extends RefCounted:
 	
 	func _update_vector() -> void:
 		_vector = (Vector2(randf(), randf()) - (Vector2.ONE * 0.5)) * 2. * _severity
-		print("\tRV -> ", _vector)
 	
 	func get_vector() -> Vector2:
 		return _vector
@@ -124,7 +123,6 @@ func get_shake_offset() -> Vector2:
 	# No camera shakes, no offset.
 	if not best: return Vector2.ZERO
 	
-	print("best: ", best.get_vector())
 	return best.get_vector() 
 
 ## -- Helper Functions -- ##
@@ -140,6 +138,15 @@ static func get_camera_rect(with :Camera = GameState.camera) -> Rect2:
 	rect.position += (with.position + with.offset)
 	
 	return rect
+
+## Get whether a given global point is onscreen.
+static func is_point_onscreen(point :Vector2, camera :Camera = GameState.camera):
+	
+	var rect := get_camera_rect(camera)
+	
+	return point.x > rect.position.x and point.x < rect.position.x + rect.size.x and \
+		   point.y > rect.position.y and point.y < rect.position.y + rect.size.y
+
 
 ## Get the amount the camera should currently be zoomed in by.
 func get_target_zoom() -> Vector2:
