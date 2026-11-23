@@ -28,3 +28,7 @@ const UNITS_PER_METER := 440.0
 ## Turn any given distance into 'meters' via a constant.
 static func to_meters(units :float) -> float:
 	return units / UNITS_PER_METER
+
+## Turn any given distance into meters, formatted as '1000m'.
+static func to_meters_string(units :float) -> String:
+	return str(int(Utils.to_meters(units))) + "m"

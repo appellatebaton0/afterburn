@@ -58,7 +58,7 @@ func open() -> void:
 	mat_box.modulate.a = 0.0
 	
 	# Update the text on the results.
-	dist_travelled.text = str(int(Utils.to_meters(GameState.distance_traveled))) + "m"
+	dist_travelled.text = Utils.to_meters_string(GameState.distance_traveled)
 	mats_collected.text = "+" + str(GameState.materials_this_run)
 	
 	

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://byo8k0yrse30k"]
+
+[ext_resource type="Script" uid="uid://bidm7mx7m7i3x" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBomb/Bomb/Bomb.gd" id="1_rpocj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rpocj"]
+bounce = 0.35
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xf4i5"]
+radius = 96.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eeywy"]
+radius = 500.0
+
+[node name="Bomb" type="RigidBody2D" unique_id=1363812642]
+collision_layer = 0
+collision_mask = 9
+mass = 18.077
+physics_material_override = SubResource("PhysicsMaterial_rpocj")
+gravity_scale = 3.733
+inertia = 400.0
+script = ExtResource("1_rpocj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1033080941]
+shape = SubResource("CircleShape2D_xf4i5")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1671108266]
+polygon = PackedVector2Array(-95, 7, -94, -19, -91, -36, -80, -52, -70, -65, -53, -79, -29, -93, 0, -96, 25, -92, 50, -81, 71, -62, 86, -38, 95, -4, 93, 22, 82, 51, 64, 73, 40, 88, 17, 95, -15, 96, -40, 87, -60, 73, -77, 55, -88, 36)
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=1299062293]
+color = Color(1, 0.6509804, 1, 1)
+polygon = PackedVector2Array(-95, 7, -94, -19, -91, -36, -80, -52, -70, -65, -53, -79, -29, -93, 0, -96, 25, -92, 50, -81, 71, -62, -33, -3, 64, 73, 40, 88, 17, 95, -15, 96, -40, 87, -60, 73, -77, 55, -88, 36)
+
+[node name="PlayerDetector" type="Area2D" parent="." unique_id=145008368]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=149450281]
+shape = SubResource("CircleShape2D_eeywy")

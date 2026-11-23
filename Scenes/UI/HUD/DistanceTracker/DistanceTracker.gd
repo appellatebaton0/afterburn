@@ -6,6 +6,6 @@ class_name DistanceTracker extends VBoxContainer
 
 func _process(_delta: float) -> void:
 	
-	_distance.text = str(int(Utils.to_meters(GameState.distance_traveled))) + "m"
+	_distance.text = Utils.to_meters_string(GameState.distance_traveled)
 	
 	_best.visible = GameState.distance_traveled >= GameState.distance_highscore

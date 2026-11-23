@@ -4,7 +4,6 @@ extends CanvasLayer
 ## Define Control nodes.
 @onready var main := $HUD
 @onready var pause_button :Button = $HUD/PauseButton
-@onready var energy_bar := $MarginContainer/EnergyBar
 @onready var pause_popup   :ColorRect = $PauseScreen
 @onready var resume_button :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Resume
 @onready var quit_button   :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Quit
@@ -83,4 +82,7 @@ func close_pause_menu(kill_player :bool) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and visible:
-		open_pause_menu() if not _pause_menu_open else close_pause_menu(false)
+		if _pause_menu_open:
+			close_pause_menu(false)
+		else:
+			open_pause_menu()

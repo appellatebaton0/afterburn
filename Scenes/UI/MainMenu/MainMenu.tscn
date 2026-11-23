@@ -19,8 +19,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
 theme_override_constants/margin_bottom = 60
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=563891568]
@@ -52,3 +52,22 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "quit"
 metadata/_edit_group_ = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=874126244]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/separation = -4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=924407738]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "- BEST SCORE -"
+horizontal_alignment = 1
+
+[node name="Highscore" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=69491433]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "0000m"
+horizontal_alignment = 1
