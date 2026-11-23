@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SpawnQueue" format=3 uid="uid://dtjbrhwtjw2ww"]
+
+[ext_resource type="Script" uid="uid://beavm18iye3l3" path="res://Scripts/SpawnQueue/DespawnStrategy/BasicDespawnStrategy.gd" id="1_3vqfb"]
+[ext_resource type="PackedScene" uid="uid://bp0pnbrev0wpj" path="res://Scenes/Enemy/Drones/DroneBasic.tscn" id="2_88dt6"]
+[ext_resource type="PackedScene" uid="uid://bppd4rmyvvn4p" path="res://Scenes/Enemy/Drones/DroneSpeed.tscn" id="3_d0dnf"]
+[ext_resource type="Script" uid="uid://c8tlu37003kec" path="res://Scripts/SpawnQueue/OffsetStrategy/BasicOffsetStrategy.gd" id="3_ohqut"]
+[ext_resource type="PackedScene" uid="uid://bglciiuyapwl0" path="res://Scenes/Enemy/Drones/DroneWave.tscn" id="4_6q7lj"]
+[ext_resource type="Script" uid="uid://clhtnh3w31nhk" path="res://Scripts/SpawnQueue/SpawnQueue.gd" id="4_bv1rl"]
+[ext_resource type="PackedScene" uid="uid://mwrqpc7860gc" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBomb/DroneBomb.tscn" id="6_88dt6"]
+[ext_resource type="PackedScene" uid="uid://t0gv3bppd3rq" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBeam/DroneBeam.tscn" id="6_mvki5"]
+[ext_resource type="Script" uid="uid://bdhi1xgv5b01x" path="res://Scripts/Utilities/Data/WeightedList.gd" id="7_6gcen"]
+[ext_resource type="Script" uid="uid://cjmhkfhtsivn" path="res://Scripts/SpawnQueue/InstanceStrategy/ListInstanceStrategy.gd" id="8_slrl2"]
+
+[sub_resource type="Resource" id="Resource_88dt6"]
+script = ExtResource("1_3vqfb")
+
+[sub_resource type="Resource" id="Resource_d0dnf"]
+script = ExtResource("7_6gcen")
+_items = Dictionary[Variant, int]({
+ExtResource("2_88dt6"): 14,
+ExtResource("3_d0dnf"): 8,
+ExtResource("4_6q7lj"): 6,
+ExtResource("6_mvki5"): 2,
+ExtResource("6_88dt6"): 4
+})
+metadata/_custom_type_script = "uid://bdhi1xgv5b01x"
+
+[sub_resource type="Resource" id="Resource_6q7lj"]
+script = ExtResource("8_slrl2")
+_list = SubResource("Resource_d0dnf")
+metadata/_custom_type_script = "uid://cjmhkfhtsivn"
+
+[sub_resource type="Resource" id="Resource_8hpwt"]
+script = ExtResource("3_ohqut")
+_first_offset_type = 1
+_first_offset_base = 14.0
+_first_offset_variance = 0.0
+_offset_type = 1
+_offset_base = 2.6
+_offset_variance = 1200.0
+
+[resource]
+script = ExtResource("4_bv1rl")
+despawn_strategy = SubResource("Resource_88dt6")
+offset_strategy = SubResource("Resource_8hpwt")
+instance_strategy = SubResource("Resource_6q7lj")
+metadata/_custom_type_script = "uid://clhtnh3w31nhk"

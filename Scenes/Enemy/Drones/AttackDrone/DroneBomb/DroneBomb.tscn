@@ -14,12 +14,11 @@ script = ExtResource("2_8tw41")
 throw_force = 1200.0
 throw_torque = -0.3
 throw_angle = 2.0943951023931953
-start_offset = 0.4
-end_offset = 0.0
+start_offset = 1.2
+end_offset = 0.8
 warning = NodePath("Warning")
 warning_offset = 2.0
 speed = Vector2(-3000, 10)
-size = 0
 frequency = 0.0
 
 [node name="Polygon2D" parent="." index="1" unique_id=1154165542]
@@ -33,4 +32,4 @@ offset_bottom = 405.5
 theme_override_font_sizes/font_size = 595
 text = "!!"
 
-[node name="FirePoint" type="Marker2D" parent="." index="5" unique_id=1206230568]
+[node name="FirePoint" type="Marker2D" parent="." index="4" unique_id=1206230568]

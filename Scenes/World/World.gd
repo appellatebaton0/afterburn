@@ -44,8 +44,9 @@ const REGION_WIDTH_VARIANCE := 6400.0
 
 
 # - Preloads & Paths - #
-const REGION_PATH     := "res://Assets/Resources/Regions/"
-const GROUND_SCENE    := preload("res://Scenes/Ground/Ground.tscn")
+const REGION_PATH  := "res://Assets/Resources/Regions/"
+const QUEUE_PATH   := "res://Assets/Resources/SpawnQueues/"
+const GROUND_SCENE := preload("res://Scenes/Ground/Ground.tscn")
 
 #endregion
 
@@ -63,23 +64,13 @@ var _backdrop_sets :Array[Array]
 var _semisolids :Array[SemiSolid]
 
 ## - The queues for the objects that should spawn.
-@onready var _queued_classes :Array[GDScript] = [
-	Obstacle, Crystal, Robot, Drone, SemiSolid, MaterialPile
-]
+@onready var _queues := load_spawn_queues()
 
-var _queues :Array[SpawnQueue]
+
 
 func _ready() -> void:
 	HUD.opacity = 1.0 
 	HUD.show()
-	
-	# Make all the spawning queues.
-	for class_script in _queued_classes:
-		if class_script.has_script_method("get_queue"):
-			print("adding queue from ", class_script)
-			var new_queue :SpawnQueue = class_script.call("get_queue")
-			_queues.append(new_queue)
-			print("\t->", new_queue)
 	
 	if Engine.is_editor_hint():
 		try_get.call()
@@ -322,5 +313,37 @@ static func load_region_set() -> Array[RegionData]:
 		print("An error occurred when trying to access the path.")
 	
 	return arr
+
+## Get all the SpawnQueues
+static func load_spawn_queues() -> Array[SpawnQueue]:
+	var dir = DirAccess.open(QUEUE_PATH)
+	
+	var queues :Array[SpawnQueue]
+	
+	if dir:
+		dir.list_dir_begin()
+		var file_name :String
+		while true:
+			file_name = dir.get_next()
+			if file_name == "":
+				break
+			
+			# Skip directories
+			if dir.current_is_dir(): continue
+			
+			# Make sure it's a Resource.
+			if not file_name.ends_with(".tres"): continue
+			
+			print("loading ", QUEUE_PATH + file_name)
+			
+			var file :Resource = load(QUEUE_PATH + file_name)
+			
+			if file is SpawnQueue:
+				queues.append(file)
+			
+	else:
+		print("An error occurred when trying to access the path.")
+	
+	return queues
 
 #endregion

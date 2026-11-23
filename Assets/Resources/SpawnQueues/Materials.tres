@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SpawnQueue" format=3 uid="uid://unjfyx3yg0u3"]
+
+[ext_resource type="Script" uid="uid://beavm18iye3l3" path="res://Scripts/SpawnQueue/DespawnStrategy/BasicDespawnStrategy.gd" id="1_v0i1c"]
+[ext_resource type="Script" uid="uid://wcpcqh2xca36" path="res://Scripts/SpawnQueue/InstanceStrategy/ArrayInstanceStrategy.gd" id="2_c7ka2"]
+[ext_resource type="PackedScene" uid="uid://dctjr5bmnd265" path="res://Scenes/Material/Material.tscn" id="2_xgtgs"]
+[ext_resource type="Script" uid="uid://c8tlu37003kec" path="res://Scripts/SpawnQueue/OffsetStrategy/BasicOffsetStrategy.gd" id="3_xgtgs"]
+[ext_resource type="Script" uid="uid://clhtnh3w31nhk" path="res://Scripts/SpawnQueue/SpawnQueue.gd" id="4_7x5tt"]
+
+[sub_resource type="Resource" id="Resource_c7ka2"]
+script = ExtResource("1_v0i1c")
+
+[sub_resource type="Resource" id="Resource_xgtgs"]
+script = ExtResource("2_c7ka2")
+_options = Array[PackedScene]([ExtResource("2_xgtgs")])
+
+[sub_resource type="Resource" id="Resource_7x5tt"]
+script = ExtResource("3_xgtgs")
+_unique_first_offset = false
+_offset_type = 1
+_offset_base = 22.0
+_offset_variance = 20000.0
+
+[resource]
+script = ExtResource("4_7x5tt")
+despawn_strategy = SubResource("Resource_c7ka2")
+offset_strategy = SubResource("Resource_7x5tt")
+instance_strategy = SubResource("Resource_xgtgs")
+metadata/_custom_type_script = "uid://clhtnh3w31nhk"

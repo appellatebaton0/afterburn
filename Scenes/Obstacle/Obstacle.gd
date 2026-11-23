@@ -5,14 +5,7 @@ class_name Obstacle extends RigidBody2D
 
 ## -- Const Settings -- ##
 const HALF_WIDTH        := 296.0 # How far this obstacle goes in the x direction, both ways. For snapping.
-const SPAWN_OFFSET      := 5400. # The spacing between obstacles.
-const SPAWN_DIST_FACTOR := 5.0 # A multiplier on the distance before the first obstacle.
-const SPAWN_VARIANCE    := 2000.0 # The variance in the above.
-const SCENE             := preload("res://Scenes/Obstacle/Obstacle.tscn")
 
-## Make a queue for Obstacles.
-static func get_queue() -> SpawnQueue:
-	return SingleSpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * SPAWN_DIST_FACTOR, -1, SPAWN_OFFSET, SPAWN_VARIANCE)
 
 ## The minimum force applied when the player runs into this obstacle.
 @export var force_base := 3200.0

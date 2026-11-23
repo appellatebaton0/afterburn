@@ -21,10 +21,10 @@ end_offset = 0.5
 warning = NodePath("Warning")
 warning_offset = 2.0
 speed = Vector2(-3000, 10)
-size = 0
 frequency = 0.0
 
 [node name="Beam" type="Polygon2D" parent="." index="0" unique_id=1819006696]
+visible = false
 position = Vector2(2, 0)
 scale = Vector2(1.029151, 1)
 polygon = PackedVector2Array(0, 62, 0, -62, -10600, -62, -10600, 62)

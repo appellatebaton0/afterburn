@@ -19,10 +19,6 @@ const MAX_HEIGHT_INDEX := 3
 
 const BAR_WIDTH := 25.0
 
-## Make a queue for SemiSolids.
-static func get_queue() -> SpawnQueue:
-	return SingleSpawnQueue.new(SCENE, -1, DESPAWN_OFFSET, SPAWN_OFFSET, SPAWN_VARIANCE)
-
 @onready var _polygon :Polygon2D = $Polygon
 
 @onready var _collider :CollisionShape2D = $Collider

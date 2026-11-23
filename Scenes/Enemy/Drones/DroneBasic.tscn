@@ -21,7 +21,6 @@ collision_layer = 64
 motion_mode = 1
 script = ExtResource("1_e687l")
 speed = Vector2(-1600, 10)
-size = 1
 frequency = 0.15
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=77327987]

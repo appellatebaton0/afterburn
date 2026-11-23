@@ -4,12 +4,6 @@ class_name Crystal extends Node2D
 
 ## The height of the crystal.
 const HEIGHT := 364.0
-const SCENE := preload("res://Scenes/Crystal/Crystal.tscn")
-const START_FACTOR  := 1.5 # How much farther, as a multiplier, crystals start spawning.
-
-## Get the queue for spawning crystals.
-static func get_queue() -> SpawnQueue:
-	return SingleSpawnQueue.new(SCENE, SpawnQueue.DEFAULT_SPAWN_DISTANCE * START_FACTOR)
 
 signal collected # Emits when the crystal is collected.
 

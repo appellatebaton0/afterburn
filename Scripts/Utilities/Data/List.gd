@@ -1,4 +1,4 @@
-@abstract class_name List extends RefCounted
+@abstract class_name List extends Resource
 ## Stores some set of objects, and a special getter to retrieve
 ## a single object from the set.
 

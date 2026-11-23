@@ -2,22 +2,6 @@
 class_name Drone extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
-## -- Const Settings -- ##
-const START_FACTOR  := 1.0 # How much farther, as a multiplier, drones start spawning.
-const OFFSET_FACTOR := 2.6 # How much farther apart, as a multiplier, drones are than default.
-const SCENES :Dictionary[Variant, int] = {
-	#preload("res://Scenes/Enemy/Drones/DroneBasic.tscn"): 0,
-	#preload("res://Scenes/Enemy/Drones/DroneSpeed.tscn"): 0,
-	#preload("res://Scenes/Enemy/Drones/DroneWave.tscn"): 0,
-	#preload("res://Scenes/Enemy/Drones/AttackDrone/DroneBeam/DroneBeam.tscn"): 0,
-	preload("res://Scenes/Enemy/Drones/AttackDrone/DroneBomb/DroneBomb.tscn"): 4
-	}
-
-## Get a queue for Drones.
-static func get_queue() -> SpawnQueue:
-	return ListSpawnQueue.new(WeightedList.new(SCENES), SpawnQueue.DEFAULT_SPAWN_DISTANCE * START_FACTOR,
-		   -1, SpawnQueue.DEFAULT_SPAWN_DISTANCE * OFFSET_FACTOR)
-
 ## How fast the drone moves towards its target position / to the left..
 @export var speed := Vector2(-3000.0, 10.0)
 ## How many levels this drone travels between.

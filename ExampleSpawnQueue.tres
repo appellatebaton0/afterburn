@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SpawnQueue" format=3 uid="uid://ceeh0ygluekuo"]
+
+[ext_resource type="Script" uid="uid://clhtnh3w31nhk" path="res://Scripts/SpawnQueue/SpawnQueue.gd" id="3_bvlsy"]
+
+[resource]
+script = ExtResource("3_bvlsy")
+metadata/_custom_type_script = "uid://clhtnh3w31nhk"

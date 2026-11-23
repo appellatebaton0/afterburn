@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SpawnQueue" format=3 uid="uid://56gmjyx5acd8"]
+
+[ext_resource type="Script" uid="uid://beavm18iye3l3" path="res://Scripts/SpawnQueue/DespawnStrategy/BasicDespawnStrategy.gd" id="1_eeow8"]
+[ext_resource type="PackedScene" uid="uid://oq8be8i474yf" path="res://Scenes/Obstacle/Obstacle.tscn" id="2_2a0g5"]
+[ext_resource type="Script" uid="uid://wcpcqh2xca36" path="res://Scripts/SpawnQueue/InstanceStrategy/ArrayInstanceStrategy.gd" id="2_t83hc"]
+[ext_resource type="Script" uid="uid://c8tlu37003kec" path="res://Scripts/SpawnQueue/OffsetStrategy/BasicOffsetStrategy.gd" id="3_2a0g5"]
+[ext_resource type="Script" uid="uid://clhtnh3w31nhk" path="res://Scripts/SpawnQueue/SpawnQueue.gd" id="4_4hmwr"]
+
+[sub_resource type="Resource" id="Resource_t83hc"]
+script = ExtResource("1_eeow8")
+
+[sub_resource type="Resource" id="Resource_2a0g5"]
+script = ExtResource("2_t83hc")
+_options = Array[PackedScene]([ExtResource("2_2a0g5")])
+
+[sub_resource type="Resource" id="Resource_4hmwr"]
+script = ExtResource("3_2a0g5")
+_default_variance = 2000.0
+_first_offset_type = 1
+_first_offset_base = 5.0
+_first_offset_variance = 0.0
+_offset_type = 0
+_offset_base = 5400.0
+_offset_variance = 2000.0
+
+[resource]
+script = ExtResource("4_4hmwr")
+despawn_strategy = SubResource("Resource_t83hc")
+offset_strategy = SubResource("Resource_4hmwr")
+instance_strategy = SubResource("Resource_2a0g5")
+metadata/_custom_type_script = "uid://clhtnh3w31nhk"

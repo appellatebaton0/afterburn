@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SpawnQueue" format=3 uid="uid://b5w4u2jttdrqc"]
+
+[ext_resource type="Script" uid="uid://beavm18iye3l3" path="res://Scripts/SpawnQueue/DespawnStrategy/BasicDespawnStrategy.gd" id="1_qovw0"]
+[ext_resource type="PackedScene" uid="uid://cefajo478k1oy" path="res://Scenes/Enemy/Robot/Robot.tscn" id="2_gu41d"]
+[ext_resource type="Script" uid="uid://wcpcqh2xca36" path="res://Scripts/SpawnQueue/InstanceStrategy/ArrayInstanceStrategy.gd" id="2_otpsq"]
+[ext_resource type="Script" uid="uid://c8tlu37003kec" path="res://Scripts/SpawnQueue/OffsetStrategy/BasicOffsetStrategy.gd" id="3_gu41d"]
+[ext_resource type="Script" uid="uid://clhtnh3w31nhk" path="res://Scripts/SpawnQueue/SpawnQueue.gd" id="4_b0mpb"]
+
+[sub_resource type="Resource" id="Resource_otpsq"]
+script = ExtResource("1_qovw0")
+
+[sub_resource type="Resource" id="Resource_gu41d"]
+script = ExtResource("2_otpsq")
+_options = Array[PackedScene]([ExtResource("2_gu41d")])
+
+[sub_resource type="Resource" id="Resource_b0mpb"]
+script = ExtResource("3_gu41d")
+_first_offset_type = 1
+_first_offset_base = 8.0
+_first_offset_variance = 0.0
+_offset_type = 1
+_offset_base = 2.6
+_offset_variance = 1200.0
+
+[resource]
+script = ExtResource("4_b0mpb")
+despawn_strategy = SubResource("Resource_otpsq")
+offset_strategy = SubResource("Resource_b0mpb")
+instance_strategy = SubResource("Resource_gu41d")
+metadata/_custom_type_script = "uid://clhtnh3w31nhk"

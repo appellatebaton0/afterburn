@@ -2,24 +2,29 @@ class_name Bag extends List
 ## A simple helper for a bag, where every time an item is retrieved it's
 ## removed.
 
-## The default items and amounts of each item in the bag.
-var _default_storage :Array[Variant]
-var _default_amount :int
+## The default storage of items and their amounts.
+@export var _default_storage :Dictionary[Variant, int]
 
 ## The current items and the amounts of each in the bag.
 var _storage :Dictionary[Variant, int]
 
-func _init(items :Array[Variant], amount :int) -> void:
-	_default_storage = items
-	_default_amount = amount
+## Updates the default storage from a dictionary.
+func store_from_dict(dict :Dictionary[Variant, int]) -> void:
+	_default_storage = dict.duplicate()
+	refill()
+
+## Updates the default storage from a list and an amount for all items.
+func store_from_array(arr :Array[Variant], amount :int) -> void:
+	_default_storage.clear()
+	
+	for item in arr:
+		_default_storage[item] = amount
 	
 	refill()
 
 ## Refill the bag.
 func refill() -> void:
-	# Set all the values for each item to the default amount.
-	for item in _default_storage:
-		_storage[item] = _default_amount
+	_storage = _default_storage.duplicate()
 
 ## Whether the bag is empty.
 func is_empty() -> bool:

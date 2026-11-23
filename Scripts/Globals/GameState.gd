@@ -15,9 +15,12 @@ var world :World:
 
 ## The bag of RegionData to load new regions from. Put here so it 
 ## loads once w/ the game, since the textures are hefty.
-@onready var region_bag := Bag.new(World.load_region_set(), 1)
+var region_bag :Bag
 
 func _ready() -> void:
+	region_bag = Bag.new()
+	region_bag.store_from_array(World.load_region_set(), 1)
+	
 	## Register this with the save system.
 	SaveSystem.register_listener("GameState", save, load_state)
 
