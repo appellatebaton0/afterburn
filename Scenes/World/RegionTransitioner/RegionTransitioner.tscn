@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c1cdcx6y3ol4i"]
+
+[ext_resource type="Script" uid="uid://dsg7mwfaoabj3" path="res://Scenes/World/RegionTransitioner/RegionTransitioner.gd" id="1_704fr"]
+
+[sub_resource type="Gradient" id="Gradient_704fr"]
+offsets = PackedFloat32Array(0, 0.55789477)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
+gradient = SubResource("Gradient_704fr")
+
+[sub_resource type="Gradient" id="Gradient_tnum0"]
+offsets = PackedFloat32Array(0.5973684, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vmkyl"]
+gradient = SubResource("Gradient_tnum0")
+
+[node name="RegionTransitioner" type="ColorRect" unique_id=1708635163]
+visible = false
+custom_minimum_size = Vector2(0, 6200)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_704fr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=824384648]
+visible = false
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -1567.0
+offset_bottom = 9.0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_xf4i5")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1411599984]
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1295.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_vmkyl")
+expand_mode = 1

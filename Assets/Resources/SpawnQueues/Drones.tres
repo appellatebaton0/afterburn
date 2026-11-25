@@ -18,10 +18,10 @@ script = ExtResource("1_3vqfb")
 script = ExtResource("7_6gcen")
 _items = Dictionary[Variant, int]({
 ExtResource("2_88dt6"): 14,
-ExtResource("3_d0dnf"): 8,
-ExtResource("4_6q7lj"): 6,
-ExtResource("6_mvki5"): 55,
-ExtResource("6_88dt6"): 58
+ExtResource("3_d0dnf"): 9,
+ExtResource("4_6q7lj"): 5,
+ExtResource("6_mvki5"): 6,
+ExtResource("6_88dt6"): 2
 })
 metadata/_custom_type_script = "uid://bdhi1xgv5b01x"
 

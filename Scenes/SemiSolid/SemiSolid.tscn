@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cwkucicrfboq8" path="res://Scenes/SemiSolid/SemiSolid.gd" id="1_hf5k0"]
 [ext_resource type="Texture2D" uid="uid://bttm6sf7itu" path="res://Assets/Textures/Environment/SemiSolid.png" id="2_jinns"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jinns"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0wa4"]
 size = Vector2(0, 800)
 
 [node name="SemiSolid" type="StaticBody2D" unique_id=162981692 groups=["SemiSolid"]]
@@ -19,5 +19,5 @@ polygon = PackedVector2Array(-25, 4000, 25, 4000, 25, 0, -25, 0)
 
 [node name="Collider" type="CollisionShape2D" parent="." unique_id=650954314]
 position = Vector2(0, -400)
-shape = SubResource("RectangleShape2D_jinns")
+shape = SubResource("RectangleShape2D_y0wa4")
 one_way_collision = true

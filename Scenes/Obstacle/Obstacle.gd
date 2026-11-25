@@ -107,20 +107,21 @@ func setup(distance :float, world :World) -> void:
 	# all the way on that semisolid.
 	if solid:
 		
+		print(left , " - ", right)
+		
 		# Solid's right edge ends before obstacle's left edge.
 		# Snap to the right edge of the solid.
-		if solid.global_position.x + solid.width < distance + left:
-			position.x = solid.global_position.x + solid.width - right
+		if solid.global_position.x + solid.get_width() < distance + left:
+			position.x = solid.global_position.x + solid.get_width() - right
 		
 		# Solid's left edge is past obstacle's right edge.
 		# Snap to the left edge of the solid.
 		elif solid.global_position.x > distance + right:
-			position.x = solid.global_position.x + left
+			position.x = solid.global_position.x - left
 	
 	# Set the height to that of the semisolid it's on / the ground
 	# (Plus a little margin to stop the oneway collider from letting it through).
 	if not standalone:
-		print(name, " -> positioning")
 		position.y = (height + 1) * -SemiSolid.HEIGHT + 10.0
 		position.y += bottom # Offset so the bottom's on the bottom.
 	

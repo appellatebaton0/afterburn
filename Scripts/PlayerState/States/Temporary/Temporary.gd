@@ -45,6 +45,8 @@ func on_enter(...args:Array) -> void:
 			_return_state = item
 		elif item is Array:
 			queue.append_array(item)
+	
+	_player.action_bar.activate(_time)
 
 func _player_physics_process(_delta:float):
 	

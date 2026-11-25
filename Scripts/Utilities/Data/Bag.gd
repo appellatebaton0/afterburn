@@ -8,6 +8,9 @@ class_name Bag extends List
 ## The current items and the amounts of each in the bag.
 var _storage :Dictionary[Variant, int]
 
+## The last item retrieved.
+var _last :Variant
+
 ## Updates the default storage from a dictionary.
 func store_from_dict(dict :Dictionary[Variant, int]) -> void:
 	_default_storage = dict.duplicate()
@@ -38,21 +41,27 @@ func is_empty() -> bool:
 ## Get an item from the bag.
 func pick_item(auto_refill := true) -> Variant:
 	
+	
 	if auto_refill and is_empty():
+		print("Refilling.")
 		refill()
+	
+	# Make a copy of the storage w/o any copies of the last index.
+	var this_storage :Dictionary[Variant, int] = _storage.duplicate()
+	this_storage.erase(_last)
 	
 	## The sum of all the weights.
 	var sum := 0
 	
-	for weight in _storage.values():
+	for weight in this_storage.values():
 		sum += weight
 	
 	## The index to get.
 	var idx := randi_range(0, sum)
 	
 	## Actually get the item from storage.
-	for item in _storage:
-		var weight := _storage[item]
+	for item in this_storage:
+		var weight := this_storage[item]
 		
 		# Subtract the index by the distance travelled through
 		# the set by this item.
@@ -62,7 +71,10 @@ func pick_item(auto_refill := true) -> Variant:
 		# we're looking for.
 		if idx <= 0:
 			_storage[item] -= 1
+			_last = item
 			return item
+	
+	_last = null
 	
 	## Something went wrong.
 	return null

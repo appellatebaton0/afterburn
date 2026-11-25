@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dehowc146ptyy"]
+
+[ext_resource type="PackedScene" uid="uid://oq8be8i474yf" path="res://Scenes/Obstacle/Obstacle.tscn" id="1_w7w38"]
+[ext_resource type="PackedScene" uid="uid://ddgoqw1buh0bc" path="res://Scenes/SemiSolid/SemiSolid.tscn" id="2_n3ycm"]
+[ext_resource type="Script" uid="uid://d2lq5f6krr2al" path="res://Scripts/Utilities/Tools/TimeSlow.gd" id="3_1oc1e"]
+[ext_resource type="Script" uid="uid://dtkcrn1d51yuy" path="res://Scripts/Utilities/Tools/InputBlocker.gd" id="4_tq6py"]
+[ext_resource type="PackedScene" uid="uid://c08nlymiaqa0d" path="res://Scenes/Tutorial/TutorialOverlay/TutorialOverlay.tscn" id="5_7ovnm"]
+
+[node name="Tutorial" type="Node" unique_id=1772586821]
+
+[node name="Obstacle" parent="." unique_id=924494950 instance=ExtResource("1_w7w38")]
+position = Vector2(6233, -253)
+standalone = true
+
+[node name="Obstacle2" parent="." unique_id=914931 instance=ExtResource("1_w7w38")]
+position = Vector2(12802, -1058)
+standalone = true
+
+[node name="SemiSolid" parent="." unique_id=162981692 instance=ExtResource("2_n3ycm")]
+position = Vector2(12483, 0)
+width = 1
+
+[node name="TimeSlow" type="Node2D" parent="." unique_id=1605834785]
+position = Vector2(6054, -279)
+script = ExtResource("3_1oc1e")
+radius = 1053.1
+min_scale = 0.0
+input_disable = "Jump"
+type_disable = 2
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
+[node name="TimeSlow2" type="Node2D" parent="." unique_id=1887690501]
+position = Vector2(12630, -279)
+script = ExtResource("3_1oc1e")
+radius = 1053.1
+min_scale = 0.0
+input_disable = "Slide"
+type_disable = 2
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
+[node name="InputBlocker" type="Node2D" parent="." unique_id=1021267930]
+position = Vector2(593, -686)
+script = ExtResource("4_tq6py")
+shape = 1
+dimensions = Vector2(7500, 2000)
+max_dim = 7500.0
+
+[node name="InputBlocker3" type="Node2D" parent="." unique_id=1864879748]
+position = Vector2(9096, -686)
+script = ExtResource("4_tq6py")
+shape = 1
+dimensions = Vector2(3750, 2000)
+max_dim = 3750.0
+
+[node name="InputBlocker2" type="Node2D" parent="." unique_id=893479018]
+position = Vector2(5729, -686)
+script = ExtResource("4_tq6py")
+can_jump = true
+shape = 1
+dimensions = Vector2(2750, 2000)
+max_dim = 2750.0
+
+[node name="InputBlocker4" type="Node2D" parent="." unique_id=1150897937]
+position = Vector2(12569, -686)
+script = ExtResource("4_tq6py")
+can_slide = true
+shape = 1
+dimensions = Vector2(3000, 2000)
+max_dim = 3000.0
+
+[node name="TutorialOverlay" parent="." unique_id=883214221 instance=ExtResource("5_7ovnm")]

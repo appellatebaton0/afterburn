@@ -128,7 +128,7 @@ func get_shake_offset() -> Vector2:
 ## -- Helper Functions -- ##
 
 ## Get the bounds of what the camera is showing.
-static func get_camera_rect(with :Camera = GameState.camera) -> Rect2:
+static func get_camera_rect(with :Camera2D = GameState.camera) -> Rect2:
 	
 	var rect := with.get_viewport_rect()
 	

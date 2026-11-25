@@ -11,9 +11,9 @@ const EASING := 0.8
 func _ready() -> void:
 	max_value = GameState.MAX_ENERGY
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	# Update the value of the progressbar.
-	value = get_eased_energy()
+	value = lerp(value, get_eased_energy(), Utils.get_halflife_weight(0.1, delta))
 	
 	texture_progress = normal_texture
 	if GameState.energy_remaining < GameState.MAX_ENERGY * 0.4:

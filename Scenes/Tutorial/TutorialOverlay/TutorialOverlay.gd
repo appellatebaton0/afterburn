@@ -3,6 +3,10 @@ class_name TutorialOverlay extends CanvasLayer
 ## A overlay that allows for sections of the screen to be highlighted,
 ## and for text to be scrolled on at any point on the screen.
 
+## Allows for laying out what an overlay config looks like,
+## then getting a print output of the code to achieve it.
+## I didn't feel like making a whole OO system to
+## pass in saveable configs.
 @export var define_root :Control
 @export_tool_button("Define") var define := func():
 	
@@ -22,7 +26,7 @@ class_name TutorialOverlay extends CanvasLayer
 ## Control node definition.
 @onready var master          :Control       = $Master
 @onready var cutout_template :Control       = $Master/CutoutTemplate
-@onready var label_template  :RichTextLabel = $Master/TextTemplate
+@onready var label_template  :RichTextLabel = $Master/LabelTemplate
 
 # The tween used for the animations.
 var tween :Tween
@@ -39,43 +43,23 @@ func reset_tween() -> Tween:
 var _cutouts :Array[Control]
 var _labels  :Array[RichTextLabel]
 
+## Do some initial control setup.
 func _ready() -> void:
 	
 	if Engine.is_editor_hint(): return
 	
+	# Hide EVERYTHING.
+	
 	master.modulate.a = 0.0
 	master.hide()
 	
-	open_overlay()
+	cutout_template.hide()
+	cutout_template.size = Vector2.ZERO
 	
-	#open_overlay()
-	await reset_configuration()
-	request_label(Vector2(224.5, 181.5), "This is a test for whether the tut overlay's define function will work appropriately.")
-	request_cutout(Vector2(643.0, 210.5), Vector2(206.0, 185.0))
-	request_cutout(Vector2(330.0, 431.5), Vector2(206.0, 185.0))
-	request_cutout(Vector2(729.0, 539.0), Vector2(102.0, 108.0))
+	label_template.text = ""
+	label_template.hide()
 
-	#asdjnaksnd
-	#for i in 2:
-		#print(i)
-		#await reset_configuration()
-		#request_label(Vector2(30.0, 200.0), "Test textasdnajsndajnskdanskdanskdan asdjnkas ansdk aksdjn akjsnd ")
-		#request_cutout(Vector2(300, 120.0), Vector2(100, 150.0))
-		#
-		#await tween.finished
-		#
-		#await get_tree().create_timer(1.5).timeout
-		#
-		#await reset_configuration()
-		#request_cutout(Vector2(400, 120.0), Vector2(300, 100.0))
-		#request_label(Vector2(400.0, 300.0), "Second text test.")
-		#
-		#await get_tree().create_timer(1.5).timeout
-		#clear_overlay()
-	await get_tree().create_timer(1.5).timeout
-	close_overlay()
-
-
+## Open the overlay.
 func open_overlay() -> void:
 	
 	if tween and tween.is_running():
@@ -85,6 +69,7 @@ func open_overlay() -> void:
 	reset_tween().tween_callback(master.show)
 	tween.chain().tween_property(master, "modulate:a", 1.0, 0.1)
 
+## Close the overlay.
 func close_overlay() -> void:
 	
 	clear_overlay()
@@ -95,6 +80,7 @@ func close_overlay() -> void:
 	reset_tween().tween_property(master, "modulate:a", 0.0, 0.1)
 	tween.chain().tween_callback(master.hide)
 
+## Mark all the controls as unused.
 func reset_configuration() -> void:
 	
 	if tween and tween.is_running():
@@ -105,6 +91,7 @@ func reset_configuration() -> void:
 	
 	reset_tween()
 
+## Clear all the labels and cutouts from the overlay.
 func clear_overlay() -> void:
 	
 	if tween and tween.is_running():
@@ -124,9 +111,8 @@ func clear_overlay() -> void:
 		tween.tween_property(label, "visible_ratio", 0.0, 0.15)
 		tween.chain().tween_property(label, "text", "", 0)
 
+## Request a cutout with some size centered on some position.
 func request_cutout(position :Vector2, size :Vector2) -> void:
-	
-	
 	
 	var cutout := _find_cutout()
 	
@@ -143,6 +129,7 @@ func request_cutout(position :Vector2, size :Vector2) -> void:
 	tween.tween_property(cutout, "global_position", position - (size / 2.), 0.3)
 	tween.tween_property(cutout, "size", size, 0.3)
 
+## Request a label with some text at some position.
 func request_label(position :Vector2, text :String) -> void:
 	
 	var label := _find_label()
@@ -170,8 +157,8 @@ func request_label(position :Vector2, text :String) -> void:
 		
 		tween.chain().tween_property(label, "text", text, 0)
 		tween.tween_property(label, "visible_ratio", 1.0, 0.3)
-	
 
+## Find a cutout to use.
 func _find_cutout() -> Control:
 	
 	var response :Control = _find_existing(_cutouts)
@@ -185,6 +172,7 @@ func _find_cutout() -> Control:
 	
 	return response
 
+## Find a label to use.
 func _find_label() -> RichTextLabel:
 	
 	var response :RichTextLabel = _find_existing(_labels)
@@ -198,6 +186,7 @@ func _find_label() -> RichTextLabel:
 	
 	return response
 
+## Find a usable copy of some control from a list.
 func _find_existing(list :Array) -> Control:
 	
 	var fallback :Control = null

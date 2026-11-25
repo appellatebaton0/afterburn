@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bpsyqumhj78u7" path="res://Scenes/Tutorial/TutorialOverlay/TutorialOverlay.gd" id="1_3b754"]
 [ext_resource type="Shader" uid="uid://ddpwnpwpsabgy" path="res://Shaders/TutorialCutout.gdshader" id="1_3ntao"]
 [ext_resource type="Shader" uid="uid://bkvd4ootafdnn" path="res://Shaders/Blur.gdshader" id="1_r2at2"]
-[ext_resource type="Texture2D" uid="uid://csu5al8i0dxu1" path="res://Assets/Textures/New and Improved Player/spritesheet SLIDE 1.png" id="2_3b754"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3ntao"]
 shader = ExtResource("1_r2at2")
@@ -31,11 +30,6 @@ anti_aliasing = false
 script = ExtResource("1_3b754")
 define_root = NodePath("DefineRoot")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=461041013]
-offset_right = 2048.0
-offset_bottom = 2560.0
-texture = ExtResource("2_3b754")
-
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1486996806]
 z_index = 1
 copy_mode = 2
@@ -60,17 +54,15 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="CutoutTemplate" type="Panel" parent="Master" unique_id=135717678]
-visible = false
 material = SubResource("ShaderMaterial_xf4i5")
 layout_mode = 0
-offset_left = 728.0
-offset_top = 415.0
-offset_right = 728.0
-offset_bottom = 415.0
+offset_left = 653.0
+offset_top = 138.0
+offset_right = 919.0
+offset_bottom = 466.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
-[node name="TextTemplate" type="RichTextLabel" parent="Master" unique_id=969666329]
-visible = false
+[node name="LabelTemplate" type="RichTextLabel" parent="Master" unique_id=969666329]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 1
 anchors_preset = 8
@@ -86,8 +78,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 15
 bbcode_enabled = true
-text = "asjkdnajsndkajsndk
-asdmkjansd"
+text = "Test tutorial text
+(Alliteration!)"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1

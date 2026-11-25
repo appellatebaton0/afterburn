@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://bkji2lhnxhxiy"]
+
+[sub_resource type="GDScript" id="GDScript_xf4i5"]
+script/source = "@tool
+extends Node2D
+
+@export var cam  :Camera2D
+
+var pos :float:
+	get(): return cam.global_position.x
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	queue_redraw()
+	
+	if Engine.is_editor_hint(): return
+	cam.position.x += 500.0 * delta
+
+func _draw() -> void:
+	
+	# The width the rect needs to fill.
+	var width :float = 1152.#cam.get_viewport_rect().size.x / cam.zoom.x
+	
+	# The X position at which it needs to fill it.
+	var distance :float = 548
+	
+	# The distance from the fill position from which the transition starts.
+	var offset :float = width / 2. # Half the width keeps the transition perfectly smooth.
+	
+	var t := clampf(abs(pos - distance) / offset, 0.0, 1.0)
+	
+	var posi := distance
+	var size := lerpf(width, 0.0, t)
+	
+	var dir := signf(pos - distance)
+	if dir == 0: dir = 1.
+	
+	var x1 := posi + (size / 2. * dir)
+	var x2 := distance + (dir * minf(absf(distance - pos) - width / 2., 0.0))
+	
+	draw_rect(Rect2(x1, 0., x2 - x1, 648.), Color.BLUE)
+
+	
+	draw_circle(Vector2.ZERO, 50.0, Color(t, t, t, 1.0))
+"
+
+[sub_resource type="Shader" id="Shader_eeywy"]
+code = "shader_type canvas_item;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+}
+
+void fragment() {
+	
+	
+	
+	// Called for every pixel the material is visible on.
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xf4i5"]
+shader = SubResource("Shader_eeywy")
+
+[sub_resource type="Gradient" id="Gradient_qhm8g"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
+gradient = SubResource("Gradient_qhm8g")
+fill_to = Vector2(1, 1)
+
+[node name="TestingGround" type="Node2D" unique_id=642673828 node_paths=PackedStringArray("cam")]
+script = SubResource("GDScript_xf4i5")
+cam = NodePath("Camera2D")
+
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1241704453]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_xf4i5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -2.0
+offset_right = 1153.0
+offset_bottom = 640.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_xf4i5")
+stretch_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=548697145]
+position = Vector2(1214, 347)

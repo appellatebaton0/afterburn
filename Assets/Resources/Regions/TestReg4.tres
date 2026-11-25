@@ -2,16 +2,16 @@
 
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/RegionData.gd" id="1_2dxcq"]
 
-[sub_resource type="Gradient" id="Gradient_8jj5y"]
+[sub_resource type="Gradient" id="Gradient_2dxcq"]
 offsets = PackedFloat32Array(0, 0.9684015, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1)
+colors = PackedColorArray(1, 0.25, 0.25, 1, 0.81, 0.2025, 0.2025, 1, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2dxcq"]
-gradient = SubResource("Gradient_8jj5y")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ghvdq"]
+gradient = SubResource("Gradient_2dxcq")
 width = 5880
 height = 4000
 
 [resource]
 script = ExtResource("1_2dxcq")
-backdrop_textures = Array[Texture2D]([SubResource("GradientTexture2D_2dxcq")])
+backdrop_textures = Array[Texture2D]([SubResource("GradientTexture2D_ghvdq")])
 metadata/_custom_type_script = "uid://c2e5mnop47wg1"

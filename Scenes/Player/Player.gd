@@ -5,6 +5,7 @@ class_name Player extends CharacterBody2D
 static var can_use_gadgets := true
 
 @onready var anim_player :AnimatedSprite2D = $AnimatedSprite2D
+@onready var action_bar :ActionBar = $ActionBar
 
 ## -- State Management -- ##
 #region

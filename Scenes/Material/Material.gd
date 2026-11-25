@@ -47,13 +47,13 @@ func setup(distance :float, world :World) -> void:
 		
 		# Solid's right edge ends before obstacle's right edge.
 		# Snap to the right edge of the solid.
-		if solid.global_position.x + solid.width < distance + Obstacle.HALF_WIDTH:
-			position.x = solid.global_position.x + solid.width - Obstacle.HALF_WIDTH
+		if solid.global_position.x + solid.get_width() < distance - Obstacle.HALF_WIDTH:
+			position.x = solid.global_position.x + solid.get_width() - (2. * Obstacle.HALF_WIDTH)
 		
 		# Solid's left edge is past obstacle's left edge.
 		# Snap to the left edge of the solid.
-		elif solid.global_position.x > distance - Obstacle.HALF_WIDTH:
-			position.x = solid.global_position.x + Obstacle.HALF_WIDTH
+		elif solid.global_position.x > distance + Obstacle.HALF_WIDTH:
+			position.x = solid.global_position.x + (2. * Obstacle.HALF_WIDTH)
 	
 	# Set the height to that of the semisolid it's on / the ground.
 	position.y = (height + 1) * -SemiSolid.HEIGHT - (HEIGHT / 2.0)

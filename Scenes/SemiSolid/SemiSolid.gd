@@ -37,7 +37,7 @@ func _ready() -> void:
 
 ## Can only despawn if there's no chance of it coming back onscreen.
 func can_despawn() -> bool:
-	return not Camera.is_point_onscreen(global_position + Vector2(width + 2400.0, 0))
+	return not Camera.is_point_onscreen(global_position + Vector2(get_width() + 2400.0, 0))
 
 ## Regenerate the polygon and collider for this semisolid.
 func regenerate() -> void:
@@ -58,6 +58,8 @@ func regenerate() -> void:
 
 func get_height() -> int:
 	return int(global_position.y / -HEIGHT)
+func get_width() -> float:
+	return width * WIDTH_SNAP
 
 ## Spawning functions.
 var _available :bool = false
@@ -87,4 +89,5 @@ func setup(distance :float, world :World) -> void:
 	
 	else:
 		_available = true
+		width = 0
 		hide()

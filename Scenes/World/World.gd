@@ -42,9 +42,9 @@ const REGION_BUFFER := 3000.0
 const BACKDROP_SCALAR := 1.0
 
 # How long a region is.
-const REGION_WIDTH := 64000.0
+const REGION_WIDTH := 16000.0
 # The +- variance in the region width.
-const REGION_WIDTH_VARIANCE := 6400.0
+const REGION_WIDTH_VARIANCE := 0.0
 
 
 # - Preloads & Paths - #
@@ -75,7 +75,7 @@ var _semisolids :Array[SemiSolid]:
 @onready var _queues := load_spawn_queues()
 
 ## The distance the level generation starts from.
-var start_distance := 32000.0
+var start_distance := 320.0
 ## The distance the region generation starts from.
 var region_start_distance := 0.0
 
@@ -223,6 +223,17 @@ func get_current_bound() -> Vector2:
 		return Vector2.ONE * region_start_distance
 	return _bounds.back()
 
+## Get the bound edge nearest to a point.
+func get_nearest_bound_edge(to :float) -> float:
+	
+	var closest :float = -INF
+	
+	for bound in _bounds:
+		if abs(bound.y - to) < abs(closest - to):
+			closest = bound.y
+	
+	return closest
+
 ## Get the region at a given position.
 func get_region_at(distance :float) -> RegionData:
 	
@@ -250,7 +261,7 @@ func get_semisolid_heights(distance :float, ignore :SemiSolid = null, base_heigh
 	for solid in _semisolids:
 		if solid == ignore: continue
 		
-		if solid.global_position.x <= distance and solid.global_position.x + solid.width >= distance:
+		if solid.global_position.x <= distance and solid.global_position.x + solid.get_width() >= distance:
 			heights.append(solid.get_height())
 	
 	return heights
@@ -266,7 +277,7 @@ func get_random_semisolid_height(distance :float) -> int:
 	
 	return height
 
-## Get the lowest point that doesn't have any semisolids at a point.
+## Get the lowest height that doesn't have any semisolids at a point.
 func get_semisolid_low_height(distance :float, ignore :SemiSolid = null) -> int:
 	
 	var heights :Array[int] = get_semisolid_heights(distance, ignore)
@@ -285,7 +296,7 @@ func find_semisolid(distance :float, height :int) -> SemiSolid:
 		
 		if solid.get_height() != height: continue
 		
-		if solid.global_position.x <= distance and solid.global_position.x + solid.width >= distance:
+		if solid.global_position.x <= distance and solid.global_position.x + solid.get_width() >= distance:
 			return solid
 	
 	return null
