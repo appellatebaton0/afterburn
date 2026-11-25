@@ -6,9 +6,6 @@ class_name Bomb extends RigidBody2D
 
 @onready var area :Area2D = $PlayerDetector
 
-# The drone that threw this bomb.
-var thrower :DroneBomb
-
 var _exploded := false
 var _timer := 0.0 # The timer for the explosion.
 
@@ -34,20 +31,15 @@ func explode() -> void:
 	if _exploded: return
 	_exploded = true
 	
-	print("splodin'")
-	
 	# Hit the player if they're overlapping.
 	for body in area.get_overlapping_bodies():
-		print("\tbody -> ", body)
 		if body is Player:
-			body.hit(thrower)
+			body.hit(self)
 	
 	hide()
 
 # Reset the bomb for reuse.
 func reset(starting_force :Vector2 = Vector2.ZERO, starting_torque :float = 0.0) -> void:
-	
-	print("SETFORCETO ", starting_force)
 	
 	linear_velocity  = starting_force
 	angular_velocity = starting_torque

@@ -15,14 +15,17 @@ var _bomb :Bomb
 
 func _ready() -> void:
 	
+	# Calling this while in-editor will add a 
+	# copy of the bomb to the editor window, making
+	# it visible on *every scene*. Don't do that.
+	if Engine.is_editor_hint(): return
+	
 	_bomb = BOMB_SCENE.instantiate()
-	_bomb.thrower = self
 	
 	get_parent().add_child(_bomb)
 
 func on_attack_start() -> void:
 	
-	print("- > ", _bomb.global_position, " f ", fire_point.global_position)
 	_bomb.reset(Vector2.from_angle(-throw_angle) * throw_force, throw_torque * 20.0)
 	_bomb.global_position = fire_point.global_position
 

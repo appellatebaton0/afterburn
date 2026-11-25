@@ -22,6 +22,10 @@ const HALF_WIDTH        := 296.0 # How far this obstacle goes in the x direction
 ## The variance on the above.
 @export_range(0.0, PI) var angle_variance := 0.1
 
+## Whether this Obstacle is being used without a SpawnQueue (ie, part of the tutorial).
+## If so, it'll have to manage its own set up.
+@export var standalone := false
+
 @onready var area         :Area2D = $Area2D
 @onready var anim_player  :AnimatedSprite2D   = $Sprite
 @onready var colliders    :Array[CollisionPolygon2D] = [$Collider, $Area2D/Collider]
@@ -31,6 +35,9 @@ var _hit := false
 
 func _ready() -> void:
 	area.body_entered.connect(_on_body_entered)
+	
+	if standalone:
+		setup(global_position.x, GameState.world)
 
 
 ## Hit the player if it touches this.
@@ -78,6 +85,15 @@ func setup(distance :float, world :World) -> void:
 		for collider in colliders: 
 			collider.polygon = value
 	
+	# Figure out the bounds of this obstacle.
+	var bottom := INF
+	var left := INF
+	var right := -INF
+	for point in colliders[0].polygon:
+		bottom = minf(point.y, bottom)
+		left = minf(point.x, left)
+		right = maxf(point.x, right)
+	
 	# Place this atop a random semisolid at this distance.
 	var height := world.get_random_semisolid_height(distance)
 	
@@ -91,30 +107,33 @@ func setup(distance :float, world :World) -> void:
 	# all the way on that semisolid.
 	if solid:
 		
-		# Solid's right edge ends before obstacle's right edge.
+		# Solid's right edge ends before obstacle's left edge.
 		# Snap to the right edge of the solid.
-		if solid.global_position.x + solid.width < distance + Obstacle.HALF_WIDTH:
-			position.x = solid.global_position.x + solid.width - Obstacle.HALF_WIDTH
+		if solid.global_position.x + solid.width < distance + left:
+			position.x = solid.global_position.x + solid.width - right
 		
-		# Solid's left edge is past obstacle's left edge.
+		# Solid's left edge is past obstacle's right edge.
 		# Snap to the left edge of the solid.
-		elif solid.global_position.x > distance - Obstacle.HALF_WIDTH:
-			position.x = solid.global_position.x + Obstacle.HALF_WIDTH
+		elif solid.global_position.x > distance + right:
+			position.x = solid.global_position.x + left
 	
-	# Figure out the bottom edge of this obstacle.
-	var bottom := INF
-	for point in colliders[0].polygon:
-		bottom = minf(point.y, bottom)
+	# Set the height to that of the semisolid it's on / the ground
+	# (Plus a little margin to stop the oneway collider from letting it through).
+	if not standalone:
+		print(name, " -> positioning")
+		position.y = (height + 1) * -SemiSolid.HEIGHT + 10.0
+		position.y += bottom # Offset so the bottom's on the bottom.
 	
-	
-	# Set the height to that of the semisolid it's on / the ground.
-	position.y = (height + 1) * -SemiSolid.HEIGHT
-	position.y += bottom # Offset so the bottom's on the bottom.
-	
-	# Reset velocity.
-	linear_velocity = Vector2.ZERO
-	angular_velocity = 0.0
-	rotation = 0.0
 	
 	# Unhit the obstacle.
 	_hit = false
+	
+	freeze = false
+
+func despawn() -> void:
+	freeze = true
+	
+	# Remove all velocity and rotation.
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
+	rotation = 0.0

@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jinns"]
 size = Vector2(0, 800)
 
-[node name="SemiSolid" type="StaticBody2D" unique_id=162981692]
+[node name="SemiSolid" type="StaticBody2D" unique_id=162981692 groups=["SemiSolid"]]
 collision_layer = 8
 collision_mask = 39
 script = ExtResource("1_hf5k0")

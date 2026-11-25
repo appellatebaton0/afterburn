@@ -141,11 +141,7 @@ static func get_camera_rect(with :Camera = GameState.camera) -> Rect2:
 
 ## Get whether a given global point is onscreen.
 static func is_point_onscreen(point :Vector2, camera :Camera = GameState.camera):
-	
-	var rect := get_camera_rect(camera)
-	
-	return point.x > rect.position.x and point.x < rect.position.x + rect.size.x and \
-		   point.y > rect.position.y and point.y < rect.position.y + rect.size.y
+	return Utils.point_within_rect(point, get_camera_rect(camera))
 
 
 ## Get the amount the camera should currently be zoomed in by.

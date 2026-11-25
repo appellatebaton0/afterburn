@@ -8,7 +8,6 @@
 
 [sub_resource type="Resource" id="Resource_2yd62"]
 script = ExtResource("1_q0bvm")
-despawn_offset = 36000.0
 
 [sub_resource type="Resource" id="Resource_erq4v"]
 script = ExtResource("2_2yd62")

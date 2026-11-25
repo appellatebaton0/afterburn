@@ -38,7 +38,7 @@ func _player_physics_process(delta:float):
 		_transition(_slide_state, self)
 
 func try_jump() -> bool:
-	if Input.is_action_just_pressed("Jump") and ease_off >= 0.1:
+	if Input.is_action_just_pressed("Jump") and ease_off >= 0.1 and can_jump:
 		_player.velocity.y = -get_jump_force() * (ease_off)
 		ease_off *= jump_decay
 		return true

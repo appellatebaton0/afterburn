@@ -11,7 +11,7 @@ radius = 96.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_eeywy"]
 radius = 500.0
 
-[node name="Bomb" type="RigidBody2D" unique_id=1363812642]
+[node name="Bomb2" type="RigidBody2D" unique_id=1363812642]
 collision_layer = 0
 collision_mask = 9
 mass = 18.077

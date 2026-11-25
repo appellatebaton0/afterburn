@@ -109,7 +109,6 @@ func _process(delta: float) -> void:
 			# Speed up.
 			_follow_speed += follow_acceleration
 
-
 func collect() -> void: 
 	
 	if _collected: return
@@ -122,6 +121,10 @@ func collect() -> void:
 	_collected = true
 	
 	_sprite.hide() # Hides, for reuse later.
+
+# Can't despawn Crystals that are going to be collected in the future.
+func can_despawn() -> bool:
+	return _state != State.FOLLOWING and not _collected
 
 func player_distance() -> float:
 	

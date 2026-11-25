@@ -1,6 +1,9 @@
 class_name PlatformingPlayerState extends PlayerState
 ## The [Player]'s default state, with the normal running & jumping.
 
+## Whether the player can jump right now.
+static var can_jump := true
+
 #region ## -- SETTINGS -- ##
 
 @export_group("Movement", "move_")
@@ -85,7 +88,7 @@ func get_default_animation() -> String:
 
 ## If trying to jump, do that.
 func try_jump() -> bool:
-	if _jump_input.just_pressed():
+	if _jump_input.just_pressed() and can_jump:
 		
 		if not is_current():
 			_transition(self)

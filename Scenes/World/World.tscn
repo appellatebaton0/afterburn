@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="2_27jhl"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_hveh7"]
 [ext_resource type="PackedScene" uid="uid://c2w6ivsuk30ll" path="res://Scenes/UI/GameOver/GameOver.tscn" id="4_87yka"]
+[ext_resource type="PackedScene" uid="uid://d2meij2sjw7ii" path="res://Scenes/Ground/Ground.tscn" id="5_27jhl"]
+[ext_resource type="PackedScene" uid="uid://oq8be8i474yf" path="res://Scenes/Obstacle/Obstacle.tscn" id="5_hveh7"]
+[ext_resource type="PackedScene" uid="uid://ddgoqw1buh0bc" path="res://Scenes/SemiSolid/SemiSolid.tscn" id="6_87yka"]
+[ext_resource type="Script" uid="uid://d2lq5f6krr2al" path="res://Scripts/Utilities/Tools/TimeSlow.gd" id="8_kjd5s"]
+[ext_resource type="PackedScene" uid="uid://c08nlymiaqa0d" path="res://Scenes/Tutorial/TutorialOverlay/TutorialOverlay.tscn" id="9_kuxid"]
+[ext_resource type="Script" uid="uid://dtkcrn1d51yuy" path="res://Scripts/Utilities/Tools/InputBlocker.gd" id="9_p7pgw"]
 
 [sub_resource type="Gradient" id="Gradient_bpysw"]
 colors = PackedColorArray(0.37667483, 0.08449999, 0.65, 1, 0.6025049, 0.38070002, 0.81, 1)
@@ -63,7 +69,7 @@ scroll_scale = Vector2(0.8, 1)
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("2_27jhl")]
 z_index = 2
-position = Vector2(0, -1291)
+position = Vector2(-3000, -523)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360 node_paths=PackedStringArray("target")]
 position = Vector2(0, -260)
@@ -73,3 +79,82 @@ target = NodePath("../Player")
 view_distance_seconds = 4.0
 
 [node name="GameOver" parent="." unique_id=1618316372 instance=ExtResource("4_87yka")]
+
+[node name="Tutorial" type="Node" parent="." unique_id=322185982]
+
+[node name="Obstacle" parent="Tutorial" unique_id=924494950 instance=ExtResource("5_hveh7")]
+position = Vector2(6233, -253)
+standalone = true
+
+[node name="Obstacle2" parent="Tutorial" unique_id=198802555 instance=ExtResource("5_hveh7")]
+position = Vector2(12802, -1058)
+standalone = true
+
+[node name="SemiSolid" parent="Tutorial" unique_id=162981692 instance=ExtResource("6_87yka")]
+position = Vector2(12483, 0)
+width = 1
+
+[node name="TimeSlow" type="Node2D" parent="Tutorial" unique_id=48738596]
+position = Vector2(6054, -279)
+script = ExtResource("8_kjd5s")
+radius = 1053.1
+min_scale = 0.0
+input_disable = "Jump"
+type_disable = 2
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
+[node name="TimeSlow2" type="Node2D" parent="Tutorial" unique_id=2011386698]
+position = Vector2(12630, -279)
+script = ExtResource("8_kjd5s")
+radius = 1053.1
+min_scale = 0.0
+input_disable = "Slide"
+type_disable = 2
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
+[node name="InputBlocker" type="Node2D" parent="Tutorial" unique_id=1971689358]
+position = Vector2(593, -686)
+script = ExtResource("9_p7pgw")
+shape = 1
+dimensions = Vector2(7500, 2000)
+max_dim = 7500.0
+
+[node name="InputBlocker3" type="Node2D" parent="Tutorial" unique_id=1796306822]
+position = Vector2(9096, -686)
+script = ExtResource("9_p7pgw")
+shape = 1
+dimensions = Vector2(3750, 2000)
+max_dim = 3750.0
+
+[node name="InputBlocker2" type="Node2D" parent="Tutorial" unique_id=1317010921]
+position = Vector2(5729, -686)
+script = ExtResource("9_p7pgw")
+can_jump = true
+shape = 1
+dimensions = Vector2(2750, 2000)
+max_dim = 2750.0
+
+[node name="InputBlocker4" type="Node2D" parent="Tutorial" unique_id=416867305]
+position = Vector2(12569, -686)
+script = ExtResource("9_p7pgw")
+can_slide = true
+shape = 1
+dimensions = Vector2(3000, 2000)
+max_dim = 3000.0
+
+[node name="TutorialOverlay" parent="Tutorial" unique_id=1391627511 instance=ExtResource("9_kuxid")]
+
+[node name="EditorRoot" type="Node2D" parent="." unique_id=299226836]
+
+[node name="Start" type="Node" parent="." unique_id=1711654454]
+
+[node name="Sprite2D" type="Polygon2D" parent="Start" unique_id=1562034877]
+z_index = 4
+position = Vector2(-5011.9995, -2414)
+scale = Vector2(137.26563, 150.29688)
+color = Color(0.20332184, 0.20332184, 0.20332184, 1)
+polygon = PackedVector2Array(23.906202, -16.663687, 16.336937, 5.7053757, 30.142286, 45.287037, 16.635628, 61.55484, -33.092773, 56.5381, -42.738304, -7.987524, -27.745476, -41.467926, 20.933863, -36.86371)
+
+[node name="Ground" parent="Start" unique_id=1135771772 instance=ExtResource("5_27jhl")]
+position = Vector2(-8000, 0)
+width = 8000.0

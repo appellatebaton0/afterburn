@@ -34,6 +34,10 @@ var _editor_bound:float
 # This should be offscreen
 const SPAWN_OFFSET := 19000.0
 
+# An additional buffer added to the above to ensure
+# floors are always spawned before anything else.
+const REGION_BUFFER := 3000.0
+
 # How much the textures of region backdrops get scaled up.
 const BACKDROP_SCALAR := 1.0
 
@@ -61,16 +65,27 @@ var _grounds :Array[Ground] # The ground for each region.
 var _backdrop_sets :Array[Array]
 
 ## The semisolids currently in the world.
-var _semisolids :Array[SemiSolid]
+var _semisolids :Array[SemiSolid]:
+	get(): 
+		_semisolids.clear()
+		_semisolids.assign(get_tree().get_nodes_in_group("SemiSolid"))
+		return _semisolids
 
 ## - The queues for the objects that should spawn.
 @onready var _queues := load_spawn_queues()
 
+## The distance the level generation starts from.
+var start_distance := 32000.0
+## The distance the region generation starts from.
+var region_start_distance := 0.0
 
 
 func _ready() -> void:
 	HUD.opacity = 1.0 
 	HUD.show()
+	
+	for queue in _queues:
+		queue.add_offset(start_distance)
 	
 	if Engine.is_editor_hint():
 		try_get.call()
@@ -81,7 +96,7 @@ func _process(_delta: float) -> void:
 	
 	## The regions aren't guaranteed to be covering 
 	##  the whole screen - make a new region.
-	if get_current_bound().x < get_spawn_boundary():
+	if get_current_bound().x < get_spawn_boundary() + REGION_BUFFER:
 		
 		make_new_region()
 		
@@ -99,7 +114,6 @@ func _process(_delta: float) -> void:
 	## Update all the spawning queues.
 	for queue:SpawnQueue in _queues:
 		if not queue:
-			print("!?: ", queue)
 			continue
 		queue.update(get_spawn_boundary(), self)
 	
@@ -183,17 +197,19 @@ func make_new_region() -> void:
 ## Ensures a node is a child of this one.
 func ensure_parent(node :Node) -> void:
 	
+	var target := $EditorRoot if Engine.is_editor_hint() else self
+	
 	var parent := node.get_parent()
 	
-	if parent == self: return # Already is.
+	if parent == target: return # Already is.
 	
 	# Has no parent, add it to this.
 	if parent == null: 
-		add_child(node)
+		target.add_child(node)
 	
 	# Has a parent, reparent to this.
 	else:
-		node.reparent(self)
+		node.reparent(target)
 
 ## Get the current region.
 func get_current_region() -> RegionData:
@@ -204,13 +220,8 @@ func get_current_bound() -> Vector2:
 	if _bounds.is_empty(): 
 		# Return a negative bound when there are none,
 		# so the regions are made behind the player's spawn.
-		return Vector2.ONE * -3000.0
+		return Vector2.ONE * region_start_distance
 	return _bounds.back()
-
-## Make sure a semisolid in stored in the local array.
-func store_semisolid(node :SemiSolid) -> void:
-	if not _semisolids.has(node):
-		_semisolids.append(node)
 
 ## Get the region at a given position.
 func get_region_at(distance :float) -> RegionData:
@@ -316,6 +327,7 @@ static func load_region_set() -> Array[RegionData]:
 
 ## Get all the SpawnQueues
 static func load_spawn_queues() -> Array[SpawnQueue]:
+	
 	var dir = DirAccess.open(QUEUE_PATH)
 	
 	var queues :Array[SpawnQueue]
@@ -333,8 +345,6 @@ static func load_spawn_queues() -> Array[SpawnQueue]:
 			
 			# Make sure it's a Resource.
 			if not file_name.ends_with(".tres"): continue
-			
-			print("loading ", QUEUE_PATH + file_name)
 			
 			var file :Resource = load(QUEUE_PATH + file_name)
 			

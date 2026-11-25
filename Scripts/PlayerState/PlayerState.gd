@@ -53,8 +53,13 @@ func on_hit(by :Node) -> bool:
 		return gadget_data.on_hit(by)
 	
 	# Fly backwards and end the run when hitting an Enemy.
-	if by is Enemy:
-		_player.velocity = Vector2(-4800.0, -2400.0)
+	if by is Enemy or by is Bomb:
+		
+		# Flip it vertically depending on the direction we're
+		# getting hit from.
+		var dir := signf(by.global_position.x - _player.global_position.x)
+		
+		_player.velocity = Vector2(-4800.0 * dir, -2400.0)
 		GameState.end_run()
 	
 	# Obstacles just slow the player down.

@@ -10,7 +10,6 @@ class_name SpawnQueue extends Resource
 ## The distance the next object will be spawned at.
 var _distance :float
 
-
 func _init() -> void:
 	# If we don't defer, the export variables
 	# won't be ready in time and everything is broken.
@@ -28,7 +27,10 @@ func _ready() -> void:
 	if instance_strategy == null:
 		instance_strategy = ArrayInstanceStrategy.new()
 	
-	_distance += offset_strategy.get_offset()
+	add_offset()
+
+func add_offset(amount :float = offset_strategy.get_offset()) -> void:
+	_distance += amount 
 
 func update(distance :float, world :World) -> void:
 	
@@ -49,11 +51,15 @@ func update(distance :float, world :World) -> void:
 			inst.set_meta("available", false)
 		
 		# Update distance.
-		_distance += offset_strategy.get_offset()
+		add_offset()
 		
 	## Make sure none of the existing objects should be despawned.
 	## the objects have to have [method despawn] to work.
 	for object in instance_strategy.get_objects():
+		
+		# Skip any that are already available (despawned)
+		if InstanceStrategy.is_obj_available(object): continue
+		
 		if despawn_strategy.should_despawn(object, distance):
 			
 			if not object.has_method("is_available"):

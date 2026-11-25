@@ -2,6 +2,8 @@ class_name Player extends CharacterBody2D
 ## The main player controller. Implements 
 ## whatever the current PlayerState is.
 
+static var can_use_gadgets := true
+
 @onready var anim_player :AnimatedSprite2D = $AnimatedSprite2D
 
 ## -- State Management -- ##
@@ -47,11 +49,8 @@ func _ready() -> void:
 			gadget.register_state(state)
 	
 	## Free any unequipped gadget PlayerStates.
-	print("Equips: ", GameState.get_equipped_gadgets())
 	for gadget in GameState.get_gadgets():
-		print("Checking ", gadget)
 		if not GameState.is_gadget_equipped(gadget) and gadget.state:
-			print("\tNot equipped. Freeing ", gadget.state)
 			_states.erase(gadget.state)
 			gadget.state.queue_free()
 #endregion
@@ -123,6 +122,8 @@ func update_semisolid_collision() -> void:
 
 # Gadget Transitioning
 func _input(event: InputEvent) -> void:
+	
+	if not can_use_gadgets: return 
 	
 	## Try transitioning to gadgets
 	for idx in GameState.GADGET_EQUIP_LIMIT:

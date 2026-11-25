@@ -2,6 +2,8 @@ class_name SlidingPlayerState extends TemporaryPlayerState
 ## Allows the [Player] to slide with a lower vertical hitbox when they
 ## press the sliding input. This is just dashing with a hitbox change.
 
+static var can_slide := true
+
 ## Hitboxes to enable once sliding's done.
 @export var default_hitboxes :Array[Node]
 ## Hitboxes to enable when sliding starts.
@@ -40,6 +42,9 @@ func on_enter(...args:Array) -> void:
 func on_exit(..._args:Array) -> void:
 	toggle_hitboxes(default_hitboxes, true)
 	toggle_hitboxes(sliding_hitboxes, false)
+
+func just_pressed() -> bool:
+	return super() and can_slide
 
 func should_stop() -> bool:
 	# Inserts checking for something above the player, w/ a failsafe

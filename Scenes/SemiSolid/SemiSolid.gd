@@ -8,11 +8,6 @@ const WIDTH          := 6400.0 # How wide each semisolid is.
 const WIDTH_VARIANCE := 2800.0 # The variance in the above.
 const WIDTH_SNAP     := 640.0  # The step the semisolid's width snaps to.
 const HEIGHT         := 800.0  # How tall each semisolid is.
-const SCENE          := preload("res://Scenes/SemiSolid/SemiSolid.tscn")
-
-const DESPAWN_OFFSET := 36000. # How far behind the spawn boundary to despawn.
-const SPAWN_OFFSET   := 3550.0 # The spacing between semisolids.
-const SPAWN_VARIANCE := 4000.0 # The variance in the above.
 
 ## The highest stack of SemiSolids allowed.
 const MAX_HEIGHT_INDEX := 3
@@ -24,17 +19,25 @@ const BAR_WIDTH := 25.0
 @onready var _collider :CollisionShape2D = $Collider
 @onready var _shape :RectangleShape2D
 
-@export var width :float:
+@export var width :int:
 	set(to):
 		width = to
 		regenerate()
 
-
+# Lil tool for snapping to SemiSolid heights.
+@export var _height :int:
+	set(to):
+		_height = to
+		global_position.y = -HEIGHT * _height
 
 func _ready() -> void:
 	_shape = _collider.shape.duplicate()
 	_collider.shape = _shape
 	_polygon.position.y = -HEIGHT
+
+## Can only despawn if there's no chance of it coming back onscreen.
+func can_despawn() -> bool:
+	return not Camera.is_point_onscreen(global_position + Vector2(width + 2400.0, 0))
 
 ## Regenerate the polygon and collider for this semisolid.
 func regenerate() -> void:
@@ -42,14 +45,16 @@ func regenerate() -> void:
 	if not is_node_ready():
 		await ready
 	
+	var real_width := width * WIDTH_SNAP
+	
 	# Regenerate the polygon.
-	var new_poly := [Vector2(-BAR_WIDTH, HEIGHT * 5.), Vector2(width + BAR_WIDTH, HEIGHT * 5), Vector2(width + BAR_WIDTH, 0.0), Vector2(-BAR_WIDTH, 0.)]
+	var new_poly := [Vector2(-BAR_WIDTH, HEIGHT * 5.), Vector2(real_width + BAR_WIDTH, HEIGHT * 5), Vector2(real_width + BAR_WIDTH, 0.0), Vector2(-BAR_WIDTH, 0.)]
 	
 	_polygon.polygon = new_poly
 	
 	# Regenerate the collider.
-	_collider.position = Vector2(width, -HEIGHT) / 2.0
-	_shape.size = Vector2(width, HEIGHT)
+	_collider.position = Vector2(real_width, -HEIGHT) / 2.0
+	_shape.size = Vector2(real_width, HEIGHT)
 
 func get_height() -> int:
 	return int(global_position.y / -HEIGHT)
@@ -73,11 +78,7 @@ func setup(distance :float, world :World) -> void:
 		global_position.y = SemiSolid.HEIGHT * -height_index
 		
 		# Randomize the width, and snap it.
-		width = roundf(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP) * WIDTH_SNAP
-		
-		# Make sure the semisolid is stored, 
-		# for the helper functions that need it.
-		world.store_semisolid(self)
+		width = roundi(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP)
 		
 		_available = false
 		show()
