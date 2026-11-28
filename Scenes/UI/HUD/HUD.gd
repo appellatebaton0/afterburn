@@ -13,7 +13,7 @@ extends CanvasLayer
 		main.modulate.a = to
 		opacity = to
 
-var _pause_menu_open := false
+@onready var _pause_menu_open := pause_popup.visible
 
 func _ready() -> void:
 	hide()

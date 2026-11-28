@@ -682,6 +682,67 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="GDScript" id="GDScript_xf4i5"]
+script/source = "@tool
+extends Line2D
+## Creates a trail as its global_position changes.
+
+@export var trail_segments:int = 2:
+	set(to):
+		# Clip [points] to [to] items
+		var new_points = points.duplicate()
+		new_points.resize(to)
+		points = new_points
+		
+		trail_segments = to
+@export var follow_speed:float = 40.0
+
+@onready var start_pos := global_position
+
+func get_follow_point() -> Vector2:
+	return Vector2.ZERO
+ 
+func _ready() -> void: 
+	last_position = global_position
+
+var last_position := Vector2.ZERO
+func _process(delta: float) -> void:
+	
+	for i in trail_segments:
+		# print(to_local(followee.global_position))
+		#print(i)
+		if i == 0:
+			set_point_position(i, Vector2.ZERO)
+		else:
+			var additor := Vector2.ZERO
+			if global_position != last_position:
+				additor = (last_position - global_position)
+			set_point_position(i, get_new_position(i, additor, delta))
+	
+	last_position = global_position
+
+func get_new_position(index:int, additor:Vector2, delta:float) -> Vector2:
+	var from := get_point_position(index) + additor
+	var to := get_point_position(index - 1)
+	
+	var amount := from.direction_to(to) * (from.distance_to(to) * delta * follow_speed)
+	
+	var result:Vector2
+	result.x = move_toward(from.x, to.x, abs(amount.x))
+	result.y = move_toward(from.y, to.y, abs(amount.y))
+	
+	return result
+	
+
+func _on_reset():
+	var new_points:Array[Vector2]
+	for i in trail_segments: new_points.append(Vector2.ZERO)
+	
+	points = new_points
+	
+	last_position = start_pos
+"
+
 [node name="Player" type="CharacterBody2D" unique_id=689587883 node_paths=PackedStringArray("default_state")]
 z_index = 3
 collision_layer = 2
@@ -780,25 +841,26 @@ jump_up_time = 1.2
 jump_down_time = 1.1
 metadata/_custom_type_script = "uid://do3rqap4ldxos"
 
-[node name="EnergyConverter" type="Node" parent="States/Gadgets" unique_id=2032590856 node_paths=PackedStringArray("default_hitboxes", "energy_hitboxes")]
+[node name="EnergyConverter" type="Node" parent="States/Gadgets" unique_id=2032590856 node_paths=PackedStringArray("default_hitboxes", "energy_hitboxes", "trail")]
 script = ExtResource("10_esmjy")
 transfer_time = 0.2
-max_speed = 6400.0
+max_speed = 5800.0
 accel = 200.0
-friction = 500.0
+friction = 1500.0
 switch_boost = 350.0
 default_hitboxes = [NodePath("../../../NormalHitbox")]
 energy_hitboxes = [NodePath("../../../EnergyHitbox")]
+trail = NodePath("../../../Line2D")
 metadata/_custom_type_script = "uid://bq182d3glklje"
 
 [node name="Geomagnet" type="Node" parent="States/Gadgets" unique_id=1473675301]
 script = ExtResource("11_6tu5v")
 magnet_radius = 1500.0
-vert_speed = 2100.0
-vert_accel = 5850.0
-gravity = 3200.0
-gravity_cap = 6400.0
-move_speed = 4100.0
+vert_speed = 2400.0
+vert_accel = 9360.0
+gravity = 4800.0
+gravity_cap = 8320.0
+move_speed = 4300.0
 move_floor_accel = 1520.0
 move_floor_friction = 2970.0
 move_air_accel = 1520.0
@@ -861,3 +923,11 @@ value = 1.0
 show_percentage = false
 script = ExtResource("18_0objx")
 metadata/_custom_type_script = "uid://doxg3ehd1s6lc"
+
+[node name="Line2D" type="Line2D" parent="." unique_id=940649298]
+visible = false
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+width = 100.0
+script = SubResource("GDScript_xf4i5")
+trail_segments = 20
+follow_speed = 10.0

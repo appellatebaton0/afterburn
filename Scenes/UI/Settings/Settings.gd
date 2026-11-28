@@ -1,4 +1,4 @@
-extends PanelContainer
+extends Control
 ## The screen where the player can adjust their settings.
 
 const MAIN_MENU_PATH := "res://Scenes/UI/MainMenu/MainMenu.tscn"
@@ -6,8 +6,8 @@ const MAIN_MENU_PATH := "res://Scenes/UI/MainMenu/MainMenu.tscn"
 ## Define Control Nodes.
 # Store the volume sliders as Bus: Node.
 @onready var vol_sliders :Dictionary[String, VolumeSlider]
-@onready var window_mode :WindowMode = $VBoxContainer/VBoxContainer/VBoxContainer2/WindowMode
-@onready var back_button :Button = $Back
+@onready var window_mode :WindowMode = %WindowMode
+@onready var back_button :Button = %Back
 
 func _ready() -> void:
 	

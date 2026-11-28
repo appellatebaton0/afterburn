@@ -1,90 +1,191 @@
 [gd_scene format=3 uid="uid://c2w6ivsuk30ll"]
 
 [ext_resource type="Script" uid="uid://b25d8t2idyvh4" path="res://Scenes/UI/GameOver/GameOver.gd" id="1_sshtg"]
+[ext_resource type="Shader" uid="uid://dn7yowdnrst0k" path="res://Shaders/ScrollingViewport.gdshader" id="2_fdutk"]
 [ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="2_tsk0b"]
 [ext_resource type="PackedScene" uid="uid://cbxjje6rnuup2" path="res://Scenes/UI/GameOver/GadgetIcon/GadgetIcon.tscn" id="3_jho6m"]
+[ext_resource type="FontFile" uid="uid://dtpfejo5d4rl7" path="res://Assets/Fonts/Galactico-Free/Galactico-Basic.otf" id="3_sqo5y"]
+
+[sub_resource type="Gradient" id="Gradient_4mdqh"]
+offsets = PackedFloat32Array(0, 0.49367088, 0.5, 1)
+colors = PackedColorArray(0.18, 0.18, 0.18, 1, 0.2763131, 0.2763131, 0.2763131, 1, 0.5919715, 0.5919715, 0.5919715, 1, 0.6708861, 0.6708861, 0.6708861, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vr8mr"]
+seed = -13
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4mdqh"]
+width = 1
+height = 12
+noise = SubResource("FastNoiseLite_vr8mr")
+color_ramp = SubResource("Gradient_4mdqh")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jho6m"]
+viewport_path = NodePath("Master/Group/ScrollingText/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d3d6v"]
+resource_local_to_scene = true
+shader = ExtResource("2_fdutk")
+shader_parameter/speed = 0.0
+shader_parameter/offset_multiplier = 0.4
+shader_parameter/bars = 17.11
+shader_parameter/noise = SubResource("NoiseTexture2D_4mdqh")
+shader_parameter/viewport = SubResource("ViewportTexture_jho6m")
+
+[sub_resource type="FontVariation" id="FontVariation_gxfme"]
+base_font = ExtResource("3_sqo5y")
+spacing_glyph = 14
+spacing_top = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf4i5"]
-content_margin_left = 50.0
-content_margin_top = 50.0
-content_margin_right = 50.0
-content_margin_bottom = 50.0
-bg_color = Color(0.43137255, 0.36862746, 0.36862746, 1)
-border_width_left = 30
-border_width_top = 30
-border_width_right = 30
-border_width_bottom = 30
-border_color = Color(0.30980393, 0.105882354, 0.105882354, 1)
-corner_radius_top_left = 80
-corner_radius_bottom_right = 80
+bg_color = Color(0.13725491, 0.15686275, 0.23921569, 1)
 
 [node name="GameOver" type="CanvasLayer" unique_id=1618316372]
 layer = 4
 script = ExtResource("1_sshtg")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1296915044]
+[node name="Master" type="CanvasGroup" parent="." unique_id=678248205]
+
+[node name="Group" type="Control" parent="Master" unique_id=2039213291]
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollingText" type="ColorRect" parent="Master/Group" unique_id=471165787]
+material = SubResource("ShaderMaterial_d3d6v")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 413.00003
+offset_top = 742.00006
+offset_right = 413.0
+offset_bottom = 742.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.3730936
+scale = Vector2(0.89382696, 0.89382696)
+color = Color(0, 0, 0, 1)
+
+[node name="SubViewport" type="SubViewport" parent="Master/Group/ScrollingText" unique_id=1388237039]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+
+[node name="Label2" type="RichTextLabel" parent="Master/Group/ScrollingText/SubViewport" unique_id=1181672789]
+custom_minimum_size = Vector2(576, 324)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 500
-theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 125
-theme_override_constants/margin_bottom = 50
+theme_override_colors/default_color = Color(0.6, 0.98039216, 1, 0.93333334)
+theme_override_fonts/normal_font = SubResource("FontVariation_gxfme")
+theme_override_font_sizes/normal_font_size = 34
+text = "aisdhfuashdifuahsdifasdufihaudshfiaax
+kajdfngkajdfngkajdnkasdfnkkmxckvzncd
+mcnbhvgfcdxszawsedrftgyuhijojdkfngkdo
+xnzcvnsdnfqpwuierowiruskfnkdsjnkjnjx
+aisdhfuashdifuahsdifasdufihaudshfiaax
+kajdfngkajdfngkajdnkasdfnkkmxckvzncd
+mcnbhvgfcdxszawsedrftgyuhijojdkfngkdo
+xnzcvnsdnfqpwuierowiruskfnkdsjnkjnjx
+"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=1059038024]
+[node name="ColorRect" type="ColorRect" parent="Master/Group/ScrollingText" unique_id=1406113195]
+show_behind_parent = true
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16470589, 0.18039216, 0.23921569, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Master/Group" unique_id=1296915044]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 550
+theme_override_constants/margin_top = 75
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 75
+
+[node name="PanelContainer" type="PanelContainer" parent="Master/Group/MarginContainer" unique_id=1059038024]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" unique_id=849503191]
+[node name="MarginContainer" type="MarginContainer" parent="Master/Group/MarginContainer/PanelContainer" unique_id=2047690023]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer" unique_id=849503191]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1095897229]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1095897229]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=809370648]
+[node name="VBoxContainer" type="VBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=809370648]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 6
+theme_override_constants/separation = 4
 
-[node name="Label" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=307179933]
+[node name="Label" type="Label" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=307179933]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Run Over"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/Label" unique_id=37347840]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -4.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="HSeparator" type="HSeparator" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=37347840]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 
-[node name="Control3" type="Control" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1038540905]
-custom_minimum_size = Vector2(0, 5)
+[node name="VBoxContainer3" type="VBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=646473939]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 40
+alignment = 1
 
-[node name="Label2" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=558090588]
+[node name="VBoxContainer" type="VBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3" unique_id=90525063]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3/VBoxContainer" unique_id=558090588]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
 text = "Distance Travelled"
 
-[node name="DistanceTravelled" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=107249115]
+[node name="DistanceTravelled" type="Label" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3/VBoxContainer" unique_id=107249115]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 20
 text = "00000m"
 
-[node name="Best" type="RichTextLabel" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=117113581]
+[node name="Best" type="RichTextLabel" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3/VBoxContainer" unique_id=117113581]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 offset_transform_enabled = true
@@ -94,107 +195,121 @@ text = "[rainbow speed=0.6][wave freq=2]NEW BEST!"
 fit_content = true
 autowrap_mode = 0
 
-[node name="Label3" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=2093180270]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3" unique_id=803881048]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3/VBoxContainer2" unique_id=2093180270]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
 text = "Materials Collected"
 
-[node name="MaterialBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=801813930]
+[node name="MaterialBox" type="HBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3/VBoxContainer2" unique_id=801813930]
+unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Materials" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MaterialBox" unique_id=1504939919]
+[node name="Materials" type="Label" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3/VBoxContainer2/MaterialBox" unique_id=1504939919]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 18
 text = "+0"
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MaterialBox" unique_id=2018041886]
+[node name="TextureRect" type="TextureRect" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer/VBoxContainer3/VBoxContainer2/MaterialBox" unique_id=2018041886]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 texture = ExtResource("2_tsk0b")
 expand_mode = 1
 
-[node name="Control" type="Control" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer" unique_id=1188470430]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2" unique_id=599658022]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=599658022]
 layout_mode = 2
 theme_override_constants/separation = 9
 
-[node name="Label" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=144443336]
-custom_minimum_size = Vector2(0, 39)
+[node name="Label" type="Label" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=144443336]
+custom_minimum_size = Vector2(0, 29)
 layout_mode = 2
 text = "Gadgets Used"
-vertical_alignment = 1
+vertical_alignment = 2
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/Label" unique_id=293505104]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -4.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="HSeparator" type="HSeparator" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=293505104]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=361161824]
+[node name="MarginContainer" type="MarginContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2" unique_id=361161824]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_right = 15
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer" unique_id=672524861]
+[node name="Panel" type="Panel" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer" unique_id=1308804090]
+custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 22
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
-[node name="Panel" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer/VBoxContainer" unique_id=2094589535 instance=ExtResource("3_jho6m")]
+[node name="VBoxContainer" type="VBoxContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer" unique_id=672524861]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
+
+[node name="Panel" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer/VBoxContainer" unique_id=2094589535 instance=ExtResource("3_jho6m")]
 layout_mode = 2
 
-[node name="Panel2" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer/VBoxContainer" unique_id=918259347 instance=ExtResource("3_jho6m")]
+[node name="Control2" type="Control" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer/VBoxContainer" unique_id=1885385363]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel2" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer/VBoxContainer" unique_id=918259347 instance=ExtResource("3_jho6m")]
 layout_mode = 2
 index = 1
 
-[node name="Panel3" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer/VBoxContainer" unique_id=235830825 instance=ExtResource("3_jho6m")]
+[node name="Control" type="Control" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer/VBoxContainer" unique_id=705988427]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel3" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer2/VBoxContainer2/MarginContainer/VBoxContainer" unique_id=235830825 instance=ExtResource("3_jho6m")]
 layout_mode = 2
 index = 2
 
-[node name="HBoxContainer" type="GridContainer" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=847782232]
+[node name="HBoxContainer" type="GridContainer" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=847782232]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
-theme_override_constants/h_separation = 12
-theme_override_constants/v_separation = 12
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
 columns = 2
 
-[node name="Replay" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1131853734]
+[node name="Replay" type="Button" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1131853734]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 21
 text = "Play Again"
 
-[node name="Home" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1011869751]
+[node name="Home" type="Button" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1011869751]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 21
 text = "Home"
 
-[node name="Settings" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1847991994]
+[node name="Settings" type="Button" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1847991994]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 21
 text = "Settings"
 
-[node name="Gadgets" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1614873748]
+[node name="Gadgets" type="Button" parent="Master/Group/MarginContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1614873748]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 21
 text = "Gadgets"

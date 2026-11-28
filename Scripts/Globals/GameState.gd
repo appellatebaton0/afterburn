@@ -37,15 +37,19 @@ func start_run() -> void:
 	await TransitionManager.transition()
 	
 	if get_tree().current_scene.scene_file_path == WORLD_PATH:
-		get_tree().reload_current_scene()
+		print("RELOAD -> ", get_tree().reload_current_scene())
 	else:
 		get_tree().change_scene_to_file(WORLD_PATH)
 	
 	run_began.emit()
 	
+	print("..?")
+	
 	# Don't reset some things until the scene changes,
 	# otherwise the existing player will interfere.
 	await get_tree().scene_changed
+	
+	print("SCENE CHANGE -> ", get_tree().current_scene)
 	
 	# Mark the game as running.
 	in_run = true
@@ -58,6 +62,8 @@ func start_run() -> void:
 	
 	# Reset the materials gathered.
 	materials_this_run = 0
+	
+	print("DONE!")
 
 ## Ends a run.
 func end_run() -> void:
@@ -428,3 +434,5 @@ func load_state(data :Dictionary[String, Variant]) -> void:
 			"equipped_gadgets":
 				for path :String in value:
 					equip_gadget(find_gadget(path))
+	
+	gadgets_changed.emit()

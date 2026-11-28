@@ -94,9 +94,9 @@ width = 8000.0
 [node name="RegionTransitioner" parent="." unique_id=1708635163 node_paths=PackedStringArray("world", "cam") instance=ExtResource("6_hveh7")]
 z_index = 6
 custom_minimum_size = Vector2(0, 12400)
-offset_left = 2312.8235
-offset_top = -7011.0
-offset_right = 6000.0
-offset_bottom = 5389.0
+offset_left = 37.0
+offset_top = -10015.0
+offset_right = 37.0
+offset_bottom = 2385.0
 world = NodePath("..")
 cam = NodePath("../Camera2D")

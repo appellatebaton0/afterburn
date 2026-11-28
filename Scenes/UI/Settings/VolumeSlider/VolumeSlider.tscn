@@ -3,15 +3,47 @@
 [ext_resource type="Script" uid="uid://0uiidp6qnv6p" path="res://Scenes/UI/Settings/VolumeSlider/VolumeSlider.gd" id="1_6cwpl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cwpl"]
-content_margin_left = 15.0
-content_margin_top = 5.0
-content_margin_right = 15.0
-content_margin_bottom = 5.0
-bg_color = Color(0.10980392, 0.10980392, 0.14901961, 1)
+bg_color = Color(0.39607844, 0.42745098, 0.54901963, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qlmot"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.09019608, 0.101960786, 0.14901961, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_daa4b"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.17254902, 0.22352941, 0.43137255, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pniwx"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.36862746, 0.5568628, 0.8784314, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 corner_detail = 1
 
 [node name="VolumeSlider" type="PanelContainer" unique_id=1708383297]
@@ -20,27 +52,40 @@ offset_bottom = 31.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_6cwpl")
 script = ExtResource("1_6cwpl")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1255051793]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=41738361]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1255051793]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="BusName" type="Label" parent="HBoxContainer" unique_id=1610751663]
+[node name="BusName" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1610751663]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "SFX "
 
-[node name="Volume" type="Label" parent="HBoxContainer" unique_id=791137874]
+[node name="Volume" type="Label" parent="MarginContainer/HBoxContainer" unique_id=791137874]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "0.0"
 horizontal_alignment = 2
 
-[node name="Slider" type="HSlider" parent="HBoxContainer" unique_id=1976140081]
+[node name="Slider" type="HSlider" parent="MarginContainer/HBoxContainer" unique_id=1976140081]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme_override_styles/slider = SubResource("StyleBoxFlat_qlmot")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_daa4b")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pniwx")
 max_value = 1.4
 step = 0.05
-value = 1.4
+value = 0.75

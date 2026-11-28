@@ -1,7 +1,7 @@
 class_name WindowMode extends PanelContainer
 ## Allows the player to change the current window mode.
 
-@onready var selector :OptionButton = $OptionButton
+@onready var selector :OptionButton = %OptionButton
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

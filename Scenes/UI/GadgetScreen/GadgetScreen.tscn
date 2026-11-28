@@ -1,31 +1,49 @@
 [gd_scene format=3 uid="uid://bpomxokc2nqk3"]
 
+[ext_resource type="PackedScene" uid="uid://c40h8rrxw0bkr" path="res://Scenes/UI/UIBase/UIBase.tscn" id="1_4mdqh"]
 [ext_resource type="Script" uid="uid://c32d4ju5jjah6" path="res://Scenes/UI/GadgetScreen/GadgetScreen.gd" id="1_gulsc"]
 [ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="2_fpfrq"]
+[ext_resource type="Shader" uid="uid://dn7yowdnrst0k" path="res://Shaders/ScrollingViewport.gdshader" id="2_vr8mr"]
 [ext_resource type="PackedScene" uid="uid://bun0w0044p7bw" path="res://Scenes/UI/GadgetScreen/GadgetOverview/GadgetOverview.tscn" id="3_5afgq"]
+[ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbm/icbmss20.ttf" id="3_vr8mr"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mopje"]
-content_margin_left = 15.0
-content_margin_top = 15.0
-content_margin_right = 15.0
-content_margin_bottom = 15.0
-bg_color = Color(0.6, 0.6, 0.6, 0.27058825)
-corner_radius_top_left = 25
-corner_radius_top_right = 5
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 5
-corner_detail = 1
+[sub_resource type="Gradient" id="Gradient_4mdqh"]
+offsets = PackedFloat32Array(0, 0.49367088, 0.5, 1)
+colors = PackedColorArray(0.18, 0.18, 0.18, 1, 0.2763131, 0.2763131, 0.2763131, 1, 0.5919715, 0.5919715, 0.5919715, 1, 0.6708861, 0.6708861, 0.6708861, 1)
 
-[node name="GadgetScreen" type="ColorRect" unique_id=1740933825]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.18, 0.194, 0.25, 1)
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vr8mr"]
+seed = -13
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4mdqh"]
+width = 1
+height = 12
+noise = SubResource("FastNoiseLite_vr8mr")
+color_ramp = SubResource("Gradient_4mdqh")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_4mdqh"]
+viewport_path = NodePath("ScrollingText/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vr8mr"]
+resource_local_to_scene = true
+shader = ExtResource("2_vr8mr")
+shader_parameter/speed = 0.0
+shader_parameter/offset_multiplier = 0.4
+shader_parameter/bars = 17.11
+shader_parameter/noise = SubResource("NoiseTexture2D_4mdqh")
+shader_parameter/viewport = SubResource("ViewportTexture_4mdqh")
+
+[sub_resource type="FontVariation" id="FontVariation_bp5xg"]
+base_font = ExtResource("3_vr8mr")
+spacing_glyph = 6
+
+[node name="GadgetScreen" unique_id=1740933825 instance=ExtResource("1_4mdqh")]
 script = ExtResource("1_gulsc")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1274590242]
+[node name="ScrollingText" parent="." index="0" unique_id=1631049841]
+material = SubResource("ShaderMaterial_vr8mr")
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="1" unique_id=824576474]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,51 +57,55 @@ theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 57
 theme_override_constants/margin_bottom = 60
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=836293781]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" index="0" unique_id=220595847]
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="TitleBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=1296817719]
+[node name="TitleBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" index="0" unique_id=1091883039]
 layout_mode = 2
 
-[node name="Back" type="Button" parent="MarginContainer/VBoxContainer2/TitleBar" unique_id=731532628]
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer2/TitleBar" index="0" unique_id=47589761]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "<- Back"
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer2/TitleBar" unique_id=1826317786]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer2/TitleBar" index="1" unique_id=85387065]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 25
+theme_override_fonts/font = SubResource("FontVariation_bp5xg")
+theme_override_font_sizes/font_size = 34
 text = "Gadgets"
 horizontal_alignment = 1
 
-[node name="MaterialCounter" parent="MarginContainer/VBoxContainer2/TitleBar" unique_id=1456381718 instance=ExtResource("2_fpfrq")]
+[node name="MaterialCounter" parent="MarginContainer/VBoxContainer2/TitleBar" index="2" unique_id=1456381718 instance=ExtResource("2_fpfrq")]
 layout_mode = 2
+value = 0
+texture_size = 20
+digits = 4
+font_size = 20
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" unique_id=164264972]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" index="1" unique_id=1273841566]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 26
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer2/HBoxContainer" unique_id=317721027]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer2/HBoxContainer/ScrollContainer" unique_id=1822769404]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer2/HBoxContainer" index="0" unique_id=1316771054]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_mopje")
 
-[node name="EntryBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer2/HBoxContainer/ScrollContainer/PanelContainer" unique_id=30398189]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer2/HBoxContainer/PanelContainer" index="0" unique_id=691404909]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EntryBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer2/HBoxContainer/PanelContainer/ScrollContainer" index="0" unique_id=1027686624]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="GadgetOverview" parent="MarginContainer/VBoxContainer2/HBoxContainer" unique_id=386773317 instance=ExtResource("3_5afgq")]
+[node name="GadgetOverview" parent="MarginContainer/VBoxContainer2/HBoxContainer" index="1" unique_id=386773317 instance=ExtResource("3_5afgq")]
 layout_mode = 2

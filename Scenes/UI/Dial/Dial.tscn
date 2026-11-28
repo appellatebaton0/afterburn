@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b1w14675xi5b1"]
+
+[ext_resource type="Script" uid="uid://datux2shtcyll" path="res://Scenes/UI/Dial/Dial.gd" id="1_mp0ql"]
+
+[node name="Label" type="Label" unique_id=542585095]
+offset_right = 112.0
+offset_bottom = 109.0
+theme_override_font_sizes/font_size = 43
+text = "20"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_mp0ql")
+max_value = 40.0
+value = 20.26
+thickness = 16.66
+point_count = 100
+angle_margin = 0.37
+under_color = Color(0.050980393, 0.050980393, 0.23137255, 1)
+progress_color = Color(0.1882353, 0.1882353, 1, 1)

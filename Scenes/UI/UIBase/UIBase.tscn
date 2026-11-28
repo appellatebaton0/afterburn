@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://c40h8rrxw0bkr"]
+
+[ext_resource type="Shader" uid="uid://dn7yowdnrst0k" path="res://Shaders/ScrollingViewport.gdshader" id="1_d3pxn"]
+[ext_resource type="FontFile" uid="uid://dtpfejo5d4rl7" path="res://Assets/Fonts/Galactico-Free/Galactico-Basic.otf" id="2_f1blc"]
+
+[sub_resource type="Gradient" id="Gradient_4mdqh"]
+offsets = PackedFloat32Array(0, 0.49367088, 0.5, 1)
+colors = PackedColorArray(0.18, 0.18, 0.18, 1, 0.2763131, 0.2763131, 0.2763131, 1, 0.5919715, 0.5919715, 0.5919715, 1, 0.6708861, 0.6708861, 0.6708861, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vr8mr"]
+seed = -13
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4mdqh"]
+width = 1
+height = 12
+noise = SubResource("FastNoiseLite_vr8mr")
+color_ramp = SubResource("Gradient_4mdqh")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2ws8s"]
+viewport_path = NodePath("ScrollingText/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oyg0v"]
+resource_local_to_scene = true
+shader = ExtResource("1_d3pxn")
+shader_parameter/speed = 0.0
+shader_parameter/offset_multiplier = 0.4
+shader_parameter/bars = 17.11
+shader_parameter/noise = SubResource("NoiseTexture2D_4mdqh")
+shader_parameter/viewport = SubResource("ViewportTexture_2ws8s")
+
+[sub_resource type="FontVariation" id="FontVariation_vr8mr"]
+base_font = ExtResource("2_f1blc")
+spacing_glyph = 14
+spacing_top = 2
+
+[node name="UIBase" type="ColorRect" unique_id=1740933825]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06666667, 0.08235294, 0.14901961, 1)
+
+[node name="ScrollingText" type="ColorRect" parent="." unique_id=1631049841]
+material = SubResource("ShaderMaterial_oyg0v")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -145.00002
+offset_top = 56.000008
+offset_right = -145.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.16836531
+scale = Vector2(1.2028437, 1.2028437)
+
+[node name="SubViewport" type="SubViewport" parent="ScrollingText" unique_id=425797495]
+disable_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+
+[node name="Label2" type="RichTextLabel" parent="ScrollingText/SubViewport" unique_id=603380174]
+custom_minimum_size = Vector2(576, 324)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.6, 0.98039216, 1, 0.93333334)
+theme_override_fonts/normal_font = SubResource("FontVariation_vr8mr")
+theme_override_font_sizes/normal_font_size = 34
+text = "aisdhfuashdifuahsdifasdufihaudshfiaax
+kajdfngkajdfngkajdnkasdfnkkmxckvzncd
+mcnbhvgfcdxszawsedrftgyuhijojdkfngkdo
+xnzcvnsdnfqpwuierowiruskfnkdsjnkjnjx
+aisdhfuashdifuahsdifasdufihaudshfiaax
+kajdfngkajdfngkajdnkasdfnkkmxckvzncd
+mcnbhvgfcdxszawsedrftgyuhijojdkfngkdo
+xnzcvnsdnfqpwuierowiruskfnkdsjnkjnjx
+"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="ScrollingText" unique_id=1102951595]
+show_behind_parent = true
+custom_minimum_size = Vector2(0, 350)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16470589, 0.18039216, 0.23921569, 1)

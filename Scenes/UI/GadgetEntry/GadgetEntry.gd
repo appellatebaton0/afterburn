@@ -1,14 +1,18 @@
 class_name GadgetEntry extends Button
 ## An entry for a gadget on the gadget screen.
 
-@onready var icon_tex   :TextureRect     = $HBoxContainer/IconOutline/Icon
-@onready var name_label :Label           = $HBoxContainer/Name
-@onready var stam_cost  :ProgressBar     = $HBoxContainer/StaminaCost
-@onready var mat_cost   :MaterialCounter = $HBoxContainer/MaterialCounter
+@onready var icon_tex   :TextureRect     = %Icon
+@onready var name_label :Label           = %Name
+@onready var mat_cost   :MaterialCounter = %MaterialCounter
+@onready var indicator  :Panel           = %Indicator
 
 ## The gadget being displayed.
 var gadget :Gadget:
 	set = set_gadget
+
+func _ready() -> void:
+	GameState.gadgets_changed.connect(_update_indicator)
+	_update_indicator()
 
 func set_gadget(to :Gadget):
 	
@@ -24,7 +28,20 @@ func set_gadget(to :Gadget):
 	## Update all the display controls with the new value.
 	if gadget:
 		icon_tex.texture    = gadget.texture     # Icon texture
-		stam_cost.value = gadget.energy_step + 1 # Stamina cost
 		mat_cost.value  = gadget.material_cost   # Material cost
 		name_label.text = gadget.gadget_name     # Gadget name
+	
+	_update_indicator()
+
+func _update_indicator() -> void:
+	
+	indicator.modulate = Color(0.25, 0.082, 0.082, 1.0)
+	
+	if gadget:
+		if GameState.is_gadget_equipped(gadget):
+			indicator.modulate = Color(0.33, 0.743, 1.0, 1.0)
+		elif gadget.is_unlocked():
+			indicator.modulate = Color(0.036, 0.082, 0.11, 1.0)
+		
+	
 	

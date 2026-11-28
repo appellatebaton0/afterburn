@@ -45,6 +45,11 @@ World=""
 Crystal="A crystal the player can collect."
 SemiSolid="A semisolid the player can stand on or fall through"
 
+[gui]
+
+theme/custom="uid://k3v8ouolwu2i"
+theme/custom_font="uid://bx06f30el0uti"
+
 [input]
 
 ui_cancel={
@@ -119,3 +124,4 @@ Gadget3={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true

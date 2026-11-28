@@ -5,11 +5,13 @@ class_name GadgetOverview extends PanelContainer
 const MATERIAL_ICON_PATH := "res://Assets/Textures/icon.svg"
 
 ## Define all the Control nodes.
-@onready var title      := $VBoxContainer/Title
-@onready var icon       := $VBoxContainer/IconContainer/Icon
-@onready var desc       := $VBoxContainer/Description
-@onready var button     := $VBoxContainer/Button
-@onready var button_lab := $VBoxContainer/Button/ButtonLabel
+@onready var title      := %Title
+@onready var icon       := %Icon
+@onready var duration   := %Duration
+@onready var cooldown   := %Cooldown
+@onready var desc       := %Description
+@onready var button     := %Button
+@onready var button_lab := %ButtonLabel
 
 ## The gadget being displayed.
 var gadget :Gadget:
@@ -28,9 +30,11 @@ func set_gadget(to :Gadget):
 	
 	## Update all the display controls with the new value.
 	if gadget:
-		icon.texture = gadget.texture          # Icon texture
-		title.text   = gadget.gadget_name      # Gadget name
-		desc.text    = gadget.gadget_desc
+		title.text     = "// %s //" % gadget.gadget_name # Gadget name
+		icon.texture   = gadget.texture     # Icon texture
+		desc.text      = gadget.gadget_desc # Gadget description.
+		duration.value = gadget.duration    # Gadget duration
+		cooldown.value = gadget.cooldown    # Gadget cooldown
 		
 	update_button_state()
 
@@ -48,28 +52,43 @@ func _ready() -> void:
 
 func update_button_state(..._args :Array) -> void:
 	
+	## If no gadget's selected, failsafe.
+	if not gadget:
+		button_lab.text = "No Gadget Selected"
+		button.disabled = true
+		button.text = "-"
+		return
+	
 	## If this gadget's unlocked, the button is a toggle for equipping,
 	## that only disables if not equipped and all slots are full.
-	if gadget and gadget.is_unlocked():
+	if gadget.is_unlocked():
 		var equipped := GameState.is_gadget_equipped(gadget)
 		
 		button.disabled = not (equipped or GameState.can_equip_gadget(gadget))
 		
-		button_lab.text = "Deactivate" if equipped else "Activate"
+		var full_slots := GameState.get_full_gadget_slots()
+		
+		## No slots to equip to.
+		if full_slots == GameState.GADGET_EQUIP_LIMIT and not equipped:
+			button_lab.text = "No Empty Slots"
+		else:
+			button_lab.text = "Equipped" if equipped else "Not Equipped"
+		
+		button.text = "Unequip" if equipped else "Equip"
 		button_lab.text += " (%s/%s)" % [GameState.get_full_gadget_slots(), GameState.GADGET_EQUIP_LIMIT]
+		
+		
 	
 	## If this gadget isn't unlocked, the button is a buy button, and
 	## is disabled if the player can't purchase it.
 	else:
 		
-		if gadget:
-			button.disabled = GameState.materials < gadget.material_cost
-		else:
-			button.disabled = true
+		button.disabled = GameState.materials < gadget.material_cost
 		
-		button_lab.text = "Not Enough" if button.disabled else "Craft"
-		if gadget:
-			button_lab.text += "  ([img=20x20]%s[/img] %s)" % [MATERIAL_ICON_PATH, gadget.material_cost]
+		button_lab.text = "Not Enough" if button.disabled else "Available"
+		button_lab.text += "  ([img=20x20]%s[/img] %s)" % [MATERIAL_ICON_PATH, gadget.material_cost]
+		
+		button.text = "Craft"
 	
 
 func _on_button_pressed() -> void:

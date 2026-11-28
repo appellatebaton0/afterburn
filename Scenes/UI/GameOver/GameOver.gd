@@ -3,27 +3,27 @@ class_name GameOverScreen extends CanvasLayer
 
 
 ## - Define Control Nodes -
-@onready var main := $MarginContainer
+@onready var master := $Master
 
 # The buttons that lead to other screens.
-@onready var retry_button    :Button = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Replay
-@onready var gadgets_button  :Button = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Gadgets
-@onready var settings_button :Button = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Settings
-@onready var home_button     :Button = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Home
+@onready var retry_button    :Button = %Replay
+@onready var gadgets_button  :Button = %Gadgets
+@onready var settings_button :Button = %Settings
+@onready var home_button     :Button = %Home
 
 # Labels for the run results
-@onready var dist_travelled :Label   = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/DistanceTravelled
-@onready var new_best :RichTextLabel = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/Best
-@onready var mats_collected :Label   = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MaterialBox/Materials
-@onready var mat_box  :HBoxContainer = $MarginContainer/PanelContainer/VBoxContainer/HBoxContainer2/VBoxContainer/MaterialBox
+@onready var dist_travelled :Label   = %DistanceTravelled
+@onready var new_best :RichTextLabel = %Best
+@onready var mats_collected :Label   = %MaterialBox/Materials
+@onready var mat_box  :HBoxContainer = %MaterialBox
 
 @export var opacity :float = 0.0:
 	set(to):
 		
-		if not main:
+		if not master:
 			await ready
 		
-		main.modulate.a = to
+		master.self_modulate.a = to
 		opacity = to
 
 var _tween :Tween

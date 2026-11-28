@@ -6,9 +6,9 @@ class_name VolumeSlider extends Control
 @onready var bus_idx := AudioServer.get_bus_index(bus)
 
 ## Define the Control nodes
-@onready var bus_label :Label   = $HBoxContainer/BusName
-@onready var vol_label :Label   = $HBoxContainer/Volume
-@onready var slider    :HSlider = $HBoxContainer/Slider
+@onready var bus_label :Label   = %BusName
+@onready var vol_label :Label   = %Volume
+@onready var slider    :HSlider = %Slider
 
 func _ready() -> void:
 	

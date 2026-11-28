@@ -1,96 +1,121 @@
 [gd_scene format=3 uid="uid://jgniuyjgevyi"]
 
+[ext_resource type="PackedScene" uid="uid://c40h8rrxw0bkr" path="res://Scenes/UI/UIBase/UIBase.tscn" id="1_2c4g2"]
 [ext_resource type="Script" uid="uid://dkakvajfae1hn" path="res://Scenes/UI/Settings/Settings.gd" id="1_35ta1"]
 [ext_resource type="PackedScene" uid="uid://b8kc2wnmqhfm5" path="res://Scenes/UI/Settings/VolumeSlider/VolumeSlider.tscn" id="1_k8a8l"]
 [ext_resource type="PackedScene" uid="uid://uyo5gsl0fxi" path="res://Scenes/UI/Settings/WindowMode/WindowMode.tscn" id="3_7wo11"]
+[ext_resource type="Shader" uid="uid://dn7yowdnrst0k" path="res://Shaders/ScrollingViewport.gdshader" id="3_opxef"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhcmq"]
-content_margin_left = 40.0
-content_margin_top = 40.0
-content_margin_right = 40.0
-content_margin_bottom = 40.0
-bg_color = Color(0.15294118, 0.17254902, 0.21960784, 1)
-border_width_left = 20
-border_width_top = 20
-border_width_right = 20
-border_width_bottom = 20
-border_color = Color(0.08235294, 0.09803922, 0.14117648, 1)
+[sub_resource type="Gradient" id="Gradient_4mdqh"]
+offsets = PackedFloat32Array(0, 0.49367088, 0.5, 1)
+colors = PackedColorArray(0.18, 0.18, 0.18, 1, 0.2763131, 0.2763131, 0.2763131, 1, 0.5919715, 0.5919715, 0.5919715, 1, 0.6708861, 0.6708861, 0.6708861, 1)
 
-[sub_resource type="StyleBoxLine" id="StyleBoxLine_dhcmq"]
-content_margin_bottom = 12.0
-color = Color(0.058000006, 0.069199994, 0.1, 1)
-thickness = 5
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vr8mr"]
+seed = -13
+frequency = 1.0
 
-[node name="Settings" type="PanelContainer" unique_id=224005176]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4mdqh"]
+width = 1
+height = 12
+noise = SubResource("FastNoiseLite_vr8mr")
+color_ramp = SubResource("Gradient_4mdqh")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2c4g2"]
+viewport_path = NodePath("ScrollingText/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_opxef"]
+resource_local_to_scene = true
+shader = ExtResource("3_opxef")
+shader_parameter/speed = 0.0
+shader_parameter/offset_multiplier = 0.4
+shader_parameter/bars = 17.11
+shader_parameter/noise = SubResource("NoiseTexture2D_4mdqh")
+shader_parameter/viewport = SubResource("ViewportTexture_2c4g2")
+
+[node name="Settings" unique_id=1740933825 instance=ExtResource("1_2c4g2")]
+script = ExtResource("1_35ta1")
+
+[node name="ScrollingText" parent="." index="0" unique_id=1631049841]
+material = SubResource("ShaderMaterial_opxef")
+
+[node name="MarginContainer" type="MarginContainer" parent="." index="1" unique_id=391855199]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_dhcmq")
-script = ExtResource("1_35ta1")
+theme_override_constants/margin_left = 57
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 57
+theme_override_constants/margin_bottom = 60
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=775992984]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" index="0" unique_id=1318487783]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer" index="0" unique_id=106354420]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 0
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=296152185]
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer" index="0" unique_id=498034072]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Settings"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=255104299]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/PanelContainer/VBoxContainer" index="1" unique_id=1953878321]
 custom_minimum_size = Vector2(450, 25)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_styles/separator = SubResource("StyleBoxLine_dhcmq")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1279254553]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer" index="2" unique_id=1706609435]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 18
 
-[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=1684866670]
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/VBoxContainer" index="0" unique_id=1175060983]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Audio"
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VBoxContainer" unique_id=1185693853]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer/VBoxContainer" index="1" unique_id=1956609356]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="VolumeSlider" parent="VBoxContainer/VBoxContainer/VBoxContainer" unique_id=930823866 instance=ExtResource("1_k8a8l")]
+[node name="VolumeSlider" parent="MarginContainer/PanelContainer/VBoxContainer/VBoxContainer/VBoxContainer" index="0" unique_id=1708383297 instance=ExtResource("1_k8a8l")]
 layout_mode = 2
 bus = "Master"
 
-[node name="VolumeSlider2" parent="VBoxContainer/VBoxContainer/VBoxContainer" unique_id=1708383297 instance=ExtResource("1_k8a8l")]
+[node name="VolumeSlider2" parent="MarginContainer/PanelContainer/VBoxContainer/VBoxContainer/VBoxContainer" index="1" unique_id=338955854 instance=ExtResource("1_k8a8l")]
 layout_mode = 2
 bus = "Music"
 
-[node name="VolumeSlider3" parent="VBoxContainer/VBoxContainer/VBoxContainer" unique_id=1792026751 instance=ExtResource("1_k8a8l")]
+[node name="VolumeSlider3" parent="MarginContainer/PanelContainer/VBoxContainer/VBoxContainer/VBoxContainer" index="2" unique_id=1587968819 instance=ExtResource("1_k8a8l")]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=949228925]
+[node name="Label2" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer/VBoxContainer" index="2" unique_id=212822981]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Display"
 horizontal_alignment = 1
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/VBoxContainer" unique_id=146217993]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/PanelContainer/VBoxContainer/VBoxContainer" index="3" unique_id=1173800794]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="WindowMode" parent="VBoxContainer/VBoxContainer/VBoxContainer2" unique_id=1453583591 instance=ExtResource("3_7wo11")]
+[node name="WindowMode" parent="MarginContainer/PanelContainer/VBoxContainer/VBoxContainer/VBoxContainer2" index="0" unique_id=1453583591 instance=ExtResource("3_7wo11")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Back" type="Button" parent="." unique_id=1022821216]
-custom_minimum_size = Vector2(130, 0)
+[node name="Back" type="Button" parent="MarginContainer" index="1" unique_id=697379344]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-theme_override_font_sizes/font_size = 24
-text = "Back"
+text = "<- Back"

@@ -1,58 +1,128 @@
 [gd_scene format=3 uid="uid://bun0w0044p7bw"]
 
 [ext_resource type="Script" uid="uid://ddaolxxbxpocp" path="res://Scenes/UI/GadgetScreen/GadgetOverview/GadgetOverview.gd" id="1_ongww"]
+[ext_resource type="FontFile" uid="uid://cy6nrpl2ys8ek" path="res://Assets/Fonts/squares-bold/Squares Bold Free.otf" id="2_4nqhs"]
+[ext_resource type="PackedScene" uid="uid://b1w14675xi5b1" path="res://Scenes/UI/Dial/Dial.tscn" id="2_t7g7m"]
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="3_2bh3s"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mopje"]
-content_margin_left = 15.0
-content_margin_top = 15.0
-content_margin_right = 15.0
-content_margin_bottom = 15.0
-bg_color = Color(0.6, 0.6, 0.6, 0.27058825)
-corner_radius_top_left = 25
-corner_radius_top_right = 5
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 5
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjrft"]
+content_margin_left = 40.0
+content_margin_right = 40.0
+bg_color = Color(0.39607844, 0.42745098, 0.54901963, 1)
+border_width_left = 12
+border_width_top = 8
+border_width_right = 12
+border_width_bottom = 8
+border_color = Color(0.13725491, 0.15686275, 0.23921569, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 corner_detail = 1
+shadow_color = Color(0.13725491, 0.15686275, 0.23921569, 1)
+shadow_offset = Vector2(-50, 8)
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_dhcmq"]
 color = Color(0.1296, 0.138, 0.18, 1)
 thickness = 5
 
 [node name="GadgetOverview" type="PanelContainer" unique_id=386773317]
-custom_minimum_size = Vector2(500, 0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_mopje")
+custom_minimum_size = Vector2(500, 493)
 script = ExtResource("1_ongww")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1258746961]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 18
 alignment = 1
 
-[node name="Title" type="Label" parent="VBoxContainer" unique_id=1194276539]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1160199798]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "// GADGET NAME"
+theme_override_constants/separation = 0
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1322977626]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=113892335]
+custom_minimum_size = Vector2(325, 0)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1194276539]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_4nqhs")
+theme_override_font_sizes/font_size = 23
+text = "// NONE SELECTED //"
 horizontal_alignment = 1
 
-[node name="IconContainer" type="PanelContainer" parent="VBoxContainer" unique_id=416289381]
+[node name="IconContainer" type="PanelContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=416289381]
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_kjrft")
 
-[node name="Icon" type="TextureRect" parent="VBoxContainer/IconContainer" unique_id=2069641282]
+[node name="Icon" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer2/IconContainer" unique_id=2069641282]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 100)
 layout_mode = 2
+texture = ExtResource("3_2bh3s")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=388806058]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 7
+
+[node name="Label3" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1066307046]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "DURATION"
+horizontal_alignment = 1
+
+[node name="Duration" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=542585095 instance=ExtResource("2_t7g7m")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "00"
+value = 0.0
+thickness = 9.0
+under_color = Color(0.050980393, 0.14901961, 0.05882353, 1)
+progress_color = Color(0.23137255, 0.6784314, 0.26666668, 1)
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=743289]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=507227794]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "COOLDOWN"
+horizontal_alignment = 1
+
+[node name="Cooldown" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=422530796 instance=ExtResource("2_t7g7m")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "00"
+value = 0.0
+thickness = 9.0
+under_color = Color(0.14901961, 0.050980393, 0.050980393, 1)
+progress_color = Color(0.8, 0.23137255, 0.23137255, 1)
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=2021451088]
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_dhcmq")
 
 [node name="Description" type="Label" parent="VBoxContainer" unique_id=1688723801]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 127)
 layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "Insert some description for how this gadget works, and what the player can actually feckin' do with it.
-We'll support
-5 lines of description max (too many)."
+theme_override_font_sizes/font_size = 19
+text = "NO GADGET SELECTED"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -62,22 +132,29 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_styles/separator = SubResource("StyleBoxLine_dhcmq")
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=1119492017]
-custom_minimum_size = Vector2(180, 40)
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1600879006]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_constants/separation = 18
+alignment = 1
 
-[node name="ButtonLabel" type="RichTextLabel" parent="VBoxContainer/Button" unique_id=350978309]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
+[node name="ButtonLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer2" unique_id=350978309]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
 mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "Craft ([img=20x20]res://Assets/Textures/icon.svg[/img] 15)"
+text = "Not Enough Materials ([img=20x20]res://Assets/Textures/icon.svg[/img] 15)"
 fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1119492017]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 18
+disabled = true
+text = "Craft"

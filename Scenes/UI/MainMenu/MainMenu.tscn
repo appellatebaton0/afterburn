@@ -1,6 +1,42 @@
 [gd_scene format=3 uid="uid://bcpoyo07f1jsw"]
 
 [ext_resource type="Script" uid="uid://8ea16ln07r8r" path="res://Scenes/UI/MainMenu/MainMenu.gd" id="1_les83"]
+[ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbm/icbmss20.ttf" id="2_7rqq1"]
+
+[sub_resource type="Gradient" id="Gradient_ehq06"]
+offsets = PackedFloat32Array(0.65, 0.7038044)
+colors = PackedColorArray(0.23921569, 0.9372549, 1, 0.64705884, 0.23921569, 0.9372549, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
+gradient = SubResource("Gradient_ehq06")
+width = 12
+height = 12
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_67d64"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.09686611, 1), 0.0, 0.0, 0, 0, Vector2(0.60541314, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_tc2ed"]
+curve = SubResource("Curve_67d64")
+
+[sub_resource type="Curve" id="Curve_7rqq1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.30911684, 1), 0.0, 0.0, 0, 0, Vector2(0.6452992, 0.55919003), -3.0200226, -3.0200226, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_7nukq"]
+curve = SubResource("Curve_7rqq1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gwdte"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 10.309999
+initial_velocity_max = 24.49
+gravity = Vector3(0, -2, 0)
+scale_curve = SubResource("CurveTexture_7nukq")
+alpha_curve = SubResource("CurveTexture_tc2ed")
 
 [node name="MainMenu" type="Control" unique_id=273101881]
 layout_mode = 3
@@ -18,39 +54,40 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 30
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 45
+theme_override_constants/margin_right = 45
 theme_override_constants/margin_bottom = 60
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=563891568]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
+theme_override_constants/separation = 10
 
 [node name="Start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=307033465]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "start"
+text = "Start"
 
 [node name="Gadgets" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1840372867]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "gadgets"
+text = "Gadgets"
 
 [node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=59237830]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "settings"
+text = "Settings"
 
 [node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=885925586]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "quit"
+text = "Quit"
 metadata/_edit_group_ = true
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=874126244]
@@ -71,3 +108,18 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 22
 text = "0000m"
 horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1779340940]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.23921569, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_7rqq1")
+theme_override_font_sizes/font_size = 75
+text = "AFTERburn"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1561405933]
+position = Vector2(333, 95)
+amount = 18
+texture = SubResource("GradientTexture2D_xf4i5")
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_gwdte")

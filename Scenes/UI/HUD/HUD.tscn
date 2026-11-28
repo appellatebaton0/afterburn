@@ -18,24 +18,9 @@ gradient = SubResource("Gradient_jvg6e")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xf4i5"]
 shader = ExtResource("6_g3ad5")
-shader_parameter/lod = 2.000000095
-shader_parameter/fade = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf4i5"]
-content_margin_left = 50.0
-content_margin_top = 40.0
-content_margin_right = 50.0
-content_margin_bottom = 40.0
-bg_color = Color(0, 0, 0, 0.43137255)
-border_width_left = 20
-border_width_top = 20
-border_width_right = 20
-border_width_bottom = 20
-border_color = Color(0, 0, 0, 0.69411767)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+shader_parameter/lod = 1.5000000712500001
+shader_parameter/fade = 1.0
+shader_parameter/retention = 0.0
 
 [node name="HUD" type="CanvasLayer" unique_id=1785747986]
 process_mode = 3
@@ -53,12 +38,14 @@ theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
 [node name="PauseButton" type="Button" parent="HUD" unique_id=299194169]
-custom_minimum_size = Vector2(30, 30)
+custom_minimum_size = Vector2(40, 45)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 focus_mode = 0
+theme_override_constants/icon_max_width = 24
 icon = ExtResource("2_jnphn")
+icon_alignment = 1
 expand_icon = true
 
 [node name="EnergyBar" type="TextureProgressBar" parent="HUD" unique_id=1386284392]
@@ -139,24 +126,22 @@ grow_vertical = 2
 offset_transform_enabled = true
 
 [node name="PanelContainer" type="PanelContainer" parent="PauseScreen" unique_id=339337201]
-custom_minimum_size = Vector2(500, 200)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -100.0
-offset_right = 250.0
-offset_bottom = 100.0
+offset_left = -175.0
+offset_top = -70.0
+offset_right = 175.0
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PauseScreen/PanelContainer" unique_id=480880096]
 layout_mode = 2
-theme_override_constants/separation = 13
+theme_override_constants/separation = 9
 
 [node name="Label" type="Label" parent="PauseScreen/PanelContainer/VBoxContainer" unique_id=1438655051]
 layout_mode = 2
@@ -164,21 +149,28 @@ theme_override_font_sizes/font_size = 24
 text = "PAUSED"
 horizontal_alignment = 1
 
+[node name="HSeparator" type="HSeparator" parent="PauseScreen/PanelContainer/VBoxContainer" unique_id=399651201]
+layout_mode = 2
+
 [node name="HBoxContainer" type="HBoxContainer" parent="PauseScreen/PanelContainer/VBoxContainer" unique_id=933385920]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
 [node name="Resume" type="Button" parent="PauseScreen/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1444335297]
+custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
+size_flags_vertical = 4
 focus_mode = 0
 theme_override_font_sizes/font_size = 20
 text = "RESUME"
 
 [node name="Quit" type="Button" parent="PauseScreen/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2138532871]
+custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 6
+size_flags_vertical = 4
 focus_mode = 0
 theme_override_font_sizes/font_size = 20
-text = "QUIT"
+text = "END RUN"

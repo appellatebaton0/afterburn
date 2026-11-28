@@ -1,4 +1,3 @@
-@tool
 class_name RegionTransitioner extends ColorRect
 ## Acts as a border to transition between two region.
 

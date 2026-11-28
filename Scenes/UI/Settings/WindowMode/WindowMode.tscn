@@ -2,12 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dnwvyovc66ff7" path="res://Scenes/UI/Settings/WindowMode/WindowMode.gd" id="1_6d6oh"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cwpl"]
-content_margin_left = 15.0
-content_margin_top = 5.0
-content_margin_right = 15.0
-content_margin_bottom = 5.0
-bg_color = Color(0.10980392, 0.10980392, 0.14901961, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6d6oh"]
+bg_color = Color(0.39607844, 0.42745098, 0.54901963, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -16,17 +12,25 @@ corner_detail = 1
 
 [node name="WindowMode" type="PanelContainer" unique_id=1453583591]
 custom_minimum_size = Vector2(400, 0)
-theme_override_styles/panel = SubResource("StyleBoxFlat_6cwpl")
+theme_override_styles/panel = SubResource("StyleBoxFlat_6d6oh")
 script = ExtResource("1_6d6oh")
 
-[node name="BusName" type="Label" parent="." unique_id=1290029933]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1570232681]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1290029933]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 22
 text = "Window Mode"
 
-[node name="OptionButton" type="OptionButton" parent="." unique_id=38023755]
+[node name="OptionButton" type="OptionButton" parent="MarginContainer" unique_id=38023755]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 selected = 2

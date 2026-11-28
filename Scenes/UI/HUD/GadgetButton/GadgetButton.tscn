@@ -48,14 +48,14 @@ void fragment()
 
 [sub_resource type="Gradient" id="Gradient_ibs17"]
 offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0, 0, 0, 1)
+colors = PackedColorArray(0.043137256, 0.05882353, 0.101960786, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wx0du"]
 gradient = SubResource("Gradient_ibs17")
 
 [sub_resource type="Gradient" id="Gradient_5gtjq"]
 offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.03, 0.03, 0.03, 1)
+colors = PackedColorArray(0.043137256, 0.05882353, 0.101960786, 0.81960785)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5gtjq"]
 gradient = SubResource("Gradient_5gtjq")
@@ -64,12 +64,25 @@ gradient = SubResource("Gradient_5gtjq")
 shader = SubResource("Shader_wx0du")
 shader_parameter/threshold = 0.51
 shader_parameter/overlay_texture = SubResource("GradientTexture2D_5gtjq")
-shader_parameter/overlay_opacity = 0.82
+shader_parameter/overlay_opacity = 0.95
 shader_parameter/border_texture = SubResource("GradientTexture2D_wx0du")
 shader_parameter/border_width = 0.04
 shader_parameter/amplitude = 0.01
 shader_parameter/speed = 5.01
 shader_parameter/frequency = 10.44
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u3yje"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.25882354, 0.2784314, 0.34901962, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+shadow_offset = Vector2(4, 4)
 
 [sub_resource type="Gradient" id="Gradient_wx0du"]
 
@@ -80,6 +93,7 @@ gradient = SubResource("Gradient_wx0du")
 material = SubResource("ShaderMaterial_lsviu")
 custom_minimum_size = Vector2(60, 60)
 focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_u3yje")
 icon = SubResource("GradientTexture2D_t7pd1")
 expand_icon = true
 script = ExtResource("1_wx0du")

@@ -2,37 +2,26 @@
 
 [ext_resource type="Script" uid="uid://dxd37obt0obqm" path="res://Scenes/UI/GadgetEntry/GadgetEntry.gd" id="1_edv1u"]
 [ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="1_kh4sn"]
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="2_t1pah"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioi65"]
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_right = 20.0
-content_margin_bottom = 10.0
-bg_color = Color(0.43137255, 0.4392157, 0.47058824, 1)
+bg_color = Color(0.39607844, 0.42745098, 0.54901963, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_edv1u"]
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_right = 20.0
-content_margin_bottom = 10.0
-bg_color = Color(0.5294118, 0.5372549, 0.5686275, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbvxk"]
+bg_color = Color(0.48235294, 0.5254902, 0.6901961, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t1pah"]
-content_margin_left = 20.0
-content_margin_top = 10.0
-content_margin_right = 20.0
-content_margin_bottom = 10.0
-bg_color = Color(0.4862745, 0.49411765, 0.5294118, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l01um"]
+bg_color = Color(0.45490196, 0.49019608, 0.6313726, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -40,11 +29,23 @@ corner_radius_bottom_left = 10
 corner_detail = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhcmq"]
-bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 4
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 3
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf4i5"]
+content_margin_left = 23.0
+content_margin_top = 4.0
+content_margin_right = 23.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13725491, 0.15686275, 0.23921569, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
 corner_detail = 1
 
 [node name="GadgetEntry" type="Button" unique_id=1203208579]
@@ -53,74 +54,92 @@ custom_maximum_size = Vector2(480, 60)
 offset_right = 480.0
 offset_bottom = 60.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_ioi65")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_edv1u")
-theme_override_styles/hover = SubResource("StyleBoxFlat_t1pah")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kbvxk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l01um")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_kbvxk")
 script = ExtResource("1_edv1u")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1140325616]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 10.0
-offset_right = 460.0
-offset_bottom = 50.0
-mouse_filter = 2
-theme_override_constants/separation = 16
-
-[node name="Panel" type="Panel" parent="HBoxContainer" unique_id=1757328582]
-custom_minimum_size = Vector2(23, 0)
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_dhcmq")
-
-[node name="IconOutline" type="Panel" parent="HBoxContainer" unique_id=220307748]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Icon" type="TextureRect" parent="HBoxContainer/IconOutline" unique_id=1869937294]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=42818004]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
 
-[node name="Name" type="Label" parent="HBoxContainer" unique_id=173605173]
-custom_minimum_size = Vector2(150, 0)
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1140325616]
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
-text = "Lightning Rod"
-horizontal_alignment = 1
-
-[node name="Spacer" type="Control" parent="HBoxContainer" unique_id=608478703]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
 mouse_filter = 2
+theme_override_constants/separation = 8
 
-[node name="StaminaCost" type="ProgressBar" parent="HBoxContainer" unique_id=1190900890]
-visible = false
-custom_minimum_size = Vector2(60, 20)
+[node name="Indicator" type="Panel" parent="MarginContainer/HBoxContainer" unique_id=1757328582]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 35)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
-max_value = 3.0
-step = 1.0
-value = 1.0
-show_percentage = false
+theme_override_styles/panel = SubResource("StyleBoxFlat_dhcmq")
 
-[node name="MaterialCounter" parent="HBoxContainer" unique_id=1456381718 instance=ExtResource("1_kh4sn")]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1034350960]
+layout_mode = 2
+theme_override_constants/separation = -1
+
+[node name="IconOutline" type="PanelContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1223109452]
+custom_minimum_size = Vector2(50, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer/HBoxContainer/IconOutline" unique_id=1869937294]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(35, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_t1pah")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameOutline" type="PanelContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1367782289]
+custom_minimum_size = Vector2(50, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
+
+[node name="Name" type="Label" parent="MarginContainer/HBoxContainer/HBoxContainer/NameOutline" unique_id=173605173]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "Lightning Rod"
+horizontal_alignment = 1
+
+[node name="MaterialOutline" type="PanelContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1331697935]
+custom_minimum_size = Vector2(50, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
+
+[node name="MaterialCounter" parent="MarginContainer/HBoxContainer/HBoxContainer/MaterialOutline" unique_id=1456381718 instance=ExtResource("1_kh4sn")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 use_material_count = false
 value = 863
-texture_size = 24
-font_size = 19
+texture_size = 20
+font_size = 14
 
-[node name="Label" type="Label" parent="HBoxContainer" unique_id=866299427]
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=896493525]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=866299427]
 layout_mode = 2
 text = ">"

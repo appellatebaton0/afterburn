@@ -1,4 +1,3 @@
-@tool
 class_name SpawnQueue extends Resource
 ## Defines the rules for and manages the spawning of some
 ## category of objects (ie, Drones).

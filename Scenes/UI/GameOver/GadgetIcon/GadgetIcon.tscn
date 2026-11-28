@@ -1,19 +1,28 @@
 [gd_scene format=3 uid="uid://cbxjje6rnuup2"]
 
 [ext_resource type="Script" uid="uid://bcjd3us6oi81d" path="res://Scenes/UI/GameOver/GadgetIcon/GadgetIcon.gd" id="1_j0wxe"]
+[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="2_i0bnk"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eeywy"]
-bg_color = Color(0, 0, 0, 0.7137255)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf4i5"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.13725491, 0.15686275, 0.23921569, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 1
 
 [node name="Panel" type="PanelContainer" unique_id=2094589535]
 custom_minimum_size = Vector2(60, 60)
 custom_maximum_size = Vector2(60, 60)
-theme_override_styles/panel = SubResource("StyleBoxFlat_eeywy")
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 script = ExtResource("1_j0wxe")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1549696788]
 layout_mode = 2
+texture = ExtResource("2_i0bnk")
+expand_mode = 1
+stretch_mode = 5

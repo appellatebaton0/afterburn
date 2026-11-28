@@ -25,6 +25,8 @@ const SNAP_MARGIN := 100.0
 ## Hitboxes to enable when gadget starts.
 @export var energy_hitboxes :Array[Node]
 
+## The trail that follows after the player with this state active.
+@export var trail :Line2D
 
 ## Make the inputs for up and down.
 @onready var up_input := BufferedInput.new("Jump", is_at_goal)
@@ -53,10 +55,14 @@ func on_enter(..._args:Array) -> void:
 	
 	toggle_hitboxes(default_hitboxes, false)
 	toggle_hitboxes(energy_hitboxes,  true)
+	
+	trail.show()
+	trail._on_reset()
 
 func on_exit(..._args:Array) -> void:
 	toggle_hitboxes(default_hitboxes, true)
 	toggle_hitboxes(energy_hitboxes,  false)
+	trail.hide()
 
 func _player_physics_process(delta:float):
 	
