@@ -1,6 +1,10 @@
 class_name GameOverScreen extends CanvasLayer
 
-
+const HITS :Array[AudioStream] = [
+	preload("res://Assets/SFX/OrchestraHit1.wav"), 
+	preload("res://Assets/SFX/OrchestraHit2.wav"), 
+	preload("res://Assets/SFX/OrchestraHit3.wav"), 
+	]
 
 ## - Define Control Nodes -
 @onready var master := $Master
@@ -16,6 +20,9 @@ class_name GameOverScreen extends CanvasLayer
 @onready var new_best :RichTextLabel = %Best
 @onready var mats_collected :Label   = %MaterialBox/Materials
 @onready var mat_box  :HBoxContainer = %MaterialBox
+
+# AudioStreamPlayer for the orchestra hits.
+@onready var hit_player := $HitPlayer
 
 @export var opacity :float = 0.0:
 	set(to):
@@ -75,23 +82,31 @@ func open() -> void:
 	restart_tween().set_trans(Tween.TRANS_CUBIC)
 	
 	smack_down(dist_travelled)
-	_tween.tween_interval(0.4)
+	_tween.tween_interval(0.5)
+	smack_down(mat_box, 1)
 	if GameState.distance_traveled >= GameState.distance_highscore:
-		_tween.tween_interval(0.25)
-		smack_down(new_best)
-		_tween.tween_interval(0.4)
-	smack_down(mat_box)
+		_tween.tween_interval(0.85)
+		smack_down(new_best, 2)
 
 
 ## Adds the tweening to make a control appear to be smacked down on the
 ## screen to the current tween.
-func smack_down(control :Control) -> void:
+func smack_down(control :Control, hit_idx := 0) -> void:
 	
 	control.offset_transform_scale = Vector2.ONE * 4.0
 	
+	_tween.tween_callback(func():
+		if hit_player.playing:
+			hit_player.stop()
+		hit_player.stream = HITS[hit_idx]
+		hit_player.play()
+		
+		)
 	_tween.tween_property(control, "modulate:a", 1.0, 0.3)
 	_tween.parallel().tween_property(control, "offset_transform_scale", Vector2.ONE * 0.9, 0.3)
 	_tween.tween_property(control, "offset_transform_scale", Vector2.ONE, 0.1)
+	
+	
 
 ## Transition out of this scene to a given one.
 func _exit(to :PackedScene):

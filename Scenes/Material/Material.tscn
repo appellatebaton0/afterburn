@@ -2,20 +2,95 @@
 
 [ext_resource type="Script" uid="uid://dh8hiukqxlsgl" path="res://Scenes/Material/Material.gd" id="1_7rw7k"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xf4i5"]
-size = Vector2(512, 512)
+[sub_resource type="CircleShape2D" id="CircleShape2D_7rw7k"]
+radius = 256.0
 
-[sub_resource type="Gradient" id="Gradient_7rw7k"]
-offsets = PackedFloat32Array(0.5, 0.5)
-colors = PackedColorArray(0.5921569, 0.6117647, 0.8, 1, 0, 0, 0, 0)
+[sub_resource type="GDScript" id="GDScript_dhcmq"]
+script/source = "@tool
+extends Polygon2D
+## Generates a gear polygon of any size and teeth density.
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_eeywy"]
-gradient = SubResource("Gradient_7rw7k")
-width = 512
-height = 512
-fill = 1
-fill_from = Vector2(0.5, 1)
-fill_to = Vector2(0.5, 0)
+@export_tool_button(\"Regenerate\") var regen_button := generate
+
+@export_group(\"Outer\", \"outer_\")
+## The number of points on this polygon.
+@export_range(3,500,1.0) var vertices := 9:
+	set(to):
+		vertices = to
+		generate()
+
+@export var radius := 200.0: ## The radius of this gear.
+	set(to):
+		radius = to
+		generate()
+@export var tooth_length := 50.0:
+	set(to):
+		tooth_length = to
+		generate()
+@export var tooth_angle := 3.0:
+	set(to):
+		tooth_angle = to
+		generate()
+
+@export var inner_radius := 90.0: ## The radius of this gear.
+	set(to):
+		inner_radius = to
+		generate()
+
+@export var rotation_speed := 0.0
+
+func _ready() -> void: generate()
+
+# S P I N
+func _process(delta: float) -> void: if rotation_speed != 0: 
+	rotate(deg_to_rad(rotation_speed) * delta)
+	
+	# Clamp within 360*, so we don't get rotations in the thousands.
+	rotation = wrap(rotation, 0.0, 2 * PI)
+
+func generate():
+	
+	if inner_radius > radius:
+		inner_radius = radius
+	
+	var new_points:Array[Vector2]
+	
+	if inner_radius <= 0:
+		new_points = make_points(radius)
+	else:
+		var outer_points:Array[Vector2] = make_points(radius)
+		var inner_points:Array[Vector2] = make_points(inner_radius, false)
+		
+		outer_points.append(outer_points.front())
+		inner_points.append(inner_points.front())
+		
+		inner_points.reverse()
+		
+		new_points = outer_points + inner_points
+		
+	
+	set(\"polygon\", new_points)
+
+func make_points(point_radius:float, toothed := true) -> Array[Vector2]:
+	var points:Array[Vector2]
+	
+	for i in vertices * 2:
+		var angle := deg_to_rad((180.0 / vertices) * i)
+		
+		var new_point_a := Vector2.from_angle(angle) * point_radius
+		if toothed:
+			var new_point_b := Vector2.from_angle(angle + deg_to_rad(tooth_angle * (1 if i % 2 else -1))) * (point_radius + tooth_length)
+			
+			if i % 2:
+				points.append(new_point_a)
+				points.append(new_point_b)
+			else:
+				points.append(new_point_b)
+				points.append(new_point_a)
+		else: points.append(new_point_a)
+	
+	return points
+"
 
 [node name="MaterialPile" type="Area2D" unique_id=1154223182]
 collision_layer = 0
@@ -23,7 +98,12 @@ collision_mask = 2
 script = ExtResource("1_7rw7k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726396639]
-shape = SubResource("RectangleShape2D_xf4i5")
+shape = SubResource("CircleShape2D_7rw7k")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2015057530]
-texture = SubResource("GradientTexture2D_eeywy")
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=2118166310]
+scale = Vector2(0.9, 0.9)
+color = Color(0.7882353, 0.6313726, 0.29411766, 1)
+polygon = PackedVector2Array(249.65738, -13.08399, 200, 0, 190.2113, 61.803402, 233.3951, 89.59199, 209.66763, 136.15976, 161.8034, 117.55705, 117.55705, 161.8034, 136.15974, 209.66765, 89.591995, 233.3951, 61.803394, 190.2113, -8.742278e-06, 200, -13.083985, 249.65738, -64.70476, 241.48146, -61.803406, 190.2113, -117.55704, 161.8034, -157.33008, 194.28651, -194.28647, 157.33012, -161.8034, 117.55704, -190.2113, 61.803406, -241.48146, 64.70478, -249.65738, 13.084012, -200, -1.7484555e-05, -190.2113, -61.803394, -233.39511, -89.591965, -209.66765, -136.15974, -161.80339, -117.557076, -117.557014, -161.80342, -136.15977, -209.66763, -89.59194, -233.39513, -61.803417, -190.2113, 2.3849761e-06, -200, 13.084037, -249.65738, 64.70475, -241.48146, 61.803425, -190.2113, 117.557014, -161.80342, 157.3301, -194.2865, 194.28653, -157.33005, 161.80339, -117.55706, 190.2113, -61.80339, 241.48146, -64.70471, 249.65738, -13.08399, 128, 0, 121.73524, -39.55417, 103.55417, -75.23652, 75.23649, -103.55419, 39.55419, -121.73523, 1.5263847e-06, -128, -39.554188, -121.73523, -75.23649, -103.55419, -103.55417, -75.23653, -121.73524, -39.554173, -128, -1.1190115e-05, -121.73523, 39.55418, -103.554184, 75.2365, -75.2365, 103.55418, -39.55418, 121.73523, -5.5950577e-06, 128, 39.554173, 121.73524, 75.23651, 103.55418, 103.55418, 75.23651, 121.73524, 39.554176, 128, 0)
+script = SubResource("GDScript_dhcmq")
+vertices = 10
+inner_radius = 128.0

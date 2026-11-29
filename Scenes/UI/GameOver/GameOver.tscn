@@ -313,3 +313,7 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 21
 text = "Gadgets"
+
+[node name="HitPlayer" type="AudioStreamPlayer" parent="." unique_id=1305947618]
+volume_db = -8.0
+bus = &"SFX"

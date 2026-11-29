@@ -4,6 +4,9 @@ class_name PlatformingPlayerState extends PlayerState
 ## Whether the player can jump right now.
 static var can_jump := true
 
+const JUMP_SFX := preload("res://Assets/SFX/SkateboardJump.wav")
+const LAND_SFX := preload("res://Assets/SFX/SkateboardLand.wav")
+
 #region ## -- SETTINGS -- ##
 
 @export_group("Movement", "move_")
@@ -25,6 +28,10 @@ static var can_jump := true
 @export var jump_up_time     :float = 0.8 ## How long the player stays in the air, in seconds.
 @export var jump_down_time   :float = 0.9 ## How long the player stays in the air, in seconds.
 
+@export_group("SFX")
+@export var rolling   :AudioStreamPlayer2D
+@export var jump_land :AudioStreamPlayer2D
+
 #endregion
 
 # Get the states being transitioned to.
@@ -36,6 +43,7 @@ static var can_jump := true
 # The BufferedInput that manages the jump condition.
 @onready var _jump_input := BufferedInput.new("Jump", _player.is_on_floor, jump_buffering, jump_coyote_time)
 
+var _was_on_floor := true
 
 func _player_physics_process(delta:float):
 	
@@ -48,6 +56,8 @@ func _player_physics_process(delta:float):
 	## Jumping. All leniencies handled by the input itself.
 	try_jump()
 	
+	manage_sfx(delta)
+	
 	# Transition to dashing if needed.
 	if _dash_state.just_pressed():
 		_transition(_dash_state, self)
@@ -55,7 +65,11 @@ func _player_physics_process(delta:float):
 	# Transition to sliding if needed (and possible)
 	if _slide_state.just_pressed():
 		_transition(_slide_state, self)
-	
+
+func on_exit(..._args:Array) -> void:
+	rolling.stop()
+
+
 ## -- HELPER FUNCTIONS -- ##
 
 ## Manage the player's acceleration.
@@ -71,6 +85,32 @@ func manage_accel(delta :float) -> void:
 		var friction := move_floor_friction if _player.is_on_floor() else move_air_friction
 		
 		_player.velocity.x = move_toward(_player.velocity.x, move_speed, friction * delta)
+
+## Manage the landing sfx.
+func manage_sfx(delta :float, land := true, roll := true) -> void:
+	
+	if land:
+		if _player.is_on_floor() and not _was_on_floor:
+			jump_land.stop()
+			jump_land.stream = LAND_SFX
+			jump_land.pitch_scale = Utils.vrand(1.0, 0.2)
+			jump_land.play()
+	
+	_was_on_floor = _player.is_on_floor()
+	
+	if roll:
+		# Playing the rolling SFX while on the ground.
+		if _was_on_floor != rolling.playing:
+			rolling.playing = _was_on_floor
+		
+		# Fades out if not on floor instead of just cutting out.
+		var target_volume := 0.0
+		
+		if _was_on_floor:
+			target_volume = clampf(_player.velocity.x / move_speed, 0.0, 0.8)
+		
+		rolling.volume_linear = move_toward(rolling.volume_linear, target_volume, delta)
+	
 
 ## Manage the player's gravity.
 func manage_gravity(delta :float) -> void:
@@ -94,6 +134,11 @@ func try_jump() -> bool:
 			_transition(self)
 		
 		_player.velocity.y = -get_jump_force()
+		
+		jump_land.stop()
+		jump_land.stream = JUMP_SFX
+		jump_land.pitch_scale = Utils.vrand(1.0, 0.2)
+		jump_land.play()
 		
 		return true
 	return false

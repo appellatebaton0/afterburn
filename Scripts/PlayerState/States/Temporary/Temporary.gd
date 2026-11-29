@@ -48,9 +48,12 @@ func on_enter(...args:Array) -> void:
 	
 	_player.action_bar.activate(_time)
 
-func _player_physics_process(_delta:float):
+func _player_physics_process(delta:float):
 	
 	if not is_current(): return
+	
+	if _return_state:
+		_return_state.manage_sfx(delta)
 	
 	# If the distance's been travelled, transition back.
 	if should_stop():

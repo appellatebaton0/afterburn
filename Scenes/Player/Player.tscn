@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bhi26egirvj3x" path="res://Assets/Textures/New and Improved Player/spritesheet JUMP up.png" id="12_epg6k"]
 [ext_resource type="Script" uid="uid://dp3thicpsrpsp" path="res://Scripts/PlayerState/States/Gadgets/Sapper.gd" id="12_spxdj"]
 [ext_resource type="Script" uid="uid://doxg3ehd1s6lc" path="res://Scripts/Misc/ActionBar.gd" id="18_0objx"]
+[ext_resource type="AudioStream" uid="uid://c21suouw62kv5" path="res://Assets/SFX/SkateboardRolling.wav" id="19_w71ue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
 size = Vector2(464, 1024)
@@ -773,7 +774,7 @@ disabled = true
 
 [node name="States" type="Node" parent="." unique_id=1503279721]
 
-[node name="Platforming" type="Node" parent="States" unique_id=769170220]
+[node name="Platforming" type="Node" parent="States" unique_id=769170220 node_paths=PackedStringArray("rolling", "jump_land")]
 script = ExtResource("3_h54ih")
 move_speed = 3800.0
 move_floor_accel = 1520.0
@@ -781,6 +782,8 @@ move_floor_friction = 2970.0
 move_air_accel = 990.0
 move_air_friction = 715.0
 jump_height = 1000.0
+rolling = NodePath("../../SFX/Rolling")
+jump_land = NodePath("../../SFX/Jump&Land")
 metadata/_custom_type_script = "uid://b07inukeubcnh"
 
 [node name="Dashing" type="Node" parent="States" unique_id=265364388]
@@ -931,3 +934,16 @@ width = 100.0
 script = SubResource("GDScript_xf4i5")
 trail_segments = 20
 follow_speed = 10.0
+
+[node name="SFX" type="Node2D" parent="." unique_id=1500622014]
+
+[node name="Rolling" type="AudioStreamPlayer2D" parent="SFX" unique_id=1015993776]
+stream = ExtResource("19_w71ue")
+bus = &"SFX"
+
+[node name="Jump&Land" type="AudioStreamPlayer2D" parent="SFX" unique_id=991957627]
+volume_db = 1.0
+bus = &"SFX"
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=537325312]
+current = true
