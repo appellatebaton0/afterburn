@@ -3,15 +3,64 @@
 [ext_resource type="Script" uid="uid://b7aem6nmstmis" path="res://Scenes/Crystal/Crystal.gd" id="1_w7uug"]
 [ext_resource type="Texture2D" uid="uid://dj5a30xtyxjtw" path="res://Assets/Textures/Crystal.png" id="2_nyiau"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mi723"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyiau"]
 atlas = ExtResource("2_nyiau")
 region = Rect2(0, 0, 631, 1528)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mi723"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(631, 0, 631, 1528)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66y6y"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1262, 0, 631, 1528)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0byj"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1893, 0, 631, 1528)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7a7i1"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(2524, 0, 631, 1528)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibgnj"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(3155, 0, 631, 1528)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw3cm"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(3786, 0, 631, 1528)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjk84"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(4417, 0, 631, 1528)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xf4i5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_nyiau")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_mi723")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66y6y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0byj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7a7i1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibgnj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw3cm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjk84")
 }],
 "loop": 1,
 "name": &"default",
@@ -30,5 +79,5 @@ ease_radius = 1500.0
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=392068555]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
-frame_progress = 0.43535048
+frame_progress = 0.3219578
 offset = Vector2(60, 100)

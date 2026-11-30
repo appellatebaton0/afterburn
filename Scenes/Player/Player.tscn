@@ -807,16 +807,18 @@ metadata/_custom_type_script = "uid://ngkcvqswhjj2"
 
 [node name="Gadgets" type="Node" parent="States" unique_id=1599350663]
 
-[node name="Hoverchip" type="Node" parent="States/Gadgets" unique_id=2028665844]
+[node name="Hoverchip" type="Node" parent="States/Gadgets" unique_id=2028665844 node_paths=PackedStringArray("rolling", "jump_land")]
 script = ExtResource("7_i5acl")
 move_speed = 4300.0
 move_floor_accel = 1520.0
 move_floor_friction = 300.0
 move_air_accel = 990.0
 move_air_friction = 300.0
+rolling = NodePath("../../../SFX/Rolling")
+jump_land = NodePath("../../../SFX/Jump&Land")
 metadata/_custom_type_script = "uid://ckkteb031wjkw"
 
-[node name="RocketBooster" type="Node" parent="States/Gadgets" unique_id=1290362413]
+[node name="RocketBooster" type="Node" parent="States/Gadgets" unique_id=1290362413 node_paths=PackedStringArray("rolling", "jump_land")]
 script = ExtResource("8_epg6k")
 jumping_up_time = 1.3
 jump_decay = 0.86
@@ -828,9 +830,11 @@ move_air_friction = 715.0
 jump_height = 1200.0
 jump_up_time = 0.7
 jump_down_time = 0.92
+rolling = NodePath("../../../SFX/Rolling")
+jump_land = NodePath("../../../SFX/Jump&Land")
 metadata/_custom_type_script = "uid://c326ut0k8etmm"
 
-[node name="NitroSwitch" type="Node" parent="States/Gadgets" unique_id=738092551]
+[node name="NitroSwitch" type="Node" parent="States/Gadgets" unique_id=738092551 node_paths=PackedStringArray("rolling", "jump_land")]
 script = ExtResource("9_0u84n")
 initial_boost = 700.0
 exit_slowdown = 0.65
@@ -842,6 +846,8 @@ move_air_friction = 1300.0
 jump_height = 1150.0
 jump_up_time = 1.2
 jump_down_time = 1.1
+rolling = NodePath("../../../SFX/Rolling")
+jump_land = NodePath("../../../SFX/Jump&Land")
 metadata/_custom_type_script = "uid://do3rqap4ldxos"
 
 [node name="EnergyConverter" type="Node" parent="States/Gadgets" unique_id=2032590856 node_paths=PackedStringArray("default_hitboxes", "energy_hitboxes", "trail")]
@@ -856,7 +862,7 @@ energy_hitboxes = [NodePath("../../../EnergyHitbox")]
 trail = NodePath("../../../Line2D")
 metadata/_custom_type_script = "uid://bq182d3glklje"
 
-[node name="Geomagnet" type="Node" parent="States/Gadgets" unique_id=1473675301]
+[node name="Geomagnet" type="Node" parent="States/Gadgets" unique_id=1473675301 node_paths=PackedStringArray("rolling", "jump_land")]
 script = ExtResource("11_6tu5v")
 magnet_radius = 1500.0
 vert_speed = 2400.0
@@ -868,9 +874,11 @@ move_floor_accel = 1520.0
 move_floor_friction = 2970.0
 move_air_accel = 1520.0
 move_air_friction = 2970.0
+rolling = NodePath("../../../SFX/Rolling")
+jump_land = NodePath("../../../SFX/Jump&Land")
 metadata/_custom_type_script = "uid://cbspsjrlx7npn"
 
-[node name="Sapper" type="Node" parent="States/Gadgets" unique_id=261433280]
+[node name="Sapper" type="Node" parent="States/Gadgets" unique_id=261433280 node_paths=PackedStringArray("rolling", "jump_land")]
 script = ExtResource("12_spxdj")
 energy_gain = 1.25
 move_speed = 3700.0
@@ -879,6 +887,8 @@ move_air_accel = 990.0
 jump_height = 1150.0
 jump_up_time = 0.9
 jump_down_time = 1.2
+rolling = NodePath("../../../SFX/Rolling")
+jump_land = NodePath("../../../SFX/Jump&Land")
 metadata/_custom_type_script = "uid://dp3thicpsrpsp"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1550644533]

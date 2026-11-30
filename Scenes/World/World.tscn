@@ -61,7 +61,7 @@ texture = SubResource("GradientTexture2D_eeywy")
 
 [node name="Backdrop" type="Parallax2D" parent="." unique_id=1949294738]
 z_index = -10
-scroll_scale = Vector2(0.8, 1)
+scroll_scale = Vector2(0.9, 1)
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("2_27jhl")]
 z_index = 2

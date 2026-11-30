@@ -67,7 +67,7 @@ shader_parameter/overlay_texture = SubResource("GradientTexture2D_5gtjq")
 shader_parameter/overlay_opacity = 0.95
 shader_parameter/border_texture = SubResource("GradientTexture2D_wx0du")
 shader_parameter/border_width = 0.04
-shader_parameter/amplitude = 0.01
+shader_parameter/amplitude = 0.02
 shader_parameter/speed = 5.01
 shader_parameter/frequency = 10.44
 

@@ -67,7 +67,8 @@ func _player_physics_process(delta:float):
 		_transition(_slide_state, self)
 
 func on_exit(..._args:Array) -> void:
-	rolling.stop()
+	if rolling:
+		rolling.stop()
 
 
 ## -- HELPER FUNCTIONS -- ##
