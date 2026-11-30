@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bgr0r83acdefl"]
 
 [ext_resource type="Script" uid="uid://ckr41ks2bjx2y" path="res://Scenes/Player/Player.gd" id="1_ft8w5"]
-[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="2_h54ih"]
 [ext_resource type="Script" uid="uid://b07inukeubcnh" path="res://Scripts/PlayerState/States/Platforming.gd" id="3_h54ih"]
 [ext_resource type="Script" uid="uid://bg04pjqtbdxp0" path="res://Scripts/PlayerState/States/Temporary/Dashing.gd" id="4_ude3g"]
 [ext_resource type="Script" uid="uid://dph62otbitl2l" path="res://Scripts/PlayerState/States/Temporary/Sliding.gd" id="5_jmcll"]
@@ -745,18 +744,13 @@ func _on_reset():
 "
 
 [node name="Player" type="CharacterBody2D" unique_id=689587883 node_paths=PackedStringArray("default_state")]
-z_index = 3
+z_index = 5
 collision_layer = 2
 collision_mask = 89
 platform_on_leave = 2
 platform_floor_layers = 4294901760
 script = ExtResource("1_ft8w5")
 default_state = NodePath("States/Platforming")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=907439297]
-visible = false
-scale = Vector2(4, 4)
-texture = ExtResource("2_h54ih")
 
 [node name="NormalHitbox" type="CollisionShape2D" parent="." unique_id=197781797]
 shape = SubResource("RectangleShape2D_6cvyc")

@@ -11,6 +11,9 @@ gradient = SubResource("Gradient_eh5p7")
 width = 255
 height = 255
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a58lw"]
+size = Vector2(385, 124)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_om71j"]
 atlas = ExtResource("2_a58lw")
 region = Rect2(0, 0, 512, 512)
@@ -569,6 +572,13 @@ texture = SubResource("GradientTexture2D_bqa35")
 
 [node name="Hurtbox" parent="." index="2" unique_id=1590107175]
 position = Vector2(9, -324)
+
+[node name="Collider" parent="Hurtbox" index="0" unique_id=371418144]
+position = Vector2(-418, 305)
+
+[node name="Collider2" type="CollisionShape2D" parent="Hurtbox" index="1" unique_id=351239614]
+position = Vector2(1.5, -2)
+shape = SubResource("RectangleShape2D_a58lw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="3" unique_id=1802403267]
 scale = Vector2(2, 2)

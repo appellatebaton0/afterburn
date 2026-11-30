@@ -3,12 +3,12 @@
 [ext_resource type="Script" uid="uid://8ea16ln07r8r" path="res://Scenes/UI/MainMenu/MainMenu.gd" id="1_les83"]
 [ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbm/icbmss20.ttf" id="2_7rqq1"]
 
-[sub_resource type="Gradient" id="Gradient_ehq06"]
+[sub_resource type="Gradient" id="Gradient_7rqq1"]
 offsets = PackedFloat32Array(0.65, 0.7038044)
 colors = PackedColorArray(0.23921569, 0.9372549, 1, 0.64705884, 0.23921569, 0.9372549, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
-gradient = SubResource("Gradient_ehq06")
+gradient = SubResource("Gradient_7rqq1")
 width = 12
 height = 12
 fill = 1
@@ -18,14 +18,14 @@ fill_from = Vector2(0.5, 0.5)
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.09686611, 1), 0.0, 0.0, 0, 0, Vector2(0.60541314, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[sub_resource type="CurveTexture" id="CurveTexture_tc2ed"]
+[sub_resource type="CurveTexture" id="CurveTexture_ehq06"]
 curve = SubResource("Curve_67d64")
 
 [sub_resource type="Curve" id="Curve_7rqq1"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.30911684, 1), 0.0, 0.0, 0, 0, Vector2(0.6452992, 0.55919003), -3.0200226, -3.0200226, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[sub_resource type="CurveTexture" id="CurveTexture_7nukq"]
+[sub_resource type="CurveTexture" id="CurveTexture_gwdte"]
 curve = SubResource("Curve_7rqq1")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gwdte"]
@@ -35,8 +35,8 @@ spread = 15.0
 initial_velocity_min = 10.309999
 initial_velocity_max = 24.49
 gravity = Vector3(0, -2, 0)
-scale_curve = SubResource("CurveTexture_7nukq")
-alpha_curve = SubResource("CurveTexture_tc2ed")
+scale_curve = SubResource("CurveTexture_gwdte")
+alpha_curve = SubResource("CurveTexture_ehq06")
 
 [node name="MainMenu" type="Control" unique_id=273101881]
 layout_mode = 3

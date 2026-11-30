@@ -1,39 +1,147 @@
 [gd_scene format=3 uid="uid://b5f4yng8qqpmb"]
 
 [ext_resource type="Script" uid="uid://b7aem6nmstmis" path="res://Scenes/Crystal/Crystal.gd" id="1_w7uug"]
+[ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Sparkle.png" id="2_mi723"]
 [ext_resource type="Texture2D" uid="uid://dj5a30xtyxjtw" path="res://Assets/Textures/Crystal.png" id="2_nyiau"]
+
+[sub_resource type="Curve" id="Curve_66y6y"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.24749999, 0.7355372), 0.0, 0.0, 0, 0, Vector2(0.7075, 0.57300276), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_mi723"]
+curve = SubResource("Curve_66y6y")
+
+[sub_resource type="Gradient" id="Gradient_66y6y"]
+offsets = PackedFloat32Array(0.00867052, 1)
+colors = PackedColorArray(0.8, 0.90588236, 1, 1, 0.8627451, 0.9607843, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6cvyc"]
+gradient = SubResource("Gradient_66y6y")
+
+[sub_resource type="Curve" id="Curve_nyiau"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.1775, 1), 0.0, 0.0, 0, 0, Vector2(0.1975, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_i0byj"]
+curve = SubResource("Curve_nyiau")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nyiau"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(0.35, 1.42, 1.27)
+emission_shape = 2
+emission_sphere_radius = 128.0
+angle_min = -720.0
+angle_max = 1.0728835e-05
+direction = Vector3(0, -1, 0)
+spread = 105.068
+initial_velocity_min = 105.49
+initial_velocity_max = 139.25
+angular_velocity_min = -194.43001
+angular_velocity_max = 109.36998
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 86.079994
+radial_accel_max = 99.99999
+scale_min = 0.29999998
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_i0byj")
+color_ramp = SubResource("GradientTexture1D_6cvyc")
+alpha_curve = SubResource("CurveTexture_mi723")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nyiau"]
 atlas = ExtResource("2_nyiau")
-region = Rect2(0, 0, 631, 1528)
+region = Rect2(0, 0, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mi723"]
 atlas = ExtResource("2_nyiau")
-region = Rect2(631, 0, 631, 1528)
+region = Rect2(512, 0, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_66y6y"]
 atlas = ExtResource("2_nyiau")
-region = Rect2(1262, 0, 631, 1528)
+region = Rect2(1024, 0, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i0byj"]
 atlas = ExtResource("2_nyiau")
-region = Rect2(1893, 0, 631, 1528)
+region = Rect2(1536, 0, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7a7i1"]
 atlas = ExtResource("2_nyiau")
-region = Rect2(2524, 0, 631, 1528)
+region = Rect2(0, 512, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ibgnj"]
 atlas = ExtResource("2_nyiau")
-region = Rect2(3155, 0, 631, 1528)
+region = Rect2(512, 512, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dw3cm"]
 atlas = ExtResource("2_nyiau")
-region = Rect2(3786, 0, 631, 1528)
+region = Rect2(1024, 512, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bjk84"]
 atlas = ExtResource("2_nyiau")
-region = Rect2(4417, 0, 631, 1528)
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytboj"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(0, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mthbj"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(512, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlvo8"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1024, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qkkq"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1536, 1024, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5lu4"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(0, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgaym"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(512, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m33wr"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1024, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjfub"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1536, 1536, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5ld6"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(0, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0fde"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(512, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1xgl"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1024, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dig81"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1536, 2048, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxxji"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(0, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxnms"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(512, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmf58"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1024, 2560, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mli0f"]
+atlas = ExtResource("2_nyiau")
+region = Rect2(1536, 2560, 512, 512)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xf4i5"]
 animations = [{
@@ -61,10 +169,58 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bjk84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytboj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mthbj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlvo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qkkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5lu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgaym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m33wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjfub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5ld6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0fde")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1xgl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dig81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxxji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nxnms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mmf58")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mli0f")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 18.0
 }]
 
 [node name="Crystal" type="Node2D" unique_id=2023788585 groups=["Crystal"]]
@@ -76,8 +232,17 @@ follow_radius = 680.0
 follow_acceleration = 65.0
 ease_radius = 1500.0
 
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1866792918]
+show_behind_parent = true
+z_index = -1
+position = Vector2(0, -1)
+amount = 36
+texture = ExtResource("2_mi723")
+lifetime = 1.8
+process_material = SubResource("ParticleProcessMaterial_nyiau")
+
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=392068555]
-scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
-frame_progress = 0.3219578
-offset = Vector2(60, 100)
+autoplay = "default"
+frame_progress = 0.9001039
+offset = Vector2(15, 0)

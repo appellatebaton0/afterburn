@@ -22,6 +22,8 @@ func _physics_process(delta: float) -> void:
 		velocity += Vector2.DOWN * gravity_scale * delta
 	
 	# Failsafe for falling through the floor.
+	global_position.y = min(global_position.y, -HEIGHT / 2. + 50.0)
+		
 	
 	# Simple runnin'
 	velocity.x = move_toward(velocity.x, -max_speed, acceleration * delta)
