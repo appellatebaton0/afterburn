@@ -21,6 +21,7 @@ GameState="*uid://d0io3uk8bfliv"
 HUD="*uid://cmc0bao5ggfdp"
 TransitionManager="*uid://cjtrqqfdvf3fd"
 SaveSystem="*uid://bk1od4ldbqnpf"
+TutorialOverlay="*uid://c08nlymiaqa0d"
 
 [display]
 

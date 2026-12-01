@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://ddgoqw1buh0bc" path="res://Scenes/SemiSolid/SemiSolid.tscn" id="2_n3ycm"]
 [ext_resource type="Script" uid="uid://d2lq5f6krr2al" path="res://Scripts/Utilities/Tools/TimeSlow.gd" id="3_1oc1e"]
 [ext_resource type="Script" uid="uid://dtkcrn1d51yuy" path="res://Scripts/Utilities/Tools/InputBlocker.gd" id="4_tq6py"]
-[ext_resource type="PackedScene" uid="uid://c08nlymiaqa0d" path="res://Scenes/Tutorial/TutorialOverlay/TutorialOverlay.tscn" id="5_7ovnm"]
 
 [node name="Tutorial" type="Node" unique_id=1772586821]
 
@@ -67,5 +66,3 @@ can_slide = true
 shape = 1
 dimensions = Vector2(3000, 2000)
 max_dim = 3000.0
-
-[node name="TutorialOverlay" parent="." unique_id=883214221 instance=ExtResource("5_7ovnm")]

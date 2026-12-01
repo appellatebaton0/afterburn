@@ -56,14 +56,14 @@ func _process(_delta: float) -> void:
 		dist = get_slow()
 		
 		if dist != -1. and not disable_toggle:
-			Engine.time_scale = (get_scale_for_dist(dist))
+			Engine.time_scale = get_scale_for_dist(dist)
 			was_slowing = true
 			
 			if disable_condition():
 				disable_toggle = true
 		elif was_slowing:
 			# Reset the time_scale back to normal
-			Engine.time_scale = (1.0)
+			Engine.time_scale = 1.0
 			
 			was_slowing = false
 		
@@ -74,9 +74,13 @@ func disable_condition() -> bool:
 	return (Input.is_action_pressed(input_disable) if InputMap.has_action(input_disable) else false) or should_disable()
 
 func should_disable() -> bool:
+	
+	if not player:
+		return false
+	
 	match type_disable:
-		TYPE.ON_FLOOR:    return player.is_on_floor()
-		TYPE.MIDAIR:     return not player.is_on_floor()
+		TYPE.ON_FLOOR:   return player.is_on_floor()
+		TYPE.MIDAIR: return not player.is_on_floor()
 		_:               return false
 
 func get_slow(a := global_position, b := player.global_position if player else global_position) -> float:

@@ -26,22 +26,56 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 anti_aliasing = false
 
-[node name="TutorialOverlay" type="CanvasLayer" unique_id=883214221 node_paths=PackedStringArray("define_root")]
+[node name="TutorialOverlay" type="CanvasLayer" unique_id=883214221]
 script = ExtResource("1_3b754")
-define_root = NodePath("DefineRoot")
+lay_out = Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"text": null,
+"used": true
+}),
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(225, 176),
+"size": Vector2(297, 68),
+"text": null,
+"used": true
+}),
+NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
+"position": Vector2(224.5, 141),
+"size": Vector2(300, 150),
+"text": "Test tutorial text
+(Alliteration!)",
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(590, 145),
+"size": Vector2(300, 150),
+"text": "Test tutorial textasasdasdmalsdmkasd
+(Alliteration!)",
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(333, 268),
+"size": Vector2(111, 94),
+"text": "",
+"used": true
+})
+})
 
 [node name="BackBufferCopy" type="BackBufferCopy" parent="." unique_id=1486996806]
-z_index = 1
 copy_mode = 2
 rect = Rect2(0, 0, 0, 0)
 
 [node name="Master" type="Control" parent="." unique_id=1410202845]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Tint" type="ColorRect" parent="Master" unique_id=1041652597]
 material = SubResource("ShaderMaterial_3ntao")
@@ -51,15 +85,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="CutoutTemplate" type="Panel" parent="Master" unique_id=135717678]
 material = SubResource("ShaderMaterial_xf4i5")
 layout_mode = 0
-offset_left = 653.0
-offset_top = 138.0
-offset_right = 919.0
-offset_bottom = 466.0
+offset_left = 225.0
+offset_top = 176.0
+offset_right = 522.0
+offset_bottom = 244.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
 [node name="LabelTemplate" type="RichTextLabel" parent="Master" unique_id=969666329]
@@ -70,12 +106,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -202.0
-offset_top = -119.5
-offset_right = -201.0
-offset_bottom = -96.5
+offset_left = -351.5
+offset_top = -183.0
+offset_right = -51.5
+offset_bottom = -33.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/outline_size = 15
 bbcode_enabled = true
 text = "Test tutorial text
@@ -84,16 +121,7 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DefineRoot" type="Control" parent="." unique_id=1904711693]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextTemplate" type="RichTextLabel" parent="DefineRoot" unique_id=315153968]
+[node name="LabelTemplate2" type="RichTextLabel" parent="Master" unique_id=317102706]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 1
 anchors_preset = 8
@@ -101,35 +129,28 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -202.0
-offset_top = -119.5
-offset_right = -201.0
-offset_bottom = -96.5
+offset_left = 14.0
+offset_top = -179.0
+offset_right = 314.0
+offset_bottom = -29.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/outline_size = 15
 bbcode_enabled = true
-text = "This is a test for whether the tut overlay's define function will work appropriately."
+text = "Test tutorial textasasdasdmalsdmkasd
+(Alliteration!)"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel" type="Panel" parent="DefineRoot" unique_id=2059723684]
+[node name="Button" type="Button" parent="Master" unique_id=1511906124]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 540.0
-offset_top = 118.0
-offset_right = 746.0
-offset_bottom = 303.0
-
-[node name="Panel2" type="Panel" parent="DefineRoot" unique_id=1089710660]
-layout_mode = 0
-offset_left = 227.0
-offset_top = 339.0
-offset_right = 433.0
-offset_bottom = 524.0
-
-[node name="Panel3" type="Panel" parent="DefineRoot" unique_id=1369941446]
-layout_mode = 0
-offset_left = 678.0
-offset_top = 485.0
-offset_right = 780.0
-offset_bottom = 593.0
+offset_left = 333.0
+offset_top = 268.0
+offset_right = 444.0
+offset_bottom = 362.0
+focus_mode = 0
+mouse_filter = 2
+toggle_mode = true

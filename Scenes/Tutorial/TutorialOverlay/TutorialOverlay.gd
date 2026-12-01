@@ -1,206 +1,256 @@
 @tool
-class_name TutorialOverlay extends CanvasLayer
+extends CanvasLayer
 ## A overlay that allows for sections of the screen to be highlighted,
 ## and for text to be scrolled on at any point on the screen.
 
-## Allows for laying out what an overlay config looks like,
-## then getting a print output of the code to achieve it.
-## I didn't feel like making a whole OO system to
-## pass in saveable configs.
-@export var define_root :Control
-@export_tool_button("Define") var define := func():
-	
-	print("open_overlay()")
-	print("await reset_configuration()")
-	for child in define_root.get_children():
-		
-		if child is RichTextLabel:
-			print("request_label(Vector2%s, \"%s\")" % [child.global_position, child.text])
-		else:
-			print("request_cutout(Vector2%s, Vector2%s)" % [child.global_position + (child.size / 2.), child.size])
-		
-		pass
-	
-	pass
+@export var lay_out :Dictionary[NodePath, Dictionary]
 
-## Control node definition.
-@onready var master          :Control       = $Master
-@onready var cutout_template :Control       = $Master/CutoutTemplate
-@onready var label_template  :RichTextLabel = $Master/LabelTemplate
+@export_tool_button("Save") var sve := func():
+	lay_out = save()
 
-# The tween used for the animations.
-var tween :Tween
-func reset_tween() -> Tween:
-	
-	if tween and tween.is_running():
-		tween.kill()
-	
-	tween = create_tween().set_parallel()
-	
-	return tween
+@export_tool_button("Load") var lod := func():
+	load_layout(lay_out)
 
-# Pools for the two types of control on the overlay.
-var _cutouts :Array[Control]
-var _labels  :Array[RichTextLabel]
+@export_tool_button("Close") var cls := close_overlay
 
-## Do some initial control setup.
+@onready var master :Control = $Master
+ 
+enum Type {CUTOUT, TEXT, INDICATOR, NONE}
+
+var _controls :Array[Control]
+
+# The tweens used for the animations.
+var _tweens :Dictionary[Node, Tween] = {}
+func _reset_tween(for_node :Node) -> Tween:
+	
+	var _tween :Tween
+	
+	if _tweens.has(for_node):
+		_tween = _tweens[for_node]
+	
+	if _tween and _tween.is_running():
+		_tween.kill()
+	
+	_tween = create_tween().set_parallel()
+	
+	_tweens[for_node] = _tween
+	
+	return _tween
+
 func _ready() -> void:
 	
-	if Engine.is_editor_hint(): return
+	## Auto-register any added nodes.
+	get_tree().node_added.connect(register)
 	
-	# Hide EVERYTHING.
+	## Auto-register any existing nodes.
+	for child in find_children("", "Control"):
+		register(child)
 	
-	master.modulate.a = 0.0
-	master.hide()
-	
-	cutout_template.hide()
-	cutout_template.size = Vector2.ZERO
-	
-	label_template.text = ""
-	label_template.hide()
+	if not Engine.is_editor_hint():
+		## Make sure the overlay's closed.
+		close_overlay()
 
-## Open the overlay.
+## -- Overlay Management -- ##
+
+## Returns a dictionary describing the state of each control, by NodePath.
+func save() -> Dictionary[NodePath, Dictionary]:
+	
+	var dict :Dictionary[NodePath, Dictionary]
+	
+	for control in _controls:
+		dict[get_path_to(control)] = save_single(control)
+	
+	return dict
+
+## Returns the state of a single control.
+func save_single(control :Control) -> Dictionary[String, Variant]:
+	
+	var data :Dictionary[String, Variant]
+	
+	# If it's hidden, it's assumed unused; don't need any other info.
+	if not control.visible:
+		return {"used": false}
+	
+	data["used"] = true
+	
+	for property in ["position", "size", "text"]:
+		data[property] = control.get(property)
+	
+	return data
+
+## Loads a whole chunk of data in.
+func load_layout(layout :Dictionary[NodePath, Dictionary], open := true) -> void:
+	
+	if open and not master.visible:
+		open_overlay()
+	
+	for path in layout:
+		
+		# Figure out the node and data.
+		var control :Control = get_node(path)
+		
+		var data :Dictionary[String, Variant]
+		data.assign(layout[path])
+		
+		# Load it.
+		load_single(control, data)
+
+## Loads the information for a single control. Tween must be running.
+func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
+	
+	var _tween = _reset_tween(control)
+	
+	var type := get_type(control)
+	
+	# This control is unused but visible. Tween out accordingly.
+	if not data["used"] and control.visible:
+		
+		# Each type's method for tweening out.
+		match type:
+			Type.CUTOUT:
+				_tween.tween_property(control, "position", control.position + (control.size / 2.), 0.3)
+				_tween.tween_property(control, "size", Vector2.ZERO, 0.3)
+			Type.TEXT:
+				_tween.tween_property(control, "visible_ratio", 0.0, 0.3)
+			_: # Buttons and unidentifieds both just fade out.
+				_tween.tween_property(control, "self_modulate:a", 0.0, 0.3)
+		
+		_tween.chain().tween_callback(control.hide)
+		
+		return
+	
+	# This control *is* used. Tween it in.
+	
+	# Wasn't visible before this. Place it where it goes.
+	if not control.visible:
+		match type:
+			Type.CUTOUT:
+				control.position = data["position"] + (data["size"] / 2.)
+				control.size = Vector2.ZERO
+			_:
+				control.position = data["position"]
+				control.size = data["size"]
+				
+				if type == Type.INDICATOR:
+					control.modulate.a = 0.0
+		control.show()
+	
+	# Otherwise, we gotta tween to the target transformation.
+	else:
+		
+		if type == Type.TEXT:
+			
+			if control.text != data["text"]:
+				_tween.tween_property(control, "visible_ratio", 0.0, 0.1)
+			_tween.chain().tween_property(control, "position", data["position"], 0.3)
+			_tween.tween_property(control, "size", data["size"], 0.3)
+		
+		else:
+			_tween.tween_property(control, "position", data["position"], 0.3)
+			_tween.tween_property(control, "size", data["size"], 0.3)
+	
+	# Do the other tweening in that's specific for each object.
+	match type:
+		Type.TEXT:
+			_tween.chain().tween_property(control, "text", data["text"], 0.0)
+			_tween.chain().tween_property(control, "visible_ratio", 1.0, 0.25)
+		Type.CUTOUT:
+			pass # Cutouts are already done.
+		_:
+			control.set("text", data["text"])
+			_tween.tween_property(control, "modulate:a", 1.0, 0.3)
+
+## Brings up the overlay
 func open_overlay() -> void:
 	
-	if tween and tween.is_running():
-		await tween.finished
+	if master.visible: return
 	
+	var _tween := _reset_tween(master)
 	
-	reset_tween().tween_callback(master.show)
-	tween.chain().tween_property(master, "modulate:a", 1.0, 0.1)
+	master.modulate.a = 0.0
+	_tween.tween_callback(master.show)
+	_tween.tween_property(master, "modulate:a", 1.0, 0.3)
 
-## Close the overlay.
+## Closes the overlay.
 func close_overlay() -> void:
 	
-	clear_overlay()
+	if not master.visible: return
 	
-	if tween and tween.is_running():
-		await tween.finished
+	# Make a dataset where all the controls are unused.
+	var data :Dictionary[NodePath, Dictionary]
+	for node in _controls:
+		data[get_path_to(node)] = {"used": false}
 	
-	reset_tween().tween_property(master, "modulate:a", 0.0, 0.1)
-	tween.chain().tween_callback(master.hide)
+	# Load that dataset to tween out all the controls.
+	load_layout(data)
+	
+	# Tween out the master node as well.
+	var _tween := _reset_tween(master)
+	
+	_tween.tween_property(master, "modulate:a", 0.0, 0.4)
+	_tween.chain().tween_callback(master.hide)
 
-## Mark all the controls as unused.
-func reset_configuration() -> void:
-	
-	if tween and tween.is_running():
-		await tween.finished
-	
-	for item :Control in _cutouts + _labels:
-		item.set_meta("in_use", false)
-	
-	reset_tween()
+## -- Trigger Management -- ##
 
-## Clear all the labels and cutouts from the overlay.
-func clear_overlay() -> void:
-	
-	if tween and tween.is_running():
-		await tween.finished
-	
-	reset_tween()
-	
-	for cutout in _cutouts:
-		cutout.set_meta("in_use", false)
-		
-		tween.tween_property(cutout, "global_position", cutout.position + (cutout.size / 2.), 0.3)
-		tween.tween_property(cutout, "size", Vector2.ZERO, 0.3)
-		
-	for label in _labels:
-		label.set_meta("in_use", false)
-		
-		tween.tween_property(label, "visible_ratio", 0.0, 0.15)
-		tween.chain().tween_property(label, "text", "", 0)
+signal triggered(trigger_name :String)
 
-## Request a cutout with some size centered on some position.
-func request_cutout(position :Vector2, size :Vector2) -> void:
+## Returns whether a given trigger for the tutorial has been complete.
+func is_trigger_complete(trigger_name :String) -> bool:
 	
-	var cutout := _find_cutout()
+	var dict := SaveSystem.get_save_data("Tutorial")
 	
-	cutout.show()
-	cutout.modulate.a = 1.0
-	cutout.set_meta("in_use", true)
-	
-	if cutout.size == Vector2.ZERO:
-		cutout.global_position = position
-	
-	if not tween:
-		reset_tween()
-	
-	tween.tween_property(cutout, "global_position", position - (size / 2.), 0.3)
-	tween.tween_property(cutout, "size", size, 0.3)
+	return dict.has(trigger_name) and dict[trigger_name]
 
-## Request a label with some text at some position.
-func request_label(position :Vector2, text :String) -> void:
-	
-	var label := _find_label()
-	
-	label.show()
-	label.modulate.a = 1.0
-	label.set_meta("in_use", true)
-	
-	if not tween:
-		reset_tween()
-	
-	if not label.text.is_empty():
-		tween.tween_property(label, "visible_ratio", 0.0, 0.15)
-		tween.chain().tween_property(label, "text", "", 0)
-		
-		tween.chain().tween_property(label, "global_position", position, 0.0)
-	
-		tween.chain().tween_property(label, "text", text, 0)
-		tween.tween_property(label, "visible_ratio", 1.0, 0.15)
-	
-	else:
-		label.visible_ratio = 0.0
-		
-		tween.tween_property(label, "global_position", position, 0.0)
-		
-		tween.chain().tween_property(label, "text", text, 0)
-		tween.tween_property(label, "visible_ratio", 1.0, 0.3)
+## Triggers one of the triggers for the tutorial.
+func trigger(trigger_name :String) -> void:
+	SaveSystem.save_key_data("Tutorial", trigger_name, true, false)
+	triggered.emit(trigger_name)
 
-## Find a cutout to use.
-func _find_cutout() -> Control:
+## Bind the activation of a trigger to the loading of a layout on the overlay.
+func bind_trigger(trigger_name :String, layout :Dictionary[NodePath, Dictionary], against := "") -> void:
 	
-	var response :Control = _find_existing(_cutouts)
+	# If the against is empty, this is a request to connect the
+	# trigger to the layout. Bind it back into this, with the 
+	# trigger to check against passed into the 'against' field.
+	if against == "":
+		triggered.connect(bind_trigger.bind(layout, trigger_name))
 	
-	# Absolutely none available. Gotta make another.
-	if response == null:
-		
-		response = cutout_template.duplicate()
-		master.add_child(response)
-		_cutouts.append(response)
-	
-	return response
+	# If it's not empty, it's a check made by the 'triggered'
+	# signal getting activated. Do the check, load the layout.
+	elif trigger_name == against:
+		load_layout(layout)
 
-## Find a label to use.
-func _find_label() -> RichTextLabel:
-	
-	var response :RichTextLabel = _find_existing(_labels)
-	
-	# Absolutely none available. Gotta make another.
-	if response == null:
-		
-		response = label_template.duplicate()
-		master.add_child(response)
-		_labels.append(response)
-	
-	return response
+## -- Helper Functions -- ## 
 
-## Find a usable copy of some control from a list.
-func _find_existing(list :Array) -> Control:
+## Get the type of a control according to the overlay's types.
+## Used to decide how a node gets tweened.
+func get_type(of :Control) -> Type:
 	
-	var fallback :Control = null
+	if of is Panel:
+		return Type.CUTOUT
+	if of is RichTextLabel or of is Label:
+		return Type.TEXT
+	if of is Button:
+		return Type.INDICATOR
 	
-	for item:Control in list:
-		if item.get_meta("in_use", false): continue
-		
-		# Try using the already visible ones, so we appear to
-		# be reusing Controls.
-		if item.visible:
-			return item
-		
-		# Fallback to an invisible, available one.
-		elif fallback == null:
-			fallback = item
+	return Type.NONE
+
+## Try to register a control to the list.
+func register(node :Node) -> void:
 	
-	return fallback
+	if not node is Control: return
+	
+	# Don't register the master or tint nodes.
+	if node == master or node.name == "Tint": return 
+	
+	# Make sure the control is a child of the overlay.
+	var parent :Node = node.get_parent()
+	
+	while parent != self and parent != null:
+		parent = parent.get_parent()
+	
+	# It's not, return.
+	if parent != self: return
+	
+	if not _controls.has(node):
+		_controls.append(node)
