@@ -5,16 +5,16 @@
 [ext_resource type="Script" uid="uid://bg04pjqtbdxp0" path="res://Scripts/PlayerState/States/Temporary/Dashing.gd" id="4_ude3g"]
 [ext_resource type="Script" uid="uid://dph62otbitl2l" path="res://Scripts/PlayerState/States/Temporary/Sliding.gd" id="5_jmcll"]
 [ext_resource type="Script" uid="uid://ngkcvqswhjj2" path="res://Scripts/PlayerState/States/Dead.gd" id="6_t26db"]
-[ext_resource type="Texture2D" uid="uid://icawxcv7b58p" path="res://Assets/Textures/New and Improved Player/spritesheet DASH.png" id="7_fk5o5"]
+[ext_resource type="Texture2D" uid="uid://icawxcv7b58p" path="res://Assets/Textures/Player/PlayerDash.png" id="7_fk5o5"]
 [ext_resource type="Script" uid="uid://ckkteb031wjkw" path="res://Scripts/PlayerState/States/Gadgets/Hoverchip.gd" id="7_i5acl"]
-[ext_resource type="Texture2D" uid="uid://feow1kkp5j2" path="res://Assets/Textures/New and Improved Player/spritesheet IDLE.png" id="8_825xp"]
+[ext_resource type="Texture2D" uid="uid://feow1kkp5j2" path="res://Assets/Textures/Player/PlayerIdle.png" id="8_825xp"]
 [ext_resource type="Script" uid="uid://c326ut0k8etmm" path="res://Scripts/PlayerState/States/Gadgets/RocketBooster.gd" id="8_epg6k"]
-[ext_resource type="Texture2D" uid="uid://3i5jnpt1rom" path="res://Assets/Textures/New and Improved Player/spritesheet JUMP DOWN.png" id="8_i5acl"]
+[ext_resource type="Texture2D" uid="uid://3i5jnpt1rom" path="res://Assets/Textures/Player/PlayerJumpUp.png" id="8_i5acl"]
 [ext_resource type="Script" uid="uid://do3rqap4ldxos" path="res://Scripts/PlayerState/States/Gadgets/NitroSwitch.gd" id="9_0u84n"]
-[ext_resource type="Texture2D" uid="uid://bs7oj1l07k1oh" path="res://Assets/Textures/New and Improved Player/spritesheet slide DOWN.png" id="10_0kmp4"]
+[ext_resource type="Texture2D" uid="uid://bs7oj1l07k1oh" path="res://Assets/Textures/Player/PlayerSlide.png" id="10_0kmp4"]
 [ext_resource type="Script" uid="uid://bq182d3glklje" path="res://Scripts/PlayerState/States/Gadgets/EnergyConverter.gd" id="10_esmjy"]
 [ext_resource type="Script" uid="uid://cbspsjrlx7npn" path="res://Scripts/PlayerState/States/Gadgets/Geomagnet.gd" id="11_6tu5v"]
-[ext_resource type="Texture2D" uid="uid://bhi26egirvj3x" path="res://Assets/Textures/New and Improved Player/spritesheet JUMP up.png" id="12_epg6k"]
+[ext_resource type="Texture2D" uid="uid://bhi26egirvj3x" path="res://Assets/Textures/Player/PlayerJumpDown.png" id="12_epg6k"]
 [ext_resource type="Script" uid="uid://dp3thicpsrpsp" path="res://Scripts/PlayerState/States/Gadgets/Sapper.gd" id="12_spxdj"]
 [ext_resource type="Script" uid="uid://doxg3ehd1s6lc" path="res://Scripts/Misc/ActionBar.gd" id="18_0objx"]
 [ext_resource type="AudioStream" uid="uid://c21suouw62kv5" path="res://Assets/SFX/SkateboardRolling.wav" id="19_w71ue"]
@@ -889,8 +889,9 @@ metadata/_custom_type_script = "uid://dp3thicpsrpsp"
 position = Vector2(-241, 0)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
-animation = &"Up"
+animation = &"Slide"
 autoplay = "Idle"
+frame_progress = 0.5140628
 
 [node name="Label" type="Label" parent="." unique_id=532879031]
 visible = false

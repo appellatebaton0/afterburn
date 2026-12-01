@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://csu5al8i0dxu1"
-path="res://.godot/imported/spritesheet SLIDE 1.png-d72e24c90022317cee48d00dfb993673.ctex"
+uid="uid://bhi26egirvj3x"
+path="res://.godot/imported/PlayerJumpDown.png-c197e1b764f665a45fcc42c988706d50.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/New and Improved Player/spritesheet SLIDE 1.png"
-dest_files=["res://.godot/imported/spritesheet SLIDE 1.png-d72e24c90022317cee48d00dfb993673.ctex"]
+source_file="res://Assets/Textures/Player/PlayerJumpDown.png"
+dest_files=["res://.godot/imported/PlayerJumpDown.png-c197e1b764f665a45fcc42c988706d50.ctex"]
 
 [params]
 

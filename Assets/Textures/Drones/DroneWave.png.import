@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0u5yyk32uk5e"
-path="res://.godot/imported/DebugTexture.png-c1fb78a346e83bc6bd6d2165a3355354.ctex"
+uid="uid://dy5rc1wecia1t"
+path="res://.godot/imported/DroneWave.png-024cb5f9e40aaf2d7b78b01e5ff25e26.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/DebugTexture.png"
-dest_files=["res://.godot/imported/DebugTexture.png-c1fb78a346e83bc6bd6d2165a3355354.ctex"]
+source_file="res://Assets/Textures/Drones/DroneWave.png"
+dest_files=["res://.godot/imported/DroneWave.png-024cb5f9e40aaf2d7b78b01e5ff25e26.ctex"]
 
 [params]
 

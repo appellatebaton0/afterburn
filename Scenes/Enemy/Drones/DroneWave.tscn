@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bglciiuyapwl0"]
 
 [ext_resource type="PackedScene" uid="uid://bp0pnbrev0wpj" path="res://Scenes/Enemy/Drones/DroneBasic.tscn" id="1_eh5p7"]
-[ext_resource type="Texture2D" uid="uid://dy5rc1wecia1t" path="res://Assets/Textures/Drones/WavyDrone.png" id="2_a58lw"]
+[ext_resource type="Texture2D" uid="uid://dy5rc1wecia1t" path="res://Assets/Textures/Drones/DroneWave.png" id="2_a58lw"]
 
 [sub_resource type="Gradient" id="Gradient_eh5p7"]
 colors = PackedColorArray(0.14819999, 0.20462003, 0.39, 1, 0.38, 0.5246668, 1, 1)

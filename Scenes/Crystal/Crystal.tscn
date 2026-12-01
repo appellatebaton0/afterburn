@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b5f4yng8qqpmb"]
 
 [ext_resource type="Script" uid="uid://b7aem6nmstmis" path="res://Scenes/Crystal/Crystal.gd" id="1_w7uug"]
-[ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Sparkle.png" id="2_mi723"]
+[ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="2_mi723"]
 [ext_resource type="Texture2D" uid="uid://dj5a30xtyxjtw" path="res://Assets/Textures/Crystal.png" id="2_nyiau"]
 
 [sub_resource type="Curve" id="Curve_66y6y"]
@@ -244,5 +244,5 @@ process_material = SubResource("ParticleProcessMaterial_nyiau")
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=392068555]
 sprite_frames = SubResource("SpriteFrames_xf4i5")
 autoplay = "default"
-frame_progress = 0.9001039
+frame_progress = 0.059267808
 offset = Vector2(15, 0)

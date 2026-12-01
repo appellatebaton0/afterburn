@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy5rc1wecia1t"
-path="res://.godot/imported/WavyDrone.png-53127e40daeb282a110ab94b66148efc.ctex"
+uid="uid://bs7oj1l07k1oh"
+path="res://.godot/imported/PlayerSlide.png-cb6de70ce317f72d42b5536aa6b3c1ce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/Drones/WavyDrone.png"
-dest_files=["res://.godot/imported/WavyDrone.png-53127e40daeb282a110ab94b66148efc.ctex"]
+source_file="res://Assets/Textures/Player/PlayerSlide.png"
+dest_files=["res://.godot/imported/PlayerSlide.png-cb6de70ce317f72d42b5536aa6b3c1ce.ctex"]
 
 [params]
 
