@@ -3,6 +3,8 @@ extends Node
 
 ## Emitted when the game saves (and the save dictionary updates)
 signal saved 
+## Emitted when the game is done loading to the dict.
+signal loaded
 
 const SAVE_PATH := "user://savefile.json"
 
@@ -139,3 +141,5 @@ func load_game() -> void:
 		
 		## Load the data from the dictionary.
 		_loaders[key].call(data)
+	
+	loaded.emit()

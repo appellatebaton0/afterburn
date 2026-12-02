@@ -23,6 +23,9 @@ var _controls :Array[Control]
 const BUTTON_INTERVAL := 1.5 
 var _button_timer := 0.0
 
+## How long it takes to load in a tutorial layout.
+const TWEEN_LENGTH := 0.18
+
 # The tweens used for the animations.
 var _tweens :Dictionary[Node, Tween] = {}
 func _reset_tween(for_node :Node) -> Tween:
@@ -125,13 +128,10 @@ func load_layout(layout :Dictionary[NodePath, Dictionary], open := true) -> void
 	
 	# Any that aren't noted down are considered unused.
 	for control in _remaining:
-		print("REM: ", control)
 		load_single(control, {"used": false})
 
 ## Loads the information for a single control. Tween must be running.
 func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
-	
-	print(control, " -> ", data)
 	
 	var _tween = _reset_tween(control)
 	
@@ -144,12 +144,12 @@ func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
 			# Each type's method for tweening out.
 			match type:
 				Type.CUTOUT:
-					_tween.tween_property(control, "position", control.position + (control.size / 2.), 0.3)
-					_tween.tween_property(control, "size", Vector2.ZERO, 0.3)
+					_tween.tween_property(control, "position", control.position + (control.size / 2.), TWEEN_LENGTH)
+					_tween.tween_property(control, "size", Vector2.ZERO, TWEEN_LENGTH)
 				Type.TEXT:
-					_tween.tween_property(control, "visible_ratio", 0.0, 0.3)
+					_tween.tween_property(control, "visible_ratio", 0.0, TWEEN_LENGTH)
 				_: # Buttons and unidentifieds both just fade out.
-					_tween.tween_property(control, "self_modulate:a", 0.0, 0.3)
+					_tween.tween_property(control, "self_modulate:a", 0.0, TWEEN_LENGTH)
 			
 		_tween.chain().tween_callback(control.hide)
 		
@@ -176,12 +176,12 @@ func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
 		
 		if control.text != data["text"]:
 			_tween.tween_property(control, "visible_ratio", 0.0, 0.1)
-		_tween.chain().tween_property(control, "position", data["position"], 0.3)
-		_tween.tween_property(control, "size", data["size"], 0.3)
+		_tween.chain().tween_property(control, "position", data["position"], TWEEN_LENGTH)
+		_tween.tween_property(control, "size", data["size"], TWEEN_LENGTH)
 	
 	else:
-		_tween.tween_property(control, "position", data["position"], 0.3)
-		_tween.tween_property(control, "size", data["size"], 0.3)
+		_tween.tween_property(control, "position", data["position"], TWEEN_LENGTH)
+		_tween.tween_property(control, "size", data["size"], TWEEN_LENGTH)
 	
 	# Do the other tweening in that's specific for each object.
 	match type:
@@ -191,8 +191,9 @@ func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
 		Type.CUTOUT:
 			pass # Cutouts are already done.
 		_:
-			control.set("text", data["text"])
-			_tween.tween_property(control, "self_modulate:a", 1.0, 0.3)
+			if data.has("text"):
+				control.set("text", data["text"])
+			_tween.tween_property(control, "self_modulate:a", 1.0, TWEEN_LENGTH)
 
 ## Brings up the overlay
 func open_overlay() -> void:
@@ -203,7 +204,7 @@ func open_overlay() -> void:
 	
 	master.modulate.a = 0.0
 	_tween.tween_callback(master.show)
-	_tween.tween_property(master, "modulate:a", 1.0, 0.3)
+	_tween.tween_property(master, "modulate:a", 1.0, TWEEN_LENGTH)
 
 ## Closes the overlay.
 func close_overlay() -> void:
@@ -221,7 +222,7 @@ func close_overlay() -> void:
 	# Tween out the master node as well.
 	var _tween := _reset_tween(master)
 	
-	_tween.tween_property(master, "modulate:a", 0.0, 0.4)
+	_tween.tween_property(master, "modulate:a", 0.0, TWEEN_LENGTH + 0.1)
 	_tween.chain().tween_callback(master.hide)
 
 ## -- Trigger Management -- ##
@@ -233,11 +234,18 @@ func is_trigger_complete(trigger_name :String) -> bool:
 	
 	var dict := SaveSystem.get_save_data("Tutorial")
 	
+	print("T: ", dict)
+	
 	return dict.has(trigger_name) and dict[trigger_name]
 
 ## Triggers one of the triggers for the tutorial.
 func trigger(trigger_name :String) -> void:
 	SaveSystem.save_key_data("Tutorial", trigger_name, true, false)
+	triggered.emit(trigger_name)
+
+## Detriggers one of the triggers for the tutorial.
+func detrigger(trigger_name :String) -> void:
+	SaveSystem.save_key_data("Tutorial", trigger_name, false, false)
 	triggered.emit(trigger_name)
 
 ## Bind the activation of a trigger to the loading of a layout on the overlay.
@@ -274,8 +282,8 @@ func register(node :Node) -> void:
 	
 	if not node is Control: return
 	
-	# Don't register the master or tint nodes.
-	if node == master or node.name == "Tint": return 
+	# Don't register the master node.
+	if node == master: return 
 	
 	# Make sure the control is a child of the overlay.
 	var parent :Node = node.get_parent()

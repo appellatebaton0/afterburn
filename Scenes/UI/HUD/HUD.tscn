@@ -11,6 +11,32 @@
 [ext_resource type="PackedScene" uid="uid://bw7ktrauxfyii" path="res://Scenes/UI/HUD/DistanceTracker/DistanceTracker.tscn" id="5_w2wgr"]
 [ext_resource type="Shader" uid="uid://bkvd4ootafdnn" path="res://Shaders/Blur.gdshader" id="6_g3ad5"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u3yje"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.25882354, 0.2784314, 0.34901962, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_deutb"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.25882354, 0.2784314, 0.34901962, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 1
+shadow_offset = Vector2(4, 4)
+
 [sub_resource type="Gradient" id="Gradient_jvg6e"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
@@ -18,7 +44,7 @@ gradient = SubResource("Gradient_jvg6e")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xf4i5"]
 shader = ExtResource("6_g3ad5")
-shader_parameter/lod = 1.5000000712500001
+shader_parameter/lod = 1.50000007125
 shader_parameter/fade = 1.0
 shader_parameter/retention = 0.0
 
@@ -71,13 +97,17 @@ alignment = 1
 
 [node name="GadgetButton" parent="HUD/GadgetBox" unique_id=268799002 instance=ExtResource("3_3odev")]
 layout_mode = 2
+theme_override_styles/disabled = SubResource("StyleBoxFlat_u3yje")
+disabled = true
 
 [node name="GadgetButton2" parent="HUD/GadgetBox" unique_id=374829370 instance=ExtResource("3_3odev")]
 layout_mode = 2
+theme_override_styles/disabled = SubResource("StyleBoxFlat_deutb")
 index = 1
 
 [node name="GadgetButton3" parent="HUD/GadgetBox" unique_id=876913194 instance=ExtResource("3_3odev")]
 layout_mode = 2
+theme_override_styles/disabled = SubResource("StyleBoxFlat_deutb")
 index = 2
 
 [node name="MaterialBox" type="VBoxContainer" parent="HUD" unique_id=2022268846]

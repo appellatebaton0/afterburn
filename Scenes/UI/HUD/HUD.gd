@@ -18,9 +18,20 @@ extends CanvasLayer
 func _ready() -> void:
 	hide()
 	
+	
+	
 	pause_button .pressed.connect(open_pause_menu)
 	resume_button.pressed.connect(close_pause_menu.bind(false))
 	quit_button  .pressed.connect(close_pause_menu.bind(true))
+	
+	await SaveSystem.loaded
+	
+	TutorialOverlay.triggered.connect(_update)
+	_update()
+
+func _update() -> void:
+	print(TutorialOverlay.is_trigger_complete("gameplay"))
+	pause_button.visible = TutorialOverlay.is_trigger_complete("gameplay")
 
 func open_pause_menu() -> void:
 	

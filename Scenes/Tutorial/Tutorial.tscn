@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dehowc146ptyy"]
 
+[ext_resource type="Script" uid="uid://pkyqw28x6kge" path="res://Scenes/Tutorial/Tutorial.gd" id="1_q5gud"]
 [ext_resource type="PackedScene" uid="uid://oq8be8i474yf" path="res://Scenes/Obstacle/Obstacle.tscn" id="1_w7w38"]
 [ext_resource type="PackedScene" uid="uid://ddgoqw1buh0bc" path="res://Scenes/SemiSolid/SemiSolid.tscn" id="2_n3ycm"]
 [ext_resource type="Script" uid="uid://d2lq5f6krr2al" path="res://Scripts/Utilities/Tools/TimeSlow.gd" id="3_1oc1e"]
@@ -7,9 +8,11 @@
 [ext_resource type="Script" uid="uid://dtkcrn1d51yuy" path="res://Scripts/Utilities/Tools/InputBlocker.gd" id="4_tq6py"]
 [ext_resource type="Script" uid="uid://bg04pjqtbdxp0" path="res://Scripts/PlayerState/States/Temporary/Dashing.gd" id="5_tq6py"]
 [ext_resource type="PackedScene" uid="uid://b5f4yng8qqpmb" path="res://Scenes/Crystal/Crystal.tscn" id="5_w7w38"]
+[ext_resource type="PackedScene" uid="uid://cefajo478k1oy" path="res://Scenes/Enemy/Robot/Robot.tscn" id="8_tq6py"]
+[ext_resource type="PackedScene" uid="uid://bp0pnbrev0wpj" path="res://Scenes/Enemy/Drones/DroneBasic.tscn" id="9_7ovnm"]
 
 [node name="Tutorial" type="Node" unique_id=1772586821]
-metadata/width = 50000.0
+script = ExtResource("1_q5gud")
 
 [node name="Obstacle" parent="." unique_id=924494950 instance=ExtResource("1_w7w38")]
 position = Vector2(6233, -253)
@@ -56,6 +59,10 @@ position = Vector2(28611, -800)
 width = 3
 _height = 1
 
+[node name="SemiSolid4" parent="." unique_id=1915647706 instance=ExtResource("2_n3ycm")]
+position = Vector2(36342, 0)
+width = 9
+
 [node name="TimeSlow" type="Node2D" parent="." unique_id=1605834785]
 position = Vector2(6054, -279)
 script = ExtResource("3_1oc1e")
@@ -70,7 +77,7 @@ NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(256, 306),
+"position": Vector2(256, 250),
 "size": Vector2(237, 53),
 "text": "Jump Over [color=red]Obstacles[/color]",
 "used": true
@@ -80,7 +87,12 @@ NodePath("Master/Button"): Dictionary[String, Variant]({
 "size": Vector2(99, 43),
 "text": "Space",
 "used": true
-})
+}),
+NodePath("Master/Tint"): {
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}
 })
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
@@ -117,7 +129,12 @@ NodePath("Master/Button2"): Dictionary[String, Variant]({
 "size": Vector2(43, 43),
 "text": "←",
 "used": true
-})
+}),
+NodePath("Master/Tint"): {
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}
 })
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
@@ -129,11 +146,6 @@ min_scale = 0.0
 input_disable = "Jump"
 type_disable = 2
 tutorial_layout = Dictionary[NodePath, Dictionary]({
-NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(-19, -12),
-"size": Vector2(1195, 675),
-"used": true
-}),
 NodePath("Master/Button"): Dictionary[String, Variant]({
 "position": Vector2(346, 363),
 "size": Vector2(81, 52),
@@ -152,31 +164,48 @@ input_disable = "Jump"
 type_disable = 2
 tutorial_layout = Dictionary[NodePath, Dictionary]({
 NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(308, 335),
-"size": Vector2(122, 201),
+"position": Vector2(388, 215),
+"size": Vector2(119, 118),
+"used": true
+}),
+NodePath("Master/CutoutTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(7, 107),
+"size": Vector2(67, 435),
+"used": true
+}),
+NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
+"position": Vector2(65, 346),
+"size": Vector2(300, 150),
+"text": "
+<--  If your [color=#cce7ff]Energy[/color] runs out,
+    you lose.",
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(445, 359),
-"size": Vector2(237, 93.5),
-"text": "Slide Under [color=red]Obstacles[/color]
-
-
-or",
+"position": Vector2(130, 223),
+"size": Vector2(259, 93.5),
+"text": "
+Collect [color=#cce7ff]Crystals[/color] to keep -->
+your [color=#cce7ff]Energy[/color] up.      ",
 "used": true
 }),
 NodePath("Master/Button"): Dictionary[String, Variant]({
-"position": Vector2(496, 413),
-"size": Vector2(43, 43),
-"text": "A",
+"position": Vector2(407, 363),
+"size": Vector2(81, 46),
+"text": "Space",
 "used": true
 }),
 NodePath("Master/Button2"): Dictionary[String, Variant]({
-"position": Vector2(586, 413),
-"size": Vector2(43, 43),
-"text": "←",
+"position": Vector2(407, 363),
+"size": Vector2(81, 46),
+"text": "Space",
 "used": true
-})
+}),
+NodePath("Master/Tint"): {
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}
 })
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
@@ -189,36 +218,45 @@ input_disable = "Down"
 type_disable = 2
 tutorial_layout = Dictionary[NodePath, Dictionary]({
 NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(308, 335),
-"size": Vector2(122, 201),
+"position": Vector2(197, 260),
+"size": Vector2(222, 278),
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(445, 359),
-"size": Vector2(237, 93.5),
-"text": "Slide Under [color=red]Obstacles[/color]
+"position": Vector2(433, 275),
+"size": Vector2(259, 154),
+"text": "Fall down through
+[color=#e4c534]Scaffolding[/color]
+to avoid
+[color=red]Obstacles[/color]
 
 
-or",
+or
+",
 "used": true
 }),
 NodePath("Master/Button"): Dictionary[String, Variant]({
-"position": Vector2(496, 413),
-"size": Vector2(43, 43),
-"text": "A",
+"position": Vector2(494, 395),
+"size": Vector2(40, 42),
+"text": "S",
 "used": true
 }),
 NodePath("Master/Button2"): Dictionary[String, Variant]({
-"position": Vector2(586, 413),
-"size": Vector2(43, 43),
-"text": "←",
+"position": Vector2(588, 395),
+"size": Vector2(40, 42),
+"text": "↓",
 "used": true
-})
+}),
+NodePath("Master/Tint"): {
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}
 })
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
 [node name="TimeSlow6" type="Node2D" parent="." unique_id=430254023]
-position = Vector2(18646, -1025)
+position = Vector2(18646, -1026)
 script = ExtResource("3_1oc1e")
 radius = 700.0
 easing = -4.0
@@ -226,11 +264,6 @@ min_scale = 0.0
 input_disable = "Dash"
 state_disable = ExtResource("5_tq6py")
 tutorial_layout = Dictionary[NodePath, Dictionary]({
-NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(-19, -12),
-"size": Vector2(1195, 675),
-"used": true
-}),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
 "position": Vector2(432, 274),
 "size": Vector2(237, 93.5),
@@ -255,6 +288,88 @@ NodePath("Master/Button2"): Dictionary[String, Variant]({
 })
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
+[node name="TimeSlow7" type="Node2D" parent="." unique_id=1044456275]
+position = Vector2(35247, -510)
+script = ExtResource("3_1oc1e")
+radius = 1053.1
+min_scale = 0.0
+input_disable = "Jump"
+tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(408, 364),
+"size": Vector2(122.17389, 183),
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(346, 238),
+"size": Vector2(259, 154),
+"text": "Running into a [color=red]Robot[/color] 
+will make you lose
+immediately.",
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(397, 568),
+"size": Vector2(141, 42),
+"text": "Space",
+"used": true
+})
+})
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
+[node name="TimeSlow8" type="Node2D" parent="." unique_id=792469147]
+position = Vector2(39675, -1249)
+script = ExtResource("3_1oc1e")
+radius = 1053.1
+min_scale = 0.0
+input_disable = "Slide"
+tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(369, 210),
+"size": Vector2(171, 138),
+"used": true
+}),
+NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
+"position": Vector2(396, 366),
+"size": Vector2(123, 67),
+"text": "Slide
+
+or",
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(332, 80),
+"size": Vector2(259, 154),
+"text": "Running into a [color=red]Drone[/color] 
+will also make you lose
+immediately. ",
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(393, 403),
+"size": Vector2(40, 42),
+"text": "A",
+"used": true
+}),
+NodePath("Master/Button2"): Dictionary[String, Variant]({
+"position": Vector2(480, 403),
+"size": Vector2(40, 42),
+"text": "←",
+"used": true
+})
+})
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
 [node name="InputBlocker" type="Polygon2D" parent="." unique_id=407164712]
 color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(4430, -1, 4780, -1284, -5816, -1431, -5909, 164)
@@ -265,10 +380,9 @@ metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 [node name="InputBlocker2" type="Polygon2D" parent="." unique_id=337444510]
 position = Vector2(4300, -6)
 color = Color(1, 0.56, 0.09, 0.18)
-polygon = PackedVector2Array(2509, -1236, 642, -1316, 209, 13, 1871, 11)
+polygon = PackedVector2Array(2509, -1236, 554, -1309, 209, 13, 1871, 11)
 script = ExtResource("4_tq6py")
 can_jump = true
-can_pass = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker3" type="Polygon2D" parent="." unique_id=730324183]
@@ -276,7 +390,6 @@ position = Vector2(4300, -6)
 color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(1932, -1, 2527, -1244, 8222, -1266, 7840, -1190, 7221, -877, 7037, -20)
 script = ExtResource("4_tq6py")
-can_pass = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker4" type="Polygon2D" parent="." unique_id=673248738]
@@ -300,7 +413,6 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(2404, 43, 2397, -342, 3423, -1140, 3478, -837, 3610, 63)
 script = ExtResource("4_tq6py")
 can_jump = true
-can_pass = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker7" type="Polygon2D" parent="." unique_id=2028450089]
@@ -309,7 +421,6 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(1389, -473, 1713, 879, 3743, 870, 4143, -482)
 script = ExtResource("4_tq6py")
 can_dash = true
-can_pass = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker8" type="Polygon2D" parent="." unique_id=918822721]
@@ -323,7 +434,21 @@ metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 [node name="InputBlocker9" type="Polygon2D" parent="." unique_id=670571052]
 position = Vector2(28569, -87)
 color = Color(1, 0.56, 0.09, 0.18)
-polygon = PackedVector2Array(620, 45, 111, -2148, 3733, -1434, 3754, 56)
+polygon = PackedVector2Array(620, 45, 111, -2148, 3733, -1434, 5565, -1382, 5599, 115)
+script = ExtResource("4_tq6py")
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker13" type="Polygon2D" parent="." unique_id=446991263]
+position = Vector2(28569, -87)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(7329, 215, 6641, -1743, 9636, -2603, 10092, 248)
+script = ExtResource("4_tq6py")
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker15" type="Polygon2D" parent="." unique_id=461127163]
+position = Vector2(28569, -87)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(11058, -2665, 11788, 208, 15615, 219, 15485, -2857)
 script = ExtResource("4_tq6py")
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
@@ -342,8 +467,36 @@ script = ExtResource("4_tq6py")
 can_jump = true
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
+[node name="InputBlocker12" type="Polygon2D" parent="." unique_id=340249682]
+position = Vector2(19901, -87)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(14277, -1419, 15279, -1732, 15946, 210, 14308, 205)
+script = ExtResource("4_tq6py")
+can_jump = true
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker14" type="Polygon2D" parent="." unique_id=849005752]
+position = Vector2(24369, -87)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(13875, -2587, 15187, -2692, 15946, 210, 14308, 205)
+script = ExtResource("4_tq6py")
+can_slide = true
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
 [node name="Crystal" parent="." unique_id=2023788585 instance=ExtResource("5_w7w38")]
 position = Vector2(24878, -2121)
 
 [node name="Crystal2" parent="." unique_id=284566947 instance=ExtResource("5_w7w38")]
 position = Vector2(30363, -364)
+
+[node name="Robot" parent="." unique_id=86132183 instance=ExtResource("8_tq6py")]
+position = Vector2(51843, -577)
+
+[node name="Drone" parent="." unique_id=1146437936 instance=ExtResource("9_7ovnm")]
+position = Vector2(60226, -548)
+height_override = 2
+
+[node name="Crystal3" parent="." unique_id=416648580 instance=ExtResource("5_w7w38")]
+position = Vector2(42205, -1217)
+energy = 2000.0
+follow_radius = 1500.0

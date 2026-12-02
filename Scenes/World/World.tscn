@@ -2,28 +2,23 @@
 
 [ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scenes/World/World.gd" id="1_5jr8x"]
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="2_27jhl"]
+[ext_resource type="Texture2D" uid="uid://jm4qkgfc2sjy" path="res://Assets/Textures/Backgrounds/Cloud.png" id="2_p7pgw"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_hveh7"]
+[ext_resource type="Texture2D" uid="uid://bqopwuxvsvi00" path="res://Assets/Textures/Backgrounds/Cloud2.png" id="3_kuxid"]
 [ext_resource type="PackedScene" uid="uid://c2w6ivsuk30ll" path="res://Scenes/UI/GameOver/GameOver.tscn" id="4_87yka"]
+[ext_resource type="Texture2D" uid="uid://2s7oo3a4rv3g" path="res://Assets/Textures/Backgrounds/cloud1.png" id="4_ng1ea"]
 [ext_resource type="PackedScene" uid="uid://d2meij2sjw7ii" path="res://Scenes/Ground/Ground.tscn" id="5_27jhl"]
+[ext_resource type="Texture2D" uid="uid://n57ed3gp3y5i" path="res://Assets/Textures/Backgrounds/cloud4.png" id="5_ng1ea"]
+[ext_resource type="Texture2D" uid="uid://gn8iwtgg1vfo" path="res://Assets/Textures/Backgrounds/cloud5.png" id="6_0d0er"]
 [ext_resource type="PackedScene" uid="uid://c1cdcx6y3ol4i" path="res://Scenes/World/RegionTransitioner/RegionTransitioner.tscn" id="6_hveh7"]
 
-[sub_resource type="Gradient" id="Gradient_bpysw"]
-colors = PackedColorArray(0.37667483, 0.08449999, 0.65, 1, 0.6025049, 0.38070002, 0.81, 1)
+[sub_resource type="Gradient" id="Gradient_0d0er"]
+offsets = PackedFloat32Array(0, 0.5306749, 1)
+colors = PackedColorArray(0.5647059, 0.41568628, 0.627451, 1, 0.6392157, 0.6627451, 0.90588236, 1, 0.7371, 0.75150836, 0.91, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
-gradient = SubResource("Gradient_bpysw")
-width = 256
-height = 256
+gradient = SubResource("Gradient_0d0er")
 fill_from = Vector2(1, 1)
-
-[sub_resource type="Gradient" id="Gradient_ed6px"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_eeywy"]
-gradient = SubResource("Gradient_ed6px")
-width = 256
-height = 256
 
 [node name="World" type="Node2D" unique_id=1091153653 groups=["World"]]
 script = ExtResource("1_5jr8x")
@@ -31,33 +26,35 @@ script = ExtResource("1_5jr8x")
 [node name="Sky" type="Parallax2D" parent="." unique_id=626749778]
 z_index = -10
 scroll_scale = Vector2(0.6, 1)
-repeat_size = Vector2(6144, 0)
+repeat_size = Vector2(15000, 0)
 repeat_times = 8
 
-[node name="Sprite2D" type="Sprite2D" parent="Sky" unique_id=740494855]
-position = Vector2(0, -3072)
-scale = Vector2(24, 24)
+[node name="Sprite2D" type="Sprite2D" parent="Sky" unique_id=689024520]
+position = Vector2(7821, -5993)
+scale = Vector2(245.406, 187.5)
 texture = SubResource("GradientTexture2D_xf4i5")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Sky" unique_id=1941713136]
-position = Vector2(-70, -4791)
-scale = Vector2(8.910156, 1.8867188)
-texture = SubResource("GradientTexture2D_eeywy")
+[node name="Sprite2D2" type="Sprite2D" parent="Sky" unique_id=300826247]
 
-[node name="Sprite2D3" type="Sprite2D" parent="Sky" unique_id=636940769]
-position = Vector2(1830.75, -3616.2502)
-scale = Vector2(5.908203, 1.3378925)
-texture = SubResource("GradientTexture2D_eeywy")
+[node name="Citycloud2" type="Sprite2D" parent="Sky" unique_id=833063637]
+position = Vector2(2176, -2823)
+texture = ExtResource("2_p7pgw")
 
-[node name="Sprite2D4" type="Sprite2D" parent="Sky" unique_id=1809062977]
-position = Vector2(4878.375, -2473.3748)
-scale = Vector2(2.4814458, 1.2939463)
-texture = SubResource("GradientTexture2D_eeywy")
+[node name="Citycloud3" type="Sprite2D" parent="Sky" unique_id=1136613767]
+position = Vector2(8111, -3583)
+texture = ExtResource("3_kuxid")
 
-[node name="Sprite2D5" type="Sprite2D" parent="Sky" unique_id=1441638525]
-position = Vector2(1987.0002, -1650.0002)
-scale = Vector2(2.4814458, 1.2939463)
-texture = SubResource("GradientTexture2D_eeywy")
+[node name="Cloud1" type="Sprite2D" parent="Sky" unique_id=1078981857]
+position = Vector2(13188, -2717)
+texture = ExtResource("4_ng1ea")
+
+[node name="Cloud4" type="Sprite2D" parent="Sky" unique_id=1610620021]
+position = Vector2(9348, -991)
+texture = ExtResource("5_ng1ea")
+
+[node name="Cloud5" type="Sprite2D" parent="Sky" unique_id=663920088]
+position = Vector2(5249, -5153)
+texture = ExtResource("6_0d0er")
 
 [node name="Backdrop" type="Parallax2D" parent="." unique_id=1949294738]
 z_index = -10

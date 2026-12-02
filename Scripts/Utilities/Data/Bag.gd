@@ -43,12 +43,12 @@ func pick_item(auto_refill := true) -> Variant:
 	
 	
 	if auto_refill and is_empty():
-		print("Refilling.")
 		refill()
 	
 	# Make a copy of the storage w/o any copies of the last index.
 	var this_storage :Dictionary[Variant, int] = _storage.duplicate()
-	this_storage.erase(_last)
+	if _storage.values().size() > 1:
+		this_storage.erase(_last)
 	
 	## The sum of all the weights.
 	var sum := 0

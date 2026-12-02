@@ -18,7 +18,7 @@ angle_variance = 0.2
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1361512478]
 z_index = 1
-color = Color(0.50980395, 0.07058824, 0.07058824, 1)
+color = Color(0.34901962, 1, 0, 1)
 polygon = PackedVector2Array(0, -248, 248, 248, -248, 248)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=543707745]

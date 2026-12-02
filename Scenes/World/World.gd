@@ -42,9 +42,9 @@ const REGION_BUFFER := 3000.0
 const BACKDROP_SCALAR := 1.0
 
 # How long a region is.
-const REGION_WIDTH := 16000.0
+const REGION_WIDTH := 128000.0
 # The +- variance in the region width.
-const REGION_WIDTH_VARIANCE := 0.0
+const REGION_WIDTH_VARIANCE := 12800.0
 
 
 # - Preloads & Paths - #
@@ -86,17 +86,15 @@ func _ready() -> void:
 	HUD.show()
 	
 	## Make the tutorial if necessary.
-	if not TutorialOverlay.is_trigger_complete("gameplay"):
+	if not TutorialOverlay.is_trigger_complete("gameplay") and not Engine.is_editor_hint():
 		
 		# Make and add the scene.
-		var tut := TUTORIAL_SCENE.instantiate()
+		var tut :Tutorial = TUTORIAL_SCENE.instantiate()
 		add_child(tut)
 		
 		# Offset the normal spawning by the tutorial width.
-		start_distance += tut.get_meta("width", 0.0)
+		start_distance += tut.width
 		
-	
-	
 	for queue in _queues:
 		queue.add_offset(start_distance)
 	
@@ -165,7 +163,9 @@ func make_new_region() -> void:
 		# Add all the textures to the backdrop.
 		var texture_distance := min_bound * backdrop_parallax.scroll_scale.x
 		while texture_distance < max_bound * backdrop_parallax.scroll_scale.x:
-			var texture := new_region.backdrop_textures.pick_random() as Texture2D
+			var texture := new_region.backdrop_bag.pick_item() as Texture2D
+			
+			if not texture: continue
 			
 			var width := texture.get_width() * BACKDROP_SCALAR
 			var height := texture.get_height() * BACKDROP_SCALAR

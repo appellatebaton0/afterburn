@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://8ea16ln07r8r" path="res://Scenes/UI/MainMenu/MainMenu.gd" id="1_les83"]
 [ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbm/icbmss20.ttf" id="2_7rqq1"]
+[ext_resource type="Texture2D" uid="uid://rewpjhyhawqs" path="res://Assets/Textures/Icons/Replay.svg" id="2_ehq06"]
 
 [sub_resource type="Gradient" id="Gradient_7rqq1"]
 offsets = PackedFloat32Array(0.65, 0.7038044)
@@ -79,24 +80,49 @@ theme_override_constants/separation = 10
 [node name="Start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=307033465]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
+offset_transform_enabled = true
 theme_override_font_sizes/font_size = 24
 text = "Start"
+
+[node name="Replay" type="Button" parent="MarginContainer/VBoxContainer/Start" unique_id=2033925928]
+custom_minimum_size = Vector2(40, 50)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_right = 59.0
+grow_horizontal = 0
+grow_vertical = 2
+tooltip_text = "Click to replay the tutorial."
+theme_override_constants/icon_max_width = 27
+theme_override_font_sizes/font_size = 24
+icon = ExtResource("2_ehq06")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Gadgets" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1840372867]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
 theme_override_font_sizes/font_size = 24
 text = "Gadgets"
 
 [node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=59237830]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
 theme_override_font_sizes/font_size = 24
 text = "Settings"
 
 [node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=885925586]
 custom_minimum_size = Vector2(270, 50)
 layout_mode = 2
+size_flags_horizontal = 0
+offset_transform_enabled = true
 theme_override_font_sizes/font_size = 24
 text = "Quit"
 metadata/_edit_group_ = true

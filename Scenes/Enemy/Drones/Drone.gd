@@ -2,6 +2,9 @@
 class_name Drone extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
+
+@export var height_override := -1
+
 ## How fast the drone moves towards its target position / to the left..
 @export var speed := Vector2(-3000.0, 10.0)
 ## How many levels this drone travels between.
@@ -14,6 +17,9 @@ class_name Drone extends Enemy
 	set(to):
 		frequency = to
 		regenerate_wave()
+
+func _ready() -> void:
+	regenerate_wave()
 
 ## The amplitude and bottom edge of the wave.
 ## All that's needed to recreate it.
@@ -64,7 +70,13 @@ func setup(distance :float, world :World) -> void:
 ## As per https://www.desmos.com/calculator/pqxedowont
 func regenerate_wave() -> void:
 	
-	var o := get_new_offset() if not Engine.is_editor_hint() else 0
+	var o := get_new_offset()
+	
+	if height_override > -1: 
+		o = height_override
+	if Engine.is_editor_hint(): 
+		o = 0
+	
 	var h := -SemiSolid.HEIGHT
 	
 	var from := o

@@ -669,14 +669,14 @@ animations = [{
 size = Vector2(464, 400)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88dt6"]
-bg_color = Color(0.14117648, 0.14117648, 0.14117648, 0.6431373)
+bg_color = Color(0.02745098, 0.047058824, 0.14117648, 0.6431373)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0dnf"]
-bg_color = Color(0.87058824, 0.87058824, 0.87058824, 0.7058824)
+bg_color = Color(0.8784314, 0.89411765, 1, 0.92941177)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
