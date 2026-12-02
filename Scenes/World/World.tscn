@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scenes/World/World.gd" id="1_5jr8x"]
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="2_27jhl"]
-[ext_resource type="Texture2D" uid="uid://jm4qkgfc2sjy" path="res://Assets/Textures/Backgrounds/Cloud.png" id="2_p7pgw"]
+[ext_resource type="Texture2D" uid="uid://jm4qkgfc2sjy" path="res://Assets/Textures/Backgrounds/Clouds/Cloud.png" id="2_p7pgw"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_hveh7"]
-[ext_resource type="Texture2D" uid="uid://bqopwuxvsvi00" path="res://Assets/Textures/Backgrounds/Cloud2.png" id="3_kuxid"]
+[ext_resource type="Texture2D" uid="uid://bqopwuxvsvi00" path="res://Assets/Textures/Backgrounds/Clouds/Cloud2.png" id="3_kuxid"]
 [ext_resource type="PackedScene" uid="uid://c2w6ivsuk30ll" path="res://Scenes/UI/GameOver/GameOver.tscn" id="4_87yka"]
-[ext_resource type="Texture2D" uid="uid://2s7oo3a4rv3g" path="res://Assets/Textures/Backgrounds/cloud1.png" id="4_ng1ea"]
+[ext_resource type="Texture2D" uid="uid://jcy8fo2qch18" path="res://Assets/Textures/Backgrounds/Clouds/Cloud1.png" id="4_ng1ea"]
 [ext_resource type="PackedScene" uid="uid://d2meij2sjw7ii" path="res://Scenes/Ground/Ground.tscn" id="5_27jhl"]
-[ext_resource type="Texture2D" uid="uid://n57ed3gp3y5i" path="res://Assets/Textures/Backgrounds/cloud4.png" id="5_ng1ea"]
-[ext_resource type="Texture2D" uid="uid://gn8iwtgg1vfo" path="res://Assets/Textures/Backgrounds/cloud5.png" id="6_0d0er"]
+[ext_resource type="Texture2D" uid="uid://bqm2ph2ur1cx0" path="res://Assets/Textures/Backgrounds/Clouds/Cloud4.png" id="5_ng1ea"]
+[ext_resource type="Texture2D" uid="uid://ol8psc5t87t7" path="res://Assets/Textures/Backgrounds/Clouds/Cloud5.png" id="6_0d0er"]
 [ext_resource type="PackedScene" uid="uid://c1cdcx6y3ol4i" path="res://Scenes/World/RegionTransitioner/RegionTransitioner.tscn" id="6_hveh7"]
 
 [sub_resource type="Gradient" id="Gradient_0d0er"]
@@ -37,23 +37,28 @@ texture = SubResource("GradientTexture2D_xf4i5")
 [node name="Sprite2D2" type="Sprite2D" parent="Sky" unique_id=300826247]
 
 [node name="Citycloud2" type="Sprite2D" parent="Sky" unique_id=833063637]
-position = Vector2(2176, -2823)
+position = Vector2(3355, -5464)
+scale = Vector2(4, 4)
 texture = ExtResource("2_p7pgw")
 
 [node name="Citycloud3" type="Sprite2D" parent="Sky" unique_id=1136613767]
-position = Vector2(8111, -3583)
+position = Vector2(9290, -6224)
+scale = Vector2(4, 4)
 texture = ExtResource("3_kuxid")
 
 [node name="Cloud1" type="Sprite2D" parent="Sky" unique_id=1078981857]
-position = Vector2(13188, -2717)
+position = Vector2(14367, -5358)
+scale = Vector2(4, 4)
 texture = ExtResource("4_ng1ea")
 
 [node name="Cloud4" type="Sprite2D" parent="Sky" unique_id=1610620021]
-position = Vector2(9348, -991)
+position = Vector2(11219, -3376)
+scale = Vector2(4, 4)
 texture = ExtResource("5_ng1ea")
 
 [node name="Cloud5" type="Sprite2D" parent="Sky" unique_id=663920088]
-position = Vector2(5249, -5153)
+position = Vector2(6428, -7794)
+scale = Vector2(4, 4)
 texture = ExtResource("6_0d0er")
 
 [node name="Backdrop" type="Parallax2D" parent="." unique_id=1949294738]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RegionData" format=3 uid="uid://bt4h75viileq6"]
+
+[ext_resource type="Texture2D" uid="uid://w1f0hmh4eowk" path="res://Assets/Textures/Backgrounds/Industrial/Industrial1.png" id="1_bq5e6"]
+[ext_resource type="Texture2D" uid="uid://ct7ki5ips8kn6" path="res://Assets/Textures/Backgrounds/Industrial/Industrial2.png" id="2_gjp7n"]
+[ext_resource type="Texture2D" uid="uid://b1pemn8jgjoxt" path="res://Assets/Textures/Backgrounds/Industrial/Industrial3.png" id="3_ymnh1"]
+[ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/RegionData.gd" id="4_otf6h"]
+
+[resource]
+script = ExtResource("4_otf6h")
+backdrop_textures = Array[Texture2D]([ExtResource("1_bq5e6"), ExtResource("2_gjp7n"), ExtResource("3_ymnh1")])
+metadata/_custom_type_script = "uid://c2e5mnop47wg1"

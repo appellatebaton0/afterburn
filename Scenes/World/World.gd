@@ -39,7 +39,7 @@ const SPAWN_OFFSET := 19000.0
 const REGION_BUFFER := 3000.0
 
 # How much the textures of region backdrops get scaled up.
-const BACKDROP_SCALAR := 1.0
+const BACKDROP_SCALAR := 4.0
 
 # How long a region is.
 const REGION_WIDTH := 128000.0

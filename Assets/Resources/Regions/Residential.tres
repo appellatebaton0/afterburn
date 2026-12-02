@@ -1,17 +1,14 @@
 [gd_resource type="Resource" script_class="RegionData" format=3 uid="uid://belmnc8leo1a6"]
 
-[ext_resource type="Texture2D" uid="uid://36bn57oc5j7" path="res://Assets/Textures/Backgrounds/res2.png" id="1_2bmbm"]
-[ext_resource type="Texture2D" uid="uid://dh464inpcxh00" path="res://Assets/Textures/Backgrounds/res3.png" id="2_r32x2"]
-[ext_resource type="Texture2D" uid="uid://c7dnymn4y6s8u" path="res://Assets/Textures/Backgrounds/residential1.png" id="3_jmqs4"]
+[ext_resource type="Texture2D" uid="uid://c7dnymn4y6s8u" path="res://Assets/Textures/Backgrounds/Residential/Residential1.png" id="1_1c04y"]
+[ext_resource type="Texture2D" uid="uid://36bn57oc5j7" path="res://Assets/Textures/Backgrounds/Residential/Residential2.png" id="2_g25na"]
+[ext_resource type="Texture2D" uid="uid://dh464inpcxh00" path="res://Assets/Textures/Backgrounds/Residential/Residential3.png" id="3_0alid"]
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/RegionData.gd" id="4_2bmbm"]
-[ext_resource type="Texture2D" uid="uid://w1f0hmh4eowk" path="res://Assets/Textures/Backgrounds/city1.png" id="4_ucjvj"]
-[ext_resource type="Texture2D" uid="uid://ct7ki5ips8kn6" path="res://Assets/Textures/Backgrounds/city2.png" id="5_gjxal"]
-[ext_resource type="Texture2D" uid="uid://b1pemn8jgjoxt" path="res://Assets/Textures/Backgrounds/city3.png" id="6_b020j"]
-[ext_resource type="Texture2D" uid="uid://demgs7yyegamy" path="res://Assets/Textures/Backgrounds/tree1.png" id="7_ucjvj"]
-[ext_resource type="Texture2D" uid="uid://csnn44plpuvq8" path="res://Assets/Textures/Backgrounds/tree2.png" id="8_gjxal"]
-[ext_resource type="Texture2D" uid="uid://5yrfv8wkffhs" path="res://Assets/Textures/Backgrounds/tree3.png" id="9_b020j"]
+[ext_resource type="Texture2D" uid="uid://demgs7yyegamy" path="res://Assets/Textures/Backgrounds/Foliage/Tree1.png" id="4_r32x2"]
+[ext_resource type="Texture2D" uid="uid://csnn44plpuvq8" path="res://Assets/Textures/Backgrounds/Foliage/Tree2.png" id="5_jmqs4"]
+[ext_resource type="Texture2D" uid="uid://5yrfv8wkffhs" path="res://Assets/Textures/Backgrounds/Foliage/Tree3.png" id="6_ucjvj"]
 
 [resource]
 script = ExtResource("4_2bmbm")
-backdrop_textures = Array[Texture2D]([ExtResource("1_2bmbm"), ExtResource("2_r32x2"), ExtResource("3_jmqs4"), ExtResource("4_ucjvj"), ExtResource("5_gjxal"), ExtResource("6_b020j"), ExtResource("7_ucjvj"), ExtResource("8_gjxal"), ExtResource("9_b020j")])
+backdrop_textures = Array[Texture2D]([ExtResource("1_1c04y"), ExtResource("2_g25na"), ExtResource("3_0alid"), ExtResource("4_r32x2"), ExtResource("5_jmqs4"), ExtResource("6_ucjvj")])
 metadata/_custom_type_script = "uid://c2e5mnop47wg1"
