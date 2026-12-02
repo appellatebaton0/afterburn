@@ -1,5 +1,5 @@
 @tool
-class_name InputBlocker extends Node2D
+class_name InputBlocker extends Polygon2D
 # Prevents the player from Jumping/Dashing/Sliding
 # or using gadgets within a certain area.
 
@@ -8,35 +8,25 @@ class_name InputBlocker extends Node2D
 @export var can_slide  := false
 @export var can_dash   := false
 @export var can_gadget := false
+@export var can_pass   := false
 
-enum Shape {CIRCLE, RECTANGLE}
-@export_group("Area Settings")
-@export var show_overlay := true:
-	set(to):
-		show_overlay = to
-		queue_redraw()
-@export var shape := Shape.CIRCLE:
-	set(to):
-		shape = to
-		queue_redraw()
-@export var dimensions := Vector2(1000., 1000.):
-	set(to):
-		dimensions = to
-		queue_redraw()
-		max_dim = max(dimensions.x, dimensions.y)
-@export_storage var max_dim:float
-@export var radius := 1000.0:
-	set(to):
-		radius = to
-		queue_redraw()
+const DISPLAY_COLOR := Color(1.0, 0.56, 0.09, 0.18)
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		color = DISPLAY_COLOR
+	else:
+		color = Color.TRANSPARENT
 
 var was_blocking := false
 func _process(_delta: float) -> void:
 	
 	if Engine.is_editor_hint(): return
 	
+	
 	# If supposed to start blocking, do that.
 	if within_block() and not was_blocking:
+		
 		
 		print(self, " Blocking.")
 		
@@ -64,29 +54,6 @@ func within_block() -> bool:
 	
 	var player_position := GameState.player.global_position
 	
-	match shape:
-		Shape.CIRCLE:
-			return player_position.distance_to(global_position) <= radius
-		Shape.RECTANGLE:
-			return Utils.point_within_rect(player_position, Rect2(global_position - (dimensions / 2.), dimensions))
-	
-	return false
 
-# Draw the debug overlay for where input gets blocked.
-func _draw() -> void:
 	
-	# Only show in-editor when asked to.
-	if not Engine.is_editor_hint() or not show_overlay: return
-	
-	var color := Color(1.0, 0.0, 0.0, 0.4)
-	
-	match shape:
-		Shape.CIRCLE:
-			draw_circle(Vector2.ZERO, radius, color)
-		Shape.RECTANGLE:
-			draw_rect(Rect2(-dimensions / 2.0, dimensions), color)
-	
-	
-	
-	
-	
+	return Geometry2D.is_point_in_polygon(to_local(player_position), polygon)

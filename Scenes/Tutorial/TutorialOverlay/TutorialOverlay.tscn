@@ -29,36 +29,30 @@ anti_aliasing = false
 [node name="TutorialOverlay" type="CanvasLayer" unique_id=883214221]
 script = ExtResource("1_3b754")
 lay_out = Dictionary[NodePath, Dictionary]({
-NodePath("Master/Tint"): Dictionary[String, Variant]({
-"position": Vector2(0, 0),
-"size": Vector2(1152, 648),
-"text": null,
-"used": true
-}),
 NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(225, 176),
-"size": Vector2(297, 68),
-"text": null,
-"used": true
-}),
-NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
-"position": Vector2(224.5, 141),
-"size": Vector2(300, 150),
-"text": "Test tutorial text
-(Alliteration!)",
+"position": Vector2(-19, -12),
+"size": Vector2(1195, 675),
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(590, 145),
-"size": Vector2(300, 150),
-"text": "Test tutorial textasasdasdmalsdmkasd
-(Alliteration!)",
+"position": Vector2(432, 274),
+"size": Vector2(237, 93.5),
+"text": "Dash Over [color=red]Obstacles[/color]
+
+
+or",
 "used": true
 }),
 NodePath("Master/Button"): Dictionary[String, Variant]({
-"position": Vector2(333, 268),
-"size": Vector2(111, 94),
-"text": "",
+"position": Vector2(484, 326),
+"size": Vector2(43, 43),
+"text": "D",
+"used": true
+}),
+NodePath("Master/Button2"): Dictionary[String, Variant]({
+"position": Vector2(573, 328),
+"size": Vector2(43, 43),
+"text": "→",
 "used": true
 })
 })
@@ -68,7 +62,6 @@ copy_mode = 2
 rect = Rect2(0, 0, 0, 0)
 
 [node name="Master" type="Control" parent="." unique_id=1410202845]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,67 +83,100 @@ color = Color(0, 0, 0, 1)
 
 [node name="CutoutTemplate" type="Panel" parent="Master" unique_id=135717678]
 material = SubResource("ShaderMaterial_xf4i5")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -19.0
+offset_top = -12.0
+offset_right = 24.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
+
+[node name="CutoutTemplate2" type="Panel" parent="Master" unique_id=1082322489]
+visible = false
+material = SubResource("ShaderMaterial_xf4i5")
 layout_mode = 0
-offset_left = 225.0
-offset_top = 176.0
-offset_right = 522.0
-offset_bottom = 244.0
+offset_left = 507.0
+offset_top = 388.0
+offset_right = 693.0
+offset_bottom = 582.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
 [node name="LabelTemplate" type="RichTextLabel" parent="Master" unique_id=969666329]
-custom_minimum_size = Vector2(300, 150)
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -351.5
-offset_top = -183.0
-offset_right = -51.5
-offset_bottom = -33.0
+offset_left = -153.0
+offset_top = 157.0
+offset_right = 147.0
+offset_bottom = 307.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "Test tutorial text
-(Alliteration!)"
+text = "as"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LabelTemplate2" type="RichTextLabel" parent="Master" unique_id=317102706]
-custom_minimum_size = Vector2(300, 150)
+[node name="LabelTemplate2" type="RichTextLabel" parent="Master" unique_id=1888485076]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 14.0
-offset_top = -179.0
-offset_right = 314.0
-offset_bottom = -29.0
+offset_left = -144.0
+offset_top = -50.0
+offset_right = 93.0
+offset_bottom = 43.5
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "Test tutorial textasasdasdmalsdmkasd
-(Alliteration!)"
+text = "Dash Over [color=red]Obstacles[/color]
+
+
+or"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="Master" unique_id=1511906124]
-self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_left = 333.0
-offset_top = 268.0
-offset_right = 444.0
-offset_bottom = 362.0
+offset_left = 484.0
+offset_top = 326.0
+offset_right = 527.0
+offset_bottom = 369.0
 focus_mode = 0
 mouse_filter = 2
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 18
 toggle_mode = true
+text = "D"
+
+[node name="Button2" type="Button" parent="Master" unique_id=1724067933]
+layout_mode = 0
+offset_left = 573.0
+offset_top = 328.0
+offset_right = 616.0
+offset_bottom = 371.0
+focus_mode = 0
+mouse_filter = 2
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "→"

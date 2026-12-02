@@ -32,9 +32,16 @@ enum SHAPE{CIRCLE, RECTANGLE}
 		min_scale = to
 		queue_redraw()
 
+## Disable if pressed a certain input.
 @export var input_disable := ""
 enum TYPE {NONE, ON_FLOOR, MIDAIR}
+## Disable by relation to the ground.
 @export var type_disable := TYPE.NONE
+## Disable if in a certain PlayerState.
+@export var state_disable :GDScript
+
+## An optional layout for the tutorial overlay to show during this timeslow.
+@export var tutorial_layout :Dictionary[NodePath, Dictionary]
 
 var player :Player:
 	get(): return GameState.player
@@ -55,8 +62,21 @@ func _process(_delta: float) -> void:
 	if not Engine.is_editor_hint():
 		dist = get_slow()
 		
+		var target_slow := get_scale_for_dist(dist)
+		
 		if dist != -1. and not disable_toggle:
-			Engine.time_scale = get_scale_for_dist(dist)
+			
+			# About to hit zero. Start overlay, if there is one.
+			if abs(target_slow - min_scale) < 0.0001 and Engine.time_scale != target_slow:
+				
+				print(Engine.time_scale , " v " , min_scale)
+				
+				if not tutorial_layout.is_empty():
+					print("Opening.")
+					TutorialOverlay.load_layout(tutorial_layout)
+				
+			Engine.time_scale = target_slow
+			
 			was_slowing = true
 			
 			if disable_condition():
@@ -65,13 +85,27 @@ func _process(_delta: float) -> void:
 			# Reset the time_scale back to normal
 			Engine.time_scale = 1.0
 			
+			# Close the overlay if we opened one.
+			if not tutorial_layout.is_empty():
+				TutorialOverlay.close_overlay()
+			
 			was_slowing = false
 		
 		if dist == -1.:
 			disable_toggle = false
 
 func disable_condition() -> bool:
-	return (Input.is_action_pressed(input_disable) if InputMap.has_action(input_disable) else false) or should_disable()
+	
+	var is_input_disabling = false
+	var is_state_disabling = false
+	
+	if InputMap.has_action(input_disable):
+		is_input_disabling = Input.is_action_pressed(input_disable)
+	
+	if state_disable and GameState.player:
+		is_state_disabling = is_instance_of(GameState.player.get_current_state(), state_disable)
+	
+	return is_input_disabling or is_state_disabling or should_disable()
 
 func should_disable() -> bool:
 	

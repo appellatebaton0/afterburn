@@ -19,6 +19,10 @@ enum Type {CUTOUT, TEXT, INDICATOR, NONE}
 
 var _controls :Array[Control]
 
+## How long it takes for a button to go down and up agains.
+const BUTTON_INTERVAL := 1.5 
+var _button_timer := 0.0
+
 # The tweens used for the animations.
 var _tweens :Dictionary[Node, Tween] = {}
 func _reset_tween(for_node :Node) -> Tween:
@@ -31,7 +35,7 @@ func _reset_tween(for_node :Node) -> Tween:
 	if _tween and _tween.is_running():
 		_tween.kill()
 	
-	_tween = create_tween().set_parallel()
+	_tween = create_tween().set_parallel().set_ignore_time_scale()
 	
 	_tweens[for_node] = _tween
 	
@@ -46,9 +50,18 @@ func _ready() -> void:
 	for child in find_children("", "Control"):
 		register(child)
 	
-	if not Engine.is_editor_hint():
-		## Make sure the overlay's closed.
-		close_overlay()
+	## Make sure the overlay's closed.
+	close_overlay()
+
+func _process(delta: float) -> void:
+	_button_timer += delta / Engine.time_scale
+	
+	for control in _controls:
+		if get_type(control) == Type.INDICATOR:
+			control.button_pressed = _button_timer < BUTTON_INTERVAL / 2.
+	
+	if _button_timer >= BUTTON_INTERVAL:
+		_button_timer = 0.0
 
 ## -- Overlay Management -- ##
 
@@ -58,7 +71,15 @@ func save() -> Dictionary[NodePath, Dictionary]:
 	var dict :Dictionary[NodePath, Dictionary]
 	
 	for control in _controls:
-		dict[get_path_to(control)] = save_single(control)
+		
+		if control == null: continue
+		
+		var path := get_path_to(control)
+		
+		if path.is_empty(): continue
+		if not control.visible: continue
+		
+		dict[path] = save_single(control)
 	
 	return dict
 
@@ -74,7 +95,8 @@ func save_single(control :Control) -> Dictionary[String, Variant]:
 	data["used"] = true
 	
 	for property in ["position", "size", "text"]:
-		data[property] = control.get(property)
+		if control.get(property) != null:
+			data[property] = control.get(property)
 	
 	return data
 
@@ -84,37 +106,51 @@ func load_layout(layout :Dictionary[NodePath, Dictionary], open := true) -> void
 	if open and not master.visible:
 		open_overlay()
 	
+	var _remaining := _controls.duplicate()
+	
 	for path in layout:
 		
 		# Figure out the node and data.
 		var control :Control = get_node(path)
+		
+		if not control: continue
+		
+		_remaining.erase(control)
 		
 		var data :Dictionary[String, Variant]
 		data.assign(layout[path])
 		
 		# Load it.
 		load_single(control, data)
+	
+	# Any that aren't noted down are considered unused.
+	for control in _remaining:
+		print("REM: ", control)
+		load_single(control, {"used": false})
 
 ## Loads the information for a single control. Tween must be running.
 func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
+	
+	print(control, " -> ", data)
 	
 	var _tween = _reset_tween(control)
 	
 	var type := get_type(control)
 	
 	# This control is unused but visible. Tween out accordingly.
-	if not data["used"] and control.visible:
+	if not data["used"] :
 		
-		# Each type's method for tweening out.
-		match type:
-			Type.CUTOUT:
-				_tween.tween_property(control, "position", control.position + (control.size / 2.), 0.3)
-				_tween.tween_property(control, "size", Vector2.ZERO, 0.3)
-			Type.TEXT:
-				_tween.tween_property(control, "visible_ratio", 0.0, 0.3)
-			_: # Buttons and unidentifieds both just fade out.
-				_tween.tween_property(control, "self_modulate:a", 0.0, 0.3)
-		
+		if control.visible:
+			# Each type's method for tweening out.
+			match type:
+				Type.CUTOUT:
+					_tween.tween_property(control, "position", control.position + (control.size / 2.), 0.3)
+					_tween.tween_property(control, "size", Vector2.ZERO, 0.3)
+				Type.TEXT:
+					_tween.tween_property(control, "visible_ratio", 0.0, 0.3)
+				_: # Buttons and unidentifieds both just fade out.
+					_tween.tween_property(control, "self_modulate:a", 0.0, 0.3)
+			
 		_tween.chain().tween_callback(control.hide)
 		
 		return
@@ -132,22 +168,20 @@ func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
 				control.size = data["size"]
 				
 				if type == Type.INDICATOR:
-					control.modulate.a = 0.0
+					control.self_modulate.a = 0.0
 		control.show()
 	
-	# Otherwise, we gotta tween to the target transformation.
+	# Make sure everything's tweened to where it should be.
+	if type == Type.TEXT:
+		
+		if control.text != data["text"]:
+			_tween.tween_property(control, "visible_ratio", 0.0, 0.1)
+		_tween.chain().tween_property(control, "position", data["position"], 0.3)
+		_tween.tween_property(control, "size", data["size"], 0.3)
+	
 	else:
-		
-		if type == Type.TEXT:
-			
-			if control.text != data["text"]:
-				_tween.tween_property(control, "visible_ratio", 0.0, 0.1)
-			_tween.chain().tween_property(control, "position", data["position"], 0.3)
-			_tween.tween_property(control, "size", data["size"], 0.3)
-		
-		else:
-			_tween.tween_property(control, "position", data["position"], 0.3)
-			_tween.tween_property(control, "size", data["size"], 0.3)
+		_tween.tween_property(control, "position", data["position"], 0.3)
+		_tween.tween_property(control, "size", data["size"], 0.3)
 	
 	# Do the other tweening in that's specific for each object.
 	match type:
@@ -158,7 +192,7 @@ func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
 			pass # Cutouts are already done.
 		_:
 			control.set("text", data["text"])
-			_tween.tween_property(control, "modulate:a", 1.0, 0.3)
+			_tween.tween_property(control, "self_modulate:a", 1.0, 0.3)
 
 ## Brings up the overlay
 func open_overlay() -> void:

@@ -3,6 +3,8 @@ class_name PlatformingPlayerState extends PlayerState
 
 ## Whether the player can jump right now.
 static var can_jump := true
+## Whether the player can pass through semisolids right now.
+static var can_passthrough := true
 
 const JUMP_SFX := preload("res://Assets/SFX/SkateboardJump.wav")
 const LAND_SFX := preload("res://Assets/SFX/SkateboardLand.wav")
@@ -143,6 +145,9 @@ func try_jump() -> bool:
 		
 		return true
 	return false
+
+func can_pass_semisolids() -> bool:
+	return Input.is_action_pressed("Down") and can_passthrough
 
 ## Solve for the jump force using the jump height and time.
 func get_jump_force() -> float:

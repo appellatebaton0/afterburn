@@ -3,9 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://oq8be8i474yf" path="res://Scenes/Obstacle/Obstacle.tscn" id="1_w7w38"]
 [ext_resource type="PackedScene" uid="uid://ddgoqw1buh0bc" path="res://Scenes/SemiSolid/SemiSolid.tscn" id="2_n3ycm"]
 [ext_resource type="Script" uid="uid://d2lq5f6krr2al" path="res://Scripts/Utilities/Tools/TimeSlow.gd" id="3_1oc1e"]
+[ext_resource type="Script" uid="uid://dph62otbitl2l" path="res://Scripts/PlayerState/States/Temporary/Sliding.gd" id="4_1oc1e"]
 [ext_resource type="Script" uid="uid://dtkcrn1d51yuy" path="res://Scripts/Utilities/Tools/InputBlocker.gd" id="4_tq6py"]
+[ext_resource type="Script" uid="uid://bg04pjqtbdxp0" path="res://Scripts/PlayerState/States/Temporary/Dashing.gd" id="5_tq6py"]
+[ext_resource type="PackedScene" uid="uid://b5f4yng8qqpmb" path="res://Scenes/Crystal/Crystal.tscn" id="5_w7w38"]
 
 [node name="Tutorial" type="Node" unique_id=1772586821]
+metadata/width = 50000.0
 
 [node name="Obstacle" parent="." unique_id=924494950 instance=ExtResource("1_w7w38")]
 position = Vector2(6233, -253)
@@ -15,9 +19,42 @@ standalone = true
 position = Vector2(12802, -1058)
 standalone = true
 
+[node name="Obstacle3" parent="." unique_id=1877101261 instance=ExtResource("1_w7w38")]
+position = Vector2(17685, -253)
+standalone = true
+
+[node name="Obstacle4" parent="." unique_id=304391597 instance=ExtResource("1_w7w38")]
+position = Vector2(18240, -253)
+standalone = true
+
+[node name="Obstacle5" parent="." unique_id=285655047 instance=ExtResource("1_w7w38")]
+position = Vector2(18807, -253)
+standalone = true
+
+[node name="Obstacle6" parent="." unique_id=1599931970 instance=ExtResource("1_w7w38")]
+position = Vector2(19366, -253)
+standalone = true
+
+[node name="Obstacle8" parent="." unique_id=1675929361 instance=ExtResource("1_w7w38")]
+position = Vector2(29487, -1846)
+standalone = true
+
+[node name="Obstacle9" parent="." unique_id=308465064 instance=ExtResource("1_w7w38")]
+position = Vector2(30054, -1846)
+standalone = true
+
 [node name="SemiSolid" parent="." unique_id=162981692 instance=ExtResource("2_n3ycm")]
 position = Vector2(12483, 0)
 width = 1
+
+[node name="SemiSolid2" parent="." unique_id=1348911874 instance=ExtResource("2_n3ycm")]
+position = Vector2(19651, 0)
+width = 16
+
+[node name="SemiSolid3" parent="." unique_id=121046032 instance=ExtResource("2_n3ycm")]
+position = Vector2(28611, -800)
+width = 3
+_height = 1
 
 [node name="TimeSlow" type="Node2D" parent="." unique_id=1605834785]
 position = Vector2(6054, -279)
@@ -26,6 +63,25 @@ radius = 1053.1
 min_scale = 0.0
 input_disable = "Jump"
 type_disable = 2
+tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(310, 423),
+"size": Vector2(120, 113),
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(256, 306),
+"size": Vector2(237, 53),
+"text": "Jump Over [color=red]Obstacles[/color]",
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(320, 367),
+"size": Vector2(99, 43),
+"text": "Space",
+"used": true
+})
+})
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
 [node name="TimeSlow2" type="Node2D" parent="." unique_id=1887690501]
@@ -34,35 +90,260 @@ script = ExtResource("3_1oc1e")
 radius = 1053.1
 min_scale = 0.0
 input_disable = "Slide"
-type_disable = 2
+state_disable = ExtResource("4_1oc1e")
+tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(308, 335),
+"size": Vector2(122, 201),
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(445, 359),
+"size": Vector2(237, 93.5),
+"text": "Slide Under [color=red]Obstacles[/color]
+
+
+or",
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(496, 413),
+"size": Vector2(43, 43),
+"text": "A",
+"used": true
+}),
+NodePath("Master/Button2"): Dictionary[String, Variant]({
+"position": Vector2(586, 413),
+"size": Vector2(43, 43),
+"text": "←",
+"used": true
+})
+})
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
-[node name="InputBlocker" type="Node2D" parent="." unique_id=1021267930]
-position = Vector2(593, -686)
-script = ExtResource("4_tq6py")
-shape = 1
-dimensions = Vector2(7500, 2000)
-max_dim = 7500.0
+[node name="TimeSlow3" type="Node2D" parent="." unique_id=1598887653]
+position = Vector2(17103, -279)
+script = ExtResource("3_1oc1e")
+radius = 650.0
+min_scale = 0.0
+input_disable = "Jump"
+type_disable = 2
+tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(-19, -12),
+"size": Vector2(1195, 675),
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(346, 363),
+"size": Vector2(81, 52),
+"text": "Space",
+"used": true
+})
+})
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
-[node name="InputBlocker3" type="Node2D" parent="." unique_id=1864879748]
-position = Vector2(9096, -686)
-script = ExtResource("4_tq6py")
-shape = 1
-dimensions = Vector2(3750, 2000)
-max_dim = 3750.0
+[node name="TimeSlow4" type="Node2D" parent="." unique_id=1855158293]
+position = Vector2(23963, -1050)
+script = ExtResource("3_1oc1e")
+radius = 1053.1
+min_scale = 0.0
+input_disable = "Jump"
+type_disable = 2
+tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(308, 335),
+"size": Vector2(122, 201),
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(445, 359),
+"size": Vector2(237, 93.5),
+"text": "Slide Under [color=red]Obstacles[/color]
 
-[node name="InputBlocker2" type="Node2D" parent="." unique_id=893479018]
-position = Vector2(5729, -686)
+
+or",
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(496, 413),
+"size": Vector2(43, 43),
+"text": "A",
+"used": true
+}),
+NodePath("Master/Button2"): Dictionary[String, Variant]({
+"position": Vector2(586, 413),
+"size": Vector2(43, 43),
+"text": "←",
+"used": true
+})
+})
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
+[node name="TimeSlow5" type="Node2D" parent="." unique_id=161044991]
+position = Vector2(28737, -1050)
+script = ExtResource("3_1oc1e")
+radius = 1053.1
+min_scale = 0.0
+input_disable = "Down"
+type_disable = 2
+tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(308, 335),
+"size": Vector2(122, 201),
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(445, 359),
+"size": Vector2(237, 93.5),
+"text": "Slide Under [color=red]Obstacles[/color]
+
+
+or",
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(496, 413),
+"size": Vector2(43, 43),
+"text": "A",
+"used": true
+}),
+NodePath("Master/Button2"): Dictionary[String, Variant]({
+"position": Vector2(586, 413),
+"size": Vector2(43, 43),
+"text": "←",
+"used": true
+})
+})
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
+[node name="TimeSlow6" type="Node2D" parent="." unique_id=430254023]
+position = Vector2(18646, -1025)
+script = ExtResource("3_1oc1e")
+radius = 700.0
+easing = -4.0
+min_scale = 0.0
+input_disable = "Dash"
+state_disable = ExtResource("5_tq6py")
+tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(-19, -12),
+"size": Vector2(1195, 675),
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(432, 274),
+"size": Vector2(237, 93.5),
+"text": "Dash Over [color=red]Obstacles[/color]
+
+
+or",
+"used": true
+}),
+NodePath("Master/Button"): Dictionary[String, Variant]({
+"position": Vector2(484, 326),
+"size": Vector2(43, 43),
+"text": "D",
+"used": true
+}),
+NodePath("Master/Button2"): Dictionary[String, Variant]({
+"position": Vector2(573, 328),
+"size": Vector2(43, 43),
+"text": "→",
+"used": true
+})
+})
+metadata/_custom_type_script = "uid://d2lq5f6krr2al"
+
+[node name="InputBlocker" type="Polygon2D" parent="." unique_id=407164712]
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(4430, -1, 4780, -1284, -5816, -1431, -5909, 164)
+uv = PackedVector2Array(5091, -1, 5209, -1284, -127, -1365, -177, 186)
+script = ExtResource("4_tq6py")
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker2" type="Polygon2D" parent="." unique_id=337444510]
+position = Vector2(4300, -6)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(2509, -1236, 642, -1316, 209, 13, 1871, 11)
 script = ExtResource("4_tq6py")
 can_jump = true
-shape = 1
-dimensions = Vector2(2750, 2000)
-max_dim = 2750.0
+can_pass = null
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
-[node name="InputBlocker4" type="Node2D" parent="." unique_id=1150897937]
-position = Vector2(12569, -686)
+[node name="InputBlocker3" type="Polygon2D" parent="." unique_id=730324183]
+position = Vector2(4300, -6)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(1932, -1, 2527, -1244, 8222, -1266, 7840, -1190, 7221, -877, 7037, -20)
+script = ExtResource("4_tq6py")
+can_pass = null
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker4" type="Polygon2D" parent="." unique_id=673248738]
+position = Vector2(4256.9995, -1)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(7308.0005, -876, 7129.0005, -14, 8796, -5, 8480, -1291, 7934.0005, -1176)
 script = ExtResource("4_tq6py")
 can_slide = true
-shape = 1
-dimensions = Vector2(3000, 2000)
-max_dim = 3000.0
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker5" type="Polygon2D" parent="." unique_id=886840705]
+position = Vector2(10350, -6)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(2745, 8, 2462, -1281, 6782, -1977, 6967, -1203, 5910, -388, 5922, -8)
+script = ExtResource("4_tq6py")
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker6" type="Polygon2D" parent="." unique_id=771666843]
+position = Vector2(13899, -45)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(2404, 43, 2397, -342, 3423, -1140, 3478, -837, 3610, 63)
+script = ExtResource("4_tq6py")
+can_jump = true
+can_pass = null
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker7" type="Polygon2D" parent="." unique_id=2028450089]
+position = Vector2(15769, -1491)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(1389, -473, 1713, 879, 3743, 870, 4143, -482)
+script = ExtResource("4_tq6py")
+can_dash = true
+can_pass = null
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker8" type="Polygon2D" parent="." unique_id=918822721]
+position = Vector2(24641, -87)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(3517, 82, 3029, -607, 3081, -1625, 3977, -2143, 4484, 47)
+script = ExtResource("4_tq6py")
+can_pass = true
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker9" type="Polygon2D" parent="." unique_id=670571052]
+position = Vector2(28569, -87)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(620, 45, 111, -2148, 3733, -1434, 3754, 56)
+script = ExtResource("4_tq6py")
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker10" type="Polygon2D" parent="." unique_id=986768626]
+position = Vector2(19901, -87)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(-576, 264, 111, -2148, 2398, -2719, 3025, -643, 5184, -690, 4374, -3481, 7985, -2992, 7660, -1207, 7825, 71)
+script = ExtResource("4_tq6py")
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="InputBlocker11" type="Polygon2D" parent="." unique_id=1866591672]
+position = Vector2(19901, -87)
+color = Color(1, 0.56, 0.09, 0.18)
+polygon = PackedVector2Array(2529, -2714, 4328, -3468, 5115, -728, 3072, -695)
+script = ExtResource("4_tq6py")
+can_jump = true
+metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
+
+[node name="Crystal" parent="." unique_id=2023788585 instance=ExtResource("5_w7w38")]
+position = Vector2(24878, -2121)
+
+[node name="Crystal2" parent="." unique_id=284566947 instance=ExtResource("5_w7w38")]
+position = Vector2(30363, -364)

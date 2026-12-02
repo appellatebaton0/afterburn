@@ -48,9 +48,10 @@ const REGION_WIDTH_VARIANCE := 0.0
 
 
 # - Preloads & Paths - #
-const REGION_PATH  := "res://Assets/Resources/Regions/"
-const QUEUE_PATH   := "res://Assets/Resources/SpawnQueues/"
-const GROUND_SCENE := preload("res://Scenes/Ground/Ground.tscn")
+const REGION_PATH    := "res://Assets/Resources/Regions/"
+const QUEUE_PATH     := "res://Assets/Resources/SpawnQueues/"
+const GROUND_SCENE   := preload("res://Scenes/Ground/Ground.tscn")
+const TUTORIAL_SCENE := preload("res://Scenes/Tutorial/Tutorial.tscn")
 
 #endregion
 
@@ -83,6 +84,18 @@ var region_start_distance := 0.0
 func _ready() -> void:
 	HUD.opacity = 1.0 
 	HUD.show()
+	
+	## Make the tutorial if necessary.
+	if not TutorialOverlay.is_trigger_complete("gameplay"):
+		
+		# Make and add the scene.
+		var tut := TUTORIAL_SCENE.instantiate()
+		add_child(tut)
+		
+		# Offset the normal spawning by the tutorial width.
+		start_distance += tut.get_meta("width", 0.0)
+		
+	
 	
 	for queue in _queues:
 		queue.add_offset(start_distance)
