@@ -110,9 +110,10 @@ func manage_sfx(delta :float, land := true, roll := true) -> void:
 		var target_volume := 0.0
 		
 		if _was_on_floor:
-			target_volume = clampf(_player.velocity.x / move_speed, 0.0, 0.8)
+			# Account for timescale so the rolling pauses during timefreezes.
+			target_volume = clampf((_player.velocity.x / move_speed) * Engine.time_scale, 0.0, 0.8)
 		
-		rolling.volume_linear = move_toward(rolling.volume_linear, target_volume, delta)
+		rolling.volume_linear = move_toward(rolling.volume_linear, target_volume, delta / max(Engine.time_scale, 0.0001))
 	
 
 ## Manage the player's gravity.

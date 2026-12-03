@@ -3,15 +3,40 @@ extends CanvasLayer
 
 ## Define Control nodes.
 @onready var main := $HUD
-@onready var pause_button :Button = $HUD/PauseButton
-@onready var pause_popup   :ColorRect = $PauseScreen
-@onready var resume_button :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Resume
-@onready var quit_button   :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Quit
+@onready var pause_button   :Button    = $HUD/PauseButton
+@onready var pause_popup    :ColorRect = $PauseScreen
+@onready var resume_button  :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Resume
+@onready var quit_button    :Button    = $PauseScreen/PanelContainer/VBoxContainer/HBoxContainer/Quit
+@onready var gadget_box :HBoxContainer = $HUD/GadgetBox
 
 @export var opacity :float = 0.0:
 	set(to):
 		main.modulate.a = to
 		opacity = to
+
+@export var layouts :Array[Dictionary]
+var tutorial_index := -1 ## How far along in the tutorial the player is.
+
+## Progress the tutorial by one index.
+func progress_tutorial() -> void:
+	tutorial_index += 1
+	
+	# If we're all done, finish it.
+	if tutorial_index > layouts.size() - 1:
+		
+		Engine.time_scale = 1.0
+		
+		TutorialOverlay.close_overlay()
+		TutorialOverlay.trigger("hud")
+		
+		return
+	
+	Engine.time_scale = 0.0
+	
+	var layout :Dictionary[NodePath, Dictionary]
+	layout.assign(layouts[tutorial_index])
+	
+	TutorialOverlay.load_layout(layout)
 
 @onready var _pause_menu_open := pause_popup.visible
 
@@ -26,12 +51,26 @@ func _ready() -> void:
 	
 	await SaveSystem.loaded
 	
-	TutorialOverlay.triggered.connect(_update)
-	_update()
+	for button in gadget_box.get_children():
+		if button is GadgetButton:
+			button.activated.connect(_on_gadget_activated)
+	
+	GameState.run_began.connect(_update)
 
-func _update() -> void:
-	print(TutorialOverlay.is_trigger_complete("gameplay"))
+func _update(..._a) -> void:
+	
+	tutorial_index = -1
+	
 	pause_button.visible = TutorialOverlay.is_trigger_complete("gameplay")
+	
+	if not TutorialOverlay.is_trigger_complete("hud") and GameState.get_full_gadget_slots() > 0:
+		progress_tutorial()
+	else:
+		TutorialOverlay.close_overlay()
+
+func _on_gadget_activated() -> void:
+	if tutorial_index == 0:
+		progress_tutorial()
 
 func open_pause_menu() -> void:
 	

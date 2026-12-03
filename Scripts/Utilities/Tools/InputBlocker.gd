@@ -27,9 +27,6 @@ func _process(_delta: float) -> void:
 	# If supposed to start blocking, do that.
 	if within_block() and not was_blocking:
 		
-		
-		print(self, " Blocking.")
-		
 		was_blocking = true
 		
 		Player.can_use_gadgets          = can_gadget
@@ -39,8 +36,6 @@ func _process(_delta: float) -> void:
 	
 	# If supposed to stop blocking, do that.
 	elif not within_block() and was_blocking:
-		
-		print(self, " Unblocking.")
 		
 		was_blocking = false
 		

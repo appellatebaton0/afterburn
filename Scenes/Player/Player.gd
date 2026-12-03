@@ -121,22 +121,6 @@ func update_semisolid_collision() -> void:
 	# AND with the layer, setting the bit to its correct value.
 	collision_mask = collision_mask & layer
 
-# Gadget Transitioning
-func _input(event: InputEvent) -> void:
-	
-	if not can_use_gadgets: return 
-	
-	## Try transitioning to gadgets
-	for idx in GameState.GADGET_EQUIP_LIMIT:
-		var gadget := GameState.get_equipped_gadgets()[idx]
-		
-		if not gadget: continue
-		
-		## Make sure player's trying to transition.
-		if not event.is_action_pressed("Gadget" + str(idx + 1)): continue
-		
-		activate_gadget(gadget)
-
 #endregion
 
 ## -- Helper Functions -- ##
@@ -246,5 +230,6 @@ func binary(integer :int) -> String:
 		index *= 2
 	
 	return string
+
 
 #endregion

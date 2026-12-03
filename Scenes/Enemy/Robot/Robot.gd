@@ -16,6 +16,7 @@ const HEIGHT := 1024.
 func _physics_process(delta: float) -> void:
 	
 	if Engine.is_editor_hint(): return
+	if global_position.x > GameState.distance_traveled + 12000.0: return
 	
 	# Simple gravity.
 	if not is_on_floor():

@@ -1,6 +1,8 @@
 class_name GadgetButton extends Button
 ## A button that reflects the state and allows the usage of an equipped gadget.
 
+signal activated
+
 @export var index := 0 ## The index in GameState's equipped gadgets this is for.
 
 var _gadget :Gadget
@@ -22,6 +24,7 @@ func _ready() -> void:
 
 func _pressed() -> void:
 	GameState.player.activate_gadget(_gadget)
+	activated.emit()
 
 func _process(delta: float) -> void:
 	
@@ -47,3 +50,15 @@ func _process(delta: float) -> void:
 		material.set_shader_parameter("threshold", lerp(_from, _goal, Utils.get_halflife_weight(0.3, delta)))
 	
 	disabled = _gadget.remaining_cooldown() > 0
+
+
+# Using the number keys
+func _input(event: InputEvent) -> void:
+	
+	if not Player.can_use_gadgets: return 
+	
+	if not _gadget: return
+	
+	## Make sure player's trying to transition.
+	if event.is_action_pressed("Gadget" + str(index)):
+		_pressed()

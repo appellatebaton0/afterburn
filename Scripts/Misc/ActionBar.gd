@@ -11,6 +11,7 @@ func activate(duration :float) -> void:
 func _ready() -> void:
 	max_value = 1.0
 	step = 0.0001
+	modulate.a = 0.0
 
 func _process(delta: float) -> void:
 	if _duration != -1.0:

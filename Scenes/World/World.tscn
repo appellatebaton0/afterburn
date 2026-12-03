@@ -20,6 +20,39 @@ colors = PackedColorArray(0.5647059, 0.41568628, 0.627451, 1, 0.6392157, 0.66274
 gradient = SubResource("Gradient_0d0er")
 fill_from = Vector2(1, 1)
 
+[sub_resource type="Gradient" id="Gradient_ng1ea"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.26, 0.26, 0.26, 0.30588236)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_eeywy"]
+gradient = SubResource("Gradient_ng1ea")
+width = 32
+height = 32
+
+[sub_resource type="Curve" id="Curve_gocib"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.19494203, 1), 0.0, 0.0, 0, 0, Vector2(0.65331924, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_t3x5u"]
+curve = SubResource("Curve_gocib")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ioi65"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8000, 5600, 1)
+angle_min = 1.0728835e-05
+angle_max = 720.0
+direction = Vector3(-0.4, 1, 0)
+spread = 25.0
+initial_velocity_min = 775.56
+initial_velocity_max = 981.38995
+angular_velocity_min = -329.38
+angular_velocity_max = 326.56998
+gravity = Vector3(0, 128, 0)
+scale_min = 0.59999996
+scale_max = 0.79999995
+alpha_curve = SubResource("CurveTexture_t3x5u")
+
 [node name="World" type="Node2D" unique_id=1091153653 groups=["World"]]
 script = ExtResource("1_5jr8x")
 
@@ -68,6 +101,15 @@ scroll_scale = Vector2(0.9, 1)
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("2_27jhl")]
 z_index = 2
 position = Vector2(-2992, -833)
+
+[node name="AmbientParticles" type="GPUParticles2D" parent="Player" unique_id=994067154]
+z_index = 4
+position = Vector2(6717, -4035)
+amount = 196
+texture = SubResource("GradientTexture2D_eeywy")
+lifetime = 3.0
+visibility_rect = Rect2(-8000, -5000, 10000, 10000)
+process_material = SubResource("ParticleProcessMaterial_ioi65")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360 node_paths=PackedStringArray("target")]
 position = Vector2(-1796, -1279)

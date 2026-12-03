@@ -25,8 +25,8 @@ const SNAP_MARGIN := 100.0
 ## Hitboxes to enable when gadget starts.
 @export var energy_hitboxes :Array[Node]
 
-## The trail that follows after the player with this state active.
-@export var trail :Line2D
+## The sprite displayed whilest in this state.
+@export var sprite :CanvasItem
 
 ## Make the inputs for up and down.
 @onready var up_input := BufferedInput.new("Jump", is_at_goal)
@@ -46,6 +46,9 @@ var _level :int = 0:
 func get_target_y() -> float:
 	return (_level - 0.5) * -SemiSolid.HEIGHT
 
+func get_default_animation() -> String:
+	return "Blank"
+
 ## Figure out the starting level from the player's starting position.
 func on_enter(..._args:Array) -> void:
 	
@@ -56,13 +59,12 @@ func on_enter(..._args:Array) -> void:
 	toggle_hitboxes(default_hitboxes, false)
 	toggle_hitboxes(energy_hitboxes,  true)
 	
-	trail.show()
-	trail._on_reset()
+	sprite.show()
 
 func on_exit(..._args:Array) -> void:
 	toggle_hitboxes(default_hitboxes, true)
 	toggle_hitboxes(energy_hitboxes,  false)
-	trail.hide()
+	sprite.hide()
 
 func _player_physics_process(delta:float):
 	

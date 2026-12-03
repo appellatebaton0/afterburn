@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bhi26egirvj3x" path="res://Assets/Textures/Player/PlayerJumpDown.png" id="12_epg6k"]
 [ext_resource type="Script" uid="uid://dp3thicpsrpsp" path="res://Scripts/PlayerState/States/Gadgets/Sapper.gd" id="12_spxdj"]
 [ext_resource type="Script" uid="uid://doxg3ehd1s6lc" path="res://Scripts/Misc/ActionBar.gd" id="18_0objx"]
+[ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="18_w71ue"]
 [ext_resource type="AudioStream" uid="uid://c21suouw62kv5" path="res://Assets/SFX/SkateboardRolling.wav" id="19_w71ue"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
@@ -27,6 +28,10 @@ size = Vector2(464, 624)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jmcll"]
 size = Vector2(128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6bkq"]
+atlas = ExtResource("10_0kmp4")
+region = Rect2(1024, 2048, 512, 512)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ji083"]
 atlas = ExtResource("7_fk5o5")
@@ -380,6 +385,14 @@ region = Rect2(512, 2048, 512, 512)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_r6bkq")
+}],
+"loop": 1,
+"name": &"Blank",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ji083")
 }, {
 "duration": 1.0,
@@ -682,66 +695,128 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="Curve" id="Curve_w71ue"]
+_data = [Vector2(0, 0.18012422), 0.0, 0.0, 0, 0, Vector2(0.20417853, 1), 0.0, 0.0, 0, 0, Vector2(0.31149098, 0.21842653), 0.0, 0.0, 0, 0, Vector2(0.49287748, 1), 0.0, 0.0, 0, 0, Vector2(0.6220323, 0.2122153), 0.0, 0.0, 0, 0, Vector2(0.7445394, 1), 0.0, 0.0, 0, 0, Vector2(0.8442545, 0.2163561), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 8
+
 [sub_resource type="GDScript" id="GDScript_xf4i5"]
 script/source = "@tool
 extends Line2D
 ## Creates a trail as its global_position changes.
 
-@export var trail_segments:int = 2:
-	set(to):
-		# Clip [points] to [to] items
-		var new_points = points.duplicate()
-		new_points.resize(to)
-		points = new_points
-		
-		trail_segments = to
-@export var follow_speed:float = 40.0
+@export var interval := 3.0
 
-@onready var start_pos := global_position
+@export var snap_step := 0.0
+@export var snap_variance := 0.0
 
-func get_follow_point() -> Vector2:
-	return Vector2.ZERO
- 
-func _ready() -> void: 
-	last_position = global_position
+var _timer := 0.0
+var _last_position :Vector2
 
-var last_position := Vector2.ZERO
+var _position_delta :Vector2
+
+func _ready() -> void:
+	_last_position = global_position
+
 func _process(delta: float) -> void:
 	
-	for i in trail_segments:
-		# print(to_local(followee.global_position))
-		#print(i)
-		if i == 0:
-			set_point_position(i, Vector2.ZERO)
-		else:
-			var additor := Vector2.ZERO
-			if global_position != last_position:
-				additor = (last_position - global_position)
-			set_point_position(i, get_new_position(i, additor, delta))
+	_position_delta = _last_position - global_position
+	_last_position = global_position
 	
-	last_position = global_position
+	# Effectively make the points in global space instead of local space.
+	for i in get_point_count():
+		set_point_position(i, get_point_position(i) + _position_delta)
+	
+	_timer += delta
+	
+	if _timer >= interval:
+		
+		register_position()
+		
+		_timer = 0
 
-func get_new_position(index:int, additor:Vector2, delta:float) -> Vector2:
-	var from := get_point_position(index) + additor
-	var to := get_point_position(index - 1)
+## Register the current global position to the list.
+func register_position() -> void:
 	
-	var amount := from.direction_to(to) * (from.distance_to(to) * delta * follow_speed)
+	var _points := Array(points)
 	
-	var result:Vector2
-	result.x = move_toward(from.x, to.x, abs(amount.x))
-	result.y = move_toward(from.y, to.y, abs(amount.y))
+	_points.pop_front()
 	
-	return result
+	if snap_step <= 0.0:
+		_points.append(Vector2.ZERO)
 	
-
-func _on_reset():
-	var new_points:Array[Vector2]
-	for i in trail_segments: new_points.append(Vector2.ZERO)
+	else:
+		
+		var from :Vector2 = _points.back()
+		var additor := -from
+		
+		var variance := randf() * snap_variance
+		
+		additor = additor.normalized() * (roundf((additor.distance_to(Vector2.ZERO) + variance) / snap_step) * snap_step - variance)
+		
+		_points.append(from + additor)
+		
 	
-	points = new_points
+	points = PackedVector2Array(_points)
 	
-	last_position = start_pos
 "
+
+[sub_resource type="Curve" id="Curve_t3x5u"]
+_data = [Vector2(0, 0.5942528), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ioi65"]
+curve = SubResource("Curve_t3x5u")
+
+[sub_resource type="Curve" id="Curve_1e6p3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49841937, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_eeywy"]
+curve = SubResource("Curve_1e6p3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xf4i5"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 225.81
+initial_velocity_max = 264.91
+angular_velocity_min = 226.62997
+angular_velocity_max = 254.77998
+gravity = Vector3(0, 0, 0)
+scale_min = 0.25
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_eeywy")
+color = Color(0.7411765, 0.94509804, 1, 1)
+emission_curve = SubResource("CurveTexture_ioi65")
+
+[sub_resource type="Curve" id="Curve_yb677"]
+_data = [Vector2(0, 0.5942528), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8cj01"]
+curve = SubResource("Curve_yb677")
+
+[sub_resource type="Curve" id="Curve_i2g7t"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.49841937, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_io2mu"]
+curve = SubResource("Curve_i2g7t")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e5iqy"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 74.17
+spread = 180.0
+initial_velocity_min = 342.13
+initial_velocity_max = 381.22998
+angular_velocity_min = 226.62997
+angular_velocity_max = 254.77998
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 1.3
+scale_curve = SubResource("CurveTexture_io2mu")
+color = Color(0.7411765, 0.94509804, 1, 1)
+emission_curve = SubResource("CurveTexture_8cj01")
 
 [node name="Player" type="CharacterBody2D" unique_id=689587883 node_paths=PackedStringArray("default_state")]
 z_index = 5
@@ -844,7 +919,7 @@ rolling = NodePath("../../../SFX/Rolling")
 jump_land = NodePath("../../../SFX/Jump&Land")
 metadata/_custom_type_script = "uid://do3rqap4ldxos"
 
-[node name="EnergyConverter" type="Node" parent="States/Gadgets" unique_id=2032590856 node_paths=PackedStringArray("default_hitboxes", "energy_hitboxes", "trail")]
+[node name="EnergyConverter" type="Node" parent="States/Gadgets" unique_id=2032590856 node_paths=PackedStringArray("default_hitboxes", "energy_hitboxes", "sprite")]
 script = ExtResource("10_esmjy")
 transfer_time = 0.2
 max_speed = 5800.0
@@ -853,7 +928,7 @@ friction = 1500.0
 switch_boost = 350.0
 default_hitboxes = [NodePath("../../../NormalHitbox")]
 energy_hitboxes = [NodePath("../../../EnergyHitbox")]
-trail = NodePath("../../../Line2D")
+sprite = NodePath("../../../Line2D")
 metadata/_custom_type_script = "uid://bq182d3glklje"
 
 [node name="Geomagnet" type="Node" parent="States/Gadgets" unique_id=1473675301 node_paths=PackedStringArray("rolling", "jump_land")]
@@ -889,9 +964,8 @@ metadata/_custom_type_script = "uid://dp3thicpsrpsp"
 position = Vector2(-241, 0)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
-animation = &"Slide"
+animation = &"Blank"
 autoplay = "Idle"
-frame_progress = 0.5140628
 
 [node name="Label" type="Label" parent="." unique_id=532879031]
 visible = false
@@ -934,11 +1008,53 @@ metadata/_custom_type_script = "uid://doxg3ehd1s6lc"
 
 [node name="Line2D" type="Line2D" parent="." unique_id=940649298]
 visible = false
-points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-width = 100.0
+modulate = Color(1, 1, 1, 0.6666667)
+points = PackedVector2Array(88.845474, -30.197952, -70.416275, 23.933998, -79.778305, 27.116085, 81.02806, -27.54087, -92.55902, 31.46016, 77.25513, -26.258472, -82.34555, 27.98867, 80.81601, -27.468788, 84.67594, -28.78075, -86.12389, 29.2729, -90.32745, 30.701658, 92.09259, -31.301619, 92.46803, -31.42923, -67.708755, 23.01373, -70.57782, 23.988905, -91.01973, 30.936966, 76.77814, -26.096348, -85.140945, 28.938808, 94.17134, -32.008183, -78.22978, 26.589756, -80.05856, 27.211346, 77.06822, -26.19495, -92.961655, 31.597015, 86.81737, -29.508617, -90.94096, 30.910202, 72.17583, -24.532066, 93.81604, -31.887424, -70.28897, 23.89074, -87.52059, 29.747648, -92.59809, 31.473455)
+width = 70.0
+width_curve = SubResource("Curve_w71ue")
+default_color = Color(0.003921569, 0.7921569, 1, 1)
 script = SubResource("GDScript_xf4i5")
-trail_segments = 20
-follow_speed = 10.0
+interval = 0.01
+snap_step = 200.0
+snap_variance = 40.0
+
+[node name="Line2D" type="Line2D" parent="Line2D" unique_id=1887138750]
+visible = false
+modulate = Color(1, 1, 1, 0.6666667)
+position = Vector2(-39, -45)
+points = PackedVector2Array(-122.32965, 65.293106, 137.06644, -73.15883, -133.60034, 71.30881, 123.774536, -66.064316, -142.79892, 76.21852, 123.52588, -65.931595, -116.3042, 62.07704, -127.95179, 68.293915, 147.7597, -78.86633, -77.56569, 41.400467, -83.82437, 44.74102, -149.18784, 79.628586, 121.865906, -65.04558, 130.2834, -69.53839, -91.11714, 48.633507, -147.80298, 78.889404, 96.70036, -51.61354, 113.40515, -60.529675, -134.45538, 71.76517, 99.17056, -52.932, 111.18207, -59.343105, 149.49136, -79.79058, -148.07202, 79.03301, 77.12846, -41.1671, 78.51124, -41.90515, 81.61254, -43.560463, -146.04977, 77.95365, 145.70883, -77.771675, -126.95261, 67.76058, 125.408295, -66.93632)
+width = 70.0
+width_curve = SubResource("Curve_w71ue")
+default_color = Color(0.41960785, 0.8745098, 1, 1)
+script = SubResource("GDScript_xf4i5")
+interval = 0.02
+snap_step = 340.0
+snap_variance = 90.0
+
+[node name="Line2D2" type="Line2D" parent="Line2D" unique_id=709935946]
+visible = false
+modulate = Color(1, 1, 1, 0.6666667)
+position = Vector2(27, 55)
+points = PackedVector2Array(168.70432, 6.2242146, -99.60037, -3.6746778, 190.2219, 7.0180883, -121.61267, -4.486806, -188.54657, -6.95628, -198.39026, -7.3194556, 89.6051, 3.3059115, 182.23608, 6.72346, -138.58237, -5.1128893, -177.45303, -6.5469923, -184.5207, -6.8077483, 178.27351, 6.5772634, -176.44664, -6.5098624, 154.88722, 5.7144446, -168.60155, -6.220424, 147.70149, 5.4493318, -137.43999, -5.070741, -197.86368, -7.300026, 69.98529, 2.5820522, 195.68967, 7.219816, -130.18054, -4.802908, -192.41988, -7.0991793, 108.64818, 4.0084877, 183.8086, 6.7814713, 193.62645, 7.143693, -105.43935, -3.8901005, -121.73256, -4.4912257, -157.55249, -5.812773, -170.65565, -6.296204, 194.47746, 7.1750903)
+width = 60.0
+width_curve = SubResource("Curve_w71ue")
+default_color = Color(0.2901961, 0.84705883, 1, 1)
+script = SubResource("GDScript_xf4i5")
+interval = 0.01
+snap_step = 400.0
+snap_variance = 150.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Line2D" unique_id=1059753481]
+visible = false
+amount = 32
+texture = ExtResource("18_w71ue")
+process_material = SubResource("ParticleProcessMaterial_xf4i5")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="Line2D" unique_id=754274863]
+amount = 64
+texture = ExtResource("18_w71ue")
+lifetime = 0.3
+process_material = SubResource("ParticleProcessMaterial_e5iqy")
 
 [node name="SFX" type="Node2D" parent="." unique_id=1500622014]
 

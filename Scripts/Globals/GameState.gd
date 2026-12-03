@@ -37,7 +37,15 @@ func start_run() -> void:
 	await TransitionManager.transition()
 	
 	if get_tree().current_scene.scene_file_path == WORLD_PATH:
-		print("RELOAD -> ", get_tree().reload_current_scene())
+		
+		print("0")
+		get_tree().change_scene_to_node(Node.new())
+		print("1")
+		await get_tree().scene_changed
+		print("2")
+		get_tree().change_scene_to_file(WORLD_PATH)
+		print(3)
+		
 	else:
 		get_tree().change_scene_to_file(WORLD_PATH)
 	

@@ -52,7 +52,7 @@ theme_override_constants/separation = 15
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_4nqhs")
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 20
 text = "// NONE SELECTED //"
 horizontal_alignment = 1
 

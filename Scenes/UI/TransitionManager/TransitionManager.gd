@@ -33,7 +33,7 @@ func renew_tween(leave_dead := false) -> Tween:
 		_tween.kill()
 	# Create a new tween!
 	if !leave_dead:
-		_tween = create_tween()
+		_tween = create_tween().set_ignore_time_scale()
 	return _tween
 
 ## Starts a transition with the given specifications. This function can be

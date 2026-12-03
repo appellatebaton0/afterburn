@@ -51,6 +51,37 @@ shader_parameter/retention = 0.0
 [node name="HUD" type="CanvasLayer" unique_id=1785747986]
 process_mode = 3
 script = ExtResource("1_r8yvt")
+layouts = Array[Dictionary]([Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(11, 558),
+"size": Vector2(272, 79),
+"used": true
+}),
+NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
+"position": Vector2(14, 429),
+"size": Vector2(256, 67),
+"text": "Activate your equipped [color=#26ffde]Gadgets[/color] with the number keys / by clicking on them.",
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(28, 509),
+"size": Vector2(234, 47),
+"text": " 1               2               3
+|                |                |",
+"used": true
+}),
+NodePath("Master/LabelTemplate4"): Dictionary[String, Variant]({
+"position": Vector2(304, 536),
+"size": Vector2(233, 88),
+"text": "These icons will also show the [color=#26ffde]Gadgets'[/color] durations and cooldowns.",
+"used": true
+})
+})])
 
 [node name="HUD" type="MarginContainer" parent="." unique_id=1375459312]
 anchors_preset = 15

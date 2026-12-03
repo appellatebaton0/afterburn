@@ -490,7 +490,7 @@ position = Vector2(24878, -2121)
 position = Vector2(30363, -364)
 
 [node name="Robot" parent="." unique_id=86132183 instance=ExtResource("8_tq6py")]
-position = Vector2(51843, -577)
+position = Vector2(38698, -577)
 
 [node name="Drone" parent="." unique_id=1146437936 instance=ExtResource("9_7ovnm")]
 position = Vector2(60226, -548)

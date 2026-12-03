@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://dn7yowdnrst0k" path="res://Shaders/ScrollingViewport.gdshader" id="2_vr8mr"]
 [ext_resource type="PackedScene" uid="uid://bun0w0044p7bw" path="res://Scenes/UI/GadgetScreen/GadgetOverview/GadgetOverview.tscn" id="3_5afgq"]
 [ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbm/icbmss20.ttf" id="3_vr8mr"]
+[ext_resource type="Texture2D" uid="uid://rewpjhyhawqs" path="res://Assets/Textures/Icons/Replay.svg" id="4_vr8mr"]
 
 [sub_resource type="Gradient" id="Gradient_4mdqh"]
 offsets = PackedFloat32Array(0, 0.49367088, 0.5, 1)
@@ -39,6 +40,110 @@ spacing_glyph = 6
 
 [node name="GadgetScreen" unique_id=1740933825 instance=ExtResource("1_4mdqh")]
 script = ExtResource("1_gulsc")
+layouts = Array[Dictionary]([Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(58, 115),
+"size": Vector2(512, 446),
+"used": true
+}),
+NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
+"position": Vector2(602, 139),
+"size": Vector2(261, 67),
+"text": "Click on a Gadget to
+look at from the left
+side.",
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(603, 248),
+"size": Vector2(259, 280),
+"text": "- [color=#8b2826]Locked[/color]  
+
+
+
+- [color=#3c466a]Unlocked[/color]
+
+
+
+- [color=#6fbbf9]Equipped[/color]
+",
+"used": true
+}),
+NodePath("Master/PanelContainer/GadgetIndicators/Indicator"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(16, 35),
+"used": true
+}),
+NodePath("Master/PanelContainer/GadgetIndicators"): Dictionary[String, Variant]({
+"position": Vector2(5, 5),
+"size": Vector2(16, 181),
+"used": true
+}),
+NodePath("Master/PanelContainer/GadgetIndicators/Indicator2"): Dictionary[String, Variant]({
+"position": Vector2(0, 73),
+"size": Vector2(16, 35),
+"used": true
+}),
+NodePath("Master/PanelContainer/GadgetIndicators/Indicator3"): Dictionary[String, Variant]({
+"position": Vector2(0, 146),
+"size": Vector2(16, 35),
+"used": true
+}),
+NodePath("Master/PanelContainer"): Dictionary[String, Variant]({
+"position": Vector2(639, 273),
+"size": Vector2(26, 191),
+"used": true
+})
+}), Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
+NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
+"position": Vector2(591, 90),
+"size": Vector2(507, 498),
+"used": true
+}),
+NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
+"position": Vector2(269, 131),
+"size": Vector2(317, 67),
+"text": "View information about the          
+[color=#26ffde]Gadget[/color] and craft / equip it    --->
+from here.         ",
+"used": true
+}),
+NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
+"position": Vector2(291, 409),
+"size": Vector2(234, 47),
+"text": "Press Space to finish
+the tutorial.",
+"used": true
+}),
+NodePath("Master/MaterialIcon"): Dictionary[String, Variant]({
+"position": Vector2(261, 255),
+"size": Vector2(74, 83),
+"used": true
+}),
+NodePath("Master/LabelTemplate3"): Dictionary[String, Variant]({
+"position": Vector2(699, 538),
+"size": Vector2(259, 66),
+"text": "-----
+How many [color=gold]Materials[/color] you need to craft this.",
+"used": true
+}),
+NodePath("Master/LabelTemplate4"): Dictionary[String, Variant]({
+"position": Vector2(354, 247),
+"size": Vector2(189, 105.5),
+"text": "You need [color=gold]Materials[/color] found in the world to craft [color=#26ffde]Gadgets[/color]",
+"used": true
+})
+})])
 
 [node name="ScrollingText" parent="." index="0" unique_id=1631049841]
 material = SubResource("ShaderMaterial_vr8mr")
@@ -63,13 +168,29 @@ theme_override_constants/separation = 25
 
 [node name="TitleBar" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" index="0" unique_id=1091883039]
 layout_mode = 2
+theme_override_constants/separation = 0
 
-[node name="Back" type="Button" parent="MarginContainer/VBoxContainer2/TitleBar" index="0" unique_id=47589761]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2/TitleBar" index="0" unique_id=641874949]
+custom_minimum_size = Vector2(187, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer2/TitleBar/HBoxContainer" index="0" unique_id=47589761]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "<- Back"
+
+[node name="Replay" type="Button" parent="MarginContainer/VBoxContainer2/TitleBar/HBoxContainer" index="1" unique_id=2145064698]
+custom_minimum_size = Vector2(30, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/icon_max_width = 22
+icon = ExtResource("4_vr8mr")
+icon_alignment = 1
+expand_icon = true
 
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer2/TitleBar" index="1" unique_id=85387065]
 layout_mode = 2

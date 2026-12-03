@@ -4,7 +4,8 @@ class_name GadgetEntry extends Button
 @onready var icon_tex   :TextureRect     = %Icon
 @onready var name_label :Label           = %Name
 @onready var mat_cost   :MaterialCounter = %MaterialCounter
-@onready var indicator  :Panel           = %Indicator
+@onready var indicator  :PanelContainer  = %Indicator
+@onready var slot_label :Label           = %Slot
 
 ## The gadget being displayed.
 var gadget :Gadget:
@@ -37,11 +38,17 @@ func _update_indicator() -> void:
 	
 	indicator.modulate = Color(0.25, 0.082, 0.082, 1.0)
 	
+	slot_label.text = ""
+	
 	if gadget:
 		if GameState.is_gadget_equipped(gadget):
 			indicator.modulate = Color(0.33, 0.743, 1.0, 1.0)
+			
+			for i in GameState.get_equipped_gadgets().find(gadget) + 1:
+				slot_label.text += "."
+			slot_label.text = slot_label.text.replace("..", ".\n.")
+			
 		elif gadget.is_unlocked():
 			indicator.modulate = Color(0.036, 0.082, 0.11, 1.0)
-		
 	
 	
