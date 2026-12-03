@@ -2,6 +2,28 @@
 
 [ext_resource type="Script" uid="uid://dh54c3cm3jgqa" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.gd" id="1_wx0du"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u3yje"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.3529412, 0.40392157, 0.5882353, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.6039216, 0.6627451, 0.8901961, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_offset = Vector2(4, 4)
+
+[sub_resource type="Gradient" id="Gradient_wx0du"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_t7pd1"]
+gradient = SubResource("Gradient_wx0du")
+
 [sub_resource type="Shader" id="Shader_wx0du"]
 code = "shader_type canvas_item;
 
@@ -48,52 +70,70 @@ void fragment()
 
 [sub_resource type="Gradient" id="Gradient_ibs17"]
 offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0.043137256, 0.05882353, 0.101960786, 1)
+colors = PackedColorArray(0.015400002, 0.03087, 0.07, 0.9019608)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_wx0du"]
 gradient = SubResource("Gradient_ibs17")
 
 [sub_resource type="Gradient" id="Gradient_5gtjq"]
 offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.043137256, 0.05882353, 0.101960786, 0.81960785)
+colors = PackedColorArray(0.039600007, 0.077039964, 0.18, 0.9019608)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5gtjq"]
 gradient = SubResource("Gradient_5gtjq")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lsviu"]
 shader = SubResource("Shader_wx0du")
-shader_parameter/threshold = 0.51
+shader_parameter/threshold = 0.2
 shader_parameter/overlay_texture = SubResource("GradientTexture2D_5gtjq")
 shader_parameter/overlay_opacity = 0.95
 shader_parameter/border_texture = SubResource("GradientTexture2D_wx0du")
-shader_parameter/border_width = 0.04
-shader_parameter/amplitude = 0.02
-shader_parameter/speed = 5.01
-shader_parameter/frequency = 10.44
+shader_parameter/border_width = 0.1
+shader_parameter/amplitude = 0.03
+shader_parameter/speed = 5.0
+shader_parameter/frequency = 7.7
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u3yje"]
-content_margin_left = 6.0
-content_margin_top = 6.0
-content_margin_right = 6.0
-content_margin_bottom = 6.0
-bg_color = Color(0.25882354, 0.2784314, 0.34901962, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-corner_detail = 1
-shadow_offset = Vector2(4, 4)
-
-[sub_resource type="Gradient" id="Gradient_wx0du"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_t7pd1"]
-gradient = SubResource("Gradient_wx0du")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf4i5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 
 [node name="GadgetButton" type="Button" unique_id=268799002]
-material = SubResource("ShaderMaterial_lsviu")
 custom_minimum_size = Vector2(60, 60)
 focus_mode = 0
+theme_override_constants/icon_max_width = 35
 theme_override_styles/normal = SubResource("StyleBoxFlat_u3yje")
-icon = SubResource("GradientTexture2D_t7pd1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u3yje")
+theme_override_styles/hover = SubResource("StyleBoxFlat_u3yje")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_u3yje")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_u3yje")
+theme_override_styles/focus = SubResource("StyleBoxFlat_u3yje")
+icon_alignment = 1
 expand_icon = true
 script = ExtResource("1_wx0du")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=549213700]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_t7pd1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Overlay" type="Panel" parent="." unique_id=1504628765]
+material = SubResource("ShaderMaterial_lsviu")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")

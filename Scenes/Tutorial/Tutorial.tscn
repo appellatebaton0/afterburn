@@ -375,6 +375,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(4430, -1, 4780, -1284, -5816, -1431, -5909, 164)
 uv = PackedVector2Array(5091, -1, 5209, -1284, -127, -1365, -177, 186)
 script = ExtResource("4_tq6py")
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker2" type="Polygon2D" parent="." unique_id=337444510]
@@ -383,6 +384,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(2509, -1236, 554, -1309, 209, 13, 1871, 11)
 script = ExtResource("4_tq6py")
 can_jump = true
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker3" type="Polygon2D" parent="." unique_id=730324183]
@@ -390,6 +392,7 @@ position = Vector2(4300, -6)
 color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(1932, -1, 2527, -1244, 8222, -1266, 7840, -1190, 7221, -877, 7037, -20)
 script = ExtResource("4_tq6py")
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker4" type="Polygon2D" parent="." unique_id=673248738]
@@ -398,6 +401,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(7308.0005, -876, 7129.0005, -14, 8796, -5, 8480, -1291, 7934.0005, -1176)
 script = ExtResource("4_tq6py")
 can_slide = true
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker5" type="Polygon2D" parent="." unique_id=886840705]
@@ -405,6 +409,7 @@ position = Vector2(10350, -6)
 color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(2745, 8, 2462, -1281, 6782, -1977, 6967, -1203, 5910, -388, 5922, -8)
 script = ExtResource("4_tq6py")
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker6" type="Polygon2D" parent="." unique_id=771666843]
@@ -413,6 +418,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(2404, 43, 2397, -342, 3423, -1140, 3478, -837, 3610, 63)
 script = ExtResource("4_tq6py")
 can_jump = true
+filter_paused = true
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker7" type="Polygon2D" parent="." unique_id=2028450089]
@@ -421,6 +427,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(1389, -473, 1713, 879, 3743, 870, 4143, -482)
 script = ExtResource("4_tq6py")
 can_dash = true
+filter_paused = true
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker8" type="Polygon2D" parent="." unique_id=918822721]
@@ -429,6 +436,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(3517, 82, 3029, -607, 3081, -1625, 3977, -2143, 4484, 47)
 script = ExtResource("4_tq6py")
 can_pass = true
+filter_paused = true
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker9" type="Polygon2D" parent="." unique_id=670571052]
@@ -436,6 +444,7 @@ position = Vector2(28569, -87)
 color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(620, 45, 111, -2148, 3733, -1434, 5565, -1382, 5599, 115)
 script = ExtResource("4_tq6py")
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker13" type="Polygon2D" parent="." unique_id=446991263]
@@ -443,6 +452,7 @@ position = Vector2(28569, -87)
 color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(7329, 215, 6641, -1743, 9636, -2603, 10092, 248)
 script = ExtResource("4_tq6py")
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker15" type="Polygon2D" parent="." unique_id=461127163]
@@ -450,6 +460,7 @@ position = Vector2(28569, -87)
 color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(11058, -2665, 11788, 208, 15615, 219, 15485, -2857)
 script = ExtResource("4_tq6py")
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker10" type="Polygon2D" parent="." unique_id=986768626]
@@ -457,6 +468,7 @@ position = Vector2(19901, -87)
 color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(-576, 264, 111, -2148, 2398, -2719, 3025, -643, 5184, -690, 4374, -3481, 7985, -2992, 7660, -1207, 7825, 71)
 script = ExtResource("4_tq6py")
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker11" type="Polygon2D" parent="." unique_id=1866591672]
@@ -465,6 +477,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(2529, -2714, 4328, -3468, 5115, -728, 3072, -695)
 script = ExtResource("4_tq6py")
 can_jump = true
+filter_paused = true
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker12" type="Polygon2D" parent="." unique_id=340249682]
@@ -473,6 +486,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(14277, -1419, 15279, -1732, 15946, 210, 14308, 205)
 script = ExtResource("4_tq6py")
 can_jump = true
+filter_paused = true
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="InputBlocker14" type="Polygon2D" parent="." unique_id=849005752]
@@ -481,6 +495,7 @@ color = Color(1, 0.56, 0.09, 0.18)
 polygon = PackedVector2Array(13875, -2587, 15187, -2692, 15946, 210, 14308, 205)
 script = ExtResource("4_tq6py")
 can_slide = true
+filter_paused = null
 metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 
 [node name="Crystal" parent="." unique_id=2023788585 instance=ExtResource("5_w7w38")]

@@ -60,7 +60,7 @@ func _on_body_entered(body :Node2D) -> void:
 	apply_impulse(Vector2.from_angle(-Utils.vrand(angle, angle_variance)) * force)
 	apply_torque_impulse(force * torque_scalar)
 	
-	Camera.shake(0.1, 30.0, 0.05)
+	Camera.shake(0.1, 60.0, 0.02)
 	
 	_hit = true # Register the hit.
 

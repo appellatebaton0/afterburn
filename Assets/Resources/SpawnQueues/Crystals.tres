@@ -17,10 +17,10 @@ _options = Array[PackedScene]([ExtResource("2_k1885")])
 script = ExtResource("3_k1885")
 _first_offset_type = 1
 _first_offset_base = 1.5
-_first_offset_variance = 0.0
-_offset_type = 0
-_offset_base = 6000.0
-_offset_variance = 1200.0
+_first_offset_variance = 0.1
+_offset_type = 1
+_offset_base = 1.0
+_offset_variance = 2.0
 
 [resource]
 script = ExtResource("4_kdosh")

@@ -3,8 +3,6 @@ class_name DeadPlayerState extends PlayerState
 
 @onready var _platformer :PlatformingPlayerState = find_state(PlatformingPlayerState)
 
-func on_enter(..._args:Array) -> void:
-	Camera.shake(0.24, 100.0, 0.08)
 
 func _player_physics_process(delta:float):
 	

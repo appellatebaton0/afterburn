@@ -1,7 +1,11 @@
+@tool
 class_name GadgetButton extends Button
 ## A button that reflects the state and allows the usage of an equipped gadget.
 
 signal activated
+
+@onready var icon_rect := $Icon
+@onready var overlay   := $Overlay
 
 @export var index := 0 ## The index in GameState's equipped gadgets this is for.
 
@@ -10,23 +14,27 @@ var _gadget :Gadget
 func update_display() -> void:
 	
 	if not _gadget: 
-		icon = null
-		material.set_shader_parameter("threshold", 1.0)
+		icon_rect.texture = null
+		overlay.material.set_shader_parameter("threshold", 1.0)
 		return
 	
-	icon = _gadget.texture
+	icon_rect.texture = _gadget.texture
 
 func _ready() -> void:
 	
-	#print(GameState.get_equipped_gadgets())
+	if Engine.is_editor_hint(): return
 	
-	material = material.duplicate(true)
+	overlay.material = overlay.material.duplicate(true)
 
 func _pressed() -> void:
 	GameState.player.activate_gadget(_gadget)
 	activated.emit()
 
 func _process(delta: float) -> void:
+	
+	if Engine.is_editor_hint(): 
+		queue_redraw()
+		return
 	
 	if _gadget == null or not GameState.is_gadget_equipped(_gadget):
 		_gadget = GameState.get_equipped_gadgets()[index]
@@ -35,9 +43,9 @@ func _process(delta: float) -> void:
 
 	if not _gadget: return
 	
-	if material is ShaderMaterial:
+	if overlay.material is ShaderMaterial:
 	
-		var _from :float = material.get_shader_parameter("threshold")
+		var _from :float = overlay.material.get_shader_parameter("threshold")
 		var _goal :float
 		
 		## If the gadget is running, show the remaining *duration*,
@@ -47,9 +55,15 @@ func _process(delta: float) -> void:
 		else:
 			_goal = _gadget.remaining_cooldown() / _gadget.cooldown
 		
-		material.set_shader_parameter("threshold", lerp(_from, _goal, Utils.get_halflife_weight(0.3, delta)))
+		overlay.material.set_shader_parameter("threshold", lerp(_from, _goal, Utils.get_halflife_weight(0.3, delta)))
 	
 	disabled = _gadget.remaining_cooldown() > 0
+	
+	queue_redraw()
+
+func _draw() -> void:
+	var width := 2.0
+	draw_arc(size / 2., (min(size.x, size.y) - width) / 2., 0.0, TAU, 30, Color.REBECCA_PURPLE, false, width)
 
 
 # Using the number keys

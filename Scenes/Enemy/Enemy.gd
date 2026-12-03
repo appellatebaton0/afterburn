@@ -22,7 +22,10 @@ func try_hit() -> void:
 			
 			# Make sure the hit's a success.
 			if body.hit(self):
-			
+				
+				# Shake da camera.
+				Camera.shake(0.12, 90.0, 0.03)
+				
 				# Can only hit once per spawn.
 				_hit = true
 				break 
