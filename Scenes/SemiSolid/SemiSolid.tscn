@@ -4,20 +4,34 @@
 [ext_resource type="Texture2D" uid="uid://bttm6sf7itu" path="res://Assets/Textures/Environment/SemiSolid.png" id="2_jinns"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jinns"]
-size = Vector2(0, 800)
+size = Vector2(640, 50)
 
 [node name="SemiSolid" type="StaticBody2D" unique_id=162981692 groups=["SemiSolid"]]
 collision_layer = 8
 collision_mask = 39
 script = ExtResource("1_hf5k0")
+no_collapsing = null
+width = 5
 
-[node name="Polygon" type="Polygon2D" parent="." unique_id=1544237928]
+[node name="Template" type="Node2D" parent="." unique_id=1110587557]
+
+[node name="Sprite" type="Sprite2D" parent="Template" unique_id=186682253]
+visible = false
 texture_repeat = 2
-position = Vector2(0, -800)
+position = Vector2(320, 800)
 texture = ExtResource("2_jinns")
-polygon = PackedVector2Array(-25, 4000, 25, 4000, 25, 0, -25, 0)
 
-[node name="Collider" type="CollisionShape2D" parent="." unique_id=650954314]
-position = Vector2(0, -400)
+[node name="Collider" type="CollisionShape2D" parent="Template" unique_id=650954314]
+position = Vector2(320, -775)
+shape = SubResource("RectangleShape2D_jinns")
+disabled = true
+one_way_collision = true
+
+[node name="Area2D" type="Area2D" parent="Template" unique_id=858657840]
+position = Vector2(320, -823)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Collider" type="CollisionShape2D" parent="Template/Area2D" unique_id=846202063]
 shape = SubResource("RectangleShape2D_jinns")
 one_way_collision = true
