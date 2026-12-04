@@ -1,3 +1,4 @@
+
 extends Node
 ## Stores global data about the player's progression and the game state.
 
@@ -10,8 +11,7 @@ signal run_began # Emitted when a run begins.
 const WORLD_PATH := "res://Scenes/World/World.tscn"
 
 ## Alias for the loaded World, if there is one.
-var world :World:
-	get(): return get_tree().get_first_node_in_group("World")
+var world :World
 
 ## The bag of RegionData to load new regions from. Put here so it 
 ## loads once w/ the game, since the textures are hefty.
@@ -27,37 +27,39 @@ func _ready() -> void:
 	
 	## Register this with the save system.
 	SaveSystem.register_listener("GameState", save, load_state)
+	
+	for signal_name in ["scene_changed"]:
+		get_tree().connect(signal_name, func(..._a): 
+			print_rich("[color=green]",signal_name, ": ", _a, "[/color]"))
+
+var _rem :String = ""
+var _add :String = ""
 
 ## Start a new run.
 func start_run() -> void:
 	
-	if in_run: return
-	if TransitionManager.is_transitioning(): return
+	if in_run: 
+		return
+	if TransitionManager.is_transitioning(): 
+		return
+	
+	player = null
+	world = null
+	camera = null
 	
 	await TransitionManager.transition()
 	
 	if get_tree().current_scene.scene_file_path == WORLD_PATH:
-		
-		print("0")
-		get_tree().change_scene_to_node(Node.new())
-		print("1")
-		await get_tree().scene_changed
-		print("2")
-		get_tree().change_scene_to_file(WORLD_PATH)
-		print(3)
-		
+		get_tree().reload_current_scene()
 	else:
 		get_tree().change_scene_to_file(WORLD_PATH)
 	
 	run_began.emit()
 	
-	print("..?")
-	
 	# Don't reset some things until the scene changes,
 	# otherwise the existing player will interfere.
 	await get_tree().scene_changed
-	
-	print("SCENE CHANGE -> ", get_tree().current_scene)
+	world = get_tree().current_scene
 	
 	# Mark the game as running.
 	in_run = true
@@ -71,7 +73,7 @@ func start_run() -> void:
 	# Reset the materials gathered.
 	materials_this_run = 0
 	
-	print("DONE!")
+
 
 ## Ends a run.
 func end_run() -> void:
@@ -143,7 +145,6 @@ func _deplete_energy(delta :float) -> void:
 	change_energy(-delta)
 
 func _process(delta: float) -> void:
-	
 	# If we're in a run, do all the necessary maintenence.
 	if in_run:
 		_deplete_energy(delta)

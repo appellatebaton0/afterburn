@@ -40,7 +40,7 @@ func _ready() -> void:
 	for state :PlayerState in find_children("", "PlayerState"):
 		_states.append(state)
 	
-	## Add the equipped gadgets.
+	## Register the Gadgets with their states..
 	for gadget in GameState.get_gadgets():
 		
 		if gadget == null: continue
@@ -49,11 +49,6 @@ func _ready() -> void:
 			# Try to register this gadget to this state.
 			gadget.register_state(state)
 	
-	## Free any unequipped gadget PlayerStates.
-	for gadget in GameState.get_gadgets():
-		if not GameState.is_gadget_equipped(gadget) and gadget.state:
-			_states.erase(gadget.state)
-			gadget.state.queue_free()
 #endregion
 
 ## -- Damage & Invincibility -- ##
@@ -82,6 +77,8 @@ func _physics_process(delta: float) -> void:
 	
 	# Process all the states.
 	for _state in _states:
+		
+		if not _state: continue
 		# INFO: We don't filter for the current state, so states can run
 		# processing even when inactive, if needed.
 		

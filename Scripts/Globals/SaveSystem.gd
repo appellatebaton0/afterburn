@@ -76,7 +76,6 @@ func get_save_data(id :String) -> Dictionary:
 func save_game() -> void:
 	
 	## Open the file we're writing to.
-	## Defined as a separate variable to keep it alive, otherwise it auto-frees.
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	
 	## Make sure that happened.

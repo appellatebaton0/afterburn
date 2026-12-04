@@ -53,6 +53,15 @@ scale_min = 0.59999996
 scale_max = 0.79999995
 alpha_curve = SubResource("CurveTexture_t3x5u")
 
+[sub_resource type="Gradient" id="Gradient_x5sp8"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.6943765, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ng1ea"]
+gradient = SubResource("Gradient_x5sp8")
+width = 48
+
 [node name="World" type="Node2D" unique_id=1091153653 groups=["World"]]
 script = ExtResource("1_5jr8x")
 
@@ -125,11 +134,12 @@ view_distance_seconds = 4.0
 [node name="Start" type="Node" parent="." unique_id=1711654454]
 
 [node name="Sprite2D" type="Polygon2D" parent="Start" unique_id=1562034877]
-z_index = 4
-position = Vector2(-5011.9995, -2414)
+z_index = 12
+texture_repeat = 2
+position = Vector2(-6734, -2414)
 scale = Vector2(137.26563, 150.29688)
-color = Color(0.20332184, 0.20332184, 0.20332184, 1)
-polygon = PackedVector2Array(23.906202, -16.663687, 16.336937, 5.7053757, 30.142286, 45.287037, 16.635628, 61.55484, -33.092773, 56.5381, -42.738304, -7.987524, -27.745476, -41.467926, 20.933863, -36.86371)
+texture = SubResource("GradientTexture2D_ng1ea")
+polygon = PackedVector2Array(-0.09470749, -39.002808, 47.84883, -39.002808, 47.724983, -13.613058, 47.84883, 29.361889, 47.724983, 46.82732, -0.34968948, 46.594448)
 
 [node name="Ground" parent="Start" unique_id=1135771772 instance=ExtResource("5_27jhl")]
 position = Vector2(-8000, 0)

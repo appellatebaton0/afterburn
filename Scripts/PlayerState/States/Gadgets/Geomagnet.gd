@@ -4,10 +4,6 @@ class_name GeomagnetState extends HoverchipState
 
 @export var magnet_radius := 450.0
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_EXIT_TREE:
-		print("Exiting tree?!")
-
 func _player_physics_process(delta:float):
 	
 	if not is_current(): return

@@ -130,6 +130,8 @@ func get_shake_offset() -> Vector2:
 ## Get the bounds of what the camera is showing.
 static func get_camera_rect(with :Camera2D = GameState.camera) -> Rect2:
 	
+	if with == null: return Rect2(Vector2.ZERO, Vector2.ZERO)
+	
 	var rect := with.get_viewport_rect()
 	
 	rect.size /= (with.zoom)
@@ -179,7 +181,7 @@ func get_screen_offset(delta :float) -> Vector2:
 	var to_offset :Vector2
 	
 	# If in the run, use the regular screen offset.
-	if GameState.in_run:
+	if GameState.in_run or not GameState.player:
 		to_offset = screen_offset  
 	
 	# Otherwise, use the one for being dead.

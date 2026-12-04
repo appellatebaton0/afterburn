@@ -99,6 +99,7 @@ func register_state(to :PlayerState) -> bool:
 	
 	return true
 
+
 ## -- Helper Functions -- ##
 
 ## Cancel the gadget and return to the default state.
