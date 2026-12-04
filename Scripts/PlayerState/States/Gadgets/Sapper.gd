@@ -25,9 +25,7 @@ func _player_physics_process(delta:float):
 		
 		# Any close-enough enemies get sapped.
 		if dist <= sap_radius:
-			print("killin'")
 			enemy.kill()
 			## TODO: Particle effect on the enemy (line from player to enemy?)
 			GameState.change_energy(energy_gain)
-			print("Gained ", energy_gain, " -> ", GameState.energy_remaining)
 			_player.velocity.x += speed_gain 

@@ -38,16 +38,10 @@ func _ready() -> void:
 
 func _update_tween() -> void:
 	
-	print("UPD")
-	
 	reset_tween()
 	
-	print("?")
-	
 	for control in button_box.get_children():
-		print(control)
 		if control is Button: 
-			print(control, " -> ", control.is_hovered())
 			_tween.tween_property(control, "offset_transform_position:x", 30.0 if control.is_hovered() else 0.0, 0.1)
 
 ## Quit out of the game.
@@ -55,8 +49,6 @@ func _quit() -> void:
 	
 	## Save first.
 	SaveSystem.save_game()
-	
-	print("quitting...")
 	
 	get_tree().quit()
 

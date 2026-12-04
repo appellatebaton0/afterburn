@@ -4,8 +4,10 @@ class_name Obstacle extends RigidBody2D
 ## the player to slow down.
 
 ## -- Const Settings -- ##
-const HALF_WIDTH        := 296.0 # How far this obstacle goes in the x direction, both ways. For snapping.
+const HALF_WIDTH        := 256.0 # How far this obstacle goes in the x direction, both ways. For snapping.
 
+## The sets of obstacle SpriteFrames and the colliders for those obstacles
+@export var sprite_set :Dictionary[SpriteFrames, PackedVector2Array]
 
 ## The minimum force applied when the player runs into this obstacle.
 @export var force_base := 3200.0
@@ -69,21 +71,16 @@ func _on_body_entered(body :Node2D) -> void:
 func setup(distance :float, world :World) -> void:
 	
 	if not world: return
-
-	# Get the region this obstacle's in.
-	var region := world.get_region_at(distance)
 	
-	## Set the values necessary from the region.
-	if region and not region.obstacle_pool.is_empty():
-		
-		# Get a random pair from the pool.
-		var key :SpriteFrames = region.obstacle_pool.keys().pick_random()
-		var value :PackedVector2Array = region.obstacle_pool[key]
-		
-		# Set up the obstacle.
-		anim_player.sprite_frames = key
-		for collider in colliders: 
-			collider.polygon = value
+	# Get a random pair from the pool.
+	var key :SpriteFrames = sprite_set.keys().pick_random()
+	var value :PackedVector2Array = sprite_set[key]
+	
+	# Set up the obstacle's sprites.
+	anim_player.sprite_frames = key
+	anim_player.play("default")
+	for collider in colliders: 
+		collider.polygon = value
 	
 	# Figure out the bounds of this obstacle.
 	var bottom := INF

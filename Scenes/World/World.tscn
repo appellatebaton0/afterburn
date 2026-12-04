@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scenes/World/World.gd" id="1_5jr8x"]
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="2_27jhl"]
+[ext_resource type="Script" uid="uid://1bica56rgp5s" path="res://Scenes/World/ParallaxManager.gd" id="2_ng1ea"]
 [ext_resource type="Texture2D" uid="uid://jm4qkgfc2sjy" path="res://Assets/Textures/Backgrounds/Clouds/Cloud.png" id="2_p7pgw"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_hveh7"]
 [ext_resource type="Texture2D" uid="uid://bqopwuxvsvi00" path="res://Assets/Textures/Backgrounds/Clouds/Cloud2.png" id="3_kuxid"]
@@ -10,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://d2meij2sjw7ii" path="res://Scenes/Ground/Ground.tscn" id="5_27jhl"]
 [ext_resource type="Texture2D" uid="uid://bqm2ph2ur1cx0" path="res://Assets/Textures/Backgrounds/Clouds/Cloud4.png" id="5_ng1ea"]
 [ext_resource type="Texture2D" uid="uid://ol8psc5t87t7" path="res://Assets/Textures/Backgrounds/Clouds/Cloud5.png" id="6_0d0er"]
-[ext_resource type="PackedScene" uid="uid://c1cdcx6y3ol4i" path="res://Scenes/World/RegionTransitioner/RegionTransitioner.tscn" id="6_hveh7"]
+[ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/LightningLine.gd" id="8_0d0er"]
 
 [sub_resource type="Gradient" id="Gradient_0d0er"]
 offsets = PackedFloat32Array(0, 0.5306749, 1)
@@ -19,6 +20,30 @@ colors = PackedColorArray(0.5647059, 0.41568628, 0.627451, 1, 0.6392157, 0.66274
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
 gradient = SubResource("Gradient_0d0er")
 fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_lp0bp"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.5, 0.8356481, 1)
+colors = PackedColorArray(0.3019608, 0.87058824, 1, 0, 0.41960785, 0.9137255, 1, 1, 0.654902, 0.9137255, 1, 1, 1, 0.9137255, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gocib"]
+gradient = SubResource("Gradient_lp0bp")
+fill_to = Vector2(0.5, 0)
+repeat = 2
+
+[sub_resource type="Curve" id="Curve_0d0er"]
+_data = [Vector2(0, 0.18633544), 0.0, 0.0, 0, 0, Vector2(0.250996, 1), 0.0, 0.0, 0, 0, Vector2(0.5179283, 0.19875783), 0.0, 0.0, 0, 0, Vector2(0.7310757, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.19912475), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Gradient" id="Gradient_0phyg"]
+offsets = PackedFloat32Array(0.024509804, 1)
+colors = PackedColorArray(0.6117647, 0.9137255, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x5sp8"]
+gradient = SubResource("Gradient_0phyg")
+height = 38
+fill_to = Vector2(0, 0.5)
+repeat = 2
 
 [sub_resource type="Gradient" id="Gradient_ng1ea"]
 offsets = PackedFloat32Array(0)
@@ -65,47 +90,99 @@ width = 48
 [node name="World" type="Node2D" unique_id=1091153653 groups=["World"]]
 script = ExtResource("1_5jr8x")
 
-[node name="Sky" type="Parallax2D" parent="." unique_id=626749778]
+[node name="ParallaxManager" type="Node2D" parent="." unique_id=129564316 node_paths=PackedStringArray("cam")]
+script = ExtResource("2_ng1ea")
+cam = NodePath("../Camera2D")
+
+[node name="Sky" type="Parallax2D" parent="ParallaxManager" unique_id=626749778]
 z_index = -10
 scroll_scale = Vector2(0.6, 1)
 repeat_size = Vector2(15000, 0)
 repeat_times = 8
 
-[node name="Sprite2D" type="Sprite2D" parent="Sky" unique_id=689024520]
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=689024520]
 position = Vector2(7821, -5993)
 scale = Vector2(245.406, 187.5)
 texture = SubResource("GradientTexture2D_xf4i5")
 
-[node name="Sprite2D2" type="Sprite2D" parent="Sky" unique_id=300826247]
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=300826247]
 
-[node name="Citycloud2" type="Sprite2D" parent="Sky" unique_id=833063637]
+[node name="Citycloud2" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=833063637]
 position = Vector2(3355, -5464)
 scale = Vector2(4, 4)
 texture = ExtResource("2_p7pgw")
 
-[node name="Citycloud3" type="Sprite2D" parent="Sky" unique_id=1136613767]
+[node name="Citycloud3" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=1136613767]
 position = Vector2(9290, -6224)
 scale = Vector2(4, 4)
 texture = ExtResource("3_kuxid")
 
-[node name="Cloud1" type="Sprite2D" parent="Sky" unique_id=1078981857]
+[node name="Cloud1" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=1078981857]
 position = Vector2(14367, -5358)
 scale = Vector2(4, 4)
 texture = ExtResource("4_ng1ea")
 
-[node name="Cloud4" type="Sprite2D" parent="Sky" unique_id=1610620021]
+[node name="Cloud4" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=1610620021]
 position = Vector2(11219, -3376)
 scale = Vector2(4, 4)
 texture = ExtResource("5_ng1ea")
 
-[node name="Cloud5" type="Sprite2D" parent="Sky" unique_id=663920088]
+[node name="Cloud5" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=663920088]
 position = Vector2(6428, -7794)
 scale = Vector2(4, 4)
 texture = ExtResource("6_0d0er")
 
-[node name="Backdrop" type="Parallax2D" parent="." unique_id=1949294738]
+[node name="Backdrop" type="Parallax2D" parent="ParallaxManager" unique_id=1949294738]
 z_index = -10
 scroll_scale = Vector2(0.9, 1)
+scroll_offset = Vector2(15, 483)
+
+[node name="SeamHider" type="TextureRect" parent="ParallaxManager/Backdrop" unique_id=504309394]
+z_index = 2
+offset_top = -41984.0
+offset_right = 1600.0
+offset_bottom = 18016.0
+texture = SubResource("GradientTexture2D_gocib")
+
+[node name="Polygon2D" type="Line2D" parent="ParallaxManager/Backdrop/SeamHider" unique_id=2007984687]
+texture_repeat = 2
+position = Vector2(261, 45390)
+points = PackedVector2Array(0, -18093, 0, -17518.096, 0, -16751.063, 0, -16204.318, 0, -15597.367, 0, -14957.133, 0, -14339.942, 0, -13595.195, 0, -12950.139, 0, -12403.824, 0, -11951.62, 0, -11558.849, 0, -11123.235, 0, -10654.241, 0, -10122.4, 0, -9597.062, 0, -9239.272, 0, -8769.07, 0, -8205.335, 0, -7746.207, 0, -7303.828, 0, -6801.2617, 0, -6428.547, 0, -6134.129, 0, -5758.747, 0, -5286.629, 0, -4618.1787, 0, -4046.2737, 0, -3656.4805, 0, -3257.0652, 0, -2796.8506, 0, -2038.8262, 0, -1521, 0, -2009.0925, 0, -2368.704, 0, -3021.454, 0, -3457.9597, 0, -4368.0728, 0, -5124.547, 0, -5742.675, 0, -6304.979, 0, -6707.2847, 0, -7232.503, 0, -7879.9526, 0, -8596.012, 0, -9469.6455, 0, -10170.197, 0, -10709.77, 0, -11356.412, 0, -11766.205, 0, -12295.956, 0, -12672.464, 0, -12952.411, 0, -13469.884, 0, -13824.394, 0, -14404.313, 0, -15026.699, 0, -15321.318, 0, -15728.785, 0, -16183.604, 0, -16606.145, 0, -16987.973, 0, -17316.076, 0, -17663.545)
+width = 50.0
+width_curve = SubResource("Curve_0d0er")
+texture = SubResource("GradientTexture2D_x5sp8")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("8_0d0er")
+wiggle = false
+speed = 18.0
+magnitude = 100.0
+
+[node name="Polygon2D2" type="Line2D" parent="ParallaxManager/Backdrop/SeamHider" unique_id=1537884777]
+texture_repeat = 2
+position = Vector2(1343, 45600)
+points = PackedVector2Array(0, -18093, 0, -17518.096, 0, -16751.063, 0, -16204.318, 0, -15597.367, 0, -14957.133, 0, -14339.942, 0, -13595.195, 0, -12950.139, 0, -12403.824, 0, -11951.62, 0, -11558.849, 0, -11123.235, 0, -10654.241, 0, -10122.4, 0, -9597.062, 0, -9239.272, 0, -8769.07, 0, -8205.335, 0, -7746.207, 0, -7303.828, 0, -6801.2617, 0, -6428.547, 0, -6134.129, 0, -5758.747, 0, -5286.629, 0, -4618.1787, 0, -4046.2737, 0, -3656.4805, 0, -3257.0652, 0, -2796.8506, 0, -2038.8262, 0, -1521, 0, -2009.0925, 0, -2368.704, 0, -3021.454, 0, -3457.9597, 0, -4368.0728, 0, -5124.547, 0, -5742.675, 0, -6304.979, 0, -6707.2847, 0, -7232.503, 0, -7879.9526, 0, -8596.012, 0, -9469.6455, 0, -10170.197, 0, -10709.77, 0, -11356.412, 0, -11766.205, 0, -12295.956, 0, -12672.464, 0, -12952.411, 0, -13469.884, 0, -13824.394, 0, -14404.313, 0, -15026.699, 0, -15321.318, 0, -15728.785, 0, -16183.604, 0, -16606.145, 0, -16987.973, 0, -17316.076, 0, -17663.545)
+width = 50.0
+width_curve = SubResource("Curve_0d0er")
+texture = SubResource("GradientTexture2D_x5sp8")
+texture_mode = 1
+joint_mode = 2
+script = ExtResource("8_0d0er")
+wiggle = false
+speed = 18.0
+magnitude = 100.0
+
+[node name="Foreground" type="Parallax2D" parent="ParallaxManager" unique_id=945764479]
+scroll_scale = Vector2(1.15, 1)
+scroll_offset = Vector2(0, -3643)
+repeat_size = Vector2(46199.996, 0)
+repeat_times = 11
+
+[node name="Polygon2D" type="Polygon2D" parent="ParallaxManager/Foreground" unique_id=1138820674]
+z_index = 25
+position = Vector2(0, 4379)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(1137, 537, 1833, 122, 2803, 590, 5031, 912, 6440, 860, 7584, 420, 8965, 249, 10142, 394, 11164, 668, 12598, 797, 13860, 496, 15127, 441, 16500, 766, 17611, 526, 18398, 603, 19336, 905, 21020, 827, 22741, 562, 23740, 385, 25488, 314, 27944, 383, 29821, 459, 31116, 776, 32451, 1203, 34995, 1336, 36542, 1292, 38367, 1089, 39919, 835, 41493, 698, 43924, 473, 45148, 216, 48037, 151, 46956, 17562, 734, 19258)
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("2_27jhl")]
 z_index = 2
@@ -135,7 +212,6 @@ view_distance_seconds = 4.0
 
 [node name="Sprite2D" type="Polygon2D" parent="Start" unique_id=1562034877]
 z_index = 12
-texture_repeat = 2
 position = Vector2(-6734, -2414)
 scale = Vector2(137.26563, 150.29688)
 texture = SubResource("GradientTexture2D_ng1ea")
@@ -144,13 +220,3 @@ polygon = PackedVector2Array(-0.09470749, -39.002808, 47.84883, -39.002808, 47.7
 [node name="Ground" parent="Start" unique_id=1135771772 instance=ExtResource("5_27jhl")]
 position = Vector2(-8000, 0)
 width = 8000.0
-
-[node name="RegionTransitioner" parent="." unique_id=1708635163 node_paths=PackedStringArray("world", "cam") instance=ExtResource("6_hveh7")]
-z_index = 6
-custom_minimum_size = Vector2(0, 12400)
-offset_left = 37.0
-offset_top = -10015.0
-offset_right = 37.0
-offset_bottom = 2385.0
-world = NodePath("..")
-cam = NodePath("../Camera2D")

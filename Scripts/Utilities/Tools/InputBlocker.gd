@@ -47,6 +47,8 @@ func _process(_delta: float) -> void:
 # Whether the player is within the bounds of this InputBlocker.
 func within_block() -> bool:
 	
+	if not GameState.player: return false
+	
 	var player_position := GameState.player.global_position
 	
 

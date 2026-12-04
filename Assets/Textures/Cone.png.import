@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d14wkv20ryoy5"
-path="res://.godot/imported/Screenshot 2026-12-03 at 7.49.37 AM.png-6e0447b502fef96e9b6ff52b0cf6cfb6.ctex"
+uid="uid://c4jvxod8cuii6"
+path="res://.godot/imported/Cone.png-133602b68d5cf754846031136367de11.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scripts/Screenshot 2026-12-03 at 7.49.37 AM.png"
-dest_files=["res://.godot/imported/Screenshot 2026-12-03 at 7.49.37 AM.png-6e0447b502fef96e9b6ff52b0cf6cfb6.ctex"]
+source_file="res://Assets/Textures/Cone.png"
+dest_files=["res://.godot/imported/Cone.png-133602b68d5cf754846031136367de11.ctex"]
 
 [params]
 

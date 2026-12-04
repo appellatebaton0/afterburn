@@ -11,9 +11,6 @@ class_name RegionData extends Resource
 @export var backdrop_textures :Array[Texture2D]
 var backdrop_bag :Bag
 
-## All the [Obstacle]s, as a pair of the animation and the collider polygon for the obstacle.
-@export var obstacle_pool :Dictionary[SpriteFrames, PackedVector2Array]
-
 func _init() -> void:
 	call_deferred("_ready")
 func _ready() -> void:

@@ -91,6 +91,7 @@ func _player_physics_process(delta:float):
 	_player.velocity.x = move_toward(_player.velocity.x, max_speed, acceleration * delta)
 
 func distance_from_goal() -> float:
+	if not _player: return INF
 	return get_target_y() - _player.global_position.y
 
 func is_at_goal() -> bool:

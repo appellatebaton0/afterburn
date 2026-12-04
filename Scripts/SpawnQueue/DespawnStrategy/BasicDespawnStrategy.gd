@@ -14,7 +14,4 @@ func should_despawn(instance :Node2D, distance :float):
 	if instance.has_method("can_despawn"):
 		_can_despawn = instance.call("can_despawn")
 	
-	#if instance.name == "@CharacterBody2D@106":
-		#print("Trying to despawn -> ", _can_despawn, " \n\t ", instance.global_position.x, " vs ", distance - despawn_offset)
-	
 	return instance.global_position.x < distance - despawn_offset and _can_despawn

@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 	var distance :float = world.get_nearest_bound_edge(pos)
 	
 	# The distance from the fill position from which the transition starts.
-	var offset :float = fill_width / 2. # Half the width keeps the transition perfectly smooth.
+	var offset :float = 300.# # Half the width keeps the transition perfectly smooth.
 	
 	var t := clampf(abs(pos - distance) / offset, 0.0, 1.0)
 	

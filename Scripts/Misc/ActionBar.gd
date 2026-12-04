@@ -19,7 +19,3 @@ func _process(delta: float) -> void:
 		if value == 1.0:
 			_duration = -1.0
 	modulate.a = move_toward(modulate.a, 0.0 if _duration == -1.0 else 1.0, delta * 5.0)
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.is_pressed():
-		activate(randf() * 2.0)

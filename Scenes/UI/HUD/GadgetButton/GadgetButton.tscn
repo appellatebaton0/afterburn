@@ -29,10 +29,10 @@ code = "shader_type canvas_item;
 
 uniform float threshold = 0.0;
 
-uniform sampler2D overlay_texture;
+uniform vec4 overlay_color : source_color;
 uniform float overlay_opacity = 0.0;
 
-uniform sampler2D border_texture;
+uniform vec4 border_color : source_color;
 uniform float border_width = 0.5;
 
 uniform float amplitude = 0.3;
@@ -57,37 +57,23 @@ void fragment()
 	{
 		if (abs(height - UV.y) < border_width)
 		{
-			COLOR = mix(COLOR, texture(border_texture, UV), overlay_opacity);
+			COLOR = mix(COLOR, border_color, overlay_opacity);
 		}
 		else
 		{
-			COLOR = mix(COLOR, texture(overlay_texture, UV), overlay_opacity);
+			COLOR = mix(COLOR, overlay_color, overlay_opacity);
 		}
 		
 		
 	}
 }"
 
-[sub_resource type="Gradient" id="Gradient_ibs17"]
-offsets = PackedFloat32Array(1)
-colors = PackedColorArray(0.015400002, 0.03087, 0.07, 0.9019608)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_wx0du"]
-gradient = SubResource("Gradient_ibs17")
-
-[sub_resource type="Gradient" id="Gradient_5gtjq"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.039600007, 0.077039964, 0.18, 0.9019608)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_5gtjq"]
-gradient = SubResource("Gradient_5gtjq")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lsviu"]
 shader = SubResource("Shader_wx0du")
-shader_parameter/threshold = 0.2
-shader_parameter/overlay_texture = SubResource("GradientTexture2D_5gtjq")
+shader_parameter/threshold = 0.6
+shader_parameter/overlay_color = Color(0.039215688, 0.078431375, 0.18039216, 0.9019608)
 shader_parameter/overlay_opacity = 0.95
-shader_parameter/border_texture = SubResource("GradientTexture2D_wx0du")
+shader_parameter/border_color = Color(0, 0.011764706, 0.039215688, 0.9019608)
 shader_parameter/border_width = 0.1
 shader_parameter/amplitude = 0.03
 shader_parameter/speed = 5.0
@@ -100,7 +86,74 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
-[node name="GadgetButton" type="Button" unique_id=268799002]
+[sub_resource type="Gradient" id="Gradient_5gtjq"]
+offsets = PackedFloat32Array(0.47453704, 0.7384259)
+colors = PackedColorArray(0.23921569, 0.9372549, 1, 0.64705884, 0.23921569, 0.9372549, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ibs17"]
+gradient = SubResource("Gradient_5gtjq")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8397436, 0)
+
+[sub_resource type="Curve" id="Curve_tc2ed"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.62814075, 1), 0.0, 0.0, 0, 0, Vector2(0.8894473, 0.50138503), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_7nukq"]
+curve = SubResource("Curve_tc2ed")
+
+[sub_resource type="Curve" id="Curve_t7pd1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.57286435, 0.93628806), -0.24499865, -0.24499865, 0, 0, Vector2(0.9045226, 0.15789473), 0.0, 0.0, 0, 0, Vector2(0.97236186, 0.1606648), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_gwdte"]
+curve = SubResource("Curve_t7pd1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ehq06"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 15.0
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 40.25
+initial_velocity_max = 86.86
+gravity = Vector3(0, 0, 0)
+scale_min = 0.79999995
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_gwdte")
+alpha_curve = SubResource("CurveTexture_7nukq")
+
+[sub_resource type="Gradient" id="Gradient_ibs17"]
+offsets = PackedFloat32Array(0.47453704, 0.7384259)
+colors = PackedColorArray(1, 1, 1, 0.8235294, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_a6sje"]
+gradient = SubResource("Gradient_ibs17")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8397436, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_v03ju"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 3.0
+direction = Vector3(0, -1, 0)
+spread = 15.0
+initial_velocity_min = 19.07
+initial_velocity_max = 59.32
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_gwdte")
+color = Color(0, 0.83333325, 1, 1)
+alpha_curve = SubResource("CurveTexture_7nukq")
+
+[node name="GadgetButton" type="Button" unique_id=268799002 node_paths=PackedStringArray("particles")]
 custom_minimum_size = Vector2(60, 60)
 focus_mode = 0
 theme_override_constants/icon_max_width = 35
@@ -113,6 +166,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_u3yje")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("1_wx0du")
+particles = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2")]
 
 [node name="Icon" type="TextureRect" parent="." unique_id=549213700]
 custom_minimum_size = Vector2(40, 40)
@@ -137,3 +191,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1997018338]
+show_behind_parent = true
+position = Vector2(30, 30)
+amount = 64
+texture = SubResource("GradientTexture2D_ibs17")
+process_material = SubResource("ParticleProcessMaterial_ehq06")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=195475152]
+show_behind_parent = true
+position = Vector2(31, 37)
+amount = 64
+texture = SubResource("GradientTexture2D_a6sje")
+process_material = SubResource("ParticleProcessMaterial_v03ju")

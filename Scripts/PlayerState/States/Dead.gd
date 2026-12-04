@@ -1,8 +1,19 @@
 class_name DeadPlayerState extends PlayerState
 ## The state the player is in whilest dead.
 
+@export var particle :GPUParticles2D
+
 @onready var _platformer :PlatformingPlayerState = find_state(PlatformingPlayerState)
 
+func on_enter(..._args:Array) -> void:
+	if particle:
+		particle.restart()
+
+func on_hit(_by :Node) -> bool:
+	return false
+
+func get_default_animation() -> String:
+	return "Blank"
 
 func _player_physics_process(delta:float):
 	

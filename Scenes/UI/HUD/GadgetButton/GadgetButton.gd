@@ -4,6 +4,7 @@ class_name GadgetButton extends Button
 
 signal activated
 
+@export var particles :Array[GPUParticles2D]
 @onready var icon_rect := $Icon
 @onready var overlay   := $Overlay
 
@@ -27,6 +28,9 @@ func _ready() -> void:
 	overlay.material = overlay.material.duplicate(true)
 
 func _pressed() -> void:
+	
+	if not GameState.in_run: return
+	
 	GameState.player.activate_gadget(_gadget)
 	activated.emit()
 
@@ -41,7 +45,9 @@ func _process(delta: float) -> void:
 		
 		update_display()
 
-	if not _gadget: return
+	if not _gadget: 
+		set_emitting(false)
+		return
 	
 	if overlay.material is ShaderMaterial:
 	
@@ -51,15 +57,21 @@ func _process(delta: float) -> void:
 		## If the gadget is running, show the remaining *duration*,
 		## otherwise show the cooldown if there is one.
 		if _gadget.state and _gadget.is_active():
-			_goal = 1.0 - (_gadget.remaining_cooldown() / _gadget.duration)
+			_goal = _gadget.remaining_cooldown() / _gadget.duration
+			set_emitting(true)
 		else:
 			_goal = _gadget.remaining_cooldown() / _gadget.cooldown
+			set_emitting(false)
 		
-		overlay.material.set_shader_parameter("threshold", lerp(_from, _goal, Utils.get_halflife_weight(0.3, delta)))
+		overlay.material.set_shader_parameter("threshold", lerp(_from, _goal, Utils.get_halflife_weight(0.1, delta)))
 	
 	disabled = _gadget.remaining_cooldown() > 0
 	
 	queue_redraw()
+
+func set_emitting(to :bool):
+	for emitter in particles:
+		emitter.emitting = to
 
 func _draw() -> void:
 	var width := 2.0

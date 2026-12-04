@@ -23,7 +23,6 @@ var _is_first := true
 func get_offset():
 	
 	if _unique_first_offset and _is_first:
-		print("Getting' first... -> ", _unique_first_offset, _is_first)
 		_is_first = false
 		return _get_value("_first_offset")
 	
@@ -153,9 +152,6 @@ func _get(property: StringName) -> Variant:
 			if type == Type.VALUE or suffix == "_variance":
 				if value == default:
 					set(property, -1.0)
-				
-				#if property == "_first_offset_base":
-					#print(get(prefix + "_type") == Type.VALUE)
 				
 				if value < 0 or value == null:
 					return get("_default" + suffix)

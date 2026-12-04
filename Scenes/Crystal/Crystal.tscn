@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b7aem6nmstmis" path="res://Scenes/Crystal/Crystal.gd" id="1_w7uug"]
 [ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="2_mi723"]
 [ext_resource type="Texture2D" uid="uid://dj5a30xtyxjtw" path="res://Assets/Textures/Crystal.png" id="2_nyiau"]
+[ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/LightningLine.gd" id="4_66y6y"]
 
 [sub_resource type="Curve" id="Curve_66y6y"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.24749999, 0.7355372), 0.0, 0.0, 0, 0, Vector2(0.7075, 0.57300276), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -223,40 +224,6 @@ animations = [{
 "speed": 18.0
 }]
 
-[sub_resource type="GDScript" id="GDScript_xf4i5"]
-script/source = "@tool
-extends Line2D
-
-@export var wiggle := true:
-	set(to):
-		if not to:
-			for i in get_point_count():
-				set_point_position(i, _points[i])
-		else:
-			_points = points
-		
-		wiggle = to
-
-@export var speed := 1.0
-@export var magnitude := 10.0
-
-@onready var _points := points
-
-var t := 0.0
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	
-	if wiggle:
-		
-		for i in get_point_count():
-			set_point_position(i, _points[i] + Vector2.ONE.rotated(t + _points[i].x + _points[i].y) * magnitude)
-		
-		t += delta * speed
-	
-	pass
-"
-
 [node name="Crystal" type="Node2D" unique_id=2023788585 groups=["Crystal"]]
 z_index = 3
 script = ExtResource("1_w7uug")
@@ -282,10 +249,11 @@ frame_progress = 0.059267808
 offset = Vector2(15, 0)
 
 [node name="Polygon2D" type="Line2D" parent="Sprite" unique_id=701414911]
-points = PackedVector2Array(-13.91453, -301.5849, 22.943428, -268.65393, 46.064255, -224.40503, 90.87955, -218.03464, 104.57131, -148.48886, 95.618034, -122.42658, 111.20159, -40.039448, 104.12945, -10.496536, 102.22216, 59.451805, 124.63736, 143.09032, 75.04607, 177.42857, 40.141937, 215.30562, 11.412521, 259.71075, -8.75117, 300.80618, -34.713573, 232.40204, -48.6301, 205.46806, -98.654335, 201.07285, -131.24532, 164.34679, -130.39246, 116.10191, -101.71947, 69.24404, -103.61131, 15.356356, -124.86009, -64.0981, -102.11348, -117.193726, -130.41367, -156.83493, -88.2021, -221.96066, -78.33277, -245.2897, -23.959745, -260.70267)
+points = PackedVector2Array(-16.110222, -318.82632, 31.986845, -283.4966, 29.876827, -230.73396, 86.111626, -234.74855, 121.21352, -153.50136, 87.86592, -137.98271, 109.13798, -22.781704, 113.92361, -24.8549, 94.26789, 43.998074, 108.2229, 137.37598, 87.28039, 189.774, 26.008873, 205.18906, 25.864372, 269.36642, -24.244064, 308.6839, -49.16391, 242.05998, -34.275154, 195.6689, -97.9497, 218.43924, -127.070786, 181.2187, -138.88759, 100.93877, -99.05342, 52.069046, -89.75028, 4.8701696, -113.00178, -76.80512, -85.2602, -112.94457, -127.81354, -139.64984, -103.47494, -230.25697, -94.37018, -238.58972, -35.230606, -273.93353)
 closed = true
 default_color = Color(0.8, 0.90588236, 1, 0.61960787)
 joint_mode = 2
-script = SubResource("GDScript_xf4i5")
+script = ExtResource("4_66y6y")
+wiggle = false
 speed = 5.0
 magnitude = 12.29

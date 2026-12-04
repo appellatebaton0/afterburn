@@ -69,10 +69,7 @@ func _process(_delta: float) -> void:
 			# About to hit zero. Start overlay, if there is one.
 			if abs(target_slow - min_scale) < 0.0001 and Engine.time_scale != target_slow:
 				
-				print(Engine.time_scale , " v " , min_scale)
-				
 				if not tutorial_layout.is_empty():
-					print("Opening.")
 					TutorialOverlay.load_layout(tutorial_layout)
 				
 			Engine.time_scale = target_slow

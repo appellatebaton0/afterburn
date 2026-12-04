@@ -234,8 +234,6 @@ func is_trigger_complete(trigger_name :String) -> bool:
 	
 	var dict := SaveSystem.get_save_data("Tutorial")
 	
-	print("T: ", dict)
-	
 	return dict.has(trigger_name) and dict[trigger_name]
 
 ## Triggers one of the triggers for the tutorial.

@@ -1,29 +1,5 @@
-@tool
 class_name World extends Node2D
 ## Manages loading in sections of the world, and their contents.
-
-var _editor_bound:float
-@export_tool_button("Try Generation") var try_get := func():
-
-	while _bounds.size() > 0:
-		_bounds.pop_front()
-		_regions.pop_front()
-		_grounds.pop_front().queue_free()
-		for sprite :Sprite2D in _backdrop_sets.pop_front():
-			sprite.queue_free()
-	
-	_editor_bound = 100000.
-	
-	## The regions aren't guaranteed to be covering 
-	##  the whole screen - make a new region.
-	
-	while get_current_bound().x < get_spawn_boundary():
-		
-		make_new_region()
-		
-	### Update all the spawning queues.
-	for queue:SpawnQueue in _queues:
-		queue.update(get_spawn_boundary(), self)
 
 ## -- Constants -- ##
 #region
@@ -42,9 +18,7 @@ const REGION_BUFFER := 3000.0
 const BACKDROP_SCALAR := 4.0
 
 # How long a region is.
-const REGION_WIDTH := 128000.0
-# The +- variance in the region width.
-const REGION_WIDTH_VARIANCE := 12800.0
+const REGION_WIDTH := 100.0 * Utils.UNITS_PER_METER # 500m.
 
 
 # - Preloads & Paths - #
@@ -55,8 +29,7 @@ const TUTORIAL_SCENE := preload("res://Scenes/Tutorial/Tutorial.tscn")
 
 #endregion
 
-## The bag for the possible regions
-@onready var backdrop_parallax :Parallax2D = $Backdrop
+@onready var backdrop_parallax :Parallax2D = $ParallaxManager/Backdrop
 
 ## The current RegionData stack, with an array for the data
 ## and one for the minimum and maximum bounds of the region.
@@ -98,8 +71,7 @@ func _ready() -> void:
 	for queue in _queues:
 		queue.add_offset(start_distance)
 	
-	if Engine.is_editor_hint():
-		try_get.call()
+	
 
 func _process(_delta: float) -> void:
 	
@@ -142,7 +114,7 @@ func make_new_region() -> void:
 		
 		# Add it to the stack.
 		var min_bound := get_current_bound().y
-		var max_bound := min_bound + Utils.vrand(REGION_WIDTH, REGION_WIDTH_VARIANCE)
+		var max_bound := min_bound + REGION_WIDTH
 		
 		_regions.append(new_region)
 		_bounds.append(Vector2(min_bound, max_bound))
@@ -317,10 +289,6 @@ func find_semisolid(distance :float, height :int) -> SemiSolid:
 ## Gets the position of the boundary at which Objects
 ## spawn into the world.
 func get_spawn_boundary() -> float:
-	
-	if Engine.is_editor_hint():
-		return _editor_bound
-	
 	return GameState.distance_traveled + SPAWN_OFFSET
 
 ## Get all the possible regions.

@@ -1,10 +1,47 @@
 [gd_scene format=3 uid="uid://oq8be8i474yf"]
 
 [ext_resource type="Script" uid="uid://rkw6gfvj6xgu" path="res://Scenes/Obstacle/Obstacle.gd" id="1_f02im"]
+[ext_resource type="Texture2D" uid="uid://c4jvxod8cuii6" path="res://Assets/Textures/Cone.png" id="2_6ojtx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f02im"]
 friction = 0.53
 bounce = 0.25
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ojtx"]
+atlas = ExtResource("2_6ojtx")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ko7pw"]
+atlas = ExtResource("2_6ojtx")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iv6tq"]
+atlas = ExtResource("2_6ojtx")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f7r3"]
+atlas = ExtResource("2_6ojtx")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f02im"]
+animations = [{
+"frames": [{
+"duration": 32.0,
+"texture": SubResource("AtlasTexture_6ojtx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ko7pw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iv6tq")
+}, {
+"duration": 16.0,
+"texture": SubResource("AtlasTexture_1f7r3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 24.0
+}]
 
 [node name="Obstacle" type="RigidBody2D" unique_id=924494950]
 collision_layer = 4
@@ -13,15 +50,20 @@ mass = 1.39
 physics_material_override = SubResource("PhysicsMaterial_f02im")
 gravity_scale = 4.0
 script = ExtResource("1_f02im")
+sprite_set = Dictionary[SpriteFrames, PackedVector2Array]({
+SubResource("SpriteFrames_f02im"): PackedVector2Array(-13, -247, 34, -250, 106, 129, 169, 256, -145, 256, -99, 128)
+})
 angle = 0.629
 angle_variance = 0.2
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1361512478]
+visible = false
 z_index = 1
-color = Color(0.34901962, 1, 0, 1)
+color = Color(0.8352941, 0.3529412, 0.02745098, 1)
 polygon = PackedVector2Array(0, -248, 248, 248, -248, 248)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=543707745]
+autoplay = "default"
 
 [node name="Collider" type="CollisionPolygon2D" parent="." unique_id=1658140997]
 z_index = 2

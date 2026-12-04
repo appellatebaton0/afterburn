@@ -21,19 +21,8 @@ func _ready() -> void:
 	region_bag = Bag.new()
 	region_bag.store_from_array(World.load_region_set(), 1)
 	
-	print("TESTING BAG:")
-	for i in 5:
-		print(str(region_bag.pick_item()).right(3))
-	
 	## Register this with the save system.
 	SaveSystem.register_listener("GameState", save, load_state)
-	
-	for signal_name in ["scene_changed"]:
-		get_tree().connect(signal_name, func(..._a): 
-			print_rich("[color=green]",signal_name, ": ", _a, "[/color]"))
-
-var _rem :String = ""
-var _add :String = ""
 
 ## Start a new run.
 func start_run() -> void:
