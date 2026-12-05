@@ -6,13 +6,13 @@ class_name SemiSolid extends StaticBody2D
 
 const WIDTH          := 6400.0 # How wide each semisolid is.
 const WIDTH_VARIANCE := 2800.0 # The variance in the above.
-const WIDTH_SNAP     := 640.0  # The step the semisolid's width snaps to.
+const WIDTH_SNAP     := 730.0  # The step the semisolid's width snaps to.
 const HEIGHT         := 800.0  # How tall each semisolid is.
 
 ## The highest stack of SemiSolids allowed.
 const MAX_HEIGHT_INDEX := 3
 
-const BAR_WIDTH := 25.0
+const BAR_WIDTH := 30.0
 
 @onready var _template :Node2D = $Template
 
@@ -34,7 +34,8 @@ class Section extends RefCounted:
 	signal collapsed
 	
 	# Nodes
-	var sprite   :Sprite2D
+	var sprite   :AnimatedSprite2D
+	var legs     :AnimatedSprite2D
 	var collider :CollisionShape2D
 	var area     :Area2D
 	
@@ -45,10 +46,11 @@ class Section extends RefCounted:
 	var in_use := false
 	var can_collapse := false:
 		set(to):
-			if sprite:
-				sprite.modulate.r = 0.7 if to else 1.0
-			
 			can_collapse = to
+			
+			if sprite:
+				sprite.play("Normal" if not can_collapse else "Fragile")
+				legs.play("Normal" if not can_collapse else "Fragile")
 	
 	func _init(with :Array[Node], root :SemiSolid) -> void:
 		
@@ -58,8 +60,12 @@ class Section extends RefCounted:
 			
 			root.add_child(dupli)
 			
-			if   node is Sprite2D:
-				sprite = dupli
+			if   node is AnimatedSprite2D:
+				if sprite == null:
+					sprite = dupli
+				else:
+					legs = dupli
+					print("setting legs to ", dupli)
 			elif node is CollisionShape2D:
 				collider = dupli
 			elif node is Area2D:
@@ -76,7 +82,7 @@ class Section extends RefCounted:
 		
 		var pos := Vector2(WIDTH_SNAP * at, 0)
 		
-		for node :Node2D in [sprite, collider, area]:
+		for node :Node2D in [sprite, collider, area, legs]:
 			node.position = pos
 			if _offsets.has(node):
 				node.position += _offsets[node]
@@ -86,12 +92,16 @@ class Section extends RefCounted:
 	## Disable this section.
 	func disable() -> void:
 		sprite.hide()
+		legs.hide()
 		collider.set_deferred("disabled", true)
 		in_use = false
 	
 	## Enable this section.
 	func enable() -> void:
 		sprite.show()
+		legs.show()
+		sprite.play("Normal" if not can_collapse else "Fragile")
+		legs.play("Normal" if not can_collapse else "Fragile")
 		collider.set_deferred("disabled", false)
 		in_use = true
 	
@@ -102,7 +112,9 @@ class Section extends RefCounted:
 		
 		await sprite.get_tree().create_timer(delay).timeout
 		
-		disable()
+		in_use = false
+		collider.set_deferred("disabled", true)
+		sprite.play("Collapse")
 		
 		collapsed.emit()
 
@@ -202,6 +214,17 @@ func get_height() -> int:
 	return int(global_position.y / -HEIGHT)
 func get_width() -> float:
 	return width * WIDTH_SNAP
+
+func _process(_delta: float) -> void:
+	
+	# Make sure we're not overlapping w/ another semisolid.
+	for semisolid :SemiSolid in get_tree().get_nodes_in_group("SemiSolid"):
+		if semisolid == self: continue
+		
+		if semisolid._height != _height: continue
+		
+		if global_position.x > semisolid.global_position.x and global_position.x < (semisolid.global_position.x + semisolid.get_width()):
+			_height += 1
 
 ## Spawning functions.
 var _available :bool = false

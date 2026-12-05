@@ -1,34 +1,147 @@
 [gd_scene format=3 uid="uid://ddgoqw1buh0bc"]
 
 [ext_resource type="Script" uid="uid://cwkucicrfboq8" path="res://Scenes/SemiSolid/SemiSolid.gd" id="1_hf5k0"]
-[ext_resource type="Texture2D" uid="uid://bttm6sf7itu" path="res://Assets/Textures/Environment/SemiSolid.png" id="2_jinns"]
+[ext_resource type="Texture2D" uid="uid://dsudrd0cptcu7" path="res://Assets/Textures/Scaffolding.png" id="2_jinns"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xawf"]
+atlas = ExtResource("2_jinns")
+region = Rect2(790, 0, 790, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0wa4"]
+atlas = ExtResource("2_jinns")
+region = Rect2(1580, 0, 790, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mb2qe"]
+atlas = ExtResource("2_jinns")
+region = Rect2(0, 800, 790, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lqvg"]
+atlas = ExtResource("2_jinns")
+region = Rect2(790, 800, 790, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1a33"]
+atlas = ExtResource("2_jinns")
+region = Rect2(1580, 800, 790, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic20y"]
+atlas = ExtResource("2_jinns")
+region = Rect2(0, 1600, 790, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mem2r"]
+atlas = ExtResource("2_jinns")
+region = Rect2(790, 1600, 790, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dgyd"]
+atlas = ExtResource("2_jinns")
+region = Rect2(0, 0, 790, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clv13"]
+atlas = ExtResource("2_jinns")
+region = Rect2(1580, 1600, 790, 800)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xf4i5"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_5xawf")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_y0wa4")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_mb2qe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lqvg")
+}, {
+"duration": 0.7,
+"texture": SubResource("AtlasTexture_u1a33")
+}, {
+"duration": 0.3,
+"texture": SubResource("AtlasTexture_ic20y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mem2r")
+}],
+"loop": 0,
+"name": &"Collapse",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dgyd")
+}],
+"loop": 1,
+"name": &"Fragile",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clv13")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jinns"]
+atlas = ExtResource("2_jinns")
+region = Rect2(0, 532, 790, 266)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vesem"]
+atlas = ExtResource("2_jinns")
+region = Rect2(1580, 2128, 790, 266)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ur700"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jinns")
+}],
+"loop": 1,
+"name": &"Fragile",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vesem")
+}],
+"loop": 1,
+"name": &"Normal",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jinns"]
-size = Vector2(640, 50)
+size = Vector2(730, 50)
 
 [node name="SemiSolid" type="StaticBody2D" unique_id=162981692 groups=["SemiSolid"]]
 collision_layer = 8
 collision_mask = 39
 script = ExtResource("1_hf5k0")
-no_collapsing = null
-width = 5
 
 [node name="Template" type="Node2D" parent="." unique_id=1110587557]
 
-[node name="Sprite" type="Sprite2D" parent="Template" unique_id=186682253]
-visible = false
+[node name="Sprite" type="AnimatedSprite2D" parent="Template" unique_id=705252480]
 texture_repeat = 2
-position = Vector2(320, 800)
-texture = ExtResource("2_jinns")
+position = Vector2(366, -400)
+sprite_frames = SubResource("SpriteFrames_xf4i5")
+animation = &"Normal"
+
+[node name="Sprite2" type="AnimatedSprite2D" parent="Template" unique_id=1187292632]
+texture_repeat = 2
+position = Vector2(366, 1449.5)
+scale = Vector2(1, 10.93609)
+sprite_frames = SubResource("SpriteFrames_ur700")
+animation = &"Fragile"
 
 [node name="Collider" type="CollisionShape2D" parent="Template" unique_id=650954314]
-position = Vector2(320, -775)
+position = Vector2(365, -775)
 shape = SubResource("RectangleShape2D_jinns")
 disabled = true
 one_way_collision = true
 
 [node name="Area2D" type="Area2D" parent="Template" unique_id=858657840]
-position = Vector2(320, -823)
+position = Vector2(365, -823)
 collision_layer = 0
 collision_mask = 2
 
