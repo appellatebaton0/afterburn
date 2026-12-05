@@ -92,6 +92,7 @@ func _process(delta: float) -> void:
 			
 			# Ease the sprite towards the player.
 			
+			
 			var dir := global_position.direction_to(GameState.player.global_position)
 			
 			var t := Utils.get_halflife_weight(ease_halflife, delta)

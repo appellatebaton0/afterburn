@@ -160,6 +160,7 @@ func get_target_zoom() -> Vector2:
 	# Turn the float into a vector; the zoom axes are always the same.
 	return _target_zoom * Vector2.ONE
 
+## Draw the bounds of the screen in global space.
 #func _draw() -> void:
 	#var rect := get_camera_rect(self)
 	#

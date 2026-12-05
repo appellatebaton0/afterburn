@@ -39,6 +39,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint(): 
 		queue_redraw()
 		return
+		
 	
 	if _gadget == null or not GameState.is_gadget_equipped(_gadget):
 		_gadget = GameState.get_equipped_gadgets()[index]
@@ -72,11 +73,6 @@ func _process(delta: float) -> void:
 func set_emitting(to :bool):
 	for emitter in particles:
 		emitter.emitting = to
-
-func _draw() -> void:
-	var width := 2.0
-	draw_arc(size / 2., (min(size.x, size.y) - width) / 2., 0.0, TAU, 30, Color.REBECCA_PURPLE, false, width)
-
 
 # Using the number keys
 func _input(event: InputEvent) -> void:

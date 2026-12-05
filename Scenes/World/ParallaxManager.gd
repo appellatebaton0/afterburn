@@ -6,7 +6,7 @@ class_name ParallaxManager extends Node
 @onready var backdrop   := $Backdrop
 @onready var seam_hider := $Backdrop/SeamHider
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	
 	var pos := cam.global_position.x + cam.offset.x
 	

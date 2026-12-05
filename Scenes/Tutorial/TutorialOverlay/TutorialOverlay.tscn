@@ -98,6 +98,8 @@ copy_mode = 2
 rect = Rect2(0, 0, 0, 0)
 
 [node name="Master" type="Control" parent="." unique_id=1410202845]
+visible = false
+modulate = Color(1, 1, 1, 0)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -107,6 +109,8 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Tint" type="ColorRect" parent="Master" unique_id=1041652597]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
 material = SubResource("ShaderMaterial_3ntao")
 layout_mode = 1
 anchors_preset = 15
@@ -118,15 +122,16 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="CutoutTemplate" type="Panel" parent="Master" unique_id=135717678]
+visible = false
 material = SubResource("ShaderMaterial_xf4i5")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 591.0
-offset_top = 90.0
-offset_right = -54.0
-offset_bottom = -60.0
+offset_left = 844.5
+offset_top = 339.0
+offset_right = -307.5
+offset_bottom = -309.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -144,6 +149,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
 [node name="LabelTemplate" type="RichTextLabel" parent="Master" unique_id=969666329]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -166,8 +172,11 @@ from here.         "
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
 
 [node name="LabelTemplate2" type="RichTextLabel" parent="Master" unique_id=1888485076]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -189,8 +198,11 @@ the tutorial."
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
 
 [node name="LabelTemplate4" type="RichTextLabel" parent="Master" unique_id=1047912440]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -211,8 +223,11 @@ text = "You need [color=gold]Materials[/color] found in the world to craft [colo
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
 
 [node name="LabelTemplate3" type="RichTextLabel" parent="Master" unique_id=2026839843]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -234,6 +249,8 @@ How many [color=gold]Materials[/color] you need to craft this."
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
 
 [node name="Button" type="Button" parent="Master" unique_id=1511906124]
 visible = false
@@ -268,6 +285,8 @@ button_pressed = true
 text = "←"
 
 [node name="MaterialIcon" type="TextureRect" parent="Master" unique_id=1673005354]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 0
 offset_left = 261.0
 offset_top = 255.0

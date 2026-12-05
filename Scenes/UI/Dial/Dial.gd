@@ -36,4 +36,4 @@ func _draw() -> void:
 
 	draw_arc(center, radius, from, to, point_count, under_color, thickness)
 	if lerp(0, point_count, t) > 1:
-		draw_arc(center, radius, from, lerp(from, to, t), lerp(0, point_count, t), progress_color, thickness)
+		draw_arc(center, radius, from, lerp(from, to, t), max(2, lerp(0, point_count, t)), progress_color, thickness)

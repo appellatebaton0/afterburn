@@ -31,7 +31,7 @@ func progress_tutorial() -> void:
 		
 		return
 	
-	Engine.time_scale = 0.0
+	Engine.time_scale = 0.00001
 	
 	var layout :Dictionary[NodePath, Dictionary]
 	layout.assign(layouts[tutorial_index])
@@ -63,7 +63,10 @@ func _update(..._a) -> void:
 	
 	pause_button.visible = TutorialOverlay.is_trigger_complete("gameplay")
 	
-	if not TutorialOverlay.is_trigger_complete("hud") and GameState.get_full_gadget_slots() > 0:
+	# Only do the HUD tutorial if it's not done, the gameplay one is, and the
+	# player has gadgets equipped.
+	if not TutorialOverlay.is_trigger_complete("hud") and \
+	   TutorialOverlay.is_trigger_complete("gameplay") and GameState.get_full_gadget_slots() > 0:
 		progress_tutorial()
 	else:
 		TutorialOverlay.close_overlay()

@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bofr6hix73wda" path="res://Scripts/Gadget/Gadget.gd" id="1_dhxos"]
 [ext_resource type="Script" uid="uid://ckkteb031wjkw" path="res://Scripts/PlayerState/States/Gadgets/Hoverchip.gd" id="2_yfb88"]
-[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="3_tn6ch"]
+[ext_resource type="Texture2D" uid="uid://dbqowmy8n53oq" path="res://Assets/Textures/GadgetIcons/Hoverchip.png" id="3_dhxos"]
 
 [resource]
 script = ExtResource("1_dhxos")
 gadget_name = "Hoverchip"
 gadget_desc = "Allows your skateboard to temporarily hover on activation, letting you float up and down effortlessly."
-texture = ExtResource("3_tn6ch")
+texture = ExtResource("3_dhxos")
 material_cost = 2
 cooldown = 18.0
 duration = 15.0

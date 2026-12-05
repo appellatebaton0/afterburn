@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dgosvqkalyclv"
-path="res://.godot/imported/GadgetKey.png-36a8bc9d43a0ed21e669f510f0b8a969.ctex"
+uid="uid://b3w4vqvboyjwb"
+path="res://.godot/imported/Geomagnet.png-6a38b81b59d5e327c92e772ca79d24b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/GadgetKey.png"
-dest_files=["res://.godot/imported/GadgetKey.png-36a8bc9d43a0ed21e669f510f0b8a969.ctex"]
+source_file="res://Assets/Textures/GadgetIcons/Geomagnet.png"
+dest_files=["res://.godot/imported/Geomagnet.png-6a38b81b59d5e327c92e772ca79d24b5.ctex"]
 
 [params]
 

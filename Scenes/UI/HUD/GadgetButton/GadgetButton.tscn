@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://kisys2l0kdr1"]
 
 [ext_resource type="Script" uid="uid://dh54c3cm3jgqa" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.gd" id="1_wx0du"]
+[ext_resource type="Texture2D" uid="uid://b3w4vqvboyjwb" path="res://Assets/Textures/GadgetIcons/Geomagnet.png" id="2_5gtjq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u3yje"]
 content_margin_left = 6.0
@@ -18,11 +19,6 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 shadow_offset = Vector2(4, 4)
-
-[sub_resource type="Gradient" id="Gradient_wx0du"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_t7pd1"]
-gradient = SubResource("Gradient_wx0du")
 
 [sub_resource type="Shader" id="Shader_wx0du"]
 code = "shader_type canvas_item;
@@ -169,7 +165,7 @@ script = ExtResource("1_wx0du")
 particles = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2")]
 
 [node name="Icon" type="TextureRect" parent="." unique_id=549213700]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -178,7 +174,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_t7pd1")
+texture = ExtResource("2_5gtjq")
 expand_mode = 1
 stretch_mode = 5
 

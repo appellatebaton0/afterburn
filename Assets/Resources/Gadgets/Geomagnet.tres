@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bofr6hix73wda" path="res://Scripts/Gadget/Gadget.gd" id="1_pcw32"]
 [ext_resource type="Script" uid="uid://cbspsjrlx7npn" path="res://Scripts/PlayerState/States/Gadgets/Geomagnet.gd" id="2_pcw32"]
-[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="3_fg3mx"]
+[ext_resource type="Texture2D" uid="uid://b3w4vqvboyjwb" path="res://Assets/Textures/GadgetIcons/Geomagnet.png" id="3_pcw32"]
 
 [resource]
 script = ExtResource("1_pcw32")
 gadget_name = "Geomagnet"
 gadget_desc = "While active, pulls all nearby crystals to the player, and uses some of the gained energy to hover slightly."
-texture = ExtResource("3_fg3mx")
+texture = ExtResource("3_pcw32")
 cooldown = 20.0
 duration = 15.0
 state_class = ExtResource("2_pcw32")
