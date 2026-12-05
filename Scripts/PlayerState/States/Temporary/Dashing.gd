@@ -19,6 +19,8 @@ func on_enter(...args:Array) -> void:
 
 func _player_physics_process(delta:float):
 	
+	super(delta)
+	
 	if not is_current(): return
 	
 	_return_state.manage_accel(delta)
@@ -26,7 +28,6 @@ func _player_physics_process(delta:float):
 	# Gravity.
 	_player.velocity.y += gravity * delta
 	
-	super(delta)
 
 
 func should_stop() -> bool:

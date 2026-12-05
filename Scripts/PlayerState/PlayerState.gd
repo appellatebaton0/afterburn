@@ -2,9 +2,17 @@
 ## Defines and implements a state the player can be in.
 
  ## The player this is a state for.
-var _player :Player:
-	get():
-		return GameState.player
+@onready var _player :Player = find_player()
+
+func find_player(a :Node = self) -> Player:
+	
+	print("Lookin'")
+	
+	while not a is Player and a != null:
+		a = a.get_parent()
+		print("\ta: ", a)
+	
+	return a
 
 ## The Gadget data for this state, if there is any.
 var gadget_data :Gadget
@@ -90,7 +98,8 @@ func _transition(to:Variant, ...args:Array) -> void:
 # Pulls in the state finder from the player.
 # Also for simpler state code.
 func find_state(type:GDScript) -> PlayerState:
-	
+	print("FS")
+	if not _player: _player = find_player()
 	return _player.find_state(type)
 
 func _to_string() -> String:

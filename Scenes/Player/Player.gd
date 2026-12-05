@@ -34,7 +34,7 @@ func _ready() -> void:
 	# Clear out the states list.
 	_states.clear()
 	
-	## Find and register all the other states.
+	## Find and register all the states.
 	for state :PlayerState in find_children("", "PlayerState"):
 		_states.append(state)
 	
@@ -71,7 +71,7 @@ func hit(by :Node) -> bool:
 # General Processing
 func _physics_process(delta: float) -> void:
 	
-	update_semisolid_collision()
+	_update_semisolid_collision()
 	
 	# Process all the states.
 	for _state in _states:
@@ -86,16 +86,18 @@ func _physics_process(delta: float) -> void:
 	_invincibility_timer = move_toward(_invincibility_timer, 0.0, delta)
 	modulate.a = 1.0 if _invincibility_timer <= 0 else 0.7
 	
+	
+	
 	# Update the animation if not running a oneshot.
 	var current_anim_loop_mode := anim_player.sprite_frames.get_animation_loop_mode(anim_player.animation)
-	if current_anim_loop_mode != SpriteFrames.LoopMode.LOOP_NONE:
+	if _current_state and current_anim_loop_mode != SpriteFrames.LoopMode.LOOP_NONE:
 		anim_player.play(_current_state.get_default_animation())
 	
 	# Process the physics frame.
 	move_and_slide() 
 
 # SemiSolid Passthrough
-func update_semisolid_collision() -> void:
+func _update_semisolid_collision() -> void:
 	
 	## Do a bunch of overcomplicated bitwise
 	## operations to make the current state

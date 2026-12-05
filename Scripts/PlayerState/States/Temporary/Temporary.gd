@@ -50,6 +50,8 @@ func on_enter(...args:Array) -> void:
 
 func _player_physics_process(delta:float):
 	
+	_input.process(delta)
+	
 	if not is_current(): return
 	
 	if _return_state:

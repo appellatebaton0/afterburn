@@ -32,12 +32,11 @@ const SNAP_MARGIN := 100.0
 @onready var up_input := BufferedInput.new("Jump", is_at_goal)
 @onready var dn_input := BufferedInput.new("Down", is_at_goal)
 
-
 var _level :int = 0:
 	set(to):
 		to = clampi(to, 1, 5)
 		
-		if to != _level:
+		if to != _level and _player:
 			
 			_player.velocity.x += switch_boost
 			
@@ -68,7 +67,11 @@ func on_exit(..._args:Array) -> void:
 
 func _player_physics_process(delta:float):
 	
+	up_input.process(delta)
+	dn_input.process(delta)
+	
 	if not is_current(): return
+	
 	
 	var dist := distance_from_goal()
 	

@@ -12,6 +12,8 @@ class_name HoverchipState extends PlatformingPlayerState
 
 func _player_physics_process(delta:float):
 	
+	_jump_input.process(delta)
+	
 	if not is_current(): return
 	
 	manage_accel(delta)

@@ -44,6 +44,8 @@ var _was_on_floor := true
 
 func _player_physics_process(delta:float):
 	
+	_jump_input.process(delta)
+	
 	## Only do the platforming if this's the current state.
 	if not is_current(): return
 	
@@ -56,11 +58,11 @@ func _player_physics_process(delta:float):
 	manage_sfx(delta)
 	
 	# Transition to dashing if needed.
-	if _dash_state.just_pressed():
+	if _dash_state and _dash_state.just_pressed():
 		_transition(_dash_state, self)
 	
 	# Transition to sliding if needed (and possible)
-	if _slide_state.just_pressed():
+	if _slide_state and _slide_state.just_pressed():
 		_transition(_slide_state, self)
 
 func on_exit(..._args:Array) -> void:
@@ -87,7 +89,7 @@ func manage_accel(delta :float) -> void:
 ## Manage the landing sfx.
 func manage_sfx(delta :float, land := true, roll := true) -> void:
 	
-	if land:
+	if land and jump_land:
 		if _player.is_on_floor() and not _was_on_floor:
 			jump_land.stop()
 			jump_land.stream = LAND_SFX
@@ -96,7 +98,7 @@ func manage_sfx(delta :float, land := true, roll := true) -> void:
 	
 	_was_on_floor = _player.is_on_floor()
 	
-	if roll:
+	if roll and rolling:
 		# Playing the rolling SFX while on the ground.
 		if _was_on_floor != rolling.playing:
 			rolling.playing = _was_on_floor
@@ -117,6 +119,9 @@ func manage_gravity(delta :float) -> void:
 		_player.velocity.y += get_gravity() * delta
 
 func get_default_animation() -> String:
+	
+	if not _player: return super()
+	
 	if _player.is_on_floor() or abs(_player.velocity.y) < 870.0:
 		return "Idle"
 	

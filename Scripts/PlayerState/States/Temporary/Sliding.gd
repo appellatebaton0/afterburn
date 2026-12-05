@@ -18,6 +18,8 @@ func get_default_animation() -> String:
 
 func _player_physics_process(delta:float):
 	
+	super(delta)
+	
 	if not is_current(): return
 	
 	## Transition out to the platformer to jump.
@@ -25,7 +27,7 @@ func _player_physics_process(delta:float):
 	_return_state.manage_gravity(delta)
 	_return_state.manage_accel(delta)
 	
-	super(delta)
+	
 	
 
 func get_gravity() -> float:

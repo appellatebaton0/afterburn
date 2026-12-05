@@ -62,6 +62,11 @@ func start_run() -> void:
 	# Reset the materials gathered.
 	materials_this_run = 0
 	
+	#await get_tree().create_timer(0.2).timeout
+	#in_run = false
+	#if TransitionManager.is_transitioning(): 
+		#await TransitionManager.transition_finished
+	#start_run()
 
 
 ## Ends a run.
@@ -138,10 +143,6 @@ func _process(delta: float) -> void:
 	if in_run:
 		_deplete_energy(delta)
 		_update_distance_travelled()
-
-func _physics_process(delta: float) -> void:
-	## Process all the special inputs.
-	BufferedInput.process_all(delta)
 
 #endregion
 

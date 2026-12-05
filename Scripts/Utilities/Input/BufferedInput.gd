@@ -23,21 +23,6 @@ static func is_pressed(input_name :String, just := false) -> bool:
 	
 	return Input.call("is_action_just_pressed" if just else "is_action_pressed", input_name)
 
-# All currently-existing instances.
-static var _inputs :Array[BufferedInput]
-# Getter for the above.
-static func get_inputs() -> Array[BufferedInput]:
-	return _inputs
-# Process all the BufferedInputs at once. This is called by the Utilities Global.
-static func process_all(delta) -> void:
-	
-	for input in _inputs:
-		# Don't try on invalid references.
-		if not is_instance_valid(input): continue
-		
-		# Process this input.
-		input.process(delta)
-
 ## Variable Definition.
 
 # The name of the input in the [InputMap].
@@ -72,6 +57,8 @@ var _outgoing_condition :Callable # The condition used for the outgoing buffer.
 ## Make a BufferedInput.
 func _init(input:StringName, condition:Callable, incoming_buffer := 0.1, outgoing_buffer := 0.1, use_just := true) -> void:
 	
+	print("Making input... ",  self)
+	
 	# Pass all the variables out.
 	
 	_input = input
@@ -82,18 +69,9 @@ func _init(input:StringName, condition:Callable, incoming_buffer := 0.1, outgoin
 	_outgoing_condition = condition
 	
 	_use_just = use_just
-	
-	# Add to the static array.
-	_inputs.append(self)
-	unreference() # Don't count being in the array as a reference.
 
-## Catch the deletion notification to remove
-## this instance from the static array.
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_PREDELETE:
-		_inputs.erase(self)
 
-# The processing for this input. Ran in Utilities.
+# The processing for this input. Must be ran by the user.
 func process(delta:float) -> void:
 	
 	# Reset the pressed state.
@@ -114,7 +92,8 @@ func process(delta:float) -> void:
 	if is_pressed(_input, _use_just):
 		restart_incoming()
 	# The outgoing timer restarts on the condition.
-	if _outgoing_condition.call():
+	
+	if _outgoing_condition and _outgoing_condition.call():
 		restart_outgoing()
 	
 	tick_down(delta)

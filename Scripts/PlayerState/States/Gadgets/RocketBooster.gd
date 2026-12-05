@@ -14,6 +14,8 @@ var _delta :float
 
 func _player_physics_process(delta:float):
 	
+	_jump_input.process(delta)
+	
 	## Only do the platforming if this's the current state.
 	if not is_current(): return
 	
