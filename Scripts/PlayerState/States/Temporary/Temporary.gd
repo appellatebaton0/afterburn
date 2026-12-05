@@ -60,7 +60,7 @@ func _player_physics_process(delta:float):
 		_transition(_return_state)
 
 func can_pass_semisolids() -> bool:
-	return Input.is_action_pressed("Down") and PlatformingPlayerState.can_passthrough
+	return BufferedInput.is_pressed("Down")
 
 func should_stop() -> bool:
 	return _input.cooldown_remaining() <= _cooldown

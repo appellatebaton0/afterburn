@@ -2,9 +2,6 @@ class_name DashingPlayerState extends TemporaryPlayerState
 ## Allows the [Player] to dash a certain distance. While dashing,
 ## the [Player] is unaffected by gravity and moves faster.
 
-## Whether the player can dash currently.
-static var can_dash := true
-
 ## Dashing has inverted gravity.
 @export var gravity := -3000.0
 
@@ -31,8 +28,6 @@ func _player_physics_process(delta:float):
 	
 	super(delta)
 
-func just_pressed() -> bool:
-	return super() and can_dash
 
 func should_stop() -> bool:
 	return _input.cooldown_remaining() <= _cooldown

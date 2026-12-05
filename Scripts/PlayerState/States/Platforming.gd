@@ -1,11 +1,6 @@
 class_name PlatformingPlayerState extends PlayerState
 ## The [Player]'s default state, with the normal running & jumping.
 
-## Whether the player can jump right now.
-static var can_jump := true
-## Whether the player can pass through semisolids right now.
-static var can_passthrough := true
-
 const JUMP_SFX := preload("res://Assets/SFX/SkateboardJump.wav")
 const LAND_SFX := preload("res://Assets/SFX/SkateboardLand.wav")
 
@@ -132,7 +127,7 @@ func get_default_animation() -> String:
 
 ## If trying to jump, do that.
 func try_jump() -> bool:
-	if _jump_input.just_pressed() and can_jump:
+	if _jump_input.just_pressed():
 		
 		if not is_current():
 			_transition(self)
@@ -148,7 +143,7 @@ func try_jump() -> bool:
 	return false
 
 func can_pass_semisolids() -> bool:
-	return Input.is_action_pressed("Down") and can_passthrough
+	return BufferedInput.is_pressed("Down")
 
 ## Solve for the jump force using the jump height and time.
 func get_jump_force() -> float:

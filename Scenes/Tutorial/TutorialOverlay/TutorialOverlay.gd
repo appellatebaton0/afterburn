@@ -44,6 +44,13 @@ func _reset_tween(for_node :Node) -> Tween:
 	
 	return _tween
 
+## Whether the overlay is currently loading a layout.
+func is_tweening() -> bool:
+	for tween :Tween in _tweens.values():
+		if tween and tween.is_running():
+			return true
+	return false
+
 func _ready() -> void:
 	
 	## Auto-register any added nodes.

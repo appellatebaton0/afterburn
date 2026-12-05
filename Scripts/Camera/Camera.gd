@@ -99,11 +99,13 @@ class CameraShake extends RefCounted:
 
 static func shake(duration :float, severity :float, interval :float, camera :Camera = GameState.camera):
 	
+	if not camera: return
+	
 	# Use existing ones.
-	#for item in camera._camera_shakes:
-		#if item.is_done():
-			#item.restart(duration, severity, interval)
-			#return
+	for item in camera._camera_shakes:
+		if item.is_done():
+			item.restart(duration, severity, interval)
+			return
 	
 	var new := CameraShake.new(duration, severity, interval)
 	camera._camera_shakes.append(new)

@@ -2,6 +2,9 @@
 class_name SemiSolid extends StaticBody2D
 ## A semisolid of a given width, and in a given region.
 
+signal setup_finished
+var setting_up = false
+
 ## -- Const Settings -- ##
 
 const WIDTH          := 6400.0 # How wide each semisolid is.
@@ -11,8 +14,6 @@ const HEIGHT         := 800.0  # How tall each semisolid is.
 
 ## The highest stack of SemiSolids allowed.
 const MAX_HEIGHT_INDEX := 3
-
-const BAR_WIDTH := 30.0
 
 @onready var _template :Node2D = $Template
 
@@ -28,6 +29,98 @@ const BAR_WIDTH := 30.0
 	set(to):
 		_height = to
 		global_position.y = -HEIGHT * _height
+
+
+## Regenerate the polygon and collider for this semisolid.
+func regenerate() -> void:
+	
+	if not is_node_ready():
+		await ready
+	
+	# Disable all.
+	for section in _sections:
+		section.disable()
+	
+	# Place the necessary ones.
+	for i in width:
+		
+		var section := find_section()
+		
+		section.place(i)
+		
+		section.can_collapse = false
+	
+	# Decide whether each section can collapse.
+	for i in width:
+		
+		var section := _sections[i]
+		
+		# This percent of semisolids just decide to collapse.
+		if randf() < 0.1:
+		
+			section.can_collapse = true
+		
+			var a := _sections[wrapi(i - 1, 0, _sections.size())]
+			var b := _sections[wrapi(i + 1, 0, _sections.size())]
+			
+			# There's a much higher chance for sections next to collapsing
+			# ones to collapse as well. This makes sparse groups of collapsing
+			# scaffolding.
+			if randf() < 0.7:
+				a.can_collapse = true
+			if randf() < 0.7:
+				b.can_collapse = true
+
+## -- SPAWNING -- ##
+
+## Set up this semisolid at a distance.
+func setup(distance :float, world :World) -> void:
+	
+	setting_up = true
+	
+	distance = round(distance / WIDTH_SNAP) * WIDTH_SNAP
+	
+	for semisolid :SemiSolid in get_tree().get_nodes_in_group("SemiSolid"):
+		if semisolid == self: continue
+		
+		if semisolid.setting_up:
+			await semisolid.setup_finished
+	
+	var height_index := world.get_semisolid_low_height(distance, self)
+	
+	
+	if height_index < MAX_HEIGHT_INDEX:
+	
+		# Place it where it goes; SemiSolids stack 
+		# atop each other.
+		global_position.x = distance
+		global_position.y = SemiSolid.HEIGHT * -height_index
+		
+		# Randomize the width, and snap it.
+		width = roundi(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP)
+		
+		set_meta("available", false)
+		show()
+		
+		z_index = -1 - get_height()
+	
+	else:
+		set_meta("available", true)
+		width = 0
+		hide()
+	
+	setting_up = false
+	setup_finished.emit()
+
+## Can only despawn if there's no chance of it coming back onscreen.
+func can_despawn() -> bool:
+	return not Camera.is_point_onscreen(global_position + Vector2(get_width() + 2400.0, 0))
+
+
+## -- SECTIONS -- ##
+
+var _sections :Array[Section]
+
 
 class Section extends RefCounted:
 	
@@ -65,9 +158,10 @@ class Section extends RefCounted:
 					sprite = dupli
 				else:
 					legs = dupli
-					print("setting legs to ", dupli)
+			
 			elif node is CollisionShape2D:
 				collider = dupli
+			
 			elif node is Area2D:
 				area = dupli
 				area.body_entered.connect(root.try_collapse.bind(self))
@@ -91,17 +185,17 @@ class Section extends RefCounted:
 	
 	## Disable this section.
 	func disable() -> void:
-		sprite.hide()
-		legs.hide()
+		for anim_sprite :AnimatedSprite2D in [sprite, legs]:
+			anim_sprite.hide()
 		collider.set_deferred("disabled", true)
 		in_use = false
 	
 	## Enable this section.
 	func enable() -> void:
-		sprite.show()
-		legs.show()
-		sprite.play("Normal" if not can_collapse else "Fragile")
-		legs.play("Normal" if not can_collapse else "Fragile")
+		for anim_sprite :AnimatedSprite2D in [sprite, legs]:
+			anim_sprite.show()
+			anim_sprite.play("Normal" if not can_collapse else "Fragile")
+		
 		collider.set_deferred("disabled", false)
 		in_use = true
 	
@@ -117,82 +211,6 @@ class Section extends RefCounted:
 		sprite.play("Collapse")
 		
 		collapsed.emit()
-
-
-func try_collapse(body :Node2D, section :Section):
-	
-	if no_collapsing: return
-	
-	if body.position.y + 512. > global_position.y - HEIGHT or body.velocity.y < 0.0:
-		return
-	
-	section.collapse()
-
-func _on_collapse(of :Section):
-	var i := _sections.find(of)
-	
-	var a := _sections[wrapi(i - 1, 0, _sections.size())]
-	var b := _sections[wrapi(i + 1, 0, _sections.size())]
-	
-	a.collapse(0.075)
-	b.collapse(0.075)
-
-var _sections :Array[Section]
-
-## Can only despawn if there's no chance of it coming back onscreen.
-func can_despawn() -> bool:
-	return not Camera.is_point_onscreen(global_position + Vector2(get_width() + 2400.0, 0))
-
-## Regenerate the polygon and collider for this semisolid.
-func regenerate() -> void:
-	
-	if not is_node_ready():
-		await ready
-	
-	# Disable all.
-	for section in _sections:
-		section.disable()
-	
-	# Place the necessary ones.
-	for i in width:
-		
-		var section := find_section()
-		
-		section.place(i)
-		
-		section.can_collapse = false
-		
-	
-	for i in width:
-		
-		var section := _sections[i]
-		
-		if randf() < 0.1:
-		
-			section.can_collapse = true
-		
-			var a := _sections[wrapi(i - 1, 0, _sections.size())]
-			var b := _sections[wrapi(i + 1, 0, _sections.size())]
-			
-			if randf() < 0.7:
-				a.can_collapse = true
-			if randf() < 0.7:
-				b.can_collapse = true
-			
-	#
-	#if not is_node_ready():
-		#await ready
-	#
-	#var real_width := width * WIDTH_SNAP
-	#
-	## Regenerate the polygon.
-	#var new_poly := [Vector2(-BAR_WIDTH, HEIGHT * 5.), Vector2(real_width + BAR_WIDTH, HEIGHT * 5), Vector2(real_width + BAR_WIDTH, 0.0), Vector2(-BAR_WIDTH, 0.)]
-	#
-	#_polygon.polygon = new_poly
-	#
-	## Regenerate the collider.
-	#_collider.position = Vector2(real_width, -HEIGHT) / 2.0
-	#_shape.size = Vector2(real_width, HEIGHT)
 
 ## Find a section to use.
 func find_section() -> Section:
@@ -210,49 +228,29 @@ func find_section() -> Section:
 	
 	return new
 
+## A section is trying to collapse; decide if it can.
+func try_collapse(body :Node2D, section :Section):
+	
+	if no_collapsing: return
+	
+	if body.position.y + 512. > global_position.y - HEIGHT or body.velocity.y < 0.0:
+		return
+	
+	section.collapse()
+
+## When a section collapses, collapse its neighbors.
+func _on_collapse(of :Section):
+	var i := _sections.find(of)
+	
+	var a := _sections[wrapi(i - 1, 0, _sections.size())]
+	var b := _sections[wrapi(i + 1, 0, _sections.size())]
+	
+	a.collapse(0.075)
+	b.collapse(0.075)
+
+## -- HELPER FUNCTIONS -- ##
+
 func get_height() -> int:
 	return int(global_position.y / -HEIGHT)
 func get_width() -> float:
 	return width * WIDTH_SNAP
-
-func _process(_delta: float) -> void:
-	
-	# Make sure we're not overlapping w/ another semisolid.
-	for semisolid :SemiSolid in get_tree().get_nodes_in_group("SemiSolid"):
-		if semisolid == self: continue
-		
-		if semisolid._height != _height: continue
-		
-		if global_position.x > semisolid.global_position.x and global_position.x < (semisolid.global_position.x + semisolid.get_width()):
-			_height += 1
-
-## Spawning functions.
-var _available :bool = false
-func is_available() -> bool: return _available
-func despawn() -> void:
-	_available = true 
-
-## Set up this semisolid at a distance.
-func setup(distance :float, world :World) -> void:
-	
-	var height_index := world.get_semisolid_low_height(distance, self)
-	
-	if height_index < MAX_HEIGHT_INDEX:
-	
-		# Place it where it goes; SemiSolids stack 
-		# atop each other.
-		global_position.x = round(distance / WIDTH_SNAP) * WIDTH_SNAP
-		global_position.y = SemiSolid.HEIGHT * -height_index
-		
-		# Randomize the width, and snap it.
-		width = roundi(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP)
-		
-		_available = false
-		show()
-		
-		z_index = -1 - get_height()
-	
-	else:
-		_available = true
-		width = 0
-		hide()

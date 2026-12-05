@@ -3,6 +3,26 @@ class_name BufferedInput extends RefCounted
 
 ## References for acting upon all the existing BufferedInputs.
 
+static var disabled :Array
+
+## Set the disable state of a given input.
+static func set_disable(input_name :String, value :bool) -> void:
+	if not value and disabled.has(input_name):
+		disabled.erase(input_name)
+	elif value and not disabled.has(input_name):
+		disabled.append(input_name)
+
+## Get the disable state of a given input.
+static func is_disabled(input_name :String) -> bool:
+	return disabled.has(input_name)
+
+## Get whether an input was pressed (or just pressed), checking for disables.
+static func is_pressed(input_name :String, just := false) -> bool:
+	
+	if is_disabled(input_name): return false
+	
+	return Input.call("is_action_just_pressed" if just else "is_action_pressed", input_name)
+
 # All currently-existing instances.
 static var _inputs :Array[BufferedInput]
 # Getter for the above.
@@ -91,7 +111,7 @@ func process(delta:float) -> void:
 	## Check if either timer needs to restart.
 	
 	# The incoming timer restarts on input.
-	if Input.call("is_action_just_pressed" if _use_just else "is_action_pressed", _input):
+	if is_pressed(_input, _use_just):
 		restart_incoming()
 	# The outgoing timer restarts on the condition.
 	if _outgoing_condition.call():

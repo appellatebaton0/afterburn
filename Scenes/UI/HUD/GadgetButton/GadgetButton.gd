@@ -77,7 +77,7 @@ func set_emitting(to :bool):
 # Using the number keys
 func _input(event: InputEvent) -> void:
 	
-	if not Player.can_use_gadgets: return 
+	if BufferedInput.is_disabled("Gadget" + str(index)): return 
 	
 	if not _gadget: return
 	

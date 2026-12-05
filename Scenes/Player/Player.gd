@@ -2,8 +2,6 @@ class_name Player extends CharacterBody2D
 ## The main player controller. Implements 
 ## whatever the current PlayerState is.
 
-static var can_use_gadgets := true
-
 @onready var anim_player :AnimatedSprite2D = $AnimatedSprite2D
 @onready var action_bar :ActionBar = $ActionBar
 

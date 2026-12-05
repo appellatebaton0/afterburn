@@ -120,6 +120,7 @@ collision_mask = 39
 script = ExtResource("1_hf5k0")
 
 [node name="Template" type="Node2D" parent="." unique_id=1110587557]
+visible = false
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Template" unique_id=705252480]
 texture_repeat = 2

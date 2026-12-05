@@ -1,14 +1,10 @@
 @tool
 class_name InputBlocker extends Polygon2D
-# Prevents the player from Jumping/Dashing/Sliding
-# or using gadgets within a certain area.
+# Prevents the player from doing any actions
+# unless a TimeStop allows it.
 
-@export_group("Toggles")
-@export var can_jump   := false
-@export var can_slide  := false
-@export var can_dash   := false
-@export var can_gadget := false
-@export var can_pass   := false
+## The timestops that can make exceptions to the block.
+@export var time_stops :Array[TimeStop]
 
 const DISPLAY_COLOR := Color(1.0, 0.56, 0.09, 0.18)
 
@@ -17,6 +13,9 @@ func _ready() -> void:
 		color = DISPLAY_COLOR
 	else:
 		color = Color.TRANSPARENT
+	queue_redraw()
+
+const BLOCKED_INPUTS := ["Jump", "Slide", "Dash", "Down"]
 
 var was_blocking := false
 func _process(_delta: float) -> void:
@@ -24,25 +23,41 @@ func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	
 	
-	# If supposed to start blocking, do that.
-	if within_block() and not was_blocking:
+	# If blocking, update the state.
+	if within_block():
 		
 		was_blocking = true
 		
-		Player.can_use_gadgets          = can_gadget
-		PlatformingPlayerState.can_jump = can_jump
-		DashingPlayerState.can_dash     = can_dash
-		SlidingPlayerState.can_slide    = can_slide
+		var disabled :Dictionary[String, bool]
+		for input in BLOCKED_INPUTS:
+			disabled[input] = true
+		
+		# Allow the disable input for a TimeStop if it has the player.
+		for stop in time_stops:
+			if stop.has_player() and not TutorialOverlay.is_tweening():
+				disabled[stop.disable_input] = false
+		
+		for i in GameState.GADGET_EQUIP_LIMIT:
+			BufferedInput.set_disable("Gadget" + str(i), true)
+		
+		for input in disabled:
+			BufferedInput.set_disable(input, disabled[input])
+		#Player.can_use_gadgets                 = false
+		#PlatformingPlayerState.can_jump        = allowed["Jump"]
+		#PlatformingPlayerState.can_passthrough = allowed["Down"]
+		#DashingPlayerState.can_dash            = allowed["Dash"]
+		#SlidingPlayerState.can_slide           = allowed["Slide"]
 	
 	# If supposed to stop blocking, do that.
 	elif not within_block() and was_blocking:
 		
 		was_blocking = false
 		
-		Player.can_use_gadgets          = true
-		PlatformingPlayerState.can_jump = true
-		DashingPlayerState.can_dash     = true
-		SlidingPlayerState.can_slide    = true
+		for i in GameState.GADGET_EQUIP_LIMIT:
+			BufferedInput.set_disable("Gadget" + str(i), false)
+		
+		for input in BLOCKED_INPUTS:
+			BufferedInput.set_disable(input, false)
 
 # Whether the player is within the bounds of this InputBlocker.
 func within_block() -> bool:
@@ -50,7 +65,5 @@ func within_block() -> bool:
 	if not GameState.player: return false
 	
 	var player_position := GameState.player.global_position
-	
-
 	
 	return Geometry2D.is_point_in_polygon(to_local(player_position), polygon)

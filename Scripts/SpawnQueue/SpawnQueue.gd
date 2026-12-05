@@ -43,11 +43,12 @@ func update(distance :float, world :World) -> void:
 		world.ensure_parent(inst)
 		
 		# Do other general setup.
-		if inst.has_method("setup"):
-			inst.call("setup", _distance, world)
 		
 		if not inst.has_method("is_available"):
 			inst.set_meta("available", false)
+		
+		if inst.has_method("setup"):
+			inst.call("setup", _distance, world)
 		
 		# Update distance.
 		add_offset()

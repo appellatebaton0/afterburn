@@ -21,10 +21,11 @@ func _ready() -> void:
 	if Engine.is_editor_hint(): return
 	
 	_bomb = BOMB_SCENE.instantiate()
-	
-	get_parent().add_child(_bomb)
 
 func on_attack_start() -> void:
+	
+	if _bomb.get_parent() == null:
+		get_parent().add_child(_bomb)
 	
 	_bomb.reset(Vector2.from_angle(-throw_angle) * throw_force, throw_torque * 20.0)
 	_bomb.global_position = fire_point.global_position

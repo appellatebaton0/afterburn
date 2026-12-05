@@ -1,4 +1,3 @@
-@tool
 class_name Obstacle extends RigidBody2D
 ## An obstacle the player should avoid. Hitting it causes
 ## the player to slow down.
@@ -70,8 +69,6 @@ func _on_body_entered(body :Node2D) -> void:
 ## Set up this obstacle at a distance.
 func setup(distance :float, world :World) -> void:
 	
-	if not world: return
-	
 	# Get a random pair from the pool.
 	var key :SpriteFrames = sprite_set.keys().pick_random()
 	var value :PackedVector2Array = sprite_set[key]
@@ -82,41 +79,42 @@ func setup(distance :float, world :World) -> void:
 	for collider in colliders: 
 		collider.polygon = value
 	
-	# Figure out the bounds of this obstacle.
-	var bottom := INF
-	var left := INF
-	var right := -INF
-	for point in colliders[0].polygon:
-		bottom = minf(point.y, bottom)
-		left = minf(point.x, left)
-		right = maxf(point.x, right)
-	
-	# Place this atop a random semisolid at this distance.
-	var height := world.get_random_semisolid_height(distance)
-	
-	# Find said semisolid.
-	var solid := world.find_semisolid(distance, height)
-	
-	# Default the position to the distance.
-	position.x = distance
-	
-	# If we're on a semisolid and not the floor, make sure we're
-	# all the way on that semisolid.
-	if solid:
-		
-		# Solid's right edge ends before obstacle's left edge.
-		# Snap to the right edge of the solid.
-		if solid.global_position.x + solid.get_width() < distance + left:
-			position.x = solid.global_position.x + solid.get_width() - right
-		
-		# Solid's left edge is past obstacle's right edge.
-		# Snap to the left edge of the solid.
-		elif solid.global_position.x > distance + right:
-			position.x = solid.global_position.x - left
-	
-	# Set the height to that of the semisolid it's on / the ground
-	# (Plus a little margin to stop the oneway collider from letting it through).
 	if not standalone:
+		
+		# Figure out the bounds of this obstacle.
+		var bottom := INF
+		var left := INF
+		var right := -INF
+		for point in colliders[0].polygon:
+			bottom = minf(point.y, bottom)
+			left = minf(point.x, left)
+			right = maxf(point.x, right)
+
+		# Place this atop a random semisolid at this distance.
+		var height := world.get_random_semisolid_height(distance)
+
+		# Find said semisolid.
+		var solid := world.find_semisolid(distance, height)
+
+		# Default the position to the distance.
+		position.x = distance
+
+		# If we're on a semisolid and not the floor, make sure we're
+		# all the way on that semisolid.
+		if solid:
+			
+			# Solid's right edge ends before obstacle's left edge.
+			# Snap to the right edge of the solid.
+			if solid.global_position.x + solid.get_width() < distance + left:
+				position.x = solid.global_position.x + solid.get_width() - right
+			
+			# Solid's left edge is past obstacle's right edge.
+			# Snap to the left edge of the solid.
+			elif solid.global_position.x > distance + right:
+				position.x = solid.global_position.x - left
+
+		# Set the height to that of the semisolid it's on / the ground
+		# (Plus a little margin to stop the oneway collider from letting it through).
 		position.y = (height + 1) * -SemiSolid.HEIGHT + 10.0
 		position.y += bottom # Offset so the bottom's on the bottom.
 	

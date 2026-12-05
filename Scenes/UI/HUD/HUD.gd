@@ -134,7 +134,7 @@ func close_pause_menu(kill_player :bool) -> void:
 		GameState.end_run()
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and visible:
+	if event.is_action_pressed("ui_cancel") and visible and TutorialOverlay.is_trigger_complete("gameplay"):
 		if _pause_menu_open:
 			close_pause_menu(false)
 		else:

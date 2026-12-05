@@ -246,6 +246,7 @@ func get_semisolid_heights(distance :float, ignore :SemiSolid = null, base_heigh
 	for solid in _semisolids:
 		if solid == ignore: continue
 		
+		
 		if solid.global_position.x <= distance and solid.global_position.x + solid.get_width() >= distance:
 			heights.append(solid.get_height())
 	
