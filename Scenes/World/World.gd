@@ -263,18 +263,6 @@ func get_random_semisolid_height(distance :float) -> int:
 	
 	return height
 
-## Get the lowest height that doesn't have any semisolids at a point.
-func get_semisolid_low_height(distance :float, ignore :SemiSolid = null) -> int:
-	
-	var heights :Array[int] = get_semisolid_heights(distance, ignore)
-	
-	var low_height := 0
-	
-	while heights.has(low_height):
-		low_height += 1
-	
-	return low_height
-
 ## Find a semisolid by height and distance.
 func find_semisolid(distance :float, height :int) -> SemiSolid:
 	

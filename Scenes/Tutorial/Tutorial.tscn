@@ -44,16 +44,19 @@ position = Vector2(30054, -1846)
 standalone = true
 
 [node name="SemiSolid" parent="." unique_id=162981692 instance=ExtResource("2_n3ycm")]
+modulate = Color(0, 1, 1, 1)
 position = Vector2(12483, 0)
 no_collapsing = true
 width = 1
 
 [node name="SemiSolid2" parent="." unique_id=1348911874 instance=ExtResource("2_n3ycm")]
+modulate = Color(0, 1, 1, 1)
 position = Vector2(19651, 0)
 no_collapsing = true
 width = 16
 
 [node name="SemiSolid3" parent="." unique_id=121046032 instance=ExtResource("2_n3ycm")]
+modulate = Color(0, 1, 1, 1)
 position = Vector2(28611, -800)
 no_collapsing = true
 width = 3

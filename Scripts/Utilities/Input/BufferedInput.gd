@@ -57,8 +57,6 @@ var _outgoing_condition :Callable # The condition used for the outgoing buffer.
 ## Make a BufferedInput.
 func _init(input:StringName, condition:Callable, incoming_buffer := 0.1, outgoing_buffer := 0.1, use_just := true) -> void:
 	
-	print("Making input... ",  self)
-	
 	# Pass all the variables out.
 	
 	_input = input

@@ -19,8 +19,8 @@ _first_offset_type = 0
 _first_offset_base = 6000.0
 _first_offset_variance = 0.0
 _offset_type = 0
-_offset_base = 3550.0
-_offset_variance = 4000.0
+_offset_base = 2350.0
+_offset_variance = 1500.0
 
 [resource]
 script = ExtResource("4_fi521")

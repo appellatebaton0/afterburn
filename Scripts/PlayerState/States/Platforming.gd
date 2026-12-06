@@ -29,6 +29,9 @@ const LAND_SFX := preload("res://Assets/SFX/SkateboardLand.wav")
 @export var rolling   :AudioStreamPlayer2D
 @export var jump_land :AudioStreamPlayer2D
 
+@export_group("Particles")
+@export var fire :GPUParticles2D
+
 #endregion
 
 # Get the states being transitioned to.
@@ -68,6 +71,8 @@ func _player_physics_process(delta:float):
 func on_exit(..._args:Array) -> void:
 	if rolling:
 		rolling.stop()
+	if fire:
+		fire.emitting = false
 
 
 ## -- HELPER FUNCTIONS -- ##
@@ -112,6 +117,8 @@ func manage_sfx(delta :float, land := true, roll := true) -> void:
 		
 		rolling.volume_linear = move_toward(rolling.volume_linear, target_volume, delta / max(Engine.time_scale, 0.0001))
 	
+	if fire and not fire.emitting:
+		fire.emitting = true
 
 ## Manage the player's gravity.
 func manage_gravity(delta :float) -> void:

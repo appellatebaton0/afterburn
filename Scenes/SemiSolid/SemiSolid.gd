@@ -74,36 +74,36 @@ func regenerate() -> void:
 ## -- SPAWNING -- ##
 
 ## Set up this semisolid at a distance.
-func setup(distance :float, world :World) -> void:
+func setup(distance :float, _world :World) -> void:
 	
 	setting_up = true
 	
 	distance = round(distance / WIDTH_SNAP) * WIDTH_SNAP
 	
-	for semisolid :SemiSolid in get_tree().get_nodes_in_group("SemiSolid"):
-		if semisolid == self: continue
+	# Randomize the width, and snap it.
+	width = roundi(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP)
+	
+	_height = 0
+	
+	while true:
 		
-		if semisolid.setting_up:
-			await semisolid.setup_finished
-	
-	var height_index := world.get_semisolid_low_height(distance, self)
-	
-	
-	if height_index < MAX_HEIGHT_INDEX:
-	
-		# Place it where it goes; SemiSolids stack 
-		# atop each other.
+		# Place it where it goes.
 		global_position.x = distance
-		global_position.y = SemiSolid.HEIGHT * -height_index
 		
-		# Randomize the width, and snap it.
-		width = roundi(Utils.vrand(WIDTH, WIDTH_VARIANCE) / WIDTH_SNAP)
+		# If it's overlapping another, move it up one and try again.
+		if overlaps_any():
+			_height += 1
+			continue
+		
+		break
+	
+	
+	if _height < MAX_HEIGHT_INDEX:
 		
 		set_meta("available", false)
 		show()
 		
 		z_index = -1 - get_height()
-	
 	else:
 		set_meta("available", true)
 		width = 0
@@ -115,7 +115,6 @@ func setup(distance :float, world :World) -> void:
 ## Can only despawn if there's no chance of it coming back onscreen.
 func can_despawn() -> bool:
 	return not Camera.is_point_onscreen(global_position + Vector2(get_width() + 2400.0, 0))
-
 
 ## -- SECTIONS -- ##
 
@@ -254,3 +253,34 @@ func get_height() -> int:
 	return int(global_position.y / -HEIGHT)
 func get_width() -> float:
 	return width * WIDTH_SNAP
+
+## Returns whether this semisolid overlaps with some other semisolid.
+func overlaps_with(other :SemiSolid) -> bool:
+	
+	# Heights are different, can't be overlapping.
+	if _height != other._height: 
+		return false
+	
+	# Turn them both into Vector2s of (left edge, right edge)
+	
+	var a_bound := Vector2.ONE * global_position.x
+	a_bound.y += get_width()
+	var b_bound := Vector2.ONE * other.global_position.x
+	b_bound.y += other.get_width()
+	
+	# Return whether the bounds overlap.
+	return a_bound.y >= b_bound.x and a_bound.x <= b_bound.y
+
+## Returns whether this semisolid overlaps with any others.
+func overlaps_any() -> bool:
+	
+	for _semisolid :SemiSolid in get_tree().get_nodes_in_group("SemiSolid"):
+		if _semisolid == self: continue
+		
+		if overlaps_with(_semisolid):
+			return true
+	
+	return false
+
+func _to_string() -> String:
+	return str(name.right(6)) + ": %s x %s @ %s" % [width, _height, global_position.x / WIDTH_SNAP]

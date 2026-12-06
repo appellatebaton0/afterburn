@@ -21,8 +21,8 @@ func _player_physics_process(delta:float):
 	
 	_player.velocity.x = move_toward(_player.velocity.x, 0.0, 2100. * delta)
 	
-	#if not _player.is_on_floor():
-		#_player.velocity.y += _platformer.get_gravity() * delta
+	if not _player.is_on_floor():
+		_player.velocity.y += _platformer.get_gravity() * delta
 
 func can_pass_semisolids() -> bool:
 	return false
