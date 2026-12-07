@@ -55,8 +55,8 @@ func regenerate() -> void:
 		
 		var section := _sections[i]
 		
-		# This percent of semisolids just decide to collapse.
-		if randf() < 0.1:
+		# This percent of semisolids just decide to be fragile.
+		if randf() < 0.08:
 		
 			section.can_collapse = true
 		
@@ -66,9 +66,9 @@ func regenerate() -> void:
 			# There's a much higher chance for sections next to collapsing
 			# ones to collapse as well. This makes sparse groups of collapsing
 			# scaffolding.
-			if randf() < 0.7:
+			if randf() < 0.75:
 				a.can_collapse = true
-			if randf() < 0.7:
+			if randf() < 0.75:
 				b.can_collapse = true
 
 ## -- SPAWNING -- ##
