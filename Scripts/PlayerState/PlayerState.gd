@@ -1,6 +1,10 @@
 @abstract class_name PlayerState extends Node
 ## Defines and implements a state the player can be in.
 
+@warning_ignore_start("unused_signal")
+signal entered 
+signal exited
+
  ## The player this is a state for.
 @onready var _player :Player = find_player()
 

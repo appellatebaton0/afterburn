@@ -171,19 +171,23 @@ func transition(to:Variant, ...args:Array) -> void:
 		
 		if _current_state.gadget_data:
 			_current_state.gadget_data.on_exit.callv([_from, to] + args)
+			_current_state.exited.emit()
 		
 		if _current_state.get_exit_animation() != "":
 			anim_player.play(_current_state.get_exit_animation())
+			
 	
 	# Change the state.
 	_current_state = to
 	
 	# Enter the new state.
 	if _current_state:
+		
 		_current_state.on_enter.callv([_from, to] + args)
 		
 		if _current_state.gadget_data:
 			_current_state.gadget_data.on_enter.callv([_from, to] + args)
+			_current_state.entered.emit()
 		
 		if _current_state.get_enter_animation() != "":
 			anim_player.play(_current_state.get_enter_animation())

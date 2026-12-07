@@ -8,6 +8,10 @@ func activate(duration :float) -> void:
 	_duration = duration
 	value = 0.0
 
+func deactivate() -> void:
+	_duration = 0.0
+	value = 0.0
+
 func _ready() -> void:
 	max_value = 1.0
 	step = 0.0001

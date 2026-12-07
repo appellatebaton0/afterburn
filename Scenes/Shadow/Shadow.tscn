@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dyd1k3apfqijr"]
+
+[ext_resource type="Texture2D" uid="uid://feow1kkp5j2" path="res://Assets/Textures/Player/PlayerIdle.png" id="1_oxqk1"]
+[ext_resource type="Script" uid="uid://chao0na806om4" path="res://Scenes/Shadow/Shadow.gd" id="2_e4c1t"]
+
+[sub_resource type="Shader" id="Shader_t3x5u"]
+code = "shader_type canvas_item;
+// Draw the texture as a shadowy outline instead of 
+// itself.
+
+uniform vec4 color :source_color;
+uniform sampler2D noiseA;
+uniform sampler2D noiseB;
+
+uniform float magnitude;
+uniform float wobble_speed = 0.1;
+uniform vec2 counter_offset;
+
+void fragment() {
+	
+	vec2 offset;
+	
+	vec2 new_uv = UV;
+	new_uv += vec2(mod(TIME * wobble_speed, 0.25));
+	
+	new_uv.x = UV.x + (mod(texture(noiseA, new_uv).r, 2.0) - 1.0) * magnitude;
+	new_uv.y = UV.y + (mod(texture(noiseB, new_uv).r, 2.0) - 1.0) * magnitude;
+	
+	COLOR = vec4(texture(TEXTURE, new_uv + counter_offset).a);
+	
+	COLOR *= color;
+	// Called for every pixel the material is visible on.
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the CanvasItem.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hdj1b"]
+seed = 4
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sddy5"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_hdj1b")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_e4c1t"]
+seed = 8
+frequency = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8hvwy"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_e4c1t")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ioi65"]
+shader = SubResource("Shader_t3x5u")
+shader_parameter/color = Color(0.078431375, 0.078431375, 0.078431375, 0.5058824)
+shader_parameter/noiseA = SubResource("NoiseTexture2D_sddy5")
+shader_parameter/noiseB = SubResource("NoiseTexture2D_8hvwy")
+shader_parameter/magnitude = -0.02
+shader_parameter/wobble_speed = 0.037
+shader_parameter/counter_offset = Vector2(-0.005, -0.005)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eeywy"]
+atlas = ExtResource("1_oxqk1")
+region = Rect2(0, 0, 512, 512)
+
+[node name="Shadow" type="Sprite2D" unique_id=1389206833]
+material = SubResource("ShaderMaterial_ioi65")
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_eeywy")
+script = ExtResource("2_e4c1t")
