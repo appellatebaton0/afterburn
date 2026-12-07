@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://byo8k0yrse30k"]
 
 [ext_resource type="Script" uid="uid://bidm7mx7m7i3x" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBomb/Bomb/Bomb.gd" id="1_rpocj"]
+[ext_resource type="Texture2D" uid="uid://c5cg2dv7xf6il" path="res://Assets/Textures/Bomb.png" id="2_e02qa"]
+[ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="3_vmgfx"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rpocj"]
 bounce = 0.35
@@ -10,6 +12,95 @@ radius = 96.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eeywy"]
 radius = 500.0
+
+[sub_resource type="Curve" id="Curve_t3x5u"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7986425, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_ioi65"]
+curve = SubResource("Curve_t3x5u")
+
+[sub_resource type="Gradient" id="Gradient_nx7hh"]
+offsets = PackedFloat32Array(0, 0.91237116, 1)
+colors = PackedColorArray(1, 0.98333335, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eeywy"]
+gradient = SubResource("Gradient_nx7hh")
+
+[sub_resource type="Curve" id="Curve_34dib"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(0.8438914, 0.7338308), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_gocib"]
+curve = SubResource("Curve_34dib")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xf4i5"]
+particle_flag_disable_z = true
+angle_min = 1.0728835e-05
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 186.05
+initial_velocity_max = 222.87
+angular_velocity_min = 153.48997
+angular_velocity_max = 306.97998
+gravity = Vector3(0, 98, 0)
+scale_min = 0.45
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_gocib")
+color_ramp = SubResource("GradientTexture1D_eeywy")
+alpha_curve = SubResource("CurveTexture_ioi65")
+
+[sub_resource type="Gradient" id="Gradient_vmgfx"]
+offsets = PackedFloat32Array(0.85504204, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
+gradient = SubResource("Gradient_vmgfx")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5405983, 0)
+
+[sub_resource type="Gradient" id="Gradient_34dib"]
+offsets = PackedFloat32Array(0.3685567, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gocib"]
+gradient = SubResource("Gradient_34dib")
+
+[sub_resource type="Curve" id="Curve_vmgfx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.27828053, 0.44776118), 0.0, 0.0, 0, 0, Vector2(1, 0.380597), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vmgfx"]
+curve = SubResource("Curve_vmgfx")
+
+[sub_resource type="Curve" id="Curve_k4sec"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.28959274, 1), 0.0, 0.0, 0, 0, Vector2(0.99547505, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_t3x5u"]
+curve = SubResource("Curve_k4sec")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eeywy"]
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 55.54
+spread = 180.0
+initial_velocity_min = 4000.0
+initial_velocity_max = 4000.0
+orbit_velocity_min = -0.19399992
+orbit_velocity_max = 0.1000001
+gravity = Vector3(0, 98, 0)
+linear_accel_min = -6150.0
+linear_accel_max = -5500.0
+linear_accel_curve = SubResource("CurveTexture_vmgfx")
+scale_min = 3.0
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_t3x5u")
+color = Color(1, 0, 0, 1)
+color_ramp = SubResource("GradientTexture1D_gocib")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = 0.119999975
 
 [node name="Bomb2" type="RigidBody2D" unique_id=1363812642]
 collision_layer = 0
@@ -23,16 +114,26 @@ script = ExtResource("1_rpocj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1033080941]
 shape = SubResource("CircleShape2D_xf4i5")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1671108266]
-polygon = PackedVector2Array(-95, 7, -94, -19, -91, -36, -80, -52, -70, -65, -53, -79, -29, -93, 0, -96, 25, -92, 50, -81, 71, -62, 86, -38, 95, -4, 93, 22, 82, 51, 64, 73, 40, 88, 17, 95, -15, 96, -40, 87, -60, 73, -77, 55, -88, 36)
-
-[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=1299062293]
-color = Color(1, 0.6509804, 1, 1)
-polygon = PackedVector2Array(-95, 7, -94, -19, -91, -36, -80, -52, -70, -65, -53, -79, -29, -93, 0, -96, 25, -92, 50, -81, 71, -62, -33, -3, 64, 73, 40, 88, 17, 95, -15, 96, -40, 87, -60, 73, -77, 55, -88, 36)
-
 [node name="PlayerDetector" type="Area2D" parent="." unique_id=145008368]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=149450281]
 shape = SubResource("CircleShape2D_eeywy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=905483518]
+texture = ExtResource("2_e02qa")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1641827863]
+position = Vector2(87, -114)
+amount = 12
+texture = ExtResource("3_vmgfx")
+process_material = SubResource("ParticleProcessMaterial_xf4i5")
+
+[node name="ExplosionParticles" type="GPUParticles2D" parent="." unique_id=623906514]
+position = Vector2(0, 26)
+amount = 32
+texture = SubResource("GradientTexture2D_xf4i5")
+lifetime = 1.2
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_eeywy")

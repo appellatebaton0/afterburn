@@ -58,10 +58,10 @@ noise = SubResource("FastNoiseLite_e4c1t")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ioi65"]
 shader = SubResource("Shader_t3x5u")
-shader_parameter/color = Color(0.078431375, 0.078431375, 0.078431375, 0.5058824)
+shader_parameter/color = Color(0.078431375, 0.078431375, 0.078431375, 0.654902)
 shader_parameter/noiseA = SubResource("NoiseTexture2D_sddy5")
 shader_parameter/noiseB = SubResource("NoiseTexture2D_8hvwy")
-shader_parameter/magnitude = -0.02
+shader_parameter/magnitude = -0.01
 shader_parameter/wobble_speed = 0.037
 shader_parameter/counter_offset = Vector2(-0.005, -0.005)
 

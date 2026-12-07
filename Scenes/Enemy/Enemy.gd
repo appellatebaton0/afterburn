@@ -6,6 +6,8 @@
 var _hit := false
 
 func _process(_delta: float) -> void:
+	
+	if not Engine.is_editor_hint(): return
 	try_hit()
 
 ## Try to hit any players in the hurtbox.

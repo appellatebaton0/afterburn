@@ -28,6 +28,8 @@ var _fired := false
 
 func _process(delta: float) -> void:
 	
+	if Engine.is_editor_hint(): return
+	
 	super(delta)
 	
 	update_warning_indicator()

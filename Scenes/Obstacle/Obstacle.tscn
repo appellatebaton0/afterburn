@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://oq8be8i474yf"]
 
 [ext_resource type="Script" uid="uid://rkw6gfvj6xgu" path="res://Scenes/Obstacle/Obstacle.gd" id="1_f02im"]
-[ext_resource type="Texture2D" uid="uid://c4jvxod8cuii6" path="res://Assets/Textures/Cone.png" id="2_6ojtx"]
+[ext_resource type="Texture2D" uid="uid://c4jvxod8cuii6" path="res://Assets/Textures/Obstacles/Cone.png" id="2_6ojtx"]
+[ext_resource type="Texture2D" uid="uid://g6mkri7pbfuv" path="res://Assets/Textures/Obstacles/Barricade.png" id="3_iv6tq"]
+[ext_resource type="Texture2D" uid="uid://ghlvbdak3xa4" path="res://Assets/Textures/Obstacles/Box.png" id="4_1f7r3"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f02im"]
 friction = 0.53
@@ -43,6 +45,36 @@ animations = [{
 "speed": 24.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3xv5"]
+atlas = ExtResource("3_iv6tq")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6ojtx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3xv5")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s84r8"]
+atlas = ExtResource("4_1f7r3")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ko7pw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s84r8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Obstacle" type="RigidBody2D" unique_id=924494950]
 collision_layer = 4
 collision_mask = 9
@@ -52,7 +84,9 @@ gravity_scale = 4.0
 can_sleep = false
 script = ExtResource("1_f02im")
 sprite_set = Dictionary[SpriteFrames, PackedVector2Array]({
-SubResource("SpriteFrames_f02im"): PackedVector2Array(-13, -247, 34, -250, 106, 129, 169, 256, -145, 256, -99, 128)
+SubResource("SpriteFrames_f02im"): PackedVector2Array(-13, -247, 34, -250, 106, 129, 169, 256, -145, 256, -99, 128),
+SubResource("SpriteFrames_6ojtx"): PackedVector2Array(230, -71, 248, 248, -248, 248, -228, -71),
+SubResource("SpriteFrames_ko7pw"): PackedVector2Array(127, -91, 180, 252, -148, 253, -128, -91)
 })
 angle = 0.629
 angle_variance = 0.2
@@ -64,11 +98,10 @@ color = Color(0.8352941, 0.3529412, 0.02745098, 1)
 polygon = PackedVector2Array(0, -248, 248, 248, -248, 248)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=543707745]
-autoplay = "default"
 
 [node name="Collider" type="CollisionPolygon2D" parent="." unique_id=1658140997]
 z_index = 2
-polygon = PackedVector2Array(0, -248, 248, 248, -248, 248)
+polygon = PackedVector2Array(127, -91, 180, 252, -148, 253, -128, -91)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=528284250]
 collision_layer = 4

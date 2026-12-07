@@ -5,6 +5,7 @@ class_name Bomb extends RigidBody2D
 @export var explosion_delay  :float = 1.3
 
 @onready var area :Area2D = $PlayerDetector
+@onready var explosion_particles :GPUParticles2D = $ExplosionParticles
 
 var _exploded := false
 var _timer := 0.0 # The timer for the explosion.
@@ -14,8 +15,6 @@ func _ready() -> void:
 	hide()
 
 func _process(delta: float) -> void:
-	
-	
 	
 	if _timer > 0:
 		_timer = move_toward(_timer, 0.0, delta)
@@ -35,6 +34,14 @@ func explode() -> void:
 	for body in area.get_overlapping_bodies():
 		if body is Player:
 			body.hit(self)
+	
+	# Make sure the particle's on this node's parent
+	# so it's not hidden with this.
+	if explosion_particles.get_parent() == self:
+		explosion_particles.reparent(get_parent())
+	
+	# Start the actual particles.
+	explosion_particles.restart()
 	
 	hide()
 

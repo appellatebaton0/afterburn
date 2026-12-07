@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4jvxod8cuii6"
-path="res://.godot/imported/Cone.png-133602b68d5cf754846031136367de11.ctex"
+uid="uid://c5cg2dv7xf6il"
+path="res://.godot/imported/Bomb.png-eba614544cf34b0667a757c07ec8bb98.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/Cone.png"
-dest_files=["res://.godot/imported/Cone.png-133602b68d5cf754846031136367de11.ctex"]
+source_file="res://Assets/Textures/Bomb.png"
+dest_files=["res://.godot/imported/Bomb.png-eba614544cf34b0667a757c07ec8bb98.ctex"]
 
 [params]
 

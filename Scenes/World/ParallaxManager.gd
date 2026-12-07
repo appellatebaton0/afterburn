@@ -5,6 +5,12 @@ class_name ParallaxManager extends Node
 @onready var world :World = $".."
 @onready var backdrop   := $Backdrop
 @onready var seam_hider := $Backdrop/SeamHider
+@onready var sky_grad_rect := $Sky/SkyGradient
+var sky_gradient :Gradient
+
+func _ready() -> void:
+	if sky_grad_rect.texture is GradientTexture2D:
+		sky_gradient = sky_grad_rect.texture.gradient
 
 func _process(_delta: float) -> void:
 	
@@ -15,3 +21,5 @@ func _process(_delta: float) -> void:
 	
 	seam_hider.position.x = (distance - (seam_hider.size.x / 2.)) * backdrop.scroll_scale.x
 	
+	#for i in 3:
+		#sky_gradient.set_color(i, Color(randf(), randf(), randf(), 1.0))
