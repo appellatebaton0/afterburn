@@ -30,5 +30,8 @@ func on_attack_start() -> void:
 	_bomb.reset(Vector2.from_angle(-throw_angle) * throw_force, throw_torque * 20.0)
 	_bomb.global_position = fire_point.global_position
 
-func on_attack_end() -> void:
-	pass
+func on_attack_end() -> void: pass
+
+## Beam drones always spawn in the higher layers. 
+func get_new_offset() -> int:
+	return randi_range(2, SemiSolid.MAX_HEIGHT_INDEX + 1 - size) 

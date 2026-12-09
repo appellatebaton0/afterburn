@@ -15,6 +15,10 @@ run/main_scene="uid://bcpoyo07f1jsw"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://dl4pjxnetsls5"
+
 [autoload]
 
 GameState="*uid://d0io3uk8bfliv"
@@ -22,6 +26,7 @@ HUD="*uid://cmc0bao5ggfdp"
 TransitionManager="*uid://cjtrqqfdvf3fd"
 SaveSystem="*uid://bk1od4ldbqnpf"
 TutorialOverlay="*uid://c08nlymiaqa0d"
+SfxManager="*uid://cxono12v8tqeu"
 
 [display]
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cefajo478k1oy"]
 
 [ext_resource type="Script" uid="uid://bpoibhhpbclik" path="res://Scenes/Enemy/Robot/Robot.gd" id="1_nhfx0"]
+[ext_resource type="Texture2D" uid="uid://ddin1bhlqefi6" path="res://Assets/Textures/Robot.png" id="2_lfima"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eeywy"]
 size = Vector2(486, 1024)
@@ -26,6 +27,7 @@ gravity_scale = 28800.0
 shape = SubResource("RectangleShape2D_eeywy")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=685120849]
+visible = false
 texture_repeat = 3
 scale = Vector2(1, 2)
 texture = SubResource("GradientTexture2D_eeywy")
@@ -38,3 +40,9 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2017218454]
 shape = SubResource("RectangleShape2D_xf4i5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1972953330]
+modulate = Color(1, 0.27058825, 0.27058825, 1)
+position = Vector2(0, -74.00002)
+scale = Vector2(1.67, 1.67)
+texture = ExtResource("2_lfima")

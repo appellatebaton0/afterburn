@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b8kc2wnmqhfm5"]
 
 [ext_resource type="Script" uid="uid://0uiidp6qnv6p" path="res://Scenes/UI/Settings/VolumeSlider/VolumeSlider.gd" id="1_6cwpl"]
+[ext_resource type="AudioStream" uid="uid://c108n6t2lgy64" path="res://Assets/SFX/Slider.wav" id="2_qlmot"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cwpl"]
 bg_color = Color(0.39607844, 0.42745098, 0.54901963, 1)
@@ -89,3 +90,9 @@ theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_pniwx")
 max_value = 1.4
 step = 0.05
 value = 0.75
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=634752799]
+stream = ExtResource("2_qlmot")
+volume_db = -80.0
+pitch_scale = 1.6
+bus = &"UISFX"

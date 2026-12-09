@@ -14,10 +14,11 @@
 [ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/LightningLine.gd" id="8_0d0er"]
 [ext_resource type="PackedScene" uid="uid://dyd1k3apfqijr" path="res://Scenes/Shadow/Shadow.tscn" id="13_x5sp8"]
 [ext_resource type="PackedScene" uid="uid://byo8k0yrse30k" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBomb/Bomb/Bomb.tscn" id="14_lp0bp"]
+[ext_resource type="AudioStream" uid="uid://d353dvx2s5bhu" path="res://Assets/SFX/AmbientWhirring.wav" id="15_0phyg"]
 
 [sub_resource type="Gradient" id="Gradient_0d0er"]
 offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(0.5411765, 0.42352942, 0.09803922, 1, 0.85882354, 0.67058825, 0.15294118, 1, 0.8901961, 0.81960785, 0.41960785, 1)
+colors = PackedColorArray(0.49019608, 0.25490198, 0.5294118, 1, 0.7019608, 0.39215687, 0.76862746, 1, 0.81960785, 0.6156863, 0.8901961, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
 gradient = SubResource("Gradient_0d0er")
@@ -244,3 +245,8 @@ explosion_delay = 3.3
 [node name="Bomb3" parent="." unique_id=1472776159 instance=ExtResource("14_lp0bp")]
 position = Vector2(6458, -6639)
 explosion_delay = 5.3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2053540209]
+stream = ExtResource("15_0phyg")
+autoplay = true
+bus = &"SFX"

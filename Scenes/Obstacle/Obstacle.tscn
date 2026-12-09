@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://g6mkri7pbfuv" path="res://Assets/Textures/Obstacles/Barricade.png" id="3_iv6tq"]
 [ext_resource type="Texture2D" uid="uid://ghlvbdak3xa4" path="res://Assets/Textures/Obstacles/Box.png" id="4_1f7r3"]
 [ext_resource type="Shader" uid="uid://jste7elve72k" path="res://Shaders/HSVShifter.gdshader" id="5_1f7r3"]
+[ext_resource type="AudioStream" uid="uid://cxlhdbau0c60w" path="res://Assets/SFX/ObstacleImpact.ogg" id="6_s84r8"]
+[ext_resource type="AudioStream" uid="uid://blw6uffw6ad2p" path="res://Assets/SFX/ObstacleImpact2.ogg" id="7_yqjma"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f02im"]
 friction = 0.53
@@ -99,6 +101,12 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xf4i5"]
+random_pitch = 1.2599211
+streams_count = 2
+stream_0/stream = ExtResource("6_s84r8")
+stream_1/stream = ExtResource("7_yqjma")
+
 [node name="Obstacle" type="RigidBody2D" unique_id=924494950]
 collision_layer = 4
 collision_mask = 9
@@ -112,8 +120,13 @@ SubResource("SpriteFrames_f02im"): PackedVector2Array(-13, -247, 34, -250, 106, 
 SubResource("SpriteFrames_6ojtx"): PackedVector2Array(230, -71, 248, 248, -248, 248, -228, -71),
 SubResource("SpriteFrames_ko7pw"): PackedVector2Array(127, -91, 180, 252, -148, 253, -128, -91)
 })
+force_base = null
+force_variance = null
+force_scalar = null
+torque_scalar = null
 angle = 0.629
 angle_variance = 0.2
+standalone = null
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1361512478]
 visible = false
@@ -137,3 +150,7 @@ collision_mask = 2
 [node name="Collider" type="CollisionPolygon2D" parent="Area2D" unique_id=429686065]
 visible = false
 polygon = PackedVector2Array(0, -248, 248, 248, -248, 248)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=245957624]
+stream = SubResource("AudioStreamRandomizer_xf4i5")
+max_distance = 4000.0

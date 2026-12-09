@@ -43,12 +43,7 @@ func _process(_delta: float) -> void:
 				var color_b = region_b.sky_colors[i]
 				
 				sky_gradient.set_color(i, color_b.lerp(color_a, dist / TRANSITION_LENGTH))
-		#
+		
 		else:
 			sky_gradient.set_color(i, color_a)
 	
-	print(seam_hider.global_position.x - GameState.distance_traveled)
-	if dist < 2000 and dist >= -10:
-		print("using nxt color: ", sky_gradient.colors)
-	else:
-		print("using ths color: ", sky_gradient.colors)

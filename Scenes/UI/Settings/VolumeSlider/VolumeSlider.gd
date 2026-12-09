@@ -9,6 +9,7 @@ class_name VolumeSlider extends Control
 @onready var bus_label :Label   = %BusName
 @onready var vol_label :Label   = %Volume
 @onready var slider    :HSlider = %Slider
+@onready var player    :AudioStreamPlayer = $AudioStreamPlayer
 
 func _ready() -> void:
 	
@@ -21,14 +22,23 @@ func _ready() -> void:
 	# Update the bus label to match the bus.
 	bus_label.text = bus
 	
+	
+	
 
 ## When the slider's value changes, update the AudioServer.
 func _on_slider_changed(value :float) -> void:
 	
+	player.play()
+	
 	# Set the bus's volume.
 	AudioServer.set_bus_volume_linear(bus_idx, value)
+	if bus == "SFX":
+		AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("UISFX"), value)
 	
 	# Set the volume label.
 	var volume := roundf(value * 10.0) / 10.0 # Round to the tenths place.
 	vol_label.text = str(volume)
+	
+	await player.finished
+	player.volume_db = -6.
 	

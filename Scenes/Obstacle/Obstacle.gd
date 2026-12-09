@@ -27,9 +27,10 @@ const HALF_WIDTH        := 256.0 # How far this obstacle goes in the x direction
 ## If so, it'll have to manage its own set up.
 @export var standalone := false
 
-@onready var area         :Area2D = $Area2D
-@onready var anim_player  :AnimatedSprite2D   = $Sprite
-@onready var colliders    :Array[CollisionPolygon2D] = [$Collider, $Area2D/Collider]
+@onready var area        :Area2D = $Area2D
+@onready var anim_player :AnimatedSprite2D   = $Sprite
+@onready var colliders   :Array[CollisionPolygon2D] = [$Collider, $Area2D/Collider]
+@onready var player      :AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 ## Whether this obstacle has already been hit.
 var _hit := false
@@ -58,13 +59,25 @@ func _on_body_entered(body :Node2D) -> void:
 	var force = max(Utils.vrand(force_base, force_variance),
 		body.velocity.distance_to(Vector2.ZERO) * force_scalar)
 	
+	player.play()
+	
 	apply_impulse(Vector2.from_angle(-Utils.vrand(angle, angle_variance)) * force)
 	apply_torque_impulse(force * torque_scalar)
+	
+	
 	
 	Camera.shake(0.1, 60.0, 0.02)
 	
 	_hit = true # Register the hit.
 
+var _last_velo := linear_velocity
+func _physics_process(delta: float) -> void:
+	if _hit:
+		print(_last_velo.normalized().dot(linear_velocity.normalized()))
+	
+	if _last_velo.normalized().dot(linear_velocity.normalized()) < -0.8:
+		player.play()
+	_last_velo = linear_velocity
 
 ## Set up this obstacle at a distance.
 func setup(distance :float, world :World) -> void:

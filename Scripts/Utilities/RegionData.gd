@@ -12,7 +12,7 @@ class_name RegionData extends Resource
 var backdrop_bag :Bag
 
 ## The colors used in the region's sky gradient.
-@export var sky_colors :Array[Color] = [Color.BLACK, Color.DIM_GRAY, Color.GRAY]
+@export var sky_colors :PackedColorArray
 
 func _init() -> void:
 	call_deferred("_ready")

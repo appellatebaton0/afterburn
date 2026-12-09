@@ -105,20 +105,6 @@ alpha_curve = SubResource("CurveTexture_g5j7s")
 hue_variation_min = -2.2351742e-08
 hue_variation_max = 0.16999997
 
-[sub_resource type="GDScript" id="GDScript_wvbjj"]
-script/source = "@tool extends GPUParticles2D
-@export_tool_button(\"Restart\") var r := restart
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
-
 [node name="Bomb" type="RigidBody2D" unique_id=1363812642]
 collision_layer = 0
 collision_mask = 9
@@ -156,4 +142,3 @@ lifetime = 0.8
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_eeywy")
-script = SubResource("GDScript_wvbjj")

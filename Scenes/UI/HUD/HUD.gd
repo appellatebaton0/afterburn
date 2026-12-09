@@ -43,7 +43,7 @@ func progress_tutorial() -> void:
 func _ready() -> void:
 	hide()
 	
-	
+	toggle_muffle(false)
 	
 	pause_button .pressed.connect(open_pause_menu)
 	resume_button.pressed.connect(close_pause_menu.bind(false))
@@ -54,6 +54,9 @@ func _ready() -> void:
 	for button in gadget_box.get_children():
 		if button is GadgetButton:
 			button.activated.connect(_on_gadget_activated)
+	
+	for node :Node in find_children("", "Button"):
+		SfxManager.register(node)
 	
 	GameState.run_began.connect(_update)
 
@@ -89,6 +92,8 @@ func open_pause_menu() -> void:
 	## Stop the pause menu from opening while the player's dead.
 	if not GameState.in_run: return
 	
+	toggle_muffle(true)
+	
 	var tween :Tween = TransitionManager.renew_tween().set_trans(Tween.TRANS_SINE)
 	
 	pause_popup.offset_transform_scale    = Vector2.ZERO
@@ -114,8 +119,9 @@ func close_pause_menu(kill_player :bool) -> void:
 	## No transitioning whilest already transitioning.
 	if TransitionManager.is_transitioning(): return
 	
-	var tween :Tween = TransitionManager.renew_tween().set_trans(Tween.TRANS_SINE)
+	toggle_muffle(false)
 	
+	var tween :Tween = TransitionManager.renew_tween().set_trans(Tween.TRANS_SINE)
 	
 	tween.tween_callback(func(): get_tree().paused = false)
 	
@@ -135,6 +141,10 @@ func close_pause_menu(kill_player :bool) -> void:
 	if kill_player:
 		await TransitionManager.transition_finished
 		GameState.end_run()
+
+func toggle_muffle(to :bool):
+	var index := AudioServer.get_bus_index("Muffled")
+	AudioServer.set_bus_effect_enabled(index, 0, to)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and visible and TutorialOverlay.is_trigger_complete("gameplay"):

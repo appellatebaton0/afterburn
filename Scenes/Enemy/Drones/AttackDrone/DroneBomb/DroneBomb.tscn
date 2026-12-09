@@ -50,3 +50,4 @@ text = "!!"
 position = Vector2(0, -177)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("3_wvbjj")
+flip_h = true
