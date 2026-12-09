@@ -48,6 +48,7 @@ corner_radius_bottom_left = 3
 corner_detail = 1
 
 [node name="TutorialOverlay" type="CanvasLayer" unique_id=883214221]
+process_mode = 3
 script = ExtResource("1_3b754")
 lay_out = Dictionary[NodePath, Dictionary]({
 NodePath("Master/Tint"): Dictionary[String, Variant]({
@@ -265,7 +266,6 @@ mouse_filter = 2
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/font_size = 18
 toggle_mode = true
-button_pressed = true
 text = "A"
 
 [node name="Button2" type="Button" parent="Master" unique_id=21128417]
@@ -281,7 +281,6 @@ mouse_filter = 2
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/font_size = 18
 toggle_mode = true
-button_pressed = true
 text = "←"
 
 [node name="MaterialIcon" type="TextureRect" parent="Master" unique_id=1673005354]

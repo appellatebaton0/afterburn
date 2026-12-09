@@ -68,11 +68,19 @@ func on_hit(by :Node) -> bool:
 		# getting hit from.
 		var dir := signf(by.global_position.x - _player.global_position.x)
 		
+		
+		_player.modulate = Color(1.0, 0.0, 0.0, 1.0)
+		GameState.frame_freeze(0.3)
+		
+		
 		_player.velocity = Vector2(-4800.0 * dir, -2400.0)
 		GameState.end_run()
 	
 	# Obstacles just slow the player down.
 	elif by is Obstacle:
+		
+		GameState.frame_freeze(0.1)
+		
 		_player.velocity.x /= 5.0
 	
 	return true

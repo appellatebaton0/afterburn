@@ -17,7 +17,9 @@ var _savers  :Dictionary[String, Callable]
 var _loaders :Dictionary[String, Callable]
 
 ## Load when the game starts.
-func _ready() -> void: load_game()
+func _ready() -> void: 
+	load_game()
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 ## -- DICTIONARY INTERACTION -- ##
 

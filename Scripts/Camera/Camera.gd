@@ -38,9 +38,6 @@ func _process(delta: float) -> void:
 	## Update the zoom amount.
 	zoom = lerp(zoom, get_target_zoom(), t)
 	
-	## Make sure the camera doesn't zoom out or in too much.
-	zoom = zoom.clampf(0.11, 0.2)
-	
 	## Get the camera rect for the new zoom.
 	var rect := get_camera_rect(self)
 	
@@ -150,6 +147,11 @@ static func is_point_onscreen(point :Vector2, camera :Camera = GameState.camera)
 
 ## Get the amount the camera should currently be zoomed in by.
 func get_target_zoom() -> Vector2:
+	
+	# Don't update the zoom if the tree is paused.
+	if get_tree().paused:
+		return zoom
+	
 	# Two points should be kept on screen; Where the player is,
 	# and where the player will be in [view_distance_seconds] seconds.
 	# Both are offset horizontally by the screen offset.
@@ -158,6 +160,9 @@ func get_target_zoom() -> Vector2:
 	
 	# Figure out what the zoom needs to be to fit both onscreen.
 	var _target_zoom := get_viewport_rect().size.x / (_right_bound - _left_bound)
+	
+	# Make sure the zoom is within acceptable bounds.
+	_target_zoom = clampf(_target_zoom, 0.11, 0.2)
 	
 	# Turn the float into a vector; the zoom axes are always the same.
 	return _target_zoom * Vector2.ONE
@@ -193,7 +198,7 @@ func get_screen_offset(delta :float) -> Vector2:
 		to_offset = dead_offset - Vector2(0, GameState.player.global_position.y)
 	
 	# Get the T value.
-	var t := Utils.get_halflife_weight(1.5, delta)
+	var t := Utils.get_halflife_weight(1.5, delta / Engine.time_scale)
 	
 	# Lerp to the target offset.
 	_offset = lerp(_offset, to_offset, t)

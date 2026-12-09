@@ -6,12 +6,12 @@
 var _hit := false
 
 func _process(_delta: float) -> void:
-	
-	if not Engine.is_editor_hint(): return
 	try_hit()
 
 ## Try to hit any players in the hurtbox.
 func try_hit() -> void:
+	
+	#print("trying hit")
 	
 	# Already hit someone; can't anymore
 	if _hit: return

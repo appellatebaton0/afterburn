@@ -7,10 +7,12 @@ var _duration := 0.0
 func activate(duration :float) -> void:
 	_duration = duration
 	value = 0.0
+	show()
 
 func deactivate() -> void:
 	_duration = 0.0
 	value = 0.0
+	hide()
 
 func _ready() -> void:
 	max_value = 1.0

@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("4_tsftw")
 backdrop_textures = Array[Texture2D]([ExtResource("1_cja4l")])
+sky_colors = PackedColorArray(0.5411765, 0.42352942, 0.09803922, 1, 0.85882354, 0.67058825, 0.15294118, 1, 0.8901961, 0.81960785, 0.41960785, 1)
 metadata/_custom_type_script = "uid://c2e5mnop47wg1"

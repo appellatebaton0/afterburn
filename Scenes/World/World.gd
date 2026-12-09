@@ -20,7 +20,6 @@ const BACKDROP_SCALAR := 4.0
 # How long a region is.
 const REGION_WIDTH := 100.0 * Utils.UNITS_PER_METER # 500m.
 
-
 # - Preloads & Paths - #
 const REGION_PATH    := "res://Assets/Resources/Regions/"
 const QUEUE_PATH     := "res://Assets/Resources/SpawnQueues/"
@@ -36,7 +35,7 @@ const TUTORIAL_SCENE := preload("res://Scenes/Tutorial/Tutorial.tscn")
 var _regions :Array[RegionData]
 var _bounds  :Array[Vector2]
 var _grounds :Array[Ground] # The ground for each region.
-var _backdrop_sets :Array[Array]
+var _backdrop_sets :Array[ColorRect]
 
 ## The semisolids currently in the world.
 var _semisolids :Array[SemiSolid]:
@@ -51,7 +50,7 @@ var _semisolids :Array[SemiSolid]:
 ## The distance the level generation starts from.
 var start_distance := 320.0
 ## The distance the region generation starts from.
-var region_start_distance := 0.0
+const REGION_START_DISTANCE := -6000.0
 
 
 func _ready() -> void:
@@ -91,8 +90,7 @@ func _process(_delta: float) -> void:
 				_bounds.pop_front()
 				_regions.pop_front()
 				_grounds.pop_front().queue_free()
-				for sprite :Sprite2D in _backdrop_sets.pop_front():
-					sprite.queue_free()
+				_backdrop_sets.pop_front().queue_free()
 	
 	## Update all the spawning queues.
 	for queue:SpawnQueue in _queues:
@@ -114,7 +112,7 @@ func make_new_region() -> void:
 		
 		# Add it to the stack.
 		var min_bound := get_current_bound().y
-		var max_bound := min_bound + REGION_WIDTH
+		var max_bound := ceilf((min_bound / REGION_WIDTH) + 1) * REGION_WIDTH
 		
 		_regions.append(new_region)
 		_bounds.append(Vector2(min_bound, max_bound))
@@ -130,34 +128,52 @@ func make_new_region() -> void:
 		new_ground.global_position.x = min_bound
 		new_ground.width = max_bound - min_bound
 		
-		var backdrop_set :Array[Sprite2D]
-		
-		# Add all the textures to the backdrop.
-		var texture_distance := min_bound * backdrop_parallax.scroll_scale.x
-		while texture_distance < max_bound * backdrop_parallax.scroll_scale.x:
-			var texture := new_region.backdrop_bag.pick_item() as Texture2D
-			
-			if not texture: continue
-			
-			var width := texture.get_width() * BACKDROP_SCALAR
-			var height := texture.get_height() * BACKDROP_SCALAR
-			
-			var texture_node := Sprite2D.new()
-			texture_node.texture = texture
-			texture_node.scale = Vector2.ONE * BACKDROP_SCALAR
-			
-			backdrop_parallax.add_child(texture_node)
-			
-			texture_node.position.x = texture_distance + (width / 2.0)
-			texture_node.position.y = -height / 2.0
-			
-			texture_distance += width
-			
-			backdrop_set.append(texture_node)
+		# Make the backdrop here.
+		var backdrop_set := make_new_backdrop(new_region, Vector2(min_bound, max_bound))
 		
 		_backdrop_sets.append(backdrop_set)
 		
 		_grounds.append(new_ground)
+
+## Make a new backdrop, and return its encompassing ColorRect.
+func make_new_backdrop(region :RegionData, bounds :Vector2) -> ColorRect:
+	
+	# Turn the bounds into bounds relative to the parallax.
+	var texture_bounds := bounds * backdrop_parallax.scroll_scale.x
+	
+	# Make a ColorRect that will clip the backdrop textures,
+	# to ensure the player never sees two textures overlap.
+	var backdrop_set :ColorRect
+	backdrop_set = ColorRect.new()
+	
+	backdrop_parallax.add_child(backdrop_set)
+	
+	backdrop_set.size = Vector2(texture_bounds.y - texture_bounds.x, 12500)
+	backdrop_set.position = Vector2(texture_bounds.x, -backdrop_set.size.y)
+	backdrop_set.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	
+	# Add all the textures to the backdrop set.
+	var texture_distance := texture_bounds.x
+	while texture_distance < texture_bounds.y:
+		var texture := region.backdrop_bag.pick_item() as Texture2D
+		
+		if not texture: continue
+		
+		var width := texture.get_width() * BACKDROP_SCALAR
+		var height := texture.get_height() * BACKDROP_SCALAR
+		
+		var texture_node := Sprite2D.new()
+		texture_node.texture = texture
+		texture_node.scale = Vector2.ONE * BACKDROP_SCALAR
+		
+		backdrop_set.add_child(texture_node)
+		
+		texture_node.global_position.x = texture_distance + (width / 2.0)
+		texture_node.global_position.y = -height / 2.0
+		
+		texture_distance += width
+	
+	return backdrop_set
 
 #var colors :Dictionary[Vector2, Color]
 #func _draw() -> void:
@@ -203,10 +219,22 @@ func get_current_region() -> RegionData:
 ## Get the current region's bound.
 func get_current_bound() -> Vector2:
 	if _bounds.is_empty(): 
+		# Return a blank bound when there are none,
+		# so the regions are made behind the player's spawn.
+		return Vector2.ONE * REGION_START_DISTANCE
+	return _bounds.back()
+
+## Get the upcoming region.
+func get_upcoming_region() -> RegionData:
+	return _regions[_regions.size() - 2]
+	
+## Get the upcoming region's bound.
+func get_upcoming_region_bound() -> Vector2:
+	if _bounds.is_empty(): 
 		# Return a negative bound when there are none,
 		# so the regions are made behind the player's spawn.
-		return Vector2.ONE * region_start_distance
-	return _bounds.back()
+		return Vector2.ONE * REGION_START_DISTANCE
+	return _bounds[_bounds.size() - 2]
 
 ## Get the bound edge nearest to a point.
 func get_nearest_bound_edge(to :float) -> float:
@@ -237,6 +265,26 @@ func get_region_at(distance :float) -> RegionData:
 	
 	# None contain this point.
 	return null
+
+## Get the bound at a given position.
+## Get the region at a given position.
+func get_bound_at(distance :float) -> Vector2:
+	
+	for i in _bounds.size():
+		var bound := _bounds[i]
+		
+		# If this bound contains the distance, we've
+		# found our region.
+		if distance > bound.x and distance <= bound.y:
+			
+			# Make sure the region exists rq.
+			if not _bounds.size() > i:
+				return -Vector2.INF
+			
+			return _bounds[i]
+	
+	# None contain this point.
+	return -Vector2.INF
 
 ## Get the heights of the semisolids at a given point.
 func get_semisolid_heights(distance :float, ignore :SemiSolid = null, base_heights :Array[int] = [-1]) -> Array[int]:

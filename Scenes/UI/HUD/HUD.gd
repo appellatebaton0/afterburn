@@ -75,6 +75,9 @@ func _on_gadget_activated() -> void:
 	if tutorial_index == 0:
 		progress_tutorial()
 
+func paused() -> bool:
+	return _pause_menu_open
+
 func open_pause_menu() -> void:
 	
 	if _pause_menu_open: return

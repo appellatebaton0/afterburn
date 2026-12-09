@@ -30,6 +30,9 @@ func explode() -> void:
 	if _exploded: return
 	_exploded = true
 	
+	if explosion_particles.emitting:
+		await explosion_particles.finished
+	
 	# Hit the player if they're overlapping.
 	for body in area.get_overlapping_bodies():
 		if body is Player:
@@ -41,9 +44,18 @@ func explode() -> void:
 		explosion_particles.reparent(get_parent())
 	
 	# Start the actual particles.
+	
 	explosion_particles.restart()
+	explosion_particles.global_position = global_position
 	
 	hide()
+	
+	# Defer showing the particles by a frame to avoid 
+	# showing the end of the last explosion (desync issue)
+	await get_tree().process_frame
+	explosion_particles.show()
+	await explosion_particles.finished
+	explosion_particles.hide()
 
 # Reset the bomb for reuse.
 func reset(starting_force :Vector2 = Vector2.ZERO, starting_torque :float = 0.0) -> void:

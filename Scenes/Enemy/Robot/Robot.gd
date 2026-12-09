@@ -1,4 +1,3 @@
-@tool
 class_name Robot extends Enemy
 ## A robot that runs across the screen, and attacks in front of themself wildly.
 
@@ -24,7 +23,6 @@ func _physics_process(delta: float) -> void:
 	
 	# Failsafe for falling through the floor.
 	global_position.y = min(global_position.y, -HEIGHT / 2. + 50.0)
-		
 	
 	# Simple runnin'
 	velocity.x = move_toward(velocity.x, -max_speed, acceleration * delta)

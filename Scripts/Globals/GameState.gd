@@ -377,6 +377,7 @@ func get_unlocked_gadgets() -> Array[Gadget]:
 
 #endregion
 
+## -- Save State -- ##
 
 ## The save function for the game state. 
 ## See res://Scripts/Globals/SaveSystem.gd
@@ -435,3 +436,25 @@ func load_state(data :Dictionary[String, Variant]) -> void:
 					equip_gadget(find_gadget(path))
 	
 	gadgets_changed.emit()
+
+## -- Other -- ##
+
+var _freeze_timer :SceneTreeTimer
+func frame_freeze(length := 0.2, repeat := 1, interval := length) -> void:
+	if _freeze_timer and length > _freeze_timer.time_left:
+		_freeze_timer = get_tree().create_timer(length, true, false, true)
+		return
+	
+	for i in repeat:
+		get_tree().paused = true
+		_freeze_timer = get_tree().create_timer(length, true, false, true)
+		await _freeze_timer.timeout
+		_freeze_timer = null
+		
+		# Don't unpause if we're in the pause menu, otherwise
+		# bad things will happen.
+		if not HUD.paused():
+			get_tree().paused = false
+		
+		if repeat > 1:
+			await get_tree().create_timer(interval, true, false, true).timeout

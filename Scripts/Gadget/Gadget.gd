@@ -77,21 +77,14 @@ func on_enter(...args :Array) -> void:
 ## Break out of the gadget when hit.
 func on_hit(by :Node) -> bool:
 	
-	print(self, " hit by ", by)
-	
 	var _types :Array[GDScript]
 	_types.assign(_break_types[break_type as int])
 	
-	print("break types: ", _types)
-	
 	for type in _types:
-		print("\tIs %s %s? %s" % [by.get_script().get_global_name(), type.get_global_name(), is_instance_of(by, type)])
 		if is_instance_of(by, type):
 			cancel()
-			print("\tCanceling.")
 			return true
 	
-	print("Stayin'.")
 	return false
 
 ## Register some state as the one this gadget is tacked onto.
