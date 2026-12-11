@@ -25,7 +25,10 @@ func _physics_process(delta: float) -> void:
 	global_position.y = min(global_position.y, -HEIGHT / 2. + 50.0)
 	
 	# Simple runnin'
-	velocity.x = move_toward(velocity.x, -max_speed, acceleration * delta)
+	if not _dead:
+		velocity.x = move_toward(velocity.x, -max_speed, acceleration * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, acceleration * delta * 2.)
 	
 	# Move 'n slide!
 	move_and_slide()

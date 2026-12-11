@@ -103,9 +103,20 @@ func register_state(to :PlayerState) -> bool:
 
 ## Cancel the gadget and return to the default state.
 func cancel() -> void:
-	if not state: return
-	if not GameState.player.get_current_state() is TemporaryPlayerState and not state.is_current(): return
-	GameState.player.transition(GameState.player.default_state)
+	if not state: 
+		return
+	
+	var player := GameState.player
+	
+	if not player.get_current_state() is TemporaryPlayerState and not state.is_current(): 
+		return
+	
+	# If in a temp state, leave it first.
+	if player.get_current_state() is TemporaryPlayerState:
+		player.transition(state)
+	
+	# Break from this gadget back to the platformer.
+	player.transition(player.default_state, "GadgetBreak")
 
 ## Unlock this gadget.
 func unlock() -> void:

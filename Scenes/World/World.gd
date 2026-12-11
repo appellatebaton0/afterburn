@@ -98,7 +98,6 @@ func _process(_delta: float) -> void:
 			continue
 		queue.update(get_spawn_boundary(), self)
 	
-	
 	queue_redraw()
 
 ## Makes a new region and adds it to the stack.
@@ -153,8 +152,8 @@ func make_new_backdrop(region :RegionData, bounds :Vector2) -> ColorRect:
 	backdrop_set.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
 	
 	# Add all the textures to the backdrop set.
-	var texture_distance := texture_bounds.x
-	while texture_distance < texture_bounds.y:
+	var distance := 0.0
+	while distance < backdrop_set.size.x:# + 1200.0:
 		var texture := region.backdrop_bag.pick_item() as Texture2D
 		
 		if not texture: continue
@@ -162,16 +161,16 @@ func make_new_backdrop(region :RegionData, bounds :Vector2) -> ColorRect:
 		var width := texture.get_width() * BACKDROP_SCALAR
 		var height := texture.get_height() * BACKDROP_SCALAR
 		
-		var texture_node := Sprite2D.new()
+		var texture_node := TextureRect.new()
 		texture_node.texture = texture
-		texture_node.scale = Vector2.ONE * BACKDROP_SCALAR
+		texture_node.size = Vector2(width, height)
 		
 		backdrop_set.add_child(texture_node)
 		
-		texture_node.global_position.x = texture_distance + (width / 2.0)
-		texture_node.global_position.y = -height / 2.0
+		texture_node.position.x = distance# + (width / 2.0)
+		texture_node.position.y = backdrop_set.size.y - height
 		
-		texture_distance += width
+		distance += width
 	
 	return backdrop_set
 

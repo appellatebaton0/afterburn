@@ -6,6 +6,7 @@ class_name Bomb extends RigidBody2D
 
 @onready var area :Area2D = $PlayerDetector
 @onready var explosion_particles :GPUParticles2D = $ExplosionParticles
+@onready var explosion_sfx  :AudioStreamPlayer2D = $ExplosionSFX
 
 var _exploded := false
 var _timer := 0.0 # The timer for the explosion.
@@ -18,8 +19,6 @@ func _process(delta: float) -> void:
 	
 	if _timer > 0:
 		_timer = move_toward(_timer, 0.0, delta)
-		
-		#print(self, " -> ", global_position)
 		
 		if _timer == 0.0:
 			explode()
@@ -47,6 +46,9 @@ func explode() -> void:
 	
 	explosion_particles.restart()
 	explosion_particles.global_position = global_position
+	
+	# Play the sfx.
+	explosion_sfx.play()
 	
 	hide()
 	

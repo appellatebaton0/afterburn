@@ -70,15 +70,6 @@ func _on_body_entered(body :Node2D) -> void:
 	
 	_hit = true # Register the hit.
 
-var _last_velo := linear_velocity
-func _physics_process(delta: float) -> void:
-	if _hit:
-		print(_last_velo.normalized().dot(linear_velocity.normalized()))
-	
-	if _last_velo.normalized().dot(linear_velocity.normalized()) < -0.8:
-		player.play()
-	_last_velo = linear_velocity
-
 ## Set up this obstacle at a distance.
 func setup(distance :float, world :World) -> void:
 	

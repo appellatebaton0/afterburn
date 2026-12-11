@@ -18,7 +18,9 @@
 [ext_resource type="Script" uid="uid://dp3thicpsrpsp" path="res://Scripts/PlayerState/States/Gadgets/Sapper.gd" id="12_spxdj"]
 [ext_resource type="Script" uid="uid://doxg3ehd1s6lc" path="res://Scripts/Misc/ActionBar.gd" id="18_0objx"]
 [ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="18_w71ue"]
+[ext_resource type="AudioStream" uid="uid://dvi7aoqxel6kf" path="res://Assets/Resources/PlayerDeath.wav" id="19_1e6p3"]
 [ext_resource type="AudioStream" uid="uid://c21suouw62kv5" path="res://Assets/SFX/SkateboardRolling.wav" id="19_w71ue"]
+[ext_resource type="Script" uid="uid://cs1y75ma4xbh3" path="res://Scripts/Misc/BoltLine.gd" id="20_yb677"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
 size = Vector2(464, 1024)
@@ -699,67 +701,6 @@ corner_radius_bottom_left = 10
 _data = [Vector2(0, 0.18012422), 0.0, 0.0, 0, 0, Vector2(0.20417853, 1), 0.0, 0.0, 0, 0, Vector2(0.31149098, 0.21842653), 0.0, 0.0, 0, 0, Vector2(0.49287748, 1), 0.0, 0.0, 0, 0, Vector2(0.6220323, 0.2122153), 0.0, 0.0, 0, 0, Vector2(0.7445394, 1), 0.0, 0.0, 0, 0, Vector2(0.8442545, 0.2163561), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 8
 
-[sub_resource type="GDScript" id="GDScript_xf4i5"]
-script/source = "@tool
-extends Line2D
-## Creates a trail as its global_position changes.
-
-@export var interval := 3.0
-
-@export var snap_step := 0.0
-@export var snap_variance := 0.0
-
-var _timer := 0.0
-var _last_position :Vector2
-
-var _position_delta :Vector2
-
-func _ready() -> void:
-	_last_position = global_position
-
-func _process(delta: float) -> void:
-	
-	_position_delta = _last_position - global_position
-	_last_position = global_position
-	
-	# Effectively make the points in global space instead of local space.
-	for i in get_point_count():
-		set_point_position(i, get_point_position(i) + _position_delta)
-	
-	_timer += delta
-	
-	if _timer >= interval:
-		
-		register_position()
-		
-		_timer = 0
-
-## Register the current global position to the list.
-func register_position() -> void:
-	
-	var _points := Array(points)
-	
-	_points.pop_front()
-	
-	if snap_step <= 0.0:
-		_points.append(Vector2.ZERO)
-	
-	else:
-		
-		var from :Vector2 = _points.back()
-		var additor := -from
-		
-		var variance := randf() * snap_variance
-		
-		additor = additor.normalized() * (roundf((additor.distance_to(Vector2.ZERO) + variance) / snap_step) * snap_step - variance)
-		
-		_points.append(from + additor)
-		
-	
-	points = PackedVector2Array(_points)
-	
-"
-
 [sub_resource type="Curve" id="Curve_t3x5u"]
 _data = [Vector2(0, 0.5942528), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
@@ -884,11 +825,93 @@ initial_velocity_max = 591.95996
 angular_velocity_min = -720.0
 angular_velocity_max = 719.99994
 gravity = Vector3(0, 9, 0)
-scale_min = 0.39999998
-scale_max = 0.5
+scale_min = 0.35
+scale_max = 0.48
 scale_curve = SubResource("CurveTexture_t3x5u")
 color_ramp = SubResource("GradientTexture1D_gocib")
 alpha_curve = SubResource("CurveTexture_e5iqy")
+
+[sub_resource type="Curve" id="Curve_e5iqy"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6967419, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8t5qx"]
+curve = SubResource("Curve_e5iqy")
+
+[sub_resource type="Gradient" id="Gradient_8rd5p"]
+offsets = PackedFloat32Array(0, 0.66423357, 1)
+colors = PackedColorArray(0.011764706, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0.23, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wwmao"]
+gradient = SubResource("Gradient_8rd5p")
+
+[sub_resource type="Curve" id="Curve_7xdrn"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1e-05, 0.99271405), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wid83"]
+curve = SubResource("Curve_7xdrn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g7gci"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(64, 24, 1)
+angle_min = 1.0728835e-05
+angle_max = 720.0
+direction = Vector3(-1, 0, 0)
+spread = 150.0
+initial_velocity_min = 490.47998
+initial_velocity_max = 591.95996
+angular_velocity_min = -720.0
+angular_velocity_max = 719.99994
+gravity = Vector3(0, 9, 0)
+scale_min = 0.59999996
+scale_max = 0.84999996
+scale_curve = SubResource("CurveTexture_wid83")
+color_ramp = SubResource("GradientTexture1D_wwmao")
+alpha_curve = SubResource("CurveTexture_8t5qx")
+
+[sub_resource type="Curve" id="Curve_8rd5p"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9468439, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_1e6p3"]
+curve = SubResource("Curve_8rd5p")
+
+[sub_resource type="Gradient" id="Gradient_1e6p3"]
+offsets = PackedFloat32Array(0.26459855, 0.830292, 1)
+colors = PackedColorArray(0.011764706, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0.23, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yb677"]
+gradient = SubResource("Gradient_1e6p3")
+
+[sub_resource type="Curve" id="Curve_wwmao"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.19269103, 0.7668488), 0.0, 0.0, 0, 0, Vector2(0.4202658, 1), 0.0, 0.0, 0, 0, Vector2(0.5946844, 0.726776), 0.0, 0.0, 0, 0, Vector2(0.75747514, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6775956), 0.0, 0.0, 0, 0]
+point_count = 6
+
+[sub_resource type="CurveTexture" id="CurveTexture_7xdrn"]
+curve = SubResource("Curve_wwmao")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_t3x5u"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.0
+emission_ring_radius = 615.9
+emission_ring_inner_radius = 546.58
+emission_ring_cone_angle = 90.0
+angle_min = -720.0
+angle_max = 720.0
+angular_velocity_min = -274.79
+angular_velocity_max = 204.49998
+orbit_velocity_min = -0.71599996
+orbit_velocity_max = -0.37299994
+gravity = Vector3(0, 0, 0)
+scale_min = 0.79999995
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_7xdrn")
+color_initial_ramp = SubResource("GradientTexture1D_yb677")
+alpha_curve = SubResource("CurveTexture_1e6p3")
 
 [node name="Player" type="CharacterBody2D" unique_id=689587883 node_paths=PackedStringArray("default_state")]
 z_index = 5
@@ -915,7 +938,7 @@ disabled = true
 
 [node name="States" type="Node" parent="." unique_id=1503279721]
 
-[node name="Platforming" type="Node" parent="States" unique_id=769170220 node_paths=PackedStringArray("rolling", "jump_land")]
+[node name="Platforming" type="Node" parent="States" unique_id=769170220 node_paths=PackedStringArray("rolling", "jump_land", "fire")]
 script = ExtResource("3_h54ih")
 move_speed = 3800.0
 move_floor_accel = 1520.0
@@ -925,6 +948,7 @@ move_air_friction = 715.0
 jump_height = 1000.0
 rolling = NodePath("../../SFX/Rolling")
 jump_land = NodePath("../../SFX/Jump&Land")
+fire = NodePath("../../VFX/Fire")
 metadata/_custom_type_script = "uid://b07inukeubcnh"
 
 [node name="Dashing" type="Node" parent="States" unique_id=265364388]
@@ -933,9 +957,10 @@ _time = 0.5
 _cooldown = 0.8
 metadata/_custom_type_script = "uid://bg04pjqtbdxp0"
 
-[node name="Dead" type="Node" parent="States" unique_id=512091944 node_paths=PackedStringArray("particle")]
+[node name="Dead" type="Node" parent="States" unique_id=512091944 node_paths=PackedStringArray("particle", "sfx")]
 script = ExtResource("6_t26db")
-particle = NodePath("../../Particles/DeathEffect")
+particle = NodePath("../../VFX/DeathEffect")
+sfx = NodePath("../../SFX/Die")
 metadata/_custom_type_script = "uid://ngkcvqswhjj2"
 
 [node name="Sliding" type="Node" parent="States" unique_id=1311971248 node_paths=PackedStringArray("default_hitboxes", "sliding_hitboxes", "slide_continue_area")]
@@ -949,18 +974,20 @@ metadata/_custom_type_script = "uid://dph62otbitl2l"
 
 [node name="Gadgets" type="Node" parent="States" unique_id=1599350663]
 
-[node name="Hoverchip" type="Node" parent="States/Gadgets" unique_id=2028665844 node_paths=PackedStringArray("rolling", "jump_land")]
+[node name="Hoverchip" type="Node" parent="States/Gadgets" unique_id=2028665844 node_paths=PackedStringArray("rolling", "jump_land", "fire")]
 script = ExtResource("7_i5acl")
-move_speed = 4300.0
+vert_speed = 3200.0
+move_speed = 4450.0
 move_floor_accel = 1520.0
 move_floor_friction = 300.0
 move_air_accel = 990.0
 move_air_friction = 300.0
 rolling = NodePath("../../../SFX/Rolling")
 jump_land = NodePath("../../../SFX/Jump&Land")
+fire = NodePath("../../../VFX/Fire")
 metadata/_custom_type_script = "uid://ckkteb031wjkw"
 
-[node name="RocketBooster" type="Node" parent="States/Gadgets" unique_id=1290362413 node_paths=PackedStringArray("rolling", "jump_land")]
+[node name="RocketBooster" type="Node" parent="States/Gadgets" unique_id=1290362413 node_paths=PackedStringArray("rolling", "jump_land", "fire")]
 script = ExtResource("8_epg6k")
 jumping_up_time = 1.3
 jump_decay = 0.86
@@ -974,6 +1001,7 @@ jump_up_time = 0.7
 jump_down_time = 0.92
 rolling = NodePath("../../../SFX/Rolling")
 jump_land = NodePath("../../../SFX/Jump&Land")
+fire = NodePath("../../../VFX/Fire")
 metadata/_custom_type_script = "uid://c326ut0k8etmm"
 
 [node name="EnergyConverter" type="Node" parent="States/Gadgets" unique_id=2032590856 node_paths=PackedStringArray("default_hitboxes", "energy_hitboxes", "sprite")]
@@ -981,20 +1009,20 @@ script = ExtResource("10_esmjy")
 transfer_time = 0.2
 max_speed = 5800.0
 accel = 200.0
-friction = 1500.0
+friction = 2250.0
 switch_boost = 350.0
 default_hitboxes = [NodePath("../../../NormalHitbox")]
 energy_hitboxes = [NodePath("../../../EnergyHitbox")]
-sprite = NodePath("../../../Particles/EnergyConverterVFX")
+sprite = NodePath("../../../VFX/EnergyConverterVFX")
 metadata/_custom_type_script = "uid://bq182d3glklje"
 
-[node name="Geomagnet" type="Node" parent="States/Gadgets" unique_id=1473675301 node_paths=PackedStringArray("rolling", "jump_land")]
+[node name="Geomagnet" type="Node" parent="States/Gadgets" unique_id=1473675301 node_paths=PackedStringArray("rolling", "jump_land", "fire")]
 script = ExtResource("11_6tu5v")
-magnet_radius = 1500.0
+magnet_radius = 3000.0
 vert_speed = 2400.0
-vert_accel = 9360.0
-gravity = 4800.0
-gravity_cap = 8320.0
+vert_accel = 12200.0
+gravity = 6240.0
+gravity_cap = 11000.0
 move_speed = 4300.0
 move_floor_accel = 1520.0
 move_floor_friction = 2970.0
@@ -1002,28 +1030,33 @@ move_air_accel = 1520.0
 move_air_friction = 2970.0
 rolling = NodePath("../../../SFX/Rolling")
 jump_land = NodePath("../../../SFX/Jump&Land")
+fire = NodePath("../../../VFX/Fire")
 metadata/_custom_type_script = "uid://cbspsjrlx7npn"
 
-[node name="NitroSwitch" type="Node" parent="States/Gadgets" unique_id=738092551 node_paths=PackedStringArray("rolling", "jump_land")]
+[node name="NitroSwitch" type="Node" parent="States/Gadgets" unique_id=738092551 node_paths=PackedStringArray("rolling", "jump_land", "fire")]
 script = ExtResource("9_0u84n")
 initial_boost = 700.0
 exit_slowdown = 0.65
-move_speed = 8000.0
+move_speed = 7600.0
 move_floor_accel = 500.0
 move_floor_friction = 1300.0
-move_air_accel = 300.0
 move_air_friction = 1300.0
 jump_height = 1150.0
 jump_up_time = 1.2
 jump_down_time = 1.1
 rolling = NodePath("../../../SFX/Rolling")
 jump_land = NodePath("../../../SFX/Jump&Land")
+fire = NodePath("../../../VFX/NitroFire")
 metadata/_custom_type_script = "uid://do3rqap4ldxos"
 
-[node name="Sapper" type="Node" parent="States/Gadgets" unique_id=261433280 node_paths=PackedStringArray("rolling", "jump_land")]
+[node name="Sapper" type="Node" parent="States/Gadgets" unique_id=261433280 node_paths=PackedStringArray("particle", "bolt_template", "rolling", "jump_land", "fire")]
 script = ExtResource("12_spxdj")
 energy_gain = 1.25
-move_speed = 3700.0
+speed_gain = 350.0
+sap_radius = 2050.0
+particle = NodePath("../../../VFX/SapperRing")
+bolt_template = NodePath("../../../VFX/SapperBolt")
+move_speed = 4000.0
 move_floor_accel = 1520.0
 move_air_accel = 990.0
 jump_height = 1150.0
@@ -1031,6 +1064,7 @@ jump_up_time = 0.9
 jump_down_time = 1.2
 rolling = NodePath("../../../SFX/Rolling")
 jump_land = NodePath("../../../SFX/Jump&Land")
+fire = NodePath("../../../VFX/Fire")
 metadata/_custom_type_script = "uid://dp3thicpsrpsp"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1550644533]
@@ -1090,56 +1124,60 @@ bus = &"SFX"
 volume_db = 1.0
 bus = &"SFX"
 
-[node name="Particles" type="Node2D" parent="." unique_id=339495006]
+[node name="Die" type="AudioStreamPlayer2D" parent="SFX" unique_id=271026073]
+process_mode = 3
+stream = ExtResource("19_1e6p3")
+volume_db = 1.0
+bus = &"SFX"
 
-[node name="EnergyConverterVFX" type="Line2D" parent="Particles" unique_id=940649298]
+[node name="VFX" type="Node2D" parent="." unique_id=339495006]
+
+[node name="EnergyConverterVFX" type="Line2D" parent="VFX" unique_id=940649298]
 visible = false
 modulate = Color(1, 1, 1, 0.6666667)
-points = PackedVector2Array(-68.2777, -53.575726, 64.01501, 50.230892, 72.872025, 57.18076, -73.48071, -57.658382, 60.9373, 47.81589, 73.44689, 57.631836, -59.092644, -46.36843, 76.12023, 59.729523, -60.77848, -47.691254, 73.64634, 57.788322, -70.15806, -55.051163, 76.79931, 60.262367, -71.14196, -55.823204, 55.10943, 43.242905, 69.023026, 54.160534, -63.906784, -50.14596, -68.14992, -53.475437, 78.11171, 61.292194, -66.787094, -52.40607, 76.34375, 59.904926, -66.11856, -51.88148, -70.026474, -54.947918, 74.1337, 58.170742, 76.23775, 59.82173, -66.4005, -52.1027, -75.47194, -59.22082, 74.25162, 58.26327, -60.965485, -47.838, 77.29578, 60.65196, -51.24434, -40.21007)
+points = PackedVector2Array(68.822586, 54.00578, 70.09295, 55.002644, 75.85966, 59.527836, -63.784096, -50.05203, -74.8592, -58.742775, 52.778778, 41.41604, 65.15794, 51.130096, 77.04796, 60.460308, 77.62155, 60.91041, -61.557846, -48.305058, -62.77353, -49.259018, -72.22742, -56.677578, 55.294167, 43.38988, -76.799706, -60.265484, 73.855415, 57.955067, -68.10374, -53.44167, 68.40099, 53.67493, 76.57991, 60.09301, -70.574524, -55.38053, 61.72441, 48.43576, 66.31439, 52.03756, 68.60259, 53.83313, 76.56128, 60.078392, -66.11287, -51.879425, 65.110794, 51.093086, -77.409546, -60.744034, 65.904526, 51.715927, -68.48497, -53.74082, 77.73549, 60.999794, -64.69557, -50.767242)
 width = 70.0
 width_curve = SubResource("Curve_w71ue")
 default_color = Color(0.003921569, 0.7921569, 1, 1)
-script = SubResource("GDScript_xf4i5")
-interval = 0.01
+script = ExtResource("20_yb677")
 snap_step = 200.0
 snap_variance = 40.0
 
-[node name="Line2D" type="Line2D" parent="Particles/EnergyConverterVFX" unique_id=1887138750]
+[node name="Line2D" type="Line2D" parent="VFX/EnergyConverterVFX" unique_id=1887138750]
 modulate = Color(1, 1, 1, 0.6666667)
 position = Vector2(-39, -45)
-points = PackedVector2Array(-78.43569, -128.17023, 83.92466, 137.13962, -83.63856, -136.67212, 79.34728, 129.65985, -72.62101, -118.66858, -81.04154, -132.4284, 50.326683, 82.23784, -87.00323, -142.17024, 85.496254, 139.70772, -77.27744, -126.27751, -78.13081, -127.67198, 84.15573, 137.51717, -63.39682, -103.595474, -88.08834, -143.94339, 83.98592, 137.23975, -72.30335, -118.149475, 59.772896, 97.67372, 62.361534, 101.90376, 78.159065, 127.7182, -59.03367, -96.465775, 85.81605, 140.23035, -44.960945, -73.46982, -73.85588, -120.68648, 75.14418, 122.79164, -63.568115, -103.87541, 82.740524, 135.2047, -65.41814, -106.89851, 83.56847, 136.5576, -49.99141, -81.68999, 84.44093, 137.98328)
+points = PackedVector2Array(-88.50687, -144.63, 70.55385, 115.292786, -61.90454, -101.158875, 83.04953, 135.71211, -71.03493, -116.07892, 87.77617, 143.43597, -63.264084, -103.38052, 72.56169, 118.57384, -85.850266, -140.28886, 49.755646, 81.306244, 62.020218, 101.347916, 78.650444, 128.52354, -72.36321, -118.24951, -83.37524, -136.24438, 59.72361, 97.59502, 83.77678, 136.90056, 84.188995, 137.57416, -69.45613, -113.49901, -83.233185, -136.01224, 61.10698, 99.85556, -77.681595, -126.94031, 54.187317, 88.548065, 74.57021, 121.85597, 81.9378, 133.89542, -49.70835, -81.22896, -69.65338, -113.82135, 71.40724, 116.68736, -86.98445, -142.14226, 81.751236, 133.59059, -75.69647, -123.69643)
 width = 70.0
 width_curve = SubResource("Curve_w71ue")
 default_color = Color(0.41960785, 0.8745098, 1, 1)
-script = SubResource("GDScript_xf4i5")
+script = ExtResource("20_yb677")
 interval = 0.02
 snap_step = 340.0
 snap_variance = 90.0
 
-[node name="Line2D2" type="Line2D" parent="Particles/EnergyConverterVFX" unique_id=709935946]
+[node name="Line2D2" type="Line2D" parent="VFX/EnergyConverterVFX" unique_id=709935946]
 modulate = Color(1, 1, 1, 0.6666667)
 position = Vector2(27, 55)
-points = PackedVector2Array(-28.162323, -66.19249, -72.38135, -170.12451, 59.5972, 140.07675, -49.295708, -115.86423, 62.261826, 146.33969, -54.200356, -127.39206, 68.90956, 161.96445, 69.364105, 163.0328, -65.16148, -153.15503, -69.040276, -162.27171, 56.63951, 133.12505, -56.888916, -133.71126, -64.9169, -152.58015, 66.23776, 155.68468, -49.396194, -116.10039, -73.15738, -171.94846, 29.28141, 68.82277, 33.733696, 79.287384, 40.985706, 96.33244, -75.036896, -176.36607, 45.43747, 106.79582, -69.60854, -163.60728, 50.76799, 119.3246, 53.900246, 126.68662, 59.349754, 139.4951, -56.71917, -133.31221, 60.775497, 142.84618, 67.00619, 157.49074, -67.61213, -158.91493, 77.28922, 181.65987)
+points = PackedVector2Array(-63.49906, -149.22855, 47.68106, 112.05481, -50.843803, -119.48755, -55.881786, -131.32727, 47.884342, 112.53258, 57.54622, 135.23886, -64.180046, -150.82895, 76.15568, 178.97278, -41.262337, -96.970245, -72.38093, -170.10178, 48.205513, 113.28735, -51.13041, -120.16113, 71.074745, 167.03217, -35.06656, -82.40962, -45.08604, -105.95632, -69.56545, -163.48518, 35.86229, 84.27966, 53.761814, 126.345184, -73.21904, -172.07141, 60.500946, 142.18274, 66.51696, 156.32092, 66.93281, 157.29822, 77.32801, 181.72789, -74.31881, -174.65599, 23.571976, 55.396317, 48.77804, 114.632904, -72.792175, -171.06833, 38.55568, 90.609406, 67.06818, 157.6164, -41.22056, -96.872116)
 width = 60.0
 width_curve = SubResource("Curve_w71ue")
 default_color = Color(0.2901961, 0.84705883, 1, 1)
-script = SubResource("GDScript_xf4i5")
-interval = 0.01
+script = ExtResource("20_yb677")
 snap_step = 400.0
 snap_variance = 150.0
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="Particles/EnergyConverterVFX" unique_id=1059753481]
+[node name="GPUParticles2D" type="GPUParticles2D" parent="VFX/EnergyConverterVFX" unique_id=1059753481]
 amount = 32
 texture = ExtResource("18_w71ue")
 process_material = SubResource("ParticleProcessMaterial_xf4i5")
 
-[node name="GPUParticles2D2" type="GPUParticles2D" parent="Particles/EnergyConverterVFX" unique_id=754274863]
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="VFX/EnergyConverterVFX" unique_id=754274863]
 amount = 64
 texture = ExtResource("18_w71ue")
 lifetime = 0.3
 process_material = SubResource("ParticleProcessMaterial_e5iqy")
 
-[node name="DeathEffect" type="GPUParticles2D" parent="Particles" unique_id=178030727]
+[node name="DeathEffect" type="GPUParticles2D" parent="VFX" unique_id=178030727]
 emitting = false
 amount = 32
 texture = ExtResource("18_w71ue")
@@ -1147,12 +1185,50 @@ one_shot = true
 explosiveness = 0.9
 process_material = SubResource("ParticleProcessMaterial_eeywy")
 
-[node name="Fire" type="GPUParticles2D" parent="Particles" unique_id=1231413810]
+[node name="Fire" type="GPUParticles2D" parent="VFX" unique_id=1231413810]
 position = Vector2(-452, 418)
 emitting = false
 amount = 32
 texture = ExtResource("18_w71ue")
 process_material = SubResource("ParticleProcessMaterial_ioi65")
+
+[node name="NitroFire" type="GPUParticles2D" parent="VFX" unique_id=1853312885]
+position = Vector2(-452, 418)
+emitting = false
+amount = 48
+texture = ExtResource("18_w71ue")
+process_material = SubResource("ParticleProcessMaterial_g7gci")
+
+[node name="SapperRing" type="GPUParticles2D" parent="VFX" unique_id=324377275]
+emitting = false
+amount = 64
+texture = ExtResource("18_w71ue")
+lifetime = 20.0
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_t3x5u")
+
+[node name="SapperBolt" type="Line2D" parent="VFX" unique_id=1733629721]
+visible = false
+modulate = Color(1, 1, 1, 0.4862745)
+position = Vector2(624, -61)
+points = PackedVector2Array(-113.642235, -37.406826, 86.56524, 28.494076, -108.34991, -35.664783, 103.73539, 34.145855, -96.82403, -31.870892)
+width = 70.0
+default_color = Color(0.41960785, 0.8745098, 1, 1)
+script = ExtResource("20_yb677")
+snap_step = 240.0
+snap_variance = 50.0
+metadata/_custom_type_script = "uid://cs1y75ma4xbh3"
+
+[node name="BoltLine2" type="Line2D" parent="VFX/SapperBolt" unique_id=453006990]
+points = PackedVector2Array(-58.276825, -5.0870085, 54.378708, 4.7467403, -46.4635, -4.0558186, -47.49054, -4.145469, 42.85955, 3.7412286)
+width = 45.0
+default_color = Color(0.86, 0.96966666, 1, 1)
+script = ExtResource("20_yb677")
+snap_step = 120.0
+snap_variance = 30.0
+metadata/_custom_type_script = "uid://cs1y75ma4xbh3"
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=537325312]
 current = true

@@ -11,10 +11,8 @@ func _process(_delta: float) -> void:
 ## Try to hit any players in the hurtbox.
 func try_hit() -> void:
 	
-	#print("trying hit")
-	
 	# Already hit someone; can't anymore
-	if _hit: return
+	if _hit or _dead: return
 	
 	# Look in the overlapping bodies for a player to hit.
 	for body in area.get_overlapping_bodies():
@@ -26,7 +24,7 @@ func try_hit() -> void:
 			if body.hit(self):
 				
 				# Shake da camera.
-				Camera.shake(0.12, 90.0, 0.03)
+				Camera.shake(0.15, 120.0, 0.03)
 				
 				# Can only hit once per spawn.
 				_hit = true
@@ -34,17 +32,18 @@ func try_hit() -> void:
 
 func despawn() -> void:
 	_hit = false
+	_dead = false
 
 func is_dead() -> bool:
-	return _hit
+	return _dead
+
+var _dead := false
 
 ## Kill this enemy.
 func kill() -> bool:
 	
-	if _hit: return false
+	if _dead: return false
 	
-	## WARNING: Placeholder, just makes the enemy 
-	## inable to hit the player.
-	_hit = true
+	_dead = true
 	
 	return true

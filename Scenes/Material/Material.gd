@@ -7,6 +7,8 @@ const HEIGHT := 512.0
 ## How many actual materials collecting this pile gives the player.
 @export var worth := 1
 
+@onready var pickup_sfx :AudioStreamPlayer2D = $Pickup
+
 var _collected := false
 
 func _ready() -> void:
@@ -24,6 +26,7 @@ func _on_body_entered(body :Node) -> void:
 	
 	_collected = true
 	GameState.gain_materials(worth)
+	pickup_sfx.play()
 	
 	hide() # TODO: Replace with minor animation.
 

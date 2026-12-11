@@ -17,8 +17,8 @@ _options = Array[PackedScene]([ExtResource("2_xgtgs")])
 script = ExtResource("3_xgtgs")
 _unique_first_offset = false
 _offset_type = 1
-_offset_base = 22.0
-_offset_variance = 20000.0
+_offset_base = 11.0
+_offset_variance = 10000.0
 
 [resource]
 script = ExtResource("4_7x5tt")

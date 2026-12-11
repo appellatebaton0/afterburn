@@ -10,7 +10,9 @@ signal collected # Emits when the crystal is collected.
 ## The sprite for this crystal.
 @onready var _sprite :Node2D = $Sprite
 ## The particle emitter for this crystal.
-@onready var particles :GPUParticles2D = $GPUParticles2D
+@onready var particles :GPUParticles2D = $Sprite/GPUParticles2D
+## The sfx to play when this crystal is picked up.
+@onready var player :AudioStreamPlayer2D = $Pickup
 
 ## The amount of energy this crystal is worth.
 @export var energy :float = 1.5
@@ -125,6 +127,8 @@ func collect() -> void:
 	collected.emit()
 	
 	_collected = true
+	
+	player.play()
 	
 	_sprite.hide() # Hides, for reuse later.
 

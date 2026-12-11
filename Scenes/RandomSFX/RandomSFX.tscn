@@ -25,11 +25,6 @@ stream_7/stream = ExtResource("8_pcy82")
 stream_8/stream = ExtResource("9_f513m")
 stream_9/stream = ExtResource("10_63gqg")
 
-[sub_resource type="Gradient" id="Gradient_3nnkg"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
-gradient = SubResource("Gradient_3nnkg")
-
 [node name="RandomSFX" type="AudioStreamPlayer2D" unique_id=972616681]
 process_mode = 3
 stream = SubResource("AudioStreamRandomizer_xf4i5")
@@ -39,7 +34,3 @@ max_distance = 8000.0
 attenuation = 0.5743491
 bus = &"SFX"
 script = ExtResource("11_3nnkg")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=247821404]
-scale = Vector2(4, 4)
-texture = SubResource("GradientTexture2D_xf4i5")

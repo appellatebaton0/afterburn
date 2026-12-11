@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dctjr5bmnd265"]
 
 [ext_resource type="Script" uid="uid://dh8hiukqxlsgl" path="res://Scenes/Material/Material.gd" id="1_7rw7k"]
+[ext_resource type="AudioStream" uid="uid://cvsjiaw7gwgne" path="res://Assets/SFX/MaterialPickup.wav" id="2_g052e"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7rw7k"]
 radius = 256.0
@@ -107,3 +108,6 @@ polygon = PackedVector2Array(249.65738, -13.08399, 200, 0, 190.2113, 61.803402, 
 script = SubResource("GDScript_dhcmq")
 vertices = 10
 inner_radius = 128.0
+
+[node name="Pickup" type="AudioStreamPlayer2D" parent="." unique_id=129829387]
+stream = ExtResource("2_g052e")

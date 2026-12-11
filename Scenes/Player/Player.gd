@@ -151,6 +151,10 @@ func transition(to:Variant, ...args:Array) -> void:
 	
 	## Make sure [member to] is a PlayerState object.
 	
+	# No becoming undead.
+	if _current_state is DeadPlayerState:
+		return
+	
 	# Turn a class type into a PlayerState.
 	if to is GDScript:
 		to = find_state(to)
@@ -158,6 +162,13 @@ func transition(to:Variant, ...args:Array) -> void:
 	# Turn a Gadget into a PlayerState.
 	if to is Gadget:
 		to = to.state
+	
+	# If coming from a temp state, we can *only* go to the state
+	# we came from (unless we're dying or breaking a gadget). Otherwise
+	# exit logic gets run incorrectly.
+	var temp_should_catch = not args.has("GadgetBreak") and not to is DeadPlayerState
+	if _current_state is TemporaryPlayerState and temp_should_catch:
+		to = _current_state.get_return()
 	
 	if not is_instance_of(to, PlayerState): return # Not a PlayerState...
 	

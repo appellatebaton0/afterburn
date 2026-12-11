@@ -14,9 +14,13 @@ func on_enter(..._args:Array) -> void:
 
 func on_exit(...args:Array) -> void:
 	
-	# Don't slowdown if exiting for a temp state.
-	for arg in args:
-		if arg is TemporaryPlayerState:
-			return
+	# Don't slowdown / hide particles if exiting for a temp state.
+	if args[1] is TemporaryPlayerState:
+		return
 	
 	_player.velocity.x *= exit_slowdown
+	
+	if rolling:
+		rolling.stop()
+	if fire:
+		fire.emitting = false

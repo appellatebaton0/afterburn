@@ -120,13 +120,8 @@ SubResource("SpriteFrames_f02im"): PackedVector2Array(-13, -247, 34, -250, 106, 
 SubResource("SpriteFrames_6ojtx"): PackedVector2Array(230, -71, 248, 248, -248, 248, -228, -71),
 SubResource("SpriteFrames_ko7pw"): PackedVector2Array(127, -91, 180, 252, -148, 253, -128, -91)
 })
-force_base = null
-force_variance = null
-force_scalar = null
-torque_scalar = null
 angle = 0.629
 angle_variance = 0.2
-standalone = null
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1361512478]
 visible = false
