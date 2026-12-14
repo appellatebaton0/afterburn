@@ -207,7 +207,6 @@ horizontal_alignment = 1
 process_mode = 3
 layout_mode = 2
 texture_size = 20
-digits = 4
 font_size = 20
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2" index="1" unique_id=1273841566]

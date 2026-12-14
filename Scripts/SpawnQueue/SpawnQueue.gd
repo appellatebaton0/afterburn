@@ -39,6 +39,9 @@ func update(distance :float, world :World) -> void:
 		
 		var inst := instance_strategy.get_new_instance()
 		
+		if inst is MaterialPile:
+			print("Spawning mat at ", distance)
+		
 		# Setup the parent.
 		world.ensure_parent(inst)
 		

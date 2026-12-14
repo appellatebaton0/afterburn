@@ -186,21 +186,21 @@ animations = [{
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.24749999, 0.7355372), 0.0, 0.0, 0, 0, Vector2(0.7075, 0.57300276), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[sub_resource type="CurveTexture" id="CurveTexture_mi723"]
+[sub_resource type="CurveTexture" id="CurveTexture_i0byj"]
 curve = SubResource("Curve_66y6y")
 
 [sub_resource type="Gradient" id="Gradient_66y6y"]
 offsets = PackedFloat32Array(0.00867052, 1)
 colors = PackedColorArray(0.8, 0.90588236, 1, 1, 0.8627451, 0.9607843, 1, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_6cvyc"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7a7i1"]
 gradient = SubResource("Gradient_66y6y")
 
 [sub_resource type="Curve" id="Curve_nyiau"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.1775, 1), 0.0, 0.0, 0, 0, Vector2(0.1975, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[sub_resource type="CurveTexture" id="CurveTexture_i0byj"]
+[sub_resource type="CurveTexture" id="CurveTexture_ibgnj"]
 curve = SubResource("Curve_nyiau")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nyiau"]
@@ -221,9 +221,9 @@ radial_accel_min = 86.079994
 radial_accel_max = 99.99999
 scale_min = 0.39999998
 scale_max = 0.75
-scale_curve = SubResource("CurveTexture_i0byj")
-color_ramp = SubResource("GradientTexture1D_6cvyc")
-alpha_curve = SubResource("CurveTexture_mi723")
+scale_curve = SubResource("CurveTexture_ibgnj")
+color_ramp = SubResource("GradientTexture1D_7a7i1")
+alpha_curve = SubResource("CurveTexture_i0byj")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xf4i5"]
 random_pitch = 1.0594631

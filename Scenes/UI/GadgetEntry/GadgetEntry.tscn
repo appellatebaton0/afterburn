@@ -103,6 +103,7 @@ vertical_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1034350960]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = -1
 
 [node name="IconOutline" type="PanelContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1223109452]
@@ -124,6 +125,7 @@ stretch_mode = 5
 [node name="NameOutline" type="PanelContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1367782289]
 custom_minimum_size = Vector2(50, 40)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
@@ -138,7 +140,7 @@ text = "Lightning Rod"
 horizontal_alignment = 1
 
 [node name="MaterialOutline" type="PanelContainer" parent="MarginContainer/HBoxContainer/HBoxContainer" unique_id=1331697935]
-custom_minimum_size = Vector2(50, 40)
+custom_minimum_size = Vector2(30, 40)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
@@ -147,10 +149,12 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 [node name="MaterialCounter" parent="MarginContainer/HBoxContainer/HBoxContainer/MaterialOutline" unique_id=1456381718 instance=ExtResource("1_kh4sn")]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 use_material_count = false
 texture_size = 20
+digits = 1
 font_size = 14
 
 [node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=896493525]

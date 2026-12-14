@@ -29,7 +29,7 @@ func set_gadget(to :Gadget):
 	## Update all the display controls with the new value.
 	if gadget:
 		icon_tex.texture    = gadget.texture     # Icon texture
-		mat_cost.value  = gadget.material_cost   # Material cost
+		mat_cost.set_value(gadget.material_cost)   # Material cost
 		name_label.text = gadget.gadget_name     # Gadget name
 	
 	_update_indicator()

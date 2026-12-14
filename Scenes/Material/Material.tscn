@@ -2,112 +2,80 @@
 
 [ext_resource type="Script" uid="uid://dh8hiukqxlsgl" path="res://Scenes/Material/Material.gd" id="1_7rw7k"]
 [ext_resource type="AudioStream" uid="uid://cvsjiaw7gwgne" path="res://Assets/SFX/MaterialPickup.wav" id="2_g052e"]
+[ext_resource type="Texture2D" uid="uid://bwj6s32b1rpcr" path="res://Assets/Textures/Material.svg" id="3_nxrgd"]
+[ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="4_ptyhq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7rw7k"]
 radius = 256.0
 
-[sub_resource type="GDScript" id="GDScript_dhcmq"]
-script/source = "@tool
-extends Polygon2D
-## Generates a gear polygon of any size and teeth density.
+[sub_resource type="Curve" id="Curve_wuhvh"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.24749999, 0.7355372), 0.0, 0.0, 0, 0, Vector2(0.7075, 0.57300276), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
-@export_tool_button(\"Regenerate\") var regen_button := generate
+[sub_resource type="CurveTexture" id="CurveTexture_mi723"]
+curve = SubResource("Curve_wuhvh")
 
-@export_group(\"Outer\", \"outer_\")
-## The number of points on this polygon.
-@export_range(3,500,1.0) var vertices := 9:
-	set(to):
-		vertices = to
-		generate()
+[sub_resource type="Gradient" id="Gradient_kbvxk"]
+colors = PackedColorArray(0.9490196, 0.6784314, 0.26666668, 1, 0.92941177, 0.6431373, 0.22352941, 1)
 
-@export var radius := 200.0: ## The radius of this gear.
-	set(to):
-		radius = to
-		generate()
-@export var tooth_length := 50.0:
-	set(to):
-		tooth_length = to
-		generate()
-@export var tooth_angle := 3.0:
-	set(to):
-		tooth_angle = to
-		generate()
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hccyr"]
+gradient = SubResource("Gradient_kbvxk")
 
-@export var inner_radius := 90.0: ## The radius of this gear.
-	set(to):
-		inner_radius = to
-		generate()
+[sub_resource type="Curve" id="Curve_ii22y"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.1775, 1), 0.0, 0.0, 0, 0, Vector2(0.1975, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
 
-@export var rotation_speed := 0.0
+[sub_resource type="CurveTexture" id="CurveTexture_i0byj"]
+curve = SubResource("Curve_ii22y")
 
-func _ready() -> void: generate()
-
-# S P I N
-func _process(delta: float) -> void: if rotation_speed != 0: 
-	rotate(deg_to_rad(rotation_speed) * delta)
-	
-	# Clamp within 360*, so we don't get rotations in the thousands.
-	rotation = wrap(rotation, 0.0, 2 * PI)
-
-func generate():
-	
-	if inner_radius > radius:
-		inner_radius = radius
-	
-	var new_points:Array[Vector2]
-	
-	if inner_radius <= 0:
-		new_points = make_points(radius)
-	else:
-		var outer_points:Array[Vector2] = make_points(radius)
-		var inner_points:Array[Vector2] = make_points(inner_radius, false)
-		
-		outer_points.append(outer_points.front())
-		inner_points.append(inner_points.front())
-		
-		inner_points.reverse()
-		
-		new_points = outer_points + inner_points
-		
-	
-	set(\"polygon\", new_points)
-
-func make_points(point_radius:float, toothed := true) -> Array[Vector2]:
-	var points:Array[Vector2]
-	
-	for i in vertices * 2:
-		var angle := deg_to_rad((180.0 / vertices) * i)
-		
-		var new_point_a := Vector2.from_angle(angle) * point_radius
-		if toothed:
-			var new_point_b := Vector2.from_angle(angle + deg_to_rad(tooth_angle * (1 if i % 2 else -1))) * (point_radius + tooth_length)
-			
-			if i % 2:
-				points.append(new_point_a)
-				points.append(new_point_b)
-			else:
-				points.append(new_point_b)
-				points.append(new_point_a)
-		else: points.append(new_point_a)
-	
-	return points
-"
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_a3tbn"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 162.49
+emission_ring_inner_radius = 150.0
+emission_ring_cone_angle = 90.0
+angle_min = -720.0
+angle_max = 1.0728835e-05
+direction = Vector3(0, -1, 0)
+spread = 105.068
+initial_velocity_min = 105.49
+initial_velocity_max = 139.25
+angular_velocity_min = -194.43001
+angular_velocity_max = 109.36998
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 86.079994
+radial_accel_max = 99.99999
+scale_min = 0.7
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_i0byj")
+color_ramp = SubResource("GradientTexture1D_hccyr")
+alpha_curve = SubResource("CurveTexture_mi723")
 
 [node name="MaterialPile" type="Area2D" unique_id=1154223182]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_7rw7k")
+bounce_mag = 13.0
+bounce_freq = 4.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=726396639]
 shape = SubResource("CircleShape2D_7rw7k")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=2118166310]
-scale = Vector2(0.9, 0.9)
-color = Color(1, 0.6666667, 0, 1)
-polygon = PackedVector2Array(249.65738, -13.08399, 200, 0, 190.2113, 61.803402, 233.3951, 89.59199, 209.66763, 136.15976, 161.8034, 117.55705, 117.55705, 161.8034, 136.15974, 209.66765, 89.591995, 233.3951, 61.803394, 190.2113, -8.742278e-06, 200, -13.083985, 249.65738, -64.70476, 241.48146, -61.803406, 190.2113, -117.55704, 161.8034, -157.33008, 194.28651, -194.28647, 157.33012, -161.8034, 117.55704, -190.2113, 61.803406, -241.48146, 64.70478, -249.65738, 13.084012, -200, -1.7484555e-05, -190.2113, -61.803394, -233.39511, -89.591965, -209.66765, -136.15974, -161.80339, -117.557076, -117.557014, -161.80342, -136.15977, -209.66763, -89.59194, -233.39513, -61.803417, -190.2113, 2.3849761e-06, -200, 13.084037, -249.65738, 64.70475, -241.48146, 61.803425, -190.2113, 117.557014, -161.80342, 157.3301, -194.2865, 194.28653, -157.33005, 161.80339, -117.55706, 190.2113, -61.80339, 241.48146, -64.70471, 249.65738, -13.08399, 128, 0, 121.73524, -39.55417, 103.55417, -75.23652, 75.23649, -103.55419, 39.55419, -121.73523, 1.5263847e-06, -128, -39.554188, -121.73523, -75.23649, -103.55419, -103.55417, -75.23653, -121.73524, -39.554173, -128, -1.1190115e-05, -121.73523, 39.55418, -103.554184, 75.2365, -75.2365, 103.55418, -39.55418, 121.73523, -5.5950577e-06, 128, 39.554173, 121.73524, 75.23651, 103.55418, 103.55418, 75.23651, 121.73524, 39.554176, 128, 0)
-script = SubResource("GDScript_dhcmq")
-vertices = 10
-inner_radius = 128.0
-
 [node name="Pickup" type="AudioStreamPlayer2D" parent="." unique_id=129829387]
 stream = ExtResource("2_g052e")
+volume_db = 3.0
+bus = &"SFX"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320961128]
+position = Vector2(0, 7.5753584)
+texture = ExtResource("3_nxrgd")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=510357535]
+show_behind_parent = true
+z_index = -1
+position = Vector2(0, -0.76923084)
+amount = 36
+texture = ExtResource("4_ptyhq")
+lifetime = 1.8
+process_material = SubResource("ParticleProcessMaterial_a3tbn")

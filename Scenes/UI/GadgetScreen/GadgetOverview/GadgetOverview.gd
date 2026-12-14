@@ -2,7 +2,7 @@ class_name GadgetOverview extends PanelContainer
 ## An overview of a single specific gadget. Also allows for crafting/equipping.
 
 ## The path to the material icon.
-const MATERIAL_ICON_PATH := "res://Assets/Textures/icon.svg"
+const MATERIAL_ICON_PATH := "res://Assets/Textures/Material.svg"
 
 ## Define all the Control nodes.
 @onready var title      := %Title
