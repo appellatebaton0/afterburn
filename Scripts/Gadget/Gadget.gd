@@ -117,6 +117,12 @@ func cancel() -> void:
 	
 	# Break from this gadget back to the platformer.
 	player.transition(player.default_state, "GadgetBreak")
+	
+	# Play the breaking sfx.
+	player.gadget_break_sfx.play()
+	
+	# Hitstop for a lil bit.
+	GameState.frame_freeze()
 
 ## Unlock this gadget.
 func unlock() -> void:

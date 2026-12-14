@@ -4,6 +4,7 @@ class_name Player extends CharacterBody2D
 
 @onready var anim_player :AnimatedSprite2D = $AnimatedSprite2D
 @onready var action_bar :ActionBar = $ActionBar
+@onready var gadget_break_sfx :AudioStreamPlayer2D = $GadgetBreak
 
 ## -- State Management -- ##
 #region

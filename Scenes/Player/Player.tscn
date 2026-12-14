@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://c21suouw62kv5" path="res://Assets/SFX/SkateboardRolling.wav" id="19_w71ue"]
 [ext_resource type="Script" uid="uid://cs1y75ma4xbh3" path="res://Scripts/Misc/BoltLine.gd" id="20_yb677"]
 [ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/WobbleLine.gd" id="22_8cj01"]
+[ext_resource type="AudioStream" uid="uid://emd148e4y18a" path="res://Assets/SFX/GadgetBreak.wav" id="23_i2g7t"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cvyc"]
 size = Vector2(464, 1024)
@@ -928,6 +929,11 @@ height = 38
 fill_to = Vector2(0, 0.5)
 repeat = 2
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dhcmq"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("23_i2g7t")
+
 [node name="Player" type="CharacterBody2D" unique_id=689587883 node_paths=PackedStringArray("default_state")]
 z_index = 5
 collision_layer = 2
@@ -1133,17 +1139,14 @@ metadata/_custom_type_script = "uid://doxg3ehd1s6lc"
 
 [node name="Rolling" type="AudioStreamPlayer2D" parent="SFX" unique_id=1015993776]
 stream = ExtResource("19_w71ue")
-bus = &"SFX"
 
 [node name="Jump&Land" type="AudioStreamPlayer2D" parent="SFX" unique_id=991957627]
 volume_db = 1.0
-bus = &"SFX"
 
 [node name="Die" type="AudioStreamPlayer2D" parent="SFX" unique_id=271026073]
 process_mode = 3
 stream = ExtResource("19_1e6p3")
 volume_db = 1.0
-bus = &"SFX"
 
 [node name="VFX" type="Node2D" parent="." unique_id=339495006]
 
@@ -1161,7 +1164,7 @@ snap_variance = 40.0
 [node name="Line2D" type="Line2D" parent="VFX/EnergyConverterVFX" unique_id=1887138750]
 modulate = Color(1, 1, 1, 0.6666667)
 position = Vector2(-39, -45)
-points = PackedVector2Array(93.991806, -123.09488, -97.02583, 127.06833, 95.501465, -125.07196, 97.11897, -127.1903, 101.53783, -132.97739, -97.4389, 127.609314, -101.530464, 132.96776, 81.31184, -106.48877, 100.03961, -131.0153, -87.65866, 114.8008, -96.34104, 126.17154, 78.84475, -103.25781, 87.51818, -114.61684, -71.67344, 93.86601, -79.56405, 104.19983, 98.34577, -128.79701, -96.96603, 126.99005, -101.20762, 132.54498, 95.61021, -125.21442, -101.223656, 132.56598, 95.98687, -125.70767, -100.40673, 131.49606, 55.96447, -73.29297, 101.425705, -132.83054, -77.173416, 101.06891, 88.300415, -115.641205, -99.69983, 130.57027, 94.04231, -123.160995, -101.25856, 132.61162, 102.67824, -134.47087)
+points = PackedVector2Array(83.99297, -110.000885, -88.63447, 116.07959, 79.44538, -104.04515, -83.76597, 109.7036, -88.82666, 116.3313, 102.742935, -134.55666, -86.728485, 113.58345, -91.17412, 119.40565, 62.711517, -82.12978, 71.8516, -94.100044, -101.62237, 133.08917, 88.354836, -115.713425, -98.22407, 128.63861, 53.69088, -70.31596, 97.43837, -127.60963, -99.34688, 130.10913, 64.22395, -84.110565, 68.361084, -89.52874, 74.5585, -97.64516, 79.29654, -103.8503, -90.547516, 118.58509, 76.3042, -99.93139, -94.71283, 124.04017, 93.79512, -122.838295, -96.70528, 126.649574, 70.21533, -91.957146, 96.59451, -126.5045, -73.0188, 95.62871, -91.12757, 119.34477, 71.6833, -93.879684)
 width = 70.0
 width_curve = SubResource("Curve_w71ue")
 default_color = Color(0.41960785, 0.8745098, 1, 1)
@@ -1173,7 +1176,7 @@ snap_variance = 90.0
 [node name="Line2D2" type="Line2D" parent="VFX/EnergyConverterVFX" unique_id=709935946]
 modulate = Color(1, 1, 1, 0.6666667)
 position = Vector2(27, 55)
-points = PackedVector2Array(-20.61969, 182.20758, 20.082672, -177.46216, -14.586189, 128.89206, -22.452747, 198.40555, 15.386845, -135.9671, -13.052992, 115.34381, 18.848019, -166.55203, -17.649002, 155.95682, -19.815578, 175.10194, -21.437038, 189.4301, 22.218021, -196.33134, -8.455986, 74.722, -16.17894, 142.96649, -18.5085, 163.55183, 13.880928, -122.65993, 16.24213, -143.52489, -13.056129, 115.37157, 17.63808, -155.86037, 22.238426, -196.5117, -16.372086, 144.6733, 13.208166, -116.71504, -21.458746, 189.62196, 18.013407, -159.17696, -22.05115, 194.8568, 6.9079266, -61.042465, 22.390188, -197.85275, -6.1499023, 54.34413, -21.639534, 191.21957, 9.360655, -82.71622, 16.308868, -144.1147)
+points = PackedVector2Array(-16.1126, 142.38348, 20.926157, -184.91983, -20.659933, 182.56726, 16.500254, -145.80911, 19.831482, -175.24644, -8.74791, 77.303345, 21.438345, -189.44592, -12.283621, 108.54764, -17.997934, 159.04376, 22.30255, -197.0827, -14.898462, 131.65442, -17.859024, 157.81624, 10.611116, -93.76808, -20.224358, 178.71815, 16.513702, -145.9279, -17.159924, 151.63838, 17.864536, -157.86488, -17.56115, 155.18394, -18.0574, 159.56918, 14.64526, -129.41687, -15.073109, 133.19766, -18.162098, 160.49437, 14.704384, -129.93932, -21.456997, 189.61064, 12.570389, -111.08168, -16.489569, 145.71458, 21.828993, -192.89787, -18.27196, 161.46516, -19.38703, 171.31879, -20.40604, 180.32355)
 width = 60.0
 width_curve = SubResource("Curve_w71ue")
 default_color = Color(0.2901961, 0.84705883, 1, 1)
@@ -1239,5 +1242,10 @@ magnitude = 30.0
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=537325312]
 current = true
+
+[node name="GadgetBreak" type="AudioStreamPlayer2D" parent="." unique_id=1859241045]
+process_mode = 3
+stream = SubResource("AudioStreamRandomizer_dhcmq")
+pitch_scale = 0.4
 
 [connection signal="entered" from="States/Dead" to="ActionBar" method="deactivate"]
