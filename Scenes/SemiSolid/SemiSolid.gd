@@ -50,6 +50,8 @@ func regenerate() -> void:
 		
 		section.can_collapse = false
 	
+	if no_collapsing: return
+	
 	# Decide whether each section can collapse.
 	for i in width:
 		

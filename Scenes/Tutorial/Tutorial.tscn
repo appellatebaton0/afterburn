@@ -36,28 +36,26 @@ position = Vector2(19366, -253)
 standalone = true
 
 [node name="Obstacle8" parent="." unique_id=1675929361 instance=ExtResource("1_w7w38")]
-position = Vector2(29487, -1846)
+position = Vector2(29285, -1846)
 standalone = true
 
 [node name="Obstacle9" parent="." unique_id=308465064 instance=ExtResource("1_w7w38")]
-position = Vector2(30054, -1846)
+position = Vector2(29852, -1846)
 standalone = true
 
 [node name="SemiSolid" parent="." unique_id=162981692 instance=ExtResource("2_n3ycm")]
-modulate = Color(0, 1, 1, 1)
 position = Vector2(12483, 0)
 no_collapsing = true
 width = 1
 
 [node name="SemiSolid2" parent="." unique_id=1348911874 instance=ExtResource("2_n3ycm")]
-modulate = Color(0, 1, 1, 1)
+z_index = 1
 position = Vector2(19651, 0)
 no_collapsing = true
 width = 16
 
 [node name="SemiSolid3" parent="." unique_id=121046032 instance=ExtResource("2_n3ycm")]
-modulate = Color(0, 1, 1, 1)
-position = Vector2(28611, -800)
+position = Vector2(28409, -800)
 no_collapsing = true
 width = 3
 _height = 1
@@ -205,7 +203,7 @@ disable_input = "Jump"
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
 
 [node name="TimeSlow5" type="Polygon2D" parent="." unique_id=161044991]
-position = Vector2(28347, -1298)
+position = Vector2(28145, -1298)
 color = Color(1, 0, 0, 0.4)
 polygon = PackedVector2Array(200, 200, 200, -200, -200, -200, -200, 200)
 script = ExtResource("3_1oc1e")
@@ -292,5 +290,5 @@ metadata/_custom_type_script = "uid://dtkcrn1d51yuy"
 position = Vector2(24878, -2121)
 
 [node name="Crystal2" parent="." unique_id=284566947 instance=ExtResource("5_w7w38")]
-position = Vector2(30363, -364)
+position = Vector2(30161, -364)
 energy = 2000.0

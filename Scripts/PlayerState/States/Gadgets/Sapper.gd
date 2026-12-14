@@ -13,10 +13,10 @@ class_name SapperState extends PlatformingPlayerState
 ## The particles while in this state.
 @export var particle :GPUParticles2D
 ## A line of electricity from any sapped enemy to the player.
-@export var bolt_template :Line2D
-var _bolts :Array[Line2D]
+@export var bolt_template :WobbleLine
+var _bolts :Dictionary[WobbleLine, Enemy]
 
-func find_bolt() -> Line2D:
+func find_bolt() -> WobbleLine:
 	
 	# Find existing one.
 	for bolt in _bolts:
@@ -24,11 +24,11 @@ func find_bolt() -> Line2D:
 			return bolt
 	
 	# Make a new one.
-	var new := bolt_template.duplicate()
+	var new :WobbleLine = bolt_template.duplicate()
 	
 	bolt_template.add_sibling(new)
 	
-	_bolts.append(new)
+	_bolts[new] = null
 	
 	return new
 
@@ -51,6 +51,20 @@ func _player_physics_process(delta:float):
 	
 	super(delta)
 	
+	for bolt in _bolts:
+		var enemy := _bolts[bolt]
+		
+		if enemy == null:
+			bolt.modulate.a = 0.0
+			continue
+		
+		bolt._real_points = PackedVector2Array([Vector2.ZERO, bolt.to_local(enemy.global_position)])
+		
+		bolt.modulate.a = move_toward(bolt.modulate.a, 0.0, delta * 3.0)
+		
+		if bolt.modulate.a == 0.0:
+			_bolts[bolt] = null
+	
 	if not is_current(): return
 	
 	for enemy :Enemy in get_tree().get_nodes_in_group("Enemy"):
@@ -68,10 +82,7 @@ func _player_physics_process(delta:float):
 			_player.velocity.x += speed_gain 
 			
 			var bolt := find_bolt()
-			bolt.global_position = enemy.global_position
-			bolt.show()
-			
-			for i in 2:
-				await get_tree().process_frame
-			bolt.hide()
-			bolt.position = Vector2.ZERO
+			_bolts[bolt] = enemy
+			bolt.modulate.a = 1.0
+	
+	

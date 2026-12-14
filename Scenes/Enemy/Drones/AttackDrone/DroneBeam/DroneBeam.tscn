@@ -19,7 +19,7 @@ size = Vector2(10600, 95)
 script = ExtResource("2_snrnc")
 start_offset = 0.5
 end_offset = 0.4
-warning = NodePath("Warning")
+warning = NodePath("Warning2")
 warning_offset = 2.0
 speed = Vector2(-3000, 10)
 frequency = 0.0
@@ -46,15 +46,22 @@ position = Vector2(-5187, 0)
 shape = SubResource("RectangleShape2D_jy5cg")
 disabled = true
 
-[node name="Warning" type="Label" parent="." index="4" unique_id=1610753296]
-visible = false
-offset_left = -328.0
-offset_top = -405.5
-offset_bottom = 405.5
-theme_override_font_sizes/font_size = 595
-text = "!!"
-
-[node name="Sprite2D" parent="." index="5" unique_id=1919490790]
+[node name="Sprite2D" parent="." index="4" unique_id=1919490790]
 position = Vector2(0, 96)
 texture = ExtResource("3_snrnc")
 flip_h = true
+
+[node name="Warning2" type="RichTextLabel" parent="." index="6" unique_id=1589777851]
+offset_left = -1844.0
+offset_top = -419.0
+offset_right = -1344.0
+offset_bottom = 392.0
+theme_override_colors/default_color = Color(1, 0.9853333, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.4117647, 0, 0, 1)
+theme_override_constants/outline_size = 250
+theme_override_font_sizes/normal_font_size = 576
+bbcode_enabled = true
+text = "[wave amp=100 freq=30]!!"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -6,8 +6,7 @@ class_name MaterialCounter extends HBoxContainer
 @export var use_material_count := true
 
 ## The value to display if [use_material_count] is false.
-@export var value :int:
-	set = set_value
+var value :int
 
 ## The size of the texture of the icon.
 @export var texture_size := 20:
@@ -46,16 +45,23 @@ class_name MaterialCounter extends HBoxContainer
 
 func _ready() -> void:
 	
+	if get_parent().name == "TitleBar":
+		print("t: ", self)
+	
 	## If using material count, set that up.
 	if use_material_count and not Engine.is_editor_hint(): 
 		GameState.materials_changed.connect(set_value)
 		set_value(GameState.materials)
+		print(GameState.materials)
 
 func set_value(to :int):
 	
 	if not is_node_ready():
+		print(self, "-> waiting for ready")
 		await ready
+		print(self, "-> \t ready!")
 	
 	value = to
 	
+	print(self, "-> setting to ", value)
 	label.text = Utils.digitize(value, digits)

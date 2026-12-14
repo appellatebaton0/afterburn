@@ -56,6 +56,7 @@ func explode() -> void:
 	# showing the end of the last explosion (desync issue)
 	await get_tree().process_frame
 	explosion_particles.show()
+	# Hide the particles again once the animation finishes
 	await explosion_particles.finished
 	explosion_particles.hide()
 

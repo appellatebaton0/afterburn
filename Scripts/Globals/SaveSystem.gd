@@ -129,12 +129,18 @@ func load_game() -> void:
 	if not parse == OK:
 		push_warning("JSON Parse Error: ", json.get_error_message(), " in ", json_string, " at line ", json.get_error_line())
 	
-	_dict.assign(json.data)
+	if json.data:
+		_dict.assign(json.data)
 	
 	## Tell all the loaders.
 	for key in _loaders:
 		## Make sure the callable is valid.
 		if not _loaders[key].is_valid(): continue
+		
+		# No data for this loader, call it with empty.
+		if not _dict.has(key):
+			_loaders[key].call({} as Dictionary[String, Variant])
+			continue
 		
 		## Typecast so we can do the same for the load functions.
 		var data :Dictionary[String, Variant]

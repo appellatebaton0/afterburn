@@ -22,17 +22,17 @@ height = 12
 noise = SubResource("FastNoiseLite_vr8mr")
 color_ramp = SubResource("Gradient_4mdqh")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_4mdqh"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_vr8mr"]
 viewport_path = NodePath("ScrollingText/SubViewport")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vr8mr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cgo3f"]
 resource_local_to_scene = true
 shader = ExtResource("2_vr8mr")
 shader_parameter/speed = 0.0
 shader_parameter/offset_multiplier = 0.4
 shader_parameter/bars = 17.11
 shader_parameter/noise = SubResource("NoiseTexture2D_4mdqh")
-shader_parameter/viewport = SubResource("ViewportTexture_4mdqh")
+shader_parameter/viewport = SubResource("ViewportTexture_vr8mr")
 
 [sub_resource type="FontVariation" id="FontVariation_bp5xg"]
 base_font = ExtResource("3_vr8mr")
@@ -146,7 +146,7 @@ NodePath("Master/LabelTemplate4"): Dictionary[String, Variant]({
 })])
 
 [node name="ScrollingText" parent="." index="0" unique_id=1631049841]
-material = SubResource("ShaderMaterial_vr8mr")
+material = SubResource("ShaderMaterial_cgo3f")
 
 [node name="MarginContainer" type="MarginContainer" parent="." index="1" unique_id=824576474]
 layout_mode = 1
@@ -173,20 +173,23 @@ theme_override_constants/separation = 0
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2/TitleBar" index="0" unique_id=641874949]
 custom_minimum_size = Vector2(187, 0)
 layout_mode = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 10
 
 [node name="Back" type="Button" parent="MarginContainer/VBoxContainer2/TitleBar/HBoxContainer" index="0" unique_id=47589761]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+focus_mode = 0
 text = "<- Back"
 
 [node name="Replay" type="Button" parent="MarginContainer/VBoxContainer2/TitleBar/HBoxContainer" index="1" unique_id=2145064698]
-custom_minimum_size = Vector2(30, 40)
+custom_minimum_size = Vector2(32, 40)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+tooltip_text = "Replay the gadget tutorial."
+focus_mode = 0
 theme_override_constants/icon_max_width = 22
 icon = ExtResource("4_vr8mr")
 icon_alignment = 1
@@ -201,8 +204,8 @@ text = "Gadgets"
 horizontal_alignment = 1
 
 [node name="MaterialCounter" parent="MarginContainer/VBoxContainer2/TitleBar" index="2" unique_id=1456381718 instance=ExtResource("2_fpfrq")]
+process_mode = 3
 layout_mode = 2
-value = 0
 texture_size = 20
 digits = 4
 font_size = 20

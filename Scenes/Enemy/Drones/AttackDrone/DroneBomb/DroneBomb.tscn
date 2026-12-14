@@ -36,13 +36,20 @@ texture = SubResource("GradientTexture2D_xf4i5")
 [node name="Collider" parent="Hurtbox" parent_id_path=PackedInt32Array(1590107175) index="0" unique_id=371418144]
 position = Vector2(163, -23)
 
-[node name="Warning" type="Label" parent="." index="3" unique_id=1610753296]
-visible = false
-offset_left = -328.0
-offset_top = -405.5
-offset_bottom = 405.5
-theme_override_font_sizes/font_size = 595
-text = "!!"
+[node name="Warning" type="RichTextLabel" parent="." index="3" unique_id=501653272]
+offset_left = -1844.0
+offset_top = -419.0
+offset_right = -1344.0
+offset_bottom = 392.0
+theme_override_colors/default_color = Color(0.9916667, 1, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.4117647, 0, 0, 1)
+theme_override_constants/outline_size = 250
+theme_override_font_sizes/normal_font_size = 576
+bbcode_enabled = true
+text = "[wave amp=100 freq=30]!!"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="FirePoint" type="Marker2D" parent="." index="4" unique_id=1206230568]
 

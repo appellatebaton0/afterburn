@@ -59,6 +59,7 @@ custom_minimum_size = Vector2(480, 60)
 custom_maximum_size = Vector2(480, 60)
 offset_right = 480.0
 offset_bottom = 60.0
+focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_ioi65")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_kbvxk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l01um")
@@ -149,7 +150,6 @@ layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 use_material_count = false
-value = 863
 texture_size = 20
 font_size = 14
 
