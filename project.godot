@@ -27,6 +27,7 @@ TransitionManager="*uid://cjtrqqfdvf3fd"
 SaveSystem="*uid://bk1od4ldbqnpf"
 TutorialOverlay="*uid://c08nlymiaqa0d"
 SfxManager="*uid://cxono12v8tqeu"
+MusicDriver="*uid://cf8ntcvyq0vf1"
 
 [display]
 

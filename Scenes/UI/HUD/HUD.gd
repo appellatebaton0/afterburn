@@ -142,9 +142,20 @@ func close_pause_menu(kill_player :bool) -> void:
 		await TransitionManager.transition_finished
 		GameState.end_run()
 
+var _muffle_enabled := false
 func toggle_muffle(to :bool):
+	_muffle_enabled = to
+
+## Manage the pause-screen's audio muffle effect.
+func _process(delta: float) -> void:
+	# Figure out what effect to change, and what to change it to.
 	var index := AudioServer.get_bus_index("Muffled")
-	AudioServer.set_bus_effect_enabled(index, 0, to)
+	var effect := AudioServer.get_bus_effect(index, 0)
+	var target = lerpf(20500, 500, float(_muffle_enabled))
+	
+	# Move its cutoff towards the target hertz.
+	effect.set("cutoff_hz", move_toward(effect.get("cutoff_hz"), target, delta * 48000.))
+	
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and visible and TutorialOverlay.is_trigger_complete("gameplay"):

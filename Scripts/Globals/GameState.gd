@@ -36,6 +36,9 @@ func start_run() -> void:
 	world = null
 	camera = null
 	
+	# Change the music.
+	MusicDriver.transition(0)
+	
 	await TransitionManager.transition()
 	
 	if get_tree().current_scene.scene_file_path == WORLD_PATH:
@@ -86,6 +89,9 @@ func end_run() -> void:
 		gadget.reset_cooldown()
 	
 	run_ended.emit()
+	
+	# Change the music.
+	MusicDriver.transition(1)
 
 # Whether the player is currently in a run.
 var in_run :bool 

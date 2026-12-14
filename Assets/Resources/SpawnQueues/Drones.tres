@@ -20,7 +20,7 @@ _items = Dictionary[Variant, int]({
 ExtResource("2_88dt6"): 14,
 ExtResource("3_d0dnf"): 9,
 ExtResource("4_6q7lj"): 5,
-ExtResource("6_mvki5"): 6,
+ExtResource("6_mvki5"): 168,
 ExtResource("6_88dt6"): 6
 })
 metadata/_custom_type_script = "uid://bdhi1xgv5b01x"

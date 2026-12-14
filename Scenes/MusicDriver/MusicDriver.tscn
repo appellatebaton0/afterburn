@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cf8ntcvyq0vf1"]
+
+[ext_resource type="Script" uid="uid://b4kmxhq05r3f4" path="res://Scenes/MusicDriver/MusicDriver.gd" id="1_mg4i5"]
+[ext_resource type="AudioStream" uid="uid://bh6j1445n0wup" path="res://Assets/Music/InGame.mp3" id="1_qigps"]
+[ext_resource type="AudioStream" uid="uid://ymnx5t1q551a" path="res://Assets/Music/InMenu.mp3" id="2_aglhk"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_noclm"]
+stream_count = 2
+stream_0/stream = ExtResource("1_qigps")
+stream_0/volume = -60.0
+stream_1/stream = ExtResource("2_aglhk")
+stream_1/volume = 0.0
+
+[node name="MusicDriver" type="AudioStreamPlayer" unique_id=1514743478]
+process_mode = 3
+stream = SubResource("AudioStreamSynchronized_noclm")
+bus = &"Music"
+script = ExtResource("1_mg4i5")
