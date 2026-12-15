@@ -1,28 +1,25 @@
-class_name EnergyBar extends TextureProgressBar
+class_name EnergyBar extends PanelContainer
 ## The bar that displays the player's remaining energy.
 
-@export var danger_texture :Texture2D
-@onready var normal_texture := texture_progress
+@export var normal_color :Color
+@export var normal_border_color :Color
+
+@export var danger_color :Color
+@export var danger_border_color :Color
+
+@onready var shader :ShaderMaterial = material
 
 # The easing applied to the remaining energy. See get_eased_energy.
 const EASING := 0.8
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	max_value = GameState.MAX_ENERGY
+var value := 0.0
 
 func _process(delta: float) -> void:
 	# Update the value of the progressbar.
 	value = lerp(value, get_eased_energy(), Utils.get_halflife_weight(0.1, delta))
 	
-	texture_progress = normal_texture
-	if GameState.energy_remaining < GameState.MAX_ENERGY * 0.4:
-		
-		
-		var remaining_blink := value / (GameState.MAX_ENERGY * 0.4)
-		
-		if int(remaining_blink * 18) % 2 == 0 or remaining_blink < 0.3:
-			texture_progress = danger_texture
+	# Update the shader running the actual progressbar.
+	shader.set_shader_parameter("threshold", value / GameState.MAX_ENERGY)
 		
 
 ## Returns the energy remaining, with it eased a little bit

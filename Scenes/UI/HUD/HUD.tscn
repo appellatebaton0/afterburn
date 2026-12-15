@@ -5,11 +5,74 @@
 [ext_resource type="Texture2D" uid="uid://djel2vevulob0" path="res://Assets/Textures/Icons/Pause.svg" id="2_jnphn"]
 [ext_resource type="PackedScene" uid="uid://kisys2l0kdr1" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.tscn" id="3_3odev"]
 [ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="3_e5u8r"]
-[ext_resource type="Texture2D" uid="uid://ddkagkmu4kx2x" path="res://Assets/Textures/UI/EnergyBar/Under.png" id="3_oly71"]
-[ext_resource type="Texture2D" uid="uid://crq1bc30kully" path="res://Assets/Textures/UI/EnergyBar/Progress.png" id="4_deutb"]
-[ext_resource type="Texture2D" uid="uid://77fvucmc5pny" path="res://Assets/Textures/UI/EnergyBar/Warning.png" id="4_u3yje"]
+[ext_resource type="Shader" uid="uid://cghajwu6jo1sy" path="res://Shaders/EnergyBar.gdshader" id="3_oly71"]
 [ext_resource type="PackedScene" uid="uid://bw7ktrauxfyii" path="res://Scenes/UI/HUD/DistanceTracker/DistanceTracker.tscn" id="5_w2wgr"]
 [ext_resource type="Shader" uid="uid://bkvd4ootafdnn" path="res://Shaders/Blur.gdshader" id="6_g3ad5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t3x5u"]
+content_margin_left = 7.0
+content_margin_top = 7.0
+content_margin_right = 7.0
+content_margin_bottom = 7.0
+bg_color = Color(0.09019608, 0.12156863, 0.1882353, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oly71"]
+shader = ExtResource("3_oly71")
+shader_parameter/threshold = 0.999999977648
+shader_parameter/overlay_color = Color(0.23921569, 0.93333334, 0.99607843, 1)
+shader_parameter/danger_overlay_color = Color(1, 0.23921569, 0.23921569, 1)
+shader_parameter/overlay_opacity = 1.0
+shader_parameter/border_color = Color(0.71000004, 0.9758333, 1, 1)
+shader_parameter/danger_border_color = Color(1, 0.70980394, 0.70980394, 1)
+shader_parameter/border_width = 0.01
+shader_parameter/amplitude = 0.005
+shader_parameter/speed = 6.0
+shader_parameter/frequency = 4.0
+shader_parameter/blink_speed = 1.2
+shader_parameter/points = PackedVector2Array(0.35, 0.92, 0.63, 0.5, 0.42, 0.05, 0.45, 0.36, 0.3, 0.67, 1, 0.13, 0, 0.23, 0.64, 0.8)
+shader_parameter/bubble_speed = 0.3
+shader_parameter/stretch = Vector2(1, 18.3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsviu"]
+bg_color = Color(0.14509805, 0.18431373, 0.2901961, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oly71"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.14509805, 0.18431373, 0.2901961, 1)
+border_width_bottom = 4
+border_color = Color(0.09019608, 0.12156863, 0.1882353, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gocib"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 7.0
+bg_color = Color(0.14509805, 0.18431373, 0.2901961, 1)
+border_width_bottom = 4
+border_color = Color(0.09019608, 0.12156863, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
 
 [sub_resource type="Gradient" id="Gradient_jvg6e"]
 
@@ -79,38 +142,80 @@ icon = ExtResource("2_jnphn")
 icon_alignment = 1
 expand_icon = true
 
-[node name="EnergyBar" type="TextureProgressBar" parent="HUD" unique_id=1386284392]
+[node name="PanelContainer" type="PanelContainer" parent="HUD" unique_id=2016216408]
 custom_minimum_size = Vector2(35, 400)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-step = 0.01
-value = 10.0
-fill_mode = 3
-texture_under = ExtResource("3_oly71")
-texture_progress = ExtResource("4_deutb")
+theme_override_styles/panel = SubResource("StyleBoxFlat_t3x5u")
+
+[node name="EnergyBar" type="PanelContainer" parent="HUD/PanelContainer" unique_id=1606569483]
+material = SubResource("ShaderMaterial_oly71")
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lsviu")
 script = ExtResource("1_x7teo")
-danger_texture = ExtResource("4_u3yje")
+normal_color = Color(0.23921569, 0.93333334, 0.99607843, 1)
+normal_border_color = Color(0.70980394, 0.9764706, 1, 1)
+danger_color = Color(1, 0.23921569, 0.23921569, 1)
+danger_border_color = Color(1, 0.70980394, 0.70980394, 1)
 
 [node name="GadgetBox" type="HBoxContainer" parent="HUD" unique_id=55703289]
 custom_minimum_size = Vector2(250, 60)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
-theme_override_constants/separation = 30
+theme_override_constants/separation = 0
 alignment = 1
 
-[node name="GadgetButton" parent="HUD/GadgetBox" unique_id=268799002 instance=ExtResource("3_3odev")]
+[node name="PanelContainer7" type="PanelContainer" parent="HUD/GadgetBox" unique_id=1273026975]
+custom_minimum_size = Vector2(10, 40)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_oly71")
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD/GadgetBox" unique_id=2039880730]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gocib")
+
+[node name="GadgetButton" parent="HUD/GadgetBox/PanelContainer" unique_id=268799002 instance=ExtResource("3_3odev")]
 layout_mode = 2
 disabled = true
 
-[node name="GadgetButton2" parent="HUD/GadgetBox" unique_id=374829370 instance=ExtResource("3_3odev")]
+[node name="PanelContainer4" type="PanelContainer" parent="HUD/GadgetBox" unique_id=1496223650]
+custom_minimum_size = Vector2(10, 40)
 layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_oly71")
+
+[node name="PanelContainer2" type="PanelContainer" parent="HUD/GadgetBox" unique_id=1484561095]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gocib")
+
+[node name="GadgetButton" parent="HUD/GadgetBox/PanelContainer2" unique_id=951573022 instance=ExtResource("3_3odev")]
+layout_mode = 2
+disabled = true
 index = 1
 
-[node name="GadgetButton3" parent="HUD/GadgetBox" unique_id=876913194 instance=ExtResource("3_3odev")]
+[node name="PanelContainer5" type="PanelContainer" parent="HUD/GadgetBox" unique_id=1042220358]
+custom_minimum_size = Vector2(10, 40)
 layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_oly71")
+
+[node name="PanelContainer3" type="PanelContainer" parent="HUD/GadgetBox" unique_id=735286841]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gocib")
+
+[node name="GadgetButton" parent="HUD/GadgetBox/PanelContainer3" unique_id=676870216 instance=ExtResource("3_3odev")]
+layout_mode = 2
+disabled = true
 index = 2
+
+[node name="PanelContainer6" type="PanelContainer" parent="HUD/GadgetBox" unique_id=423651103]
+custom_minimum_size = Vector2(10, 40)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_oly71")
 
 [node name="MaterialBox" type="VBoxContainer" parent="HUD" unique_id=2022268846]
 visible = false

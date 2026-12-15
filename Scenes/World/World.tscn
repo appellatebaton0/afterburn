@@ -48,6 +48,46 @@ height = 38
 fill_to = Vector2(0, 0.5)
 repeat = 2
 
+[sub_resource type="GDScript" id="GDScript_lsviu"]
+script/source = "@tool
+extends Polygon2D
+## A quick tool for making the vignette foreground.
+
+@export var amplitude := 0.03:
+	set(to):
+		amplitude = to
+		regen()
+@export var frequency := 1.0:
+	set(to):
+		frequency = to
+		regen()
+@export var width := 100.0:
+	set(to):
+		width = to
+		regen()
+@export var samples := 20:
+	set(to):
+		samples = to
+		regen()
+
+
+func regen() -> void:
+	
+	var new_gon :PackedVector2Array
+	
+	var dist := 0.0
+	while dist <= width:
+		
+		new_gon.append(Vector2(dist, amplitude * sin(dist * (frequency / 1000.0))))
+		
+		dist += width / float(samples)
+	
+	new_gon.append(new_gon[new_gon.size() - 1] + Vector2.DOWN * 6000.0)
+	new_gon.append(new_gon[0] + Vector2.DOWN * 6000.0)
+	
+	polygon = new_gon
+"
+
 [sub_resource type="Gradient" id="Gradient_ng1ea"]
 offsets = PackedFloat32Array(0)
 colors = PackedColorArray(0.26, 0.26, 0.26, 0.30588236)
@@ -176,15 +216,19 @@ magnitude = 100.0
 
 [node name="Foreground" type="Parallax2D" parent="ParallaxManager" unique_id=945764479]
 scroll_scale = Vector2(1.15, 1)
-scroll_offset = Vector2(0, -3643)
-repeat_size = Vector2(46199.996, 0)
-repeat_times = 11
+repeat_size = Vector2(20000, 0)
+repeat_times = 3
 
 [node name="Polygon2D" type="Polygon2D" parent="ParallaxManager/Foreground" unique_id=1138820674]
 z_index = 25
-position = Vector2(0, 4379)
+position = Vector2(56, 1054)
 color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(1137, 537, 1833, 122, 2803, 590, 5031, 912, 6440, 860, 7584, 420, 8965, 249, 10142, 394, 11164, 668, 12598, 797, 13860, 496, 15127, 441, 16500, 766, 17611, 526, 18398, 603, 19336, 905, 21020, 827, 22741, 562, 23740, 385, 25488, 314, 27944, 383, 29821, 459, 31116, 776, 32451, 1203, 34995, 1336, 36542, 1292, 38367, 1089, 39919, 835, 41493, 698, 43924, 473, 45148, 216, 48037, 151, 46956, 17562, 734, 19258)
+polygon = PackedVector2Array(0, 0, 1176.4117, 72.209946, 2352.8235, 134.67827, 3529.2354, 178.97757, 4705.647, 199.13158, 5882.0586, 192.42136, 7058.4707, 159.75218, 8234.883, 105.531334, 9411.294, 37.073593, 10587.706, -36.385635, 11764.117, -104.93619, 12940.529, -159.33014, 14116.941, -192.22934, 15293.353, -199.1955, 16469.766, -179.28882, 17646.176, -135.19484, 18822.588, -72.86215, 19999, -0.69986004, 19999, 5999.3003, 0, 6000)
+script = SubResource("GDScript_lsviu")
+amplitude = 200.0
+frequency = 0.314
+width = 19999.0
+samples = 17
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("2_27jhl")]
 z_index = 2

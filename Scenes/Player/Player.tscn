@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://dp3thicpsrpsp" path="res://Scripts/PlayerState/States/Gadgets/Sapper.gd" id="12_spxdj"]
 [ext_resource type="Script" uid="uid://doxg3ehd1s6lc" path="res://Scripts/Misc/ActionBar.gd" id="18_0objx"]
 [ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="18_w71ue"]
-[ext_resource type="AudioStream" uid="uid://dvi7aoqxel6kf" path="res://Assets/Resources/PlayerDeath.wav" id="19_1e6p3"]
+[ext_resource type="AudioStream" uid="uid://dvi7aoqxel6kf" path="res://Assets/SFX/PlayerDeath.wav" id="19_1e6p3"]
 [ext_resource type="AudioStream" uid="uid://c21suouw62kv5" path="res://Assets/SFX/SkateboardRolling.wav" id="19_w71ue"]
 [ext_resource type="Script" uid="uid://cs1y75ma4xbh3" path="res://Scripts/Misc/BoltLine.gd" id="20_yb677"]
 [ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/WobbleLine.gd" id="22_8cj01"]

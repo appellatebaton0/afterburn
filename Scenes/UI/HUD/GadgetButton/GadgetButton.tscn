@@ -2,70 +2,28 @@
 
 [ext_resource type="Script" uid="uid://dh54c3cm3jgqa" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.gd" id="1_wx0du"]
 [ext_resource type="Texture2D" uid="uid://b3w4vqvboyjwb" path="res://Assets/Textures/GadgetIcons/Geomagnet.png" id="2_5gtjq"]
+[ext_resource type="Shader" uid="uid://qlldyokdc3hh" path="res://Shaders/WaveProgress.gdshader" id="3_ibs17"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u3yje"]
 content_margin_left = 6.0
 content_margin_top = 6.0
 content_margin_right = 6.0
 content_margin_bottom = 6.0
-bg_color = Color(0.3529412, 0.40392157, 0.5882353, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.6039216, 0.6627451, 0.8901961, 1)
+bg_color = Color(0.003921569, 0.6627451, 1, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.23921569, 0.92156863, 0.9843137, 1)
+border_blend = true
 corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 shadow_offset = Vector2(4, 4)
 
-[sub_resource type="Shader" id="Shader_wx0du"]
-code = "shader_type canvas_item;
-
-uniform float threshold = 0.0;
-
-uniform vec4 overlay_color : source_color;
-uniform float overlay_opacity = 0.0;
-
-uniform vec4 border_color : source_color;
-uniform float border_width = 0.5;
-
-uniform float amplitude = 0.3;
-uniform float speed = 0.5;
-uniform float frequency = 1.3;
-
-// Stretches the threshold so the wave is fully offscreen
-// at 0.0 and fully covering at 1.0. Accounts for amplitude.
-float get_threshold()
-{
-	return (1. + 2. * (amplitude + border_width)) * ((1. - threshold) - 0.5) + 0.5;
-}
-
-void fragment()
-{
-	
-	float height = amplitude * sin((frequency * UV.x) + (speed * TIME));
-	
-	height += get_threshold();
-	
-	if (height < UV.y)
-	{
-		if (abs(height - UV.y) < border_width)
-		{
-			COLOR = mix(COLOR, border_color, overlay_opacity);
-		}
-		else
-		{
-			COLOR = mix(COLOR, overlay_color, overlay_opacity);
-		}
-		
-		
-	}
-}"
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lsviu"]
-shader = SubResource("Shader_wx0du")
+shader = ExtResource("3_ibs17")
 shader_parameter/threshold = 0.6
 shader_parameter/overlay_color = Color(0.039215688, 0.078431375, 0.18039216, 0.9019608)
 shader_parameter/overlay_opacity = 0.95
@@ -165,6 +123,7 @@ script = ExtResource("1_wx0du")
 particles = [NodePath("GPUParticles2D"), NodePath("GPUParticles2D2")]
 
 [node name="Icon" type="TextureRect" parent="." unique_id=549213700]
+z_index = 2
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 1
 anchors_preset = 8
@@ -179,6 +138,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Overlay" type="Panel" parent="." unique_id=1504628765]
+z_index = 2
 material = SubResource("ShaderMaterial_lsviu")
 layout_mode = 1
 anchors_preset = 15

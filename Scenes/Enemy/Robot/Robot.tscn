@@ -42,7 +42,7 @@ collision_mask = 2
 shape = SubResource("RectangleShape2D_xf4i5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1972953330]
-modulate = Color(0.1872, 0.48, 0.43119997, 1)
+modulate = Color(0.3254902, 0.83137256, 0.74509805, 1)
 position = Vector2(0, -74.00002)
 scale = Vector2(1.67, 1.67)
 texture = ExtResource("2_lfima")
