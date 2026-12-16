@@ -164,10 +164,12 @@ func transition(to:Variant, ...args:Array) -> void:
 	if to is Gadget:
 		to = to.state
 	
-	# If coming from a temp state, we can *only* go to the state
-	# we came from (unless we're dying or breaking a gadget). Otherwise
-	# exit logic gets run incorrectly.
-	var temp_should_catch = not args.has("GadgetBreak") and not to is DeadPlayerState
+	# If coming from a temp state, there are conditions to meet for
+	# moving to another state. Has to meet any of these;
+	# - Is a gadget breaking?
+	# - Is a gadget starting?
+	# - Is the player dying?
+	var temp_should_catch = not args.has("GadgetBreak") and not to is DeadPlayerState and not to.gadget_data != null
 	if _current_state is TemporaryPlayerState and temp_should_catch:
 		to = _current_state.get_return()
 	

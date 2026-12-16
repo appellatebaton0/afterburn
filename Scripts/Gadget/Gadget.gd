@@ -82,7 +82,7 @@ func on_hit(by :Node) -> bool:
 	
 	for type in _types:
 		if is_instance_of(by, type):
-			cancel()
+			cancel(true)
 			return true
 	
 	return false
@@ -102,7 +102,7 @@ func register_state(to :PlayerState) -> bool:
 ## -- Helper Functions -- ##
 
 ## Cancel the gadget and return to the default state.
-func cancel() -> void:
+func cancel(from_hit := false) -> void:
 	if not state: 
 		return
 	
@@ -118,11 +118,13 @@ func cancel() -> void:
 	# Break from this gadget back to the platformer.
 	player.transition(player.default_state, "GadgetBreak")
 	
-	# Play the breaking sfx.
-	player.gadget_break_sfx.play()
-	
-	# Hitstop for a lil bit.
-	GameState.frame_freeze()
+	# Do a little extra spice if this is from getting hit.
+	if from_hit:
+		# Play the breaking sfx.
+		player.gadget_break_sfx.play()
+		
+		# Hitstop for a lil bit.
+		GameState.frame_freeze(0.3)
 
 ## Unlock this gadget.
 func unlock() -> void:

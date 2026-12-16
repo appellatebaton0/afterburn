@@ -74,6 +74,8 @@ void fragment()
 		{
 			COLOR = real_bord_color;
 		}
+		
+		//COLOR.rgb = vec3(bubble_dist);
 	}
 	
 	

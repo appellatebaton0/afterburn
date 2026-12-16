@@ -56,6 +56,7 @@ func _player_physics_process(delta:float):
 	
 	if _return_state:
 		_return_state.manage_sfx(delta)
+		_return_state.while_temporary(delta)
 	
 	# If the distance's been travelled, transition back.
 	if should_stop():

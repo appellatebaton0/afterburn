@@ -67,6 +67,9 @@ func _player_physics_process(delta:float):
 	
 	if not is_current(): return
 	
+	update_bolts()
+
+func update_bolts() -> void:
 	for enemy :Enemy in get_tree().get_nodes_in_group("Enemy"):
 		
 		# Stop, stop, he's already dead!
@@ -77,12 +80,15 @@ func _player_physics_process(delta:float):
 		# Any close-enough enemies get sapped.
 		if dist <= sap_radius:
 			enemy.kill()
-			## TODO: Particle effect on the enemy (line from player to enemy?)
+			
 			GameState.change_energy(energy_gain)
 			_player.velocity.x += speed_gain 
 			
+			# Run a bolt of electricity from the enemy sapped to the player.
 			var bolt := find_bolt()
 			_bolts[bolt] = enemy
 			bolt.modulate.a = 1.0
-	
-	
+
+# Still update bolts whilest in a temp state.
+func while_temporary(_delta :float) -> void:
+	update_bolts()

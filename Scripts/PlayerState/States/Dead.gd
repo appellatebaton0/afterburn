@@ -11,6 +11,10 @@ func on_enter(..._args:Array) -> void:
 		particle.restart()
 	if sfx:
 		sfx.play()
+	
+	await particle.finished
+	
+	_player.hide()
 
 func on_hit(_by :Node) -> bool: 
 	return false

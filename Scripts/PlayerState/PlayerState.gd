@@ -124,3 +124,6 @@ func toggle_hitboxes(array :Array[Node], to :bool) -> void:
 		
 		elif node is CollisionShape2D:
 			node.set_deferred("disabled", !to)
+
+## Ran whilest a proxy TemporaryState is running in this state's place.
+func while_temporary(_delta :float) -> void: pass
