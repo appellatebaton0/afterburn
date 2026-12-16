@@ -48,6 +48,9 @@ func _ready() -> void:
 			# Try to register this gadget to this state.
 			gadget.register_state(state)
 	
+	## Start at a fairly high speed so it seems like you were alr moving.
+	velocity.x = 3000.
+	
 #endregion
 
 ## -- Damage & Invincibility -- ##

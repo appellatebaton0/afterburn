@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="RegionData" format=3 uid="uid://dtlpsvgcsn4yc"]
 
-[ext_resource type="Texture2D" uid="uid://dlcgc47uubmbn" path="res://Assets/Textures/Backgrounds/MarketFinal.png" id="1_cja4l"]
+[ext_resource type="Texture2D" uid="uid://c2fc1wvtj3ski" path="res://Assets/Textures/MarketFinal2.png" id="1_cja4l"]
+[ext_resource type="Texture2D" uid="uid://b1l71d5mb365q" path="res://Assets/Textures/MarketFinal3.png" id="2_obosh"]
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/RegionData.gd" id="4_tsftw"]
 
 [resource]
 script = ExtResource("4_tsftw")
-backdrop_textures = Array[Texture2D]([ExtResource("1_cja4l")])
+backdrop_textures = Array[Texture2D]([ExtResource("1_cja4l"), ExtResource("2_obosh")])
 sky_colors = PackedColorArray(0.36862746, 0.30588236, 0.13725491, 1, 0.6117647, 0.5137255, 0.25490198, 1, 0.81960785, 0.75686276, 0.4117647, 1)
 metadata/_custom_type_script = "uid://c2e5mnop47wg1"

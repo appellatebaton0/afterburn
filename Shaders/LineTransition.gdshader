@@ -3,7 +3,7 @@ shader_type canvas_item;
 https://www.desmos.com/calculator/0eomyysmxz */ 
 
 /** The current progress in the transition, ranging 0.0 - 1.0 */
-uniform float threshold = 0.5;
+uniform float threshold :hint_range(0.0, 1.0, 0.1) = 0.5;
 
 /** The number of vertical bars there are.*/
 uniform int bars = 24;

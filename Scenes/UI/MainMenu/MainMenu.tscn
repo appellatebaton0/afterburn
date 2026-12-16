@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://8ea16ln07r8r" path="res://Scenes/UI/MainMenu/MainMenu.gd" id="1_les83"]
 [ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbm/icbmss20.ttf" id="2_7rqq1"]
 [ext_resource type="Texture2D" uid="uid://rewpjhyhawqs" path="res://Assets/Textures/Icons/Replay.svg" id="2_ehq06"]
+[ext_resource type="VideoStream" uid="uid://cabptl5nefhb8" path="res://Assets/Textures/Intro/BPA_intro_looping.ogv" id="2_gwdte"]
 
 [sub_resource type="Gradient" id="Gradient_7rqq1"]
 offsets = PackedFloat32Array(0.65, 0.7038044)
@@ -57,7 +58,75 @@ offset_top = -1.0
 offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.06666667, 0.08235294, 0.14901961, 1)
+color = Color(0.023529412, 0.02745098, 0.050980393, 1)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1867017729]
+custom_minimum_size = Vector2(1152, 493.313)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -246.6565
+offset_right = 576.0
+offset_bottom = 246.6565
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("2_gwdte")
+autoplay = true
+expand = true
+loop = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=592666845]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=1525246081]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="MarginContainer2/HBoxContainer" unique_id=1779340940]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.23921569, 0.9372549, 1, 1)
+theme_override_fonts/font = ExtResource("2_7rqq1")
+theme_override_font_sizes/font_size = 66
+text = "AFTERburn"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="MarginContainer2/HBoxContainer/Label" unique_id=1561405933]
+position = Vector2(253, 38)
+amount = 18
+texture = SubResource("GradientTexture2D_xf4i5")
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_gwdte")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer2/HBoxContainer" unique_id=874126244]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/separation = -4
+
+[node name="Label" type="Label" parent="MarginContainer2/HBoxContainer/VBoxContainer2" unique_id=924407738]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "- BEST SCORE -"
+horizontal_alignment = 1
+
+[node name="Highscore" type="Label" parent="MarginContainer2/HBoxContainer/VBoxContainer2" unique_id=69491433]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 22
+text = "0000m"
+horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1221195306]
 layout_mode = 1
@@ -67,13 +136,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 45
-theme_override_constants/margin_top = 45
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 45
-theme_override_constants/margin_bottom = 60
+theme_override_constants/margin_bottom = 100
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=563891568]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 8
 size_flags_vertical = 8
 theme_override_constants/separation = 10
 
@@ -92,8 +161,8 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 19.0
-offset_right = 59.0
+offset_left = -325.0
+offset_right = -285.0
 grow_horizontal = 0
 grow_vertical = 2
 tooltip_text = "Click to replay the tutorial."
@@ -131,37 +200,3 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 24
 text = "Quit"
 metadata/_edit_group_ = true
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=874126244]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-theme_override_constants/separation = -4
-
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=924407738]
-layout_mode = 2
-theme_override_font_sizes/font_size = 23
-text = "- BEST SCORE -"
-horizontal_alignment = 1
-
-[node name="Highscore" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=69491433]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 22
-text = "0000m"
-horizontal_alignment = 1
-
-[node name="Label" type="Label" parent="MarginContainer" unique_id=1779340940]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_colors/font_color = Color(0.23921569, 0.9372549, 1, 1)
-theme_override_fonts/font = ExtResource("2_7rqq1")
-theme_override_font_sizes/font_size = 75
-text = "AFTERburn"
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1561405933]
-position = Vector2(333, 95)
-amount = 18
-texture = SubResource("GradientTexture2D_xf4i5")
-lifetime = 2.0
-process_material = SubResource("ParticleProcessMaterial_gwdte")

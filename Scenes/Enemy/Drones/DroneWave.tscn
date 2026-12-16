@@ -567,7 +567,6 @@ size = 4
 frequency = 0.03
 
 [node name="Polygon2D" parent="." index="1" unique_id=1154165542]
-visible = false
 texture = SubResource("GradientTexture2D_bqa35")
 
 [node name="Hurtbox" parent="." index="2" unique_id=1590107175]
@@ -586,3 +585,6 @@ sprite_frames = SubResource("SpriteFrames_xf4i5")
 autoplay = "default"
 frame_progress = 0.92846215
 flip_h = true
+
+[node name="Sprite2D" parent="." index="4" unique_id=1919490790]
+visible = false

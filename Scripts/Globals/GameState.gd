@@ -25,7 +25,7 @@ func _ready() -> void:
 	SaveSystem.register_listener("GameState", save, load_state)
 
 ## Start a new run.
-func start_run() -> void:
+func start_run(transition_type :TransitionManager.Type = TransitionManager.Type.LINE) -> void:
 	
 	if in_run: 
 		return
@@ -39,7 +39,7 @@ func start_run() -> void:
 	# Change the music.
 	MusicDriver.transition(0)
 	
-	await TransitionManager.transition()
+	await TransitionManager.transition(transition_type)
 	
 	if get_tree().current_scene.scene_file_path == WORLD_PATH:
 		get_tree().reload_current_scene()
@@ -51,7 +51,13 @@ func start_run() -> void:
 	# Don't reset some things until the scene changes,
 	# otherwise the existing player will interfere.
 	await get_tree().scene_changed
+	
 	world = get_tree().current_scene
+	
+	if transition_type == TransitionManager.Type.INTRO:
+		player.process_mode = Node.PROCESS_MODE_DISABLED
+		await TransitionManager.transition_finished
+		player.process_mode = Node.PROCESS_MODE_INHERIT
 	
 	# Mark the game as running.
 	in_run = true
@@ -64,12 +70,6 @@ func start_run() -> void:
 	
 	# Reset the materials gathered.
 	materials_this_run = 0
-	
-	#await get_tree().create_timer(0.2).timeout
-	#in_run = false
-	#if TransitionManager.is_transitioning(): 
-		#await TransitionManager.transition_finished
-	#start_run()
 
 
 ## Ends a run.

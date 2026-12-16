@@ -3,16 +3,18 @@
 [ext_resource type="Script" uid="uid://vaa2qcyt4oui" path="res://Scenes/World/World.gd" id="1_5jr8x"]
 [ext_resource type="PackedScene" uid="uid://bgr0r83acdefl" path="res://Scenes/Player/Player.tscn" id="2_27jhl"]
 [ext_resource type="Script" uid="uid://1bica56rgp5s" path="res://Scenes/World/ParallaxManager.gd" id="2_ng1ea"]
-[ext_resource type="Texture2D" uid="uid://jm4qkgfc2sjy" path="res://Assets/Textures/Backgrounds/Clouds/Cloud.png" id="2_p7pgw"]
+[ext_resource type="Texture2D" uid="uid://3mm6woq7gbt5" path="res://Assets/Textures/Clouds/Cloud1.png" id="3_30wmc"]
 [ext_resource type="Script" uid="uid://c3q2c7c21tlta" path="res://Scripts/Camera/Camera.gd" id="3_hveh7"]
-[ext_resource type="Texture2D" uid="uid://bqopwuxvsvi00" path="res://Assets/Textures/Backgrounds/Clouds/Cloud2.png" id="3_kuxid"]
 [ext_resource type="PackedScene" uid="uid://c2w6ivsuk30ll" path="res://Scenes/UI/GameOver/GameOver.tscn" id="4_87yka"]
-[ext_resource type="Texture2D" uid="uid://jcy8fo2qch18" path="res://Assets/Textures/Backgrounds/Clouds/Cloud1.png" id="4_ng1ea"]
+[ext_resource type="Texture2D" uid="uid://wptoj83jmprs" path="res://Assets/Textures/Clouds/Cloud2.png" id="4_nfd2q"]
 [ext_resource type="PackedScene" uid="uid://d2meij2sjw7ii" path="res://Scenes/Ground/Ground.tscn" id="5_27jhl"]
-[ext_resource type="Texture2D" uid="uid://bqm2ph2ur1cx0" path="res://Assets/Textures/Backgrounds/Clouds/Cloud4.png" id="5_ng1ea"]
-[ext_resource type="Texture2D" uid="uid://ol8psc5t87t7" path="res://Assets/Textures/Backgrounds/Clouds/Cloud5.png" id="6_0d0er"]
+[ext_resource type="Texture2D" uid="uid://cgwo2ropm3vny" path="res://Assets/Textures/Clouds/Cloud3.png" id="5_liy54"]
+[ext_resource type="Texture2D" uid="uid://xjc3grtlerr6" path="res://Assets/Textures/Clouds/Cloud4.png" id="6_c1bjq"]
+[ext_resource type="Texture2D" uid="uid://ctlkneft2wr73" path="res://Assets/Textures/Clouds/Cloud5.png" id="7_7n4rk"]
 [ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/WobbleLine.gd" id="8_0d0er"]
+[ext_resource type="Texture2D" uid="uid://bi0sywg0udy6g" path="res://Assets/Textures/Clouds/Cloud6.png" id="8_jclsg"]
 [ext_resource type="PackedScene" uid="uid://dyd1k3apfqijr" path="res://Scenes/Shadow/Shadow.tscn" id="13_x5sp8"]
+[ext_resource type="Texture2D" uid="uid://dory08i8oelif" path="res://Assets/Textures/Intro/BPA_intro_92.png" id="14_liy54"]
 [ext_resource type="PackedScene" uid="uid://byo8k0yrse30k" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBomb/Bomb/Bomb.tscn" id="14_lp0bp"]
 [ext_resource type="AudioStream" uid="uid://d353dvx2s5bhu" path="res://Assets/SFX/AmbientWhirring.wav" id="15_0phyg"]
 
@@ -134,6 +136,9 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
 gradient = SubResource("Gradient_x5sp8")
 width = 48
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nfd2q"]
+load_path = "res://.godot/imported/Screenshot 2026-12-16 at 1.39.08 PM.png-b636bf50cd0ec1747058a045024ff0b4.ctex"
+
 [node name="World" type="Node2D" unique_id=1091153653 groups=["World"]]
 script = ExtResource("1_5jr8x")
 
@@ -152,30 +157,35 @@ position = Vector2(7821, -5993)
 scale = Vector2(245.406, 187.5)
 texture = SubResource("GradientTexture2D_xf4i5")
 
-[node name="Citycloud2" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=833063637]
+[node name="Cloud" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=833063637]
 position = Vector2(3355, -3768.6904)
 scale = Vector2(2.368413, 2.368413)
-texture = ExtResource("2_p7pgw")
+texture = ExtResource("3_30wmc")
 
-[node name="Citycloud3" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=1136613767]
+[node name="Cloud2" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=1136613767]
 position = Vector2(9290, -4528.6904)
 scale = Vector2(2.368413, 2.368413)
-texture = ExtResource("3_kuxid")
+texture = ExtResource("4_nfd2q")
 
-[node name="Cloud1" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=1078981857]
+[node name="Cloud3" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=1078981857]
 position = Vector2(14367, -3662.6904)
 scale = Vector2(2.368413, 2.368413)
-texture = ExtResource("4_ng1ea")
+texture = ExtResource("5_liy54")
 
 [node name="Cloud4" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=1610620021]
 position = Vector2(11232.001, -2949)
 scale = Vector2(2.368413, 2.368413)
-texture = ExtResource("5_ng1ea")
+texture = ExtResource("6_c1bjq")
 
 [node name="Cloud5" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=663920088]
 position = Vector2(6219.0005, -3745.0005)
 scale = Vector2(2.368413, 2.368413)
-texture = ExtResource("6_0d0er")
+texture = ExtResource("7_7n4rk")
+
+[node name="Cloud6" type="Sprite2D" parent="ParallaxManager/Sky" unique_id=422255102]
+position = Vector2(7806.0005, -2879)
+scale = Vector2(2.368413, 2.368413)
+texture = ExtResource("8_jclsg")
 
 [node name="Backdrop" type="Parallax2D" parent="ParallaxManager" unique_id=1949294738]
 z_index = -10
@@ -256,7 +266,7 @@ samples = 283
 
 [node name="Player" parent="." unique_id=689587883 instance=ExtResource("2_27jhl")]
 z_index = 2
-position = Vector2(-2992, -833)
+position = Vector2(-1530, -513)
 
 [node name="AmbientParticles" type="GPUParticles2D" parent="Player" unique_id=994067154]
 z_index = 4
@@ -269,8 +279,9 @@ process_material = SubResource("ParticleProcessMaterial_ioi65")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1219914360 node_paths=PackedStringArray("target")]
 process_mode = 3
-position = Vector2(-1796, -2308)
-zoom = Vector2(0.1, 0.1)
+z_index = 179
+position = Vector2(-3121, -640)
+zoom = Vector2(0.15, 0.15)
 script = ExtResource("3_hveh7")
 target = NodePath("../Player")
 view_distance_seconds = 1.5
@@ -284,6 +295,10 @@ position = Vector2(44000, 0)
 
 [node name="Start" type="Node" parent="." unique_id=1711654454]
 
+[node name="BpaIntro92" type="Sprite2D" parent="Start" unique_id=2105740884]
+position = Vector2(-1981, -1489)
+texture = ExtResource("14_liy54")
+
 [node name="Sprite2D" type="Polygon2D" parent="Start" unique_id=1562034877]
 visible = false
 z_index = 12
@@ -295,10 +310,6 @@ polygon = PackedVector2Array(-0.09470749, -39.002808, 47.84883, -39.002808, 47.7
 [node name="Ground" parent="Start" unique_id=1135771772 instance=ExtResource("5_27jhl")]
 position = Vector2(-8000, 0)
 width = 8000.0
-
-[node name="Polygon2D" type="Polygon2D" parent="Start" unique_id=754846686]
-position = Vector2(0, -301)
-polygon = PackedVector2Array(-2114, -2804, -346, -1320, -2064, 285, -7213, 298, -7224, -2780)
 
 [node name="Bomb" parent="." unique_id=1363812642 instance=ExtResource("14_lp0bp")]
 position = Vector2(62, -2110)
@@ -315,3 +326,10 @@ explosion_delay = 5.3
 stream = ExtResource("15_0phyg")
 autoplay = true
 bus = &"SFX"
+
+[node name="Screenshot20261216At1_39_08Pm" type="Sprite2D" parent="." unique_id=1077685574]
+visible = false
+z_index = 1
+position = Vector2(-1733.9996, -526)
+scale = Vector2(0.8643486, 0.8643485)
+texture = SubResource("CompressedTexture2D_nfd2q")

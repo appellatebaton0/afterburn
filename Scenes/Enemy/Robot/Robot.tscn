@@ -85,7 +85,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 12.0
+"speed": 5.0
 }]
 
 [node name="Robot" type="CharacterBody2D" unique_id=86132183 groups=["Enemy"]]
@@ -120,9 +120,8 @@ scale = Vector2(1.67, 1.67)
 texture = ExtResource("2_lfima")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1056153783]
-modulate = Color(0.52156866, 1, 0.92156863, 1)
 position = Vector2(-18, 0)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_xf4i5")
 autoplay = "default"
-frame_progress = 0.22835578
+frame_progress = 0.39721346
