@@ -149,16 +149,28 @@ var _muffle_enabled := false
 func toggle_muffle(to :bool):
 	_muffle_enabled = to
 
+# The two hertz the muffle can be in; high when off, low when on.
+const MUFFLE_ENDS := Vector2(20500., 500.)
+# How fast the muffle effect moves towards its target, in hz/s
+const MUFFLE_SPEED := 48000. 
+
+# How much the counter-shake from the camera is dampened for the HUD.
+const SHAKE_DAMPENING := 12.0
+
 ## Manage the pause-screen's audio muffle effect.
 func _process(delta: float) -> void:
 	# Figure out what effect to change, and what to change it to.
 	var index := AudioServer.get_bus_index("Muffled")
 	var effect := AudioServer.get_bus_effect(index, 0)
-	var target = lerpf(20500, 500, float(_muffle_enabled))
+	var target = lerpf(MUFFLE_ENDS.x, MUFFLE_ENDS.y, float(_muffle_enabled))
 	
 	# Move its cutoff towards the target hertz.
-	effect.set("cutoff_hz", move_toward(effect.get("cutoff_hz"), target, delta * 48000.))
+	effect.set("cutoff_hz", move_toward(effect.get("cutoff_hz"), target, delta * MUFFLE_SPEED))
 	
+	
+	# Counter-shake the HUD when the camera shakes.
+	if GameState.camera:
+		main.offset_transform_position = -GameState.camera.get_shake_offset() / SHAKE_DAMPENING
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and visible:

@@ -66,28 +66,28 @@ color = Color(1, 0, 0, 0.4)
 polygon = PackedVector2Array(200, 200, 200, -200, -200, -200, -200, 200)
 script = ExtResource("3_1oc1e")
 tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
 NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(310, 423),
+"position": Vector2(341, 423),
 "size": Vector2(120, 113),
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(256, 250),
-"size": Vector2(237, 53),
+"position": Vector2(287, 258),
+"size": Vector2(237, 93.5),
 "text": "Jump Over [color=red]Obstacles[/color]",
 "used": true
 }),
 NodePath("Master/Button"): Dictionary[String, Variant]({
-"position": Vector2(320, 367),
+"position": Vector2(351, 340),
 "size": Vector2(99, 43),
 "text": "Space",
 "used": true
-}),
-NodePath("Master/Tint"): {
-"position": Vector2(0, 0),
-"size": Vector2(1152, 648),
-"used": true
-}
+})
 })
 disable_input = "Jump"
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
@@ -98,13 +98,18 @@ color = Color(1, 0, 0, 0.4)
 polygon = PackedVector2Array(200, 200, 200, -200, -200, -200, -200, 200)
 script = ExtResource("3_1oc1e")
 tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
 NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(308, 335),
+"position": Vector2(326, 320),
 "size": Vector2(122, 201),
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(445, 359),
+"position": Vector2(463, 344),
 "size": Vector2(237, 93.5),
 "text": "Slide Under [color=red]Obstacles[/color]
 
@@ -113,22 +118,17 @@ or",
 "used": true
 }),
 NodePath("Master/Button"): Dictionary[String, Variant]({
-"position": Vector2(496, 413),
+"position": Vector2(514, 398),
 "size": Vector2(43, 43),
 "text": "A",
 "used": true
 }),
 NodePath("Master/Button2"): Dictionary[String, Variant]({
-"position": Vector2(586, 413),
+"position": Vector2(604, 398),
 "size": Vector2(43, 43),
 "text": "←",
 "used": true
-}),
-NodePath("Master/Tint"): {
-"position": Vector2(0, 0),
-"size": Vector2(1152, 648),
-"used": true
-}
+})
 })
 disable_input = "Slide"
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
@@ -140,7 +140,7 @@ polygon = PackedVector2Array(200, 200, 200, -200, -200, -200, -200, 200)
 script = ExtResource("3_1oc1e")
 tutorial_layout = Dictionary[NodePath, Dictionary]({
 NodePath("Master/Button"): Dictionary[String, Variant]({
-"position": Vector2(346, 363),
+"position": Vector2(408, 322),
 "size": Vector2(81, 52),
 "text": "Space",
 "used": true
@@ -155,8 +155,13 @@ color = Color(1, 0, 0, 0.4)
 polygon = PackedVector2Array(200, 200, 200, -200, -200, -200, -200, 200)
 script = ExtResource("3_1oc1e")
 tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
 NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(388, 215),
+"position": Vector2(404, 163),
 "size": Vector2(119, 118),
 "used": true
 }),
@@ -174,30 +179,19 @@ NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(130, 223),
+"position": Vector2(146, 171),
 "size": Vector2(259, 93.5),
 "text": "
 Collect [color=#cce7ff]Crystals[/color] to keep -->
 your [color=#cce7ff]Energy[/color] up.      ",
 "used": true
 }),
-NodePath("Master/Button"): Dictionary[String, Variant]({
-"position": Vector2(407, 363),
-"size": Vector2(81, 46),
-"text": "Space",
-"used": true
-}),
 NodePath("Master/Button2"): Dictionary[String, Variant]({
-"position": Vector2(407, 363),
+"position": Vector2(423, 311),
 "size": Vector2(81, 46),
 "text": "Space",
 "used": true
-}),
-NodePath("Master/Tint"): {
-"position": Vector2(0, 0),
-"size": Vector2(1152, 648),
-"used": true
-}
+})
 })
 disable_input = "Jump"
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"
@@ -208,13 +202,18 @@ color = Color(1, 0, 0, 0.4)
 polygon = PackedVector2Array(200, 200, 200, -200, -200, -200, -200, 200)
 script = ExtResource("3_1oc1e")
 tutorial_layout = Dictionary[NodePath, Dictionary]({
+NodePath("Master/Tint"): Dictionary[String, Variant]({
+"position": Vector2(0, 0),
+"size": Vector2(1152, 648),
+"used": true
+}),
 NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(197, 260),
-"size": Vector2(222, 278),
+"position": Vector2(173, 218),
+"size": Vector2(271, 278),
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(433, 275),
+"position": Vector2(441, 233),
 "size": Vector2(259, 154),
 "text": "Fall down through
 [color=#e4c534]Scaffolding[/color]
@@ -227,22 +226,17 @@ or
 "used": true
 }),
 NodePath("Master/Button"): Dictionary[String, Variant]({
-"position": Vector2(494, 395),
+"position": Vector2(502, 353),
 "size": Vector2(40, 42),
 "text": "S",
 "used": true
 }),
 NodePath("Master/Button2"): Dictionary[String, Variant]({
-"position": Vector2(588, 395),
+"position": Vector2(596, 353),
 "size": Vector2(40, 42),
 "text": "↓",
 "used": true
-}),
-NodePath("Master/Tint"): {
-"position": Vector2(0, 0),
-"size": Vector2(1152, 648),
-"used": true
-}
+})
 })
 disable_input = "Down"
 metadata/_custom_type_script = "uid://d2lq5f6krr2al"

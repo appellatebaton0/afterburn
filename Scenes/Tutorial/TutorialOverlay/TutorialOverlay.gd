@@ -24,11 +24,13 @@ const BUTTON_INTERVAL := 1.5
 var _button_timer := 0.0
 
 ## How long it takes to load in a tutorial layout.
-const TWEEN_LENGTH := 0.18
+const TWEEN_LENGTH := 0.2
 
 # The tweens used for the animations.
 var _tweens :Dictionary[Node, Tween] = {}
 func _reset_tween(for_node :Node) -> Tween:
+	
+	print("reset tween for ", for_node.name)
 	
 	var _tween :Tween
 	
@@ -183,7 +185,7 @@ func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
 		
 		if control.text != data["text"]:
 			_tween.tween_property(control, "visible_ratio", 0.0, 0.1)
-		_tween.chain().tween_property(control, "position", data["position"], TWEEN_LENGTH)
+		_tween.tween_property(control, "position", data["position"], TWEEN_LENGTH)
 		_tween.tween_property(control, "size", data["size"], TWEEN_LENGTH)
 	
 	else:
@@ -201,6 +203,18 @@ func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
 			if data.has("text"):
 				control.set("text", data["text"])
 			_tween.tween_property(control, "self_modulate:a", 1.0, TWEEN_LENGTH)
+	
+	_ensure_data(control, data, _tween)
+
+## Ensures that all a control's data is correct, in case of desync issues or 
+## weird tween bugs.
+func _ensure_data(control :Control, data :Dictionary[String, Variant], tween :Tween = null):
+	if tween:
+		await tween.finished
+	
+	for property in data:
+			control.set(property, data[property])
+	
 
 ## Returns whether the overlay is open.
 func is_open() -> bool:
@@ -222,13 +236,8 @@ func close_overlay() -> void:
 	
 	if not master.visible: return
 	
-	# Make a dataset where all the controls are unused.
-	var data :Dictionary[NodePath, Dictionary]
-	for node in _controls:
-		data[get_path_to(node)] = {"used": false}
-	
-	# Load that dataset to tween out all the controls.
-	load_layout(data)
+	# Load a dataset to tween out all the controls.
+	load_layout({})
 	
 	# Tween out the master node as well.
 	var _tween := _reset_tween(master)

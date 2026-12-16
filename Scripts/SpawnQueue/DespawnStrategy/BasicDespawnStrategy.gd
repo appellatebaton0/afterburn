@@ -6,7 +6,6 @@ class_name BasicDespawnStrategy extends DespawnStrategy
 
 func should_despawn(instance :Node2D, distance :float):
 	
-	
 	var _can_despawn := true
 	
 	# Allow instances to dictate whether they can despawn via a [can_despawn]

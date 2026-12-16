@@ -18,7 +18,7 @@ const REGION_BUFFER := 3000.0
 const BACKDROP_SCALAR := 4.0
 
 # How long a region is.
-const REGION_WIDTH := 100.0 * Utils.UNITS_PER_METER # 500m.
+const REGION_WIDTH := 500.0 * Utils.UNITS_PER_METER # 500m.
 
 # - Preloads & Paths - #
 const REGION_PATH    := "res://Assets/Resources/Regions/"
@@ -173,21 +173,6 @@ func make_new_backdrop(region :RegionData, bounds :Vector2) -> ColorRect:
 		distance += width
 	
 	return backdrop_set
-
-#var colors :Dictionary[Vector2, Color]
-#func _draw() -> void:
-	#
-	#draw_line(Vector2(get_spawn_boundary(), -800.0) - position, Vector2(get_spawn_boundary(), 800.0) - position, Color.BLUE, 20.0)
-	#
-	#for bound in _bounds:
-		#var rect := Rect2(bound.x, -4000.0, bound.y - bound.x, 4000.0)
-		#
-		#rect.position -= position
-		#
-		#if not colors.has(bound):
-			#colors[bound] = Color(randf(), randf(), randf(), 0.8)
-		#
-		#draw_rect(rect, colors[bound], false, 64.0)
 
 #endregion
 
