@@ -13,13 +13,23 @@ class_name Camera extends Camera2D
 ## the player will be after this number of seconds.
 @export var view_distance_seconds := 3.0
 
+## The min and max clamps on the zoom.
+@export var zoom_clamps := Vector2(0.11, 0.2)
+## The halflife used for the zoom easing.
+@export var zoom_halflife := 0.5
+
+## The halflife used for the vertical easing.
+@export var vert_halflife := 1.5
+
 var next_x := 0.0
 var time := 0.0
 var _offset :Vector2 = screen_offset
+var y_target :float = -INF
 
 # Make this the game-wide camera.
 func _init() -> void:
 	GameState.camera = self
+
 
 func _process(delta: float) -> void:
 	
@@ -30,16 +40,21 @@ func _process(delta: float) -> void:
 	for item in _camera_shakes:
 		item.update(delta)
 	
-	# Get some frame-independed weights for lerping. (Halfway to goal after 0.1 seconds).
-	var t := Utils.get_halflife_weight(0.5, delta)
-	
-	global_position = Vector2(target.global_position.x, 0.0)
+	# Get some frame-independed weights for lerping. (Halfway to goal after 0.5 seconds).
+	var zoom_t := Utils.get_halflife_weight(zoom_halflife, delta)
 	
 	## Update the zoom amount.
-	zoom = lerp(zoom, get_target_zoom(), t)
+	zoom = lerp(zoom, get_target_zoom(), zoom_t)
 	
 	## Get the camera rect for the new zoom.
 	var rect := get_camera_rect(self)
+	
+	var vert_t := Utils.get_halflife_weight(vert_halflife, delta)
+	
+	if target.is_on_floor() or is_inf(y_target):
+		y_target = (target.global_position.y + (rect.size.y / 4.)) / 2.0
+	
+	global_position = Vector2(target.global_position.x, lerp(global_position.y, y_target, vert_t))
 	
 	## Move the offset so the camera always shows the bottom left corner + the screen offset.
 	## NOTE: Lerping this causes the player to go offscreen when [zoom] changes too fast, so it's just set.
@@ -162,7 +177,7 @@ func get_target_zoom() -> Vector2:
 	var _target_zoom := get_viewport_rect().size.x / (_right_bound - _left_bound)
 	
 	# Make sure the zoom is within acceptable bounds.
-	_target_zoom = clampf(_target_zoom, 0.11, 0.2)
+	_target_zoom = clampf(_target_zoom, zoom_clamps.x, zoom_clamps.y)
 	
 	# Turn the float into a vector; the zoom axes are always the same.
 	return _target_zoom * Vector2.ONE
