@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ddgoqw1buh0bc"]
 
 [ext_resource type="Script" uid="uid://cwkucicrfboq8" path="res://Scenes/SemiSolid/SemiSolid.gd" id="1_hf5k0"]
-[ext_resource type="Texture2D" uid="uid://dsudrd0cptcu7" path="res://Assets/Textures/Scaffolding.png" id="2_jinns"]
+[ext_resource type="Texture2D" uid="uid://dsudrd0cptcu7" path="res://Assets/Textures/Environment/Scaffolding.png" id="2_jinns"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5xawf"]
 atlas = ExtResource("2_jinns")

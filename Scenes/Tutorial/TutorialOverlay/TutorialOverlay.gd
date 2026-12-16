@@ -202,6 +202,10 @@ func load_single(control :Control, data :Dictionary[String, Variant]) -> void:
 				control.set("text", data["text"])
 			_tween.tween_property(control, "self_modulate:a", 1.0, TWEEN_LENGTH)
 
+## Returns whether the overlay is open.
+func is_open() -> bool:
+	return master.visible
+
 ## Brings up the overlay
 func open_overlay() -> void:
 	

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://0fnkg4l71ynx"]
 
 [ext_resource type="Script" uid="uid://c8rxqvwu6v7mh" path="res://Scenes/UI/MaterialCounter/MaterialCounter.gd" id="1_kmw2b"]
-[ext_resource type="Texture2D" uid="uid://bwj6s32b1rpcr" path="res://Assets/Textures/Material.svg" id="2_nwoti"]
+[ext_resource type="Texture2D" uid="uid://bwj6s32b1rpcr" path="res://Assets/Textures/Collectables/Material.svg" id="2_nwoti"]
 [ext_resource type="FontFile" uid="uid://cmpaov5cpqsby" path="res://Assets/Fonts/ep-boxi.bold.otf" id="2_p67v6"]
 
 [node name="MaterialCounter" type="HBoxContainer" unique_id=1456381718]

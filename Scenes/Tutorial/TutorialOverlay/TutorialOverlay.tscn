@@ -57,39 +57,27 @@ NodePath("Master/Tint"): Dictionary[String, Variant]({
 "used": true
 }),
 NodePath("Master/CutoutTemplate"): Dictionary[String, Variant]({
-"position": Vector2(591, 90),
-"size": Vector2(507, 498),
+"position": Vector2(11, 558),
+"size": Vector2(272, 79),
 "used": true
 }),
 NodePath("Master/LabelTemplate"): Dictionary[String, Variant]({
-"position": Vector2(199, 139),
-"size": Vector2(256, 67),
-"text": "View information about the [color=#26ffde]Gadget[/color] and craft / equip it from here.",
+"position": Vector2(15, 413),
+"size": Vector2(256, 110),
+"text": "Activate your equipped [color=#26ffde]Gadgets[/color] with the number keys / by clicking on them.",
 "used": true
 }),
 NodePath("Master/LabelTemplate2"): Dictionary[String, Variant]({
-"position": Vector2(206, 469),
+"position": Vector2(28, 509),
 "size": Vector2(234, 47),
-"text": "Press Space to finish
-the tutorial.",
-"used": true
-}),
-NodePath("Master/MaterialIcon"): Dictionary[String, Variant]({
-"position": Vector2(180, 293),
-"size": Vector2(74, 83),
-"used": true
-}),
-NodePath("Master/LabelTemplate3"): Dictionary[String, Variant]({
-"position": Vector2(699, 538),
-"size": Vector2(259, 66),
-"text": "-----
-How many [color=gold]Materials[/color] you need to craft this.",
+"text": " 1               2               3
+|                |                |",
 "used": true
 }),
 NodePath("Master/LabelTemplate4"): Dictionary[String, Variant]({
-"position": Vector2(273, 285),
-"size": Vector2(189, 105.5),
-"text": "You need [color=gold]Materials[/color] found in the world to craft [color=#26ffde]Gadgets[/color]",
+"position": Vector2(304, 536),
+"size": Vector2(233, 88),
+"text": "These icons will also show the [color=#26ffde]Gadgets'[/color] durations and cooldowns.",
 "used": true
 })
 })
@@ -99,8 +87,6 @@ copy_mode = 2
 rect = Rect2(0, 0, 0, 0)
 
 [node name="Master" type="Control" parent="." unique_id=1410202845]
-visible = false
-modulate = Color(1, 1, 1, 0)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -110,8 +96,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Tint" type="ColorRect" parent="Master" unique_id=1041652597]
-visible = false
-self_modulate = Color(1, 1, 1, 0)
 material = SubResource("ShaderMaterial_3ntao")
 layout_mode = 1
 anchors_preset = 15
@@ -123,16 +107,15 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="CutoutTemplate" type="Panel" parent="Master" unique_id=135717678]
-visible = false
 material = SubResource("ShaderMaterial_xf4i5")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 844.5
-offset_top = 339.0
-offset_right = -307.5
-offset_bottom = -309.0
+offset_left = 11.0
+offset_top = 558.0
+offset_right = -869.0
+offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -150,82 +133,71 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
 [node name="LabelTemplate" type="RichTextLabel" parent="Master" unique_id=969666329]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -307.0
-offset_top = -193.0
-offset_right = 10.0
-offset_bottom = -126.0
+offset_left = -561.0
+offset_top = 89.0
+offset_right = -305.0
+offset_bottom = 199.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "View information about the          
-[color=#26ffde]Gadget[/color] and craft / equip it    --->
-from here.         "
+text = "Activate your equipped [color=#26ffde]Gadgets[/color] with the number keys / by clicking on them."
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
-visible_characters = 0
-visible_ratio = 0.0
 
 [node name="LabelTemplate2" type="RichTextLabel" parent="Master" unique_id=1888485076]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -285.0
-offset_top = 85.0
-offset_right = -51.0
-offset_bottom = 132.0
+offset_left = -548.0
+offset_top = 185.0
+offset_right = -314.0
+offset_bottom = 232.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "Press Space to finish
-the tutorial."
+text = " 1               2               3
+|                |                |"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
-visible_characters = 0
-visible_ratio = 0.0
 
 [node name="LabelTemplate4" type="RichTextLabel" parent="Master" unique_id=1047912440]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -222.0
-offset_top = -77.0
-offset_right = -33.0
-offset_bottom = 28.5
+offset_left = -272.0
+offset_top = 212.0
+offset_right = -39.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "You need [color=gold]Materials[/color] found in the world to craft [color=#26ffde]Gadgets[/color]"
+text = "These icons will also show the [color=#26ffde]Gadgets'[/color] durations and cooldowns."
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
-visible_characters = 0
-visible_ratio = 0.0
 
 [node name="LabelTemplate3" type="RichTextLabel" parent="Master" unique_id=2026839843]
 visible = false

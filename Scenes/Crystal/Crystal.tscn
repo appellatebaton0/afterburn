@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b7aem6nmstmis" path="res://Scenes/Crystal/Crystal.gd" id="1_w7uug"]
 [ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="2_mi723"]
-[ext_resource type="Texture2D" uid="uid://dj5a30xtyxjtw" path="res://Assets/Textures/Crystal.png" id="2_nyiau"]
+[ext_resource type="Texture2D" uid="uid://dj5a30xtyxjtw" path="res://Assets/Textures/Collectables/Crystal.png" id="2_nyiau"]
 [ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/WobbleLine.gd" id="4_66y6y"]
 [ext_resource type="AudioStream" uid="uid://dty7ipavpny0l" path="res://Assets/SFX/CrystalPickup.wav" id="5_i0byj"]
 

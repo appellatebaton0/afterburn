@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dh8hiukqxlsgl" path="res://Scenes/Material/Material.gd" id="1_7rw7k"]
 [ext_resource type="AudioStream" uid="uid://cvsjiaw7gwgne" path="res://Assets/SFX/MaterialPickup.wav" id="2_g052e"]
-[ext_resource type="Texture2D" uid="uid://bwj6s32b1rpcr" path="res://Assets/Textures/Material.svg" id="3_nxrgd"]
+[ext_resource type="Texture2D" uid="uid://bwj6s32b1rpcr" path="res://Assets/Textures/Collectables/Material.svg" id="3_nxrgd"]
 [ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="4_ptyhq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7rw7k"]
@@ -68,7 +68,7 @@ volume_db = 3.0
 bus = &"SFX"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320961128]
-position = Vector2(0, 7.5753584)
+position = Vector2(0, -8.210837)
 texture = ExtResource("3_nxrgd")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=510357535]

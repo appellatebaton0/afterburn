@@ -83,6 +83,9 @@ func paused() -> bool:
 
 func open_pause_menu() -> void:
 	
+	# No pausing whilest in a tutorial.
+	if TutorialOverlay.is_open(): return
+	
 	if _pause_menu_open: return
 	_pause_menu_open = true
 	
@@ -158,7 +161,7 @@ func _process(delta: float) -> void:
 	
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and visible and TutorialOverlay.is_trigger_complete("gameplay"):
+	if event.is_action_pressed("ui_cancel") and visible:
 		if _pause_menu_open:
 			close_pause_menu(false)
 		else:

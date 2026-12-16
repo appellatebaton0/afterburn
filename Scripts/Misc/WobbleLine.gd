@@ -34,7 +34,6 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	
 	if Engine.is_editor_hint():
-		#print("drawing ", get_lightning_line(points))
 		var draw_points := get_lightning_line(points)
 		
 		if draw_points.size() < 2: return

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bttm6sf7itu"
-path="res://.godot/imported/SemiSolid.png-22566f7454d9796711ce799a68906a2e.ctex"
+uid="uid://dsudrd0cptcu7"
+path="res://.godot/imported/Scaffolding.png-9a8edf63f1faff68066a59a022457291.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/Environment/SemiSolid.png"
-dest_files=["res://.godot/imported/SemiSolid.png-22566f7454d9796711ce799a68906a2e.ctex"]
+source_file="res://Assets/Textures/Environment/Scaffolding.png"
+dest_files=["res://.godot/imported/Scaffolding.png-9a8edf63f1faff68066a59a022457291.ctex"]
 
 [params]
 

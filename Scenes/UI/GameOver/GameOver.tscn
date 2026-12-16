@@ -4,7 +4,7 @@
 [ext_resource type="Shader" uid="uid://dn7yowdnrst0k" path="res://Shaders/ScrollingViewport.gdshader" id="2_fdutk"]
 [ext_resource type="PackedScene" uid="uid://cbxjje6rnuup2" path="res://Scenes/UI/GameOver/GadgetIcon/GadgetIcon.tscn" id="3_jho6m"]
 [ext_resource type="FontFile" uid="uid://dtpfejo5d4rl7" path="res://Assets/Fonts/Galactico-Free/Galactico-Basic.otf" id="3_sqo5y"]
-[ext_resource type="Texture2D" uid="uid://bwj6s32b1rpcr" path="res://Assets/Textures/Material.svg" id="4_fdutk"]
+[ext_resource type="Texture2D" uid="uid://bwj6s32b1rpcr" path="res://Assets/Textures/Collectables/Material.svg" id="4_fdutk"]
 
 [sub_resource type="Gradient" id="Gradient_4mdqh"]
 offsets = PackedFloat32Array(0, 0.49367088, 0.5, 1)
