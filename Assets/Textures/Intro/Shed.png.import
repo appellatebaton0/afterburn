@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df4g8ys2hmdcf"
-path="res://.godot/imported/Sparkle.png-794d9cad58df7803fb76644213c99555.ctex"
+uid="uid://dory08i8oelif"
+path="res://.godot/imported/Shed.png-53f6280b6ea283d1ec9dde97193d7548.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/Icons/Sparkle.png"
-dest_files=["res://.godot/imported/Sparkle.png-794d9cad58df7803fb76644213c99555.ctex"]
+source_file="res://Assets/Textures/Intro/Shed.png"
+dest_files=["res://.godot/imported/Shed.png-53f6280b6ea283d1ec9dde97193d7548.ctex"]
 
 [params]
 

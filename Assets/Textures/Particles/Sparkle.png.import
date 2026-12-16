@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1l71d5mb365q"
-path="res://.godot/imported/MarketFinal3.png-62fcf72525f24e4df9390b6d91018a49.ctex"
+uid="uid://df4g8ys2hmdcf"
+path="res://.godot/imported/Sparkle.png-9f3961d28b4c59ba8562ad8bf618feee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/MarketFinal3.png"
-dest_files=["res://.godot/imported/MarketFinal3.png-62fcf72525f24e4df9390b6d91018a49.ctex"]
+source_file="res://Assets/Textures/Particles/Sparkle.png"
+dest_files=["res://.godot/imported/Sparkle.png-9f3961d28b4c59ba8562ad8bf618feee.ctex"]
 
 [params]
 

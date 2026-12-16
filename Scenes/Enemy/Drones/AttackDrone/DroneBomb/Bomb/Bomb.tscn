@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://byo8k0yrse30k"]
 
 [ext_resource type="Script" uid="uid://bidm7mx7m7i3x" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBomb/Bomb/Bomb.gd" id="1_rpocj"]
-[ext_resource type="Texture2D" uid="uid://c5cg2dv7xf6il" path="res://Assets/Textures/Bomb.png" id="2_e02qa"]
-[ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Icons/Sparkle.png" id="3_vmgfx"]
-[ext_resource type="Texture2D" uid="uid://ds6lfouxai4p3" path="res://Assets/Textures/ExplosionParticle.png" id="4_nx7hh"]
+[ext_resource type="Texture2D" uid="uid://b8jnteqnugxmn" path="res://Assets/Textures/BombNew.png" id="2_k4sec"]
+[ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Particles/Sparkle.png" id="3_vmgfx"]
+[ext_resource type="Texture2D" uid="uid://ds6lfouxai4p3" path="res://Assets/Textures/Particles/ExplosionParticle.png" id="4_nx7hh"]
 [ext_resource type="AudioStream" uid="uid://lkhe5gnp51pv" path="res://Assets/SFX/Explosion1.wav" id="5_k4sec"]
 [ext_resource type="AudioStream" uid="uid://by0kufxex2opl" path="res://Assets/SFX/Explosion2.wav" id="6_x3cr1"]
 
@@ -133,7 +133,7 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_eeywy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=905483518]
-texture = ExtResource("2_e02qa")
+texture = ExtResource("2_k4sec")
 
 [node name="Fuse" type="GPUParticles2D" parent="." unique_id=1641827863]
 position = Vector2(87, -114)

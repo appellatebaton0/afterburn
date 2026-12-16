@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2fc1wvtj3ski"
-path="res://.godot/imported/MarketFinal2.png-76c96b325474656e6e2d862f8c8e98bf.ctex"
+uid="uid://ds6lfouxai4p3"
+path="res://.godot/imported/ExplosionParticle.png-6c38c217831e9019d921c9712fabd2a6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/MarketFinal2.png"
-dest_files=["res://.godot/imported/MarketFinal2.png-76c96b325474656e6e2d862f8c8e98bf.ctex"]
+source_file="res://Assets/Textures/Particles/ExplosionParticle.png"
+dest_files=["res://.godot/imported/ExplosionParticle.png-6c38c217831e9019d921c9712fabd2a6.ctex"]
 
 [params]
 

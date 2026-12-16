@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://58voafo0wl7w" path="res://Scenes/UI/TransitionManager/TransitionManager.gd" id="1_2k8sm"]
 [ext_resource type="Shader" uid="uid://b8wbspk7wdgvp" path="res://Shaders/LineTransition.gdshader" id="2_wdnkq"]
-[ext_resource type="VideoStream" uid="uid://cb0b5a2pxolab" path="res://Assets/Textures/Intro/BPA_intro_mainanimation.ogv" id="3_fmlkm"]
+[ext_resource type="VideoStream" uid="uid://cb0b5a2pxolab" path="res://Assets/Textures/Intro/IntroCutscene.ogv" id="3_fmlkm"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_fmlkm"]
 frequency = 1.0
