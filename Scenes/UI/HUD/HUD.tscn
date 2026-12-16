@@ -92,6 +92,15 @@ NodePath("Master/LabelTemplate4"): Dictionary[String, Variant]({
 })
 })])
 
+[node name="CanvasModulate" type="ColorRect" parent="." unique_id=807832139]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.41960785, 0.62352943, 1, 0.050980393)
+
 [node name="HUD" type="MarginContainer" parent="." unique_id=1375459312]
 anchors_preset = 15
 anchor_right = 1.0

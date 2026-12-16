@@ -30,8 +30,6 @@ const TWEEN_LENGTH := 0.2
 var _tweens :Dictionary[Node, Tween] = {}
 func _reset_tween(for_node :Node) -> Tween:
 	
-	print("reset tween for ", for_node.name)
-	
 	var _tween :Tween
 	
 	if _tweens.has(for_node):

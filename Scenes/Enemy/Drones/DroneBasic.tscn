@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bp0pnbrev0wpj"]
 
 [ext_resource type="Script" uid="uid://c7jvr7ejjfl5" path="res://Scenes/Enemy/Drones/Drone.gd" id="1_e687l"]
+[ext_resource type="Texture2D" uid="uid://bum8d8m2m45if" path="res://Assets/Textures/Drone4.png" id="2_bqa35"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t273c"]
 size = Vector2(596, 248)
@@ -28,6 +29,7 @@ shape = SubResource("RectangleShape2D_t273c")
 one_way_collision = true
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1154165542]
+visible = false
 texture_repeat = 3
 texture = SubResource("GradientTexture2D_62msg")
 polygon = PackedVector2Array(298, -128, 298, 128, -298, 128, -298, -128)
@@ -41,3 +43,5 @@ collision_mask = 2
 shape = SubResource("RectangleShape2D_qwukf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1919490790]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_bqa35")
