@@ -74,6 +74,9 @@ func _process(delta: float) -> void:
 	# Particle togglin'
 	particles.emitting = _state == State.STILL
 	
+	# Push out of any obstacles we happen to spawn inside.
+	check_obstacle_overlap()
+	
 	# State machine!
 	match _state:
 		State.STILL:
@@ -131,6 +134,30 @@ func collect() -> void:
 	player.play()
 	
 	_sprite.hide() # Hides, for reuse later.
+
+const OBSTACLE_MARGIN := 500.0
+
+## Checks if this crystal is too close to any obstacles, and
+## pushes it away from them if so.
+func check_obstacle_overlap() -> void:
+	
+	# Figure out the closest obstacle's distance to this crystal.
+	var closest :Obstacle = null
+	var distance := INF
+	
+	for obstacle :Obstacle in get_tree().get_nodes_in_group("Obstacle"):
+		
+		var this_dist := obstacle.global_position.distance_to(global_position)
+		
+		if closest == null or this_dist < distance:
+			closest = obstacle
+			distance = this_dist
+	
+	# If that distance is too short, push out until it's acceptable.
+	if distance < OBSTACLE_MARGIN:
+		var dir := global_position.x - closest.global_position.x
+		
+		global_position.x += sign(dir) * (OBSTACLE_MARGIN * abs(dir))
 
 # Can't despawn Crystals that are going to be collected in the future.
 func can_despawn() -> bool:

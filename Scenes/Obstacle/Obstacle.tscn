@@ -107,7 +107,7 @@ streams_count = 2
 stream_0/stream = ExtResource("6_s84r8")
 stream_1/stream = ExtResource("7_yqjma")
 
-[node name="Obstacle" type="RigidBody2D" unique_id=924494950]
+[node name="Obstacle" type="RigidBody2D" unique_id=924494950 groups=["Obstacle"]]
 collision_layer = 4
 collision_mask = 9
 mass = 1.39

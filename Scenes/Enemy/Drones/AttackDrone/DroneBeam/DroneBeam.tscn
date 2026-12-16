@@ -2,7 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://bp0pnbrev0wpj" path="res://Scenes/Enemy/Drones/DroneBasic.tscn" id="1_g8rld"]
 [ext_resource type="Script" uid="uid://yupa1x07lg0r" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBeam/DroneBeam.gd" id="2_snrnc"]
+[ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/WobbleLine.gd" id="3_oauh1"]
 [ext_resource type="Texture2D" uid="uid://ccpl13xgsbp2p" path="res://Assets/Textures/Drone3.png" id="3_snrnc"]
+
+[sub_resource type="Gradient" id="Gradient_v4lxm"]
+offsets = PackedFloat32Array(0.004132231, 0.10330579, 0.29338843, 0.607438)
+colors = PackedColorArray(1, 0.96933335, 0.96, 1, 1, 0.37133336, 0.18, 1, 1, 0.37133336, 0.18, 0.8613861, 1, 0.37133336, 0.18, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s84r8"]
+gradient = SubResource("Gradient_v4lxm")
+height = 128
+fill_to = Vector2(0, 1)
+repeat = 1
 
 [sub_resource type="Gradient" id="Gradient_efl7r"]
 offsets = PackedFloat32Array(0, 0.6566667)
@@ -13,7 +24,7 @@ gradient = SubResource("Gradient_efl7r")
 width = 255
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jy5cg"]
-size = Vector2(10600, 95)
+size = Vector2(10309, 95)
 
 [node name="DroneBeam" unique_id=1146437936 node_paths=PackedStringArray("warning") instance=ExtResource("1_g8rld")]
 script = ExtResource("2_snrnc")
@@ -25,16 +36,25 @@ speed = Vector2(-3000, 10)
 frequency = 0.0
 
 [node name="Beam" type="Polygon2D" parent="." index="0" unique_id=1819006696]
-visible = false
+texture_repeat = 3
 position = Vector2(2, 0)
-scale = Vector2(1.029151, 1)
-polygon = PackedVector2Array(0, 62, 0, -62, -10600, -62, -10600, 62)
+texture = SubResource("GradientTexture2D_s84r8")
+polygon = PackedVector2Array(0, 62, 0, -62, -10308, -62.000008, -10600, 0.9202118, -10312, 62.000015)
+
+[node name="WobbleLine" type="Line2D" parent="Beam" index="0" unique_id=1897110426]
+show_behind_parent = true
+points = PackedVector2Array(-10600.972, 0, -289.559, 0)
+default_color = Color(0.9490196, 0.5647059, 0.44705883, 1)
+script = ExtResource("3_oauh1")
+subdivisions = 6
+speed = 10.0
+magnitude = 60.0
+metadata/_custom_type_script = "uid://drayyphn7t0ae"
 
 [node name="CollisionShape2D2" parent="." index="1" unique_id=77327987]
 position = Vector2(0, 127)
 
 [node name="Polygon2D" parent="." index="2" unique_id=1154165542]
-visible = false
 position = Vector2(0, 127)
 texture = SubResource("GradientTexture2D_n5q56")
 
@@ -42,7 +62,7 @@ texture = SubResource("GradientTexture2D_n5q56")
 position = Vector2(-406, 120)
 
 [node name="BeamCollider" type="CollisionShape2D" parent="Hurtbox" index="1" unique_id=844730355]
-position = Vector2(-5187, 0)
+position = Vector2(-5041.5, -117)
 shape = SubResource("RectangleShape2D_jy5cg")
 disabled = true
 
@@ -51,7 +71,7 @@ position = Vector2(0, 96)
 texture = ExtResource("3_snrnc")
 flip_h = true
 
-[node name="Warning2" type="RichTextLabel" parent="." index="6" unique_id=1589777851]
+[node name="Warning2" type="RichTextLabel" parent="." index="5" unique_id=1589777851]
 offset_left = -1844.0
 offset_top = -419.0
 offset_right = -1344.0

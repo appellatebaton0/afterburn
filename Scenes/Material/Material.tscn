@@ -52,7 +52,7 @@ scale_curve = SubResource("CurveTexture_i0byj")
 color_ramp = SubResource("GradientTexture1D_hccyr")
 alpha_curve = SubResource("CurveTexture_mi723")
 
-[node name="MaterialPile" type="Area2D" unique_id=1154223182]
+[node name="Material" type="Area2D" unique_id=1154223182]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_7rw7k")
@@ -68,7 +68,7 @@ volume_db = 3.0
 bus = &"SFX"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1320961128]
-position = Vector2(0, -8.210837)
+position = Vector2(0, -2.7969196)
 texture = ExtResource("3_nxrgd")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=510357535]

@@ -167,7 +167,7 @@ func get_target_zoom() -> Vector2:
 	## Hard-coded zoom for when the target is disabled
 	## (ie, the very start of the game whilest it's loaded).
 	if target.process_mode == PROCESS_MODE_DISABLED:
-		return Vector2.ONE * 0.5
+		return Vector2.ONE * 0.4
 	
 	# Don't update the zoom if the tree is paused.
 	if get_tree().paused:
@@ -210,7 +210,7 @@ func get_screen_offset(delta :float) -> Vector2:
 	## Hard-coded screen offset for when the target is disabled
 	## (ie, the very start of the game whilest it's loaded).
 	if target.process_mode == PROCESS_MODE_DISABLED:
-		_offset = get_camera_rect(self).size / Vector2(2. ,-2.) + Vector2(190., 420.)
+		_offset = get_camera_rect(self).size / Vector2(2. ,-2.) + Vector2(270., 420.)
 		return _offset
 		
 	var to_offset :Vector2

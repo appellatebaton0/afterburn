@@ -47,8 +47,6 @@ func renew_tween(leave_dead := false) -> Tween:
 ## awaited to run code when the transition is completely faded out.
 func transition(type :Type = Type.LINE, await_scene_change := true, out_time := 0.35, in_time := 0.55):
 	
-	print("asked transition")
-	
 	if not is_node_ready():
 		await ready
 	
@@ -92,26 +90,27 @@ func transition(type :Type = Type.LINE, await_scene_change := true, out_time := 
 			_tween.tween_callback(line_backdrop.hide)
 		Type.INTRO: # Do the intro transition.
 			
-			print("playing intro.")
-			
 			intro_backdrop.color.a = 0.0
 			
 			## Start.
 			_tween.tween_callback(intro_player.play)
-			_tween.tween_await(get_tree().create_timer(0.05).timeout)
+			_tween.tween_interval(0.05)
 			_tween.tween_callback(intro_backdrop.show)
 			_tween.parallel().tween_property(intro_backdrop, "color:a", 1.0, 0.1)
+			
+			_tween.tween_interval(1.8)
 			_tween.tween_callback(transition_out.emit)
 			
+			if await_scene_change:
+				_tween.tween_await(get_tree().scene_changed)
+				_tween.tween_await(get_tree().current_scene.ready)
+			
 			## Finish & cleanup.
-			_tween.tween_await(get_tree().create_timer(2.8).timeout)
-			#_tween.tween_await(get_tree().create_timer(0.05).timeout)
-			#_tween.tween_await(get_tree().create_timer(10.0).timeout)
+			_tween.tween_interval(0.8)
 			_tween.tween_callback(intro_backdrop.hide)
 	
 	_tween.tween_callback(overlay_toggle.hide)
 	_tween.tween_callback(transition_finished.emit)
-	_tween.tween_callback(func(): print("Finished!"))
 	
 	await transition_out
 

@@ -51,6 +51,23 @@ corner_detail = 1
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_xf4i5"]
 gradient = SubResource("Gradient_jvg6e")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xf4i5"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.14509805, 0.18431373, 0.2901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.09019608, 0.12156863, 0.1882353, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xf4i5"]
 shader = ExtResource("6_g3ad5")
 shader_parameter/lod = 1.50000007125
@@ -186,14 +203,15 @@ texture = SubResource("GradientTexture2D_xf4i5")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="Materials" type="VBoxContainer" parent="HUD" unique_id=2055440748]
+[node name="PanelContainer2" type="PanelContainer" parent="HUD" unique_id=1866552512]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_xf4i5")
 
-[node name="MaterialCounter" parent="HUD/Materials" unique_id=1456381718 instance=ExtResource("3_e5u8r")]
+[node name="MaterialCounter" parent="HUD/PanelContainer2" unique_id=1456381718 instance=ExtResource("3_e5u8r")]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 2
 
 [node name="DistanceTracker" parent="HUD" unique_id=1340458685 instance=ExtResource("5_w2wgr")]
 layout_mode = 2

@@ -17,6 +17,8 @@ class_name AttackDrone extends Drone
 
 @onready var _timer :Timer = make_timer()
 
+var _attacking :bool = false
+
 func make_timer() -> Timer:
 	var new = Timer.new()
 	new.one_shot = true
@@ -53,6 +55,7 @@ func fire() -> void:
 	
 	# Do the actual attack.
 	on_attack_start()
+	_attacking = true
 	
 	# Wait for [end_offset] seconds.
 	_timer.start(end_offset)
@@ -60,6 +63,7 @@ func fire() -> void:
 	
 	# Clean up the attack.
 	on_attack_end()
+	_attacking = false
 
 @abstract func on_attack_start() -> void
 @abstract func on_attack_end() -> void

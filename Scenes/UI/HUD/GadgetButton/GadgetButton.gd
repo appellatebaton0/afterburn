@@ -7,6 +7,7 @@ signal activated
 @export var particles :Array[GPUParticles2D]
 @onready var icon_rect := $Icon
 @onready var overlay   := $Overlay
+@onready var index_lab := $Label
 
 @export var index := 0 ## The index in GameState's equipped gadgets this is for.
 
@@ -20,12 +21,14 @@ func update_display() -> void:
 		return
 	
 	icon_rect.texture = _gadget.texture
-
+	
 func _ready() -> void:
 	
 	if Engine.is_editor_hint(): return
 	
 	overlay.material = overlay.material.duplicate(true)
+	
+	index_lab.text = str(index + 1)
 
 func _pressed() -> void:
 	

@@ -136,9 +136,6 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
 gradient = SubResource("Gradient_x5sp8")
 width = 48
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nfd2q"]
-load_path = "res://.godot/imported/Screenshot 2026-12-16 at 1.39.08 PM.png-b636bf50cd0ec1747058a045024ff0b4.ctex"
-
 [node name="World" type="Node2D" unique_id=1091153653 groups=["World"]]
 script = ExtResource("1_5jr8x")
 
@@ -326,10 +323,3 @@ explosion_delay = 5.3
 stream = ExtResource("15_0phyg")
 autoplay = true
 bus = &"SFX"
-
-[node name="Screenshot20261216At1_39_08Pm" type="Sprite2D" parent="." unique_id=1077685574]
-visible = false
-z_index = 1
-position = Vector2(-1733.9996, -526)
-scale = Vector2(0.8643486, 0.8643485)
-texture = SubResource("CompressedTexture2D_nfd2q")

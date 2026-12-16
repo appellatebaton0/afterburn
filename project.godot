@@ -51,6 +51,7 @@ Enemy=""
 World=""
 Crystal="A crystal the player can collect."
 SemiSolid="A semisolid the player can stand on or fall through"
+Obstacle=""
 
 [gui]
 

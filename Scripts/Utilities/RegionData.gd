@@ -13,6 +13,8 @@ var backdrop_bag :Bag
 
 ## The colors used in the region's sky gradient.
 @export var sky_colors :PackedColorArray
+## The tint applied to the clouds in this region.
+@export var cloud_tint :Color
 
 func _init() -> void:
 	call_deferred("_ready")
