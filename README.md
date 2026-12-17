@@ -14,7 +14,6 @@ Made for [BPA's V03 Virtual Game Development Competion](https://bpa.org/competit
 2. Download the build for your platform.
 
     <img src="Assets/Screenshots/Builds.png">
-    Note: The Mac build must be unzipped to run.
 3. Run the downloaded file to play the game!
 
 ## Controls
