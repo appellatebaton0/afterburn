@@ -18,7 +18,7 @@ const REGION_BUFFER := 3000.0
 const BACKDROP_SCALAR := 4.0
 
 # How long a region is.
-const REGION_WIDTH := 100.0 * Utils.UNITS_PER_METER # 500m.
+const REGION_WIDTH := 500.0 * Utils.UNITS_PER_METER # 500m.
 
 # - Preloads & Paths - #
 const REGION_PATH    := "res://Assets/Resources/Regions/"
