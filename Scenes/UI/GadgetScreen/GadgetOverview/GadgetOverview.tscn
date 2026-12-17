@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://ddaolxxbxpocp" path="res://Scenes/UI/GadgetScreen/GadgetOverview/GadgetOverview.gd" id="1_ongww"]
 [ext_resource type="FontFile" uid="uid://cy6nrpl2ys8ek" path="res://Assets/Fonts/squares-bold/Squares Bold Free.otf" id="2_4nqhs"]
 [ext_resource type="PackedScene" uid="uid://b1w14675xi5b1" path="res://Scenes/UI/Dial/Dial.tscn" id="2_t7g7m"]
-[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="3_2bh3s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjrft"]
 content_margin_left = 40.0
@@ -66,7 +65,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kjrft")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 100)
 layout_mode = 2
-texture = ExtResource("3_2bh3s")
 expand_mode = 1
 stretch_mode = 5
 
@@ -144,7 +142,7 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
-text = "Not Enough Materials ([img=20x20]res://Assets/Textures/icon.svg[/img] 15)"
+text = "Not Enough Materials ([img=20x20]res://Assets/Textures/Collectables/Material.svg[/img] 15)"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1

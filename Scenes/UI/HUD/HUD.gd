@@ -84,7 +84,7 @@ func paused() -> bool:
 func open_pause_menu() -> void:
 	
 	# No pausing whilest in a tutorial.
-	if TutorialOverlay.is_open(): return
+	if TutorialOverlay.is_open() or not TutorialOverlay.is_trigger_complete("gameplay"): return
 	
 	if _pause_menu_open: return
 	_pause_menu_open = true

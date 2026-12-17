@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dxd37obt0obqm" path="res://Scenes/UI/GadgetEntry/GadgetEntry.gd" id="1_edv1u"]
 [ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="1_kh4sn"]
 [ext_resource type="FontFile" uid="uid://cy6nrpl2ys8ek" path="res://Assets/Fonts/squares-bold/Squares Bold Free.otf" id="2_l01um"]
-[ext_resource type="Texture2D" uid="uid://mcf78rpo7l60" path="res://Assets/Textures/icon.svg" id="2_t1pah"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioi65"]
 bg_color = Color(0.39607844, 0.42745098, 0.54901963, 1)
@@ -118,7 +117,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(35, 30)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_t1pah")
 expand_mode = 1
 stretch_mode = 5
 
@@ -154,8 +152,8 @@ size_flags_vertical = 4
 mouse_filter = 2
 use_material_count = false
 texture_size = 20
-digits = 1
-font_size = 14
+digits = 4
+font_size = 20
 
 [node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=896493525]
 layout_mode = 2

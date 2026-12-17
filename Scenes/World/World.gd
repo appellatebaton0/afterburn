@@ -18,7 +18,7 @@ const REGION_BUFFER := 3000.0
 const BACKDROP_SCALAR := 4.0
 
 # How long a region is.
-const REGION_WIDTH := 100.0 * Utils.UNITS_PER_METER # 500m.
+const REGION_WIDTH := 500.0 * Utils.UNITS_PER_METER # 500m.
 
 # - Preloads & Paths - #
 const REGION_PATH    := "res://Assets/Resources/Regions/"
@@ -326,7 +326,7 @@ static func load_region_set() -> Array[RegionData]:
 			if not dir.current_is_dir():
 				
 				# Load the file.
-				var file = load(REGION_PATH + file_name)
+				var file = load(REGION_PATH + file_name.replace(".remap", ""))
 				
 				# If it's a region, add it to the list.
 				if file is RegionData:
@@ -357,9 +357,9 @@ static func load_spawn_queues() -> Array[SpawnQueue]:
 			if dir.current_is_dir(): continue
 			
 			# Make sure it's a Resource.
-			if not file_name.ends_with(".tres"): continue
+			if not file_name.contains(".tres"): continue
 			
-			var file :Resource = load(QUEUE_PATH + file_name)
+			var file :Resource = load(QUEUE_PATH + file_name.replace(".remap", ""))
 			
 			if file is SpawnQueue:
 				queues.append(file)

@@ -155,6 +155,8 @@ func transition(to:Variant, ...args:Array) -> void:
 	
 	## Make sure [member to] is a PlayerState object.
 	
+	if to == null: return
+	
 	# No becoming undead.
 	if _current_state is DeadPlayerState:
 		return

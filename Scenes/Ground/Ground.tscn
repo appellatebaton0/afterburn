@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2meij2sjw7ii"]
 
 [ext_resource type="Script" uid="uid://cqfg8qy5hhlvo" path="res://Scenes/Ground/Ground.gd" id="1_esovo"]
-[ext_resource type="Texture2D" uid="uid://cn67g5va44tlh" path="res://Assets/Textures/FloorFinal.png" id="2_3r2ds"]
+[ext_resource type="Texture2D" uid="uid://cn67g5va44tlh" path="res://Assets/Textures/Ground.png" id="2_3r2ds"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3r2ds"]
 size = Vector2(4202.6, 2400)
@@ -15,6 +15,7 @@ width = 4202.6
 [node name="Polygon" type="Polygon2D" parent="." unique_id=1544237928]
 texture_repeat = 2
 texture = ExtResource("2_3r2ds")
+texture_scale = Vector2(0.1, 0.1)
 polygon = PackedVector2Array(0, 0, 4202.6, 0, 4202.6, 2400, 0, 2400)
 
 [node name="Label2" type="Label" parent="Polygon" unique_id=1719235392]
