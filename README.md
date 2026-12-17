@@ -10,10 +10,10 @@ Made for [BPA's V03 Virtual Game Development Competion](https://bpa.org/competit
 
 1. Click on the most recent release displayed in the top right.
 
-    <img src="Assets/Screenshots/Releases.png" width=50%>
+    <a href="https://github.com/appellatebaton0/afterburn/releases/tag/v1.0.1"><img src="Assets/Screenshots/Releases.png href="" width=50%><a>
 2. Download the build for your platform.
 
-    <img src="Assets/Screenshots/Builds.png">
+    <a href="https://github.com/appellatebaton0/afterburn/releases/tag/v1.0.1"><img src="Assets/Screenshots/Builds.png"><a>
 3. Run the downloaded file to play the game!
 
 ## Controls
