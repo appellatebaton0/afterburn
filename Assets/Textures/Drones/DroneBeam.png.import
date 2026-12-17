@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bum8d8m2m45if"
-path="res://.godot/imported/Drone4.png-88e90ab29e225e1d700ae0baaf5ab9cd.ctex"
+uid="uid://ccpl13xgsbp2p"
+path="res://.godot/imported/DroneBeam.png-9644ce56057c68a5cb7a500cc06f7165.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/Drone4.png"
-dest_files=["res://.godot/imported/Drone4.png-88e90ab29e225e1d700ae0baaf5ab9cd.ctex"]
+source_file="res://Assets/Textures/Drones/DroneBeam.png"
+dest_files=["res://.godot/imported/DroneBeam.png-9644ce56057c68a5cb7a500cc06f7165.ctex"]
 
 [params]
 

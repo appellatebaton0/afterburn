@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bp0pnbrev0wpj"]
 
 [ext_resource type="Script" uid="uid://c7jvr7ejjfl5" path="res://Scenes/Enemy/Drones/Drone.gd" id="1_e687l"]
-[ext_resource type="Texture2D" uid="uid://bum8d8m2m45if" path="res://Assets/Textures/Drone4.png" id="2_bqa35"]
+[ext_resource type="Texture2D" uid="uid://bum8d8m2m45if" path="res://Assets/Textures/Drones/Drone.png" id="2_bqa35"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t273c"]
 size = Vector2(596, 248)

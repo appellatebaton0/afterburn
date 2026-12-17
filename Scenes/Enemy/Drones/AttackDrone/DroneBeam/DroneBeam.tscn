@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bp0pnbrev0wpj" path="res://Scenes/Enemy/Drones/DroneBasic.tscn" id="1_g8rld"]
 [ext_resource type="Script" uid="uid://yupa1x07lg0r" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBeam/DroneBeam.gd" id="2_snrnc"]
 [ext_resource type="Script" uid="uid://drayyphn7t0ae" path="res://Scripts/Misc/WobbleLine.gd" id="3_oauh1"]
-[ext_resource type="Texture2D" uid="uid://ccpl13xgsbp2p" path="res://Assets/Textures/Drone3.png" id="3_snrnc"]
+[ext_resource type="Texture2D" uid="uid://ccpl13xgsbp2p" path="res://Assets/Textures/Drones/DroneBeam.png" id="3_snrnc"]
 
 [sub_resource type="Gradient" id="Gradient_v4lxm"]
 offsets = PackedFloat32Array(0.004132231, 0.10330579, 0.29338843, 0.607438)
