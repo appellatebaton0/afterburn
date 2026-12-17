@@ -1,9 +1,9 @@
 class_name MainMenu extends Control
 ## The main menu for the game.
 
-@onready var button_box :VBoxContainer = $MarginContainer/VBoxContainer
+@onready var button_box :HBoxContainer = $MarginContainer/VBoxContainer
 @onready var start_button      :Button = $MarginContainer/VBoxContainer/Start
-@onready var replay_button     :Button = $MarginContainer/VBoxContainer/Start/Replay
+@onready var replay_button     :Button = $MarginContainer/VBoxContainer/Replay
 @onready var settings_button   :Button = $MarginContainer/VBoxContainer/Settings
 @onready var gadgets_button    :Button = $MarginContainer/VBoxContainer/Gadgets
 @onready var quit_button       :Button = $MarginContainer/VBoxContainer/Quit
@@ -28,13 +28,14 @@ func _ready() -> void:
 	
 	replay_button.visible = TutorialOverlay.is_trigger_complete("gameplay")
 	replay_button.pressed.connect(TutorialOverlay.detrigger.bind("gameplay"))
-	replay_button.pressed.connect(GameState.start_run)
+	replay_button.pressed.connect(GameState.start_run.bind(TransitionManager.Type.INTRO))
 	
 	highscore_lab.text = Utils.to_meters_string(GameState.distance_highscore)
 	
-	for button :Button in [start_button, quit_button, settings_button, gadgets_button]:
-		button.mouse_entered.connect(_update_tween)
-		button.mouse_exited.connect(_update_tween)
+	for control in button_box.get_children():
+		if control is Button: 
+			control.mouse_entered.connect(_update_tween)
+			control.mouse_exited.connect(_update_tween)
 
 func _update_tween() -> void:
 	
@@ -42,7 +43,7 @@ func _update_tween() -> void:
 	
 	for control in button_box.get_children():
 		if control is Button: 
-			_tween.tween_property(control, "offset_transform_position:x", -30.0 if control.is_hovered() else 0.0, 0.1)
+			_tween.tween_property(control, "offset_transform_position:y", -10.0 if control.is_hovered() else 0.0, 0.1)
 
 ## Quit out of the game.
 func _quit() -> void:

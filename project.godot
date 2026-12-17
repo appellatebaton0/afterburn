@@ -13,7 +13,7 @@ config_version=5
 config/name="afterburn"
 run/main_scene="uid://bcpoyo07f1jsw"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://Assets/icon.svg"
+config/icon="uid://c8l3n2jkmr3ls"
 
 [audio]
 

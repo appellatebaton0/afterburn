@@ -37,6 +37,8 @@ spread = 15.0
 initial_velocity_min = 10.309999
 initial_velocity_max = 24.49
 gravity = Vector3(0, -2, 0)
+scale_min = 0.59999996
+scale_max = 0.7
 scale_curve = SubResource("CurveTexture_gwdte")
 alpha_curve = SubResource("CurveTexture_ehq06")
 
@@ -99,11 +101,11 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0.23921569, 0.9372549, 1, 1)
 theme_override_fonts/font = ExtResource("2_7rqq1")
-theme_override_font_sizes/font_size = 66
+theme_override_font_sizes/font_size = 53
 text = "AFTERburn"
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="MarginContainer2/HBoxContainer/Label" unique_id=1561405933]
-position = Vector2(253, 38)
+position = Vector2(204, 35)
 amount = 18
 texture = SubResource("GradientTexture2D_xf4i5")
 lifetime = 2.0
@@ -129,42 +131,30 @@ text = "0000m"
 horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1221195306]
+custom_minimum_size = Vector2(0, 78)
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -77.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 45
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 45
-theme_override_constants/margin_bottom = 100
+grow_vertical = 0
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=563891568]
+[node name="VBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=542873134]
 layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-theme_override_constants/separation = 10
+size_flags_vertical = 4
+theme_override_constants/separation = 31
 
-[node name="Start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=307033465]
-custom_minimum_size = Vector2(270, 50)
+[node name="Replay" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2033925928]
+custom_minimum_size = Vector2(40, 50)
 layout_mode = 2
 offset_transform_enabled = true
-focus_mode = 0
-theme_override_font_sizes/font_size = 24
-text = "Start"
-
-[node name="Replay" type="Button" parent="MarginContainer/VBoxContainer/Start" unique_id=2033925928]
-custom_minimum_size = Vector2(40, 50)
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -325.0
-offset_right = -285.0
-grow_horizontal = 0
-grow_vertical = 2
+offset_transform_position = Vector2(0, -4.385)
 tooltip_text = "Click to replay the tutorial."
 focus_mode = 0
 theme_override_constants/icon_max_width = 27
@@ -173,28 +163,37 @@ icon = ExtResource("2_ehq06")
 icon_alignment = 1
 expand_icon = true
 
-[node name="Gadgets" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1840372867]
-custom_minimum_size = Vector2(270, 50)
+[node name="Start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=307033465]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 3
+offset_transform_enabled = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 24
+text = "Start"
+
+[node name="Gadgets" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1840372867]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
 offset_transform_enabled = true
 focus_mode = 0
 theme_override_font_sizes/font_size = 24
 text = "Gadgets"
 
 [node name="Settings" type="Button" parent="MarginContainer/VBoxContainer" unique_id=59237830]
-custom_minimum_size = Vector2(270, 50)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 3
 offset_transform_enabled = true
 focus_mode = 0
 theme_override_font_sizes/font_size = 24
 text = "Settings"
 
 [node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=885925586]
-custom_minimum_size = Vector2(270, 50)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 3
 offset_transform_enabled = true
 focus_mode = 0
 theme_override_font_sizes/font_size = 24

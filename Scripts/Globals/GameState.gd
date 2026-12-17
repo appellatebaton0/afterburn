@@ -337,14 +337,14 @@ func create_gadgets() -> Array[Gadget]:
 			if !dir.current_is_dir():
 				
 				## Make sure it's actually a Resource.
-				if not file_name.ends_with(".tres"):
+				if not file_name.contains(".tres"):
 					file_name = dir.get_next()
 					continue
 				
 				## Load an instance of this gadget, and add it to the list.
 				
 				# Load the gadget.
-				var gadget :Resource = load(GADGET_PATH + file_name)
+				var gadget :Resource = load(GADGET_PATH + file_name.replace(".remap", ""))
 				
 				# Only add to the list if this is a Gadget.
 				if gadget is Gadget: gadgets.append(gadget)
