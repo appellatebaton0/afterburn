@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dh54c3cm3jgqa" path="res://Scenes/UI/HUD/GadgetButton/GadgetButton.gd" id="1_wx0du"]
 [ext_resource type="Texture2D" uid="uid://b3w4vqvboyjwb" path="res://Assets/Textures/GadgetIcons/Geomagnet.png" id="2_5gtjq"]
 [ext_resource type="Shader" uid="uid://qlldyokdc3hh" path="res://Shaders/WaveProgress.gdshader" id="3_ibs17"]
-[ext_resource type="FontFile" uid="uid://cy6nrpl2ys8ek" path="res://Assets/Fonts/squares-bold/Squares Bold Free.otf" id="4_t7pd1"]
+[ext_resource type="FontFile" uid="uid://cy6nrpl2ys8ek" path="res://Assets/Fonts/Squares Bold Free.otf" id="4_t7pd1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u3yje"]
 content_margin_left = 6.0

@@ -1,8 +1,8 @@
 class_name PlatformingPlayerState extends PlayerState
 ## The [Player]'s default state, with the normal running & jumping.
 
-const JUMP_SFX := preload("res://Assets/SFX/SkateboardJump.wav")
-const LAND_SFX := preload("res://Assets/SFX/SkateboardLand.wav")
+const JUMP_SFX := preload("res://Assets/SFX/Skateboard/SkateboardJump.wav")
+const LAND_SFX := preload("res://Assets/SFX/Skateboard/SkateboardLand.wav")
 
 #region ## -- SETTINGS -- ##
 

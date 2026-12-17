@@ -1,9 +1,9 @@
 class_name GameOverScreen extends CanvasLayer
 
 const HITS :Array[AudioStream] = [
-	preload("res://Assets/SFX/OrchestraHit1.wav"), 
-	preload("res://Assets/SFX/OrchestraHit2.wav"), 
-	preload("res://Assets/SFX/OrchestraHit3.wav"), 
+	preload("res://Assets/SFX/UI/OrchestraHit1.wav"), 
+	preload("res://Assets/SFX/UI/OrchestraHit2.wav"), 
+	preload("res://Assets/SFX/UI/OrchestraHit3.wav"), 
 	]
 
 ## - Define Control Nodes -

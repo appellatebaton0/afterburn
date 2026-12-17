@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bcpoyo07f1jsw"]
 
 [ext_resource type="Script" uid="uid://8ea16ln07r8r" path="res://Scenes/UI/MainMenu/MainMenu.gd" id="1_les83"]
-[ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbm/icbmss20.ttf" id="2_7rqq1"]
+[ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbmss20.ttf" id="2_7rqq1"]
 [ext_resource type="Texture2D" uid="uid://rewpjhyhawqs" path="res://Assets/Textures/Icons/Replay.svg" id="2_ehq06"]
 [ext_resource type="VideoStream" uid="uid://cabptl5nefhb8" path="res://Assets/Textures/Intro/IntroLoop.ogv" id="2_gwdte"]
 

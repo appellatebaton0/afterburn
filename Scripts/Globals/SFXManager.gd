@@ -2,8 +2,8 @@ extends Node
 ## A simple object-pool manager for the universal sfx, like
 ## clicking buttons.
 
-const BUTTON_DOWN := preload("res://Assets/SFX/ButtonDown.wav")
-const BUTTON_UP := preload("res://Assets/SFX/ButtonUp.wav")
+const BUTTON_DOWN := preload("res://Assets/SFX/UI/ButtonDown.wav")
+const BUTTON_UP := preload("res://Assets/SFX/UI/ButtonUp.wav")
 
 var _players :Array[AudioStreamPlayer]
 

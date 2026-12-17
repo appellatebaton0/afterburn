@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cefajo478k1oy"]
 
 [ext_resource type="Script" uid="uid://bpoibhhpbclik" path="res://Scenes/Enemy/Robot/Robot.gd" id="1_nhfx0"]
-[ext_resource type="Texture2D" uid="uid://3vhpiykfgtdk" path="res://Assets/Textures/Robot.png" id="2_lfima"]
+[ext_resource type="Texture2D" uid="uid://3vhpiykfgtdk" path="res://Assets/Textures/Enemies/Robot.png" id="2_lfima"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eeywy"]
 size = Vector2(486, 1024)

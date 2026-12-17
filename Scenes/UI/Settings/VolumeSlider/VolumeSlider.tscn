@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8kc2wnmqhfm5"]
 
 [ext_resource type="Script" uid="uid://0uiidp6qnv6p" path="res://Scenes/UI/Settings/VolumeSlider/VolumeSlider.gd" id="1_6cwpl"]
-[ext_resource type="AudioStream" uid="uid://c108n6t2lgy64" path="res://Assets/SFX/Slider.wav" id="2_qlmot"]
+[ext_resource type="AudioStream" uid="uid://c108n6t2lgy64" path="res://Assets/SFX/UI/Slider.wav" id="2_qlmot"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cwpl"]
 bg_color = Color(0.39607844, 0.42745098, 0.54901963, 1)

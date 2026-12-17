@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://clhtnh3w31nhk" path="res://Scripts/SpawnQueue/SpawnQueue.gd" id="4_bv1rl"]
 [ext_resource type="PackedScene" uid="uid://mwrqpc7860gc" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBomb/DroneBomb.tscn" id="6_88dt6"]
 [ext_resource type="PackedScene" uid="uid://t0gv3bppd3rq" path="res://Scenes/Enemy/Drones/AttackDrone/DroneBeam/DroneBeam.tscn" id="6_mvki5"]
-[ext_resource type="Script" uid="uid://bdhi1xgv5b01x" path="res://Scripts/Utilities/Data/WeightedList.gd" id="7_6gcen"]
+[ext_resource type="Script" uid="uid://bdhi1xgv5b01x" path="res://Scripts/Utilities/Lists/WeightedList.gd" id="7_6gcen"]
 [ext_resource type="Script" uid="uid://cjmhkfhtsivn" path="res://Scripts/SpawnQueue/InstanceStrategy/ListInstanceStrategy.gd" id="8_slrl2"]
 
 [sub_resource type="Resource" id="Resource_88dt6"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bun0w0044p7bw"]
 
 [ext_resource type="Script" uid="uid://ddaolxxbxpocp" path="res://Scenes/UI/GadgetScreen/GadgetOverview/GadgetOverview.gd" id="1_ongww"]
-[ext_resource type="FontFile" uid="uid://cy6nrpl2ys8ek" path="res://Assets/Fonts/squares-bold/Squares Bold Free.otf" id="2_4nqhs"]
+[ext_resource type="FontFile" uid="uid://cy6nrpl2ys8ek" path="res://Assets/Fonts/Squares Bold Free.otf" id="2_4nqhs"]
 [ext_resource type="PackedScene" uid="uid://b1w14675xi5b1" path="res://Scenes/UI/Dial/Dial.tscn" id="2_t7g7m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kjrft"]

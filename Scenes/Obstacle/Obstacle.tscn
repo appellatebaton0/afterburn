@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://g6mkri7pbfuv" path="res://Assets/Textures/Obstacles/Barricade.png" id="3_iv6tq"]
 [ext_resource type="Texture2D" uid="uid://ghlvbdak3xa4" path="res://Assets/Textures/Obstacles/Box.png" id="4_1f7r3"]
 [ext_resource type="Shader" uid="uid://jste7elve72k" path="res://Shaders/HSVShifter.gdshader" id="5_1f7r3"]
-[ext_resource type="AudioStream" uid="uid://cxlhdbau0c60w" path="res://Assets/SFX/ObstacleImpact.ogg" id="6_s84r8"]
-[ext_resource type="AudioStream" uid="uid://blw6uffw6ad2p" path="res://Assets/SFX/ObstacleImpact2.ogg" id="7_yqjma"]
+[ext_resource type="AudioStream" uid="uid://cxlhdbau0c60w" path="res://Assets/SFX/Gameplay/ObstacleImpact.ogg" id="6_s84r8"]
+[ext_resource type="AudioStream" uid="uid://blw6uffw6ad2p" path="res://Assets/SFX/Gameplay/ObstacleImpact2.ogg" id="7_yqjma"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_f02im"]
 friction = 0.53

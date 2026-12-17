@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c40h8rrxw0bkr"]
 
 [ext_resource type="Shader" uid="uid://dn7yowdnrst0k" path="res://Shaders/ScrollingViewport.gdshader" id="1_d3pxn"]
-[ext_resource type="FontFile" uid="uid://dtpfejo5d4rl7" path="res://Assets/Fonts/Galactico-Free/Galactico-Basic.otf" id="2_f1blc"]
+[ext_resource type="FontFile" uid="uid://dtpfejo5d4rl7" path="res://Assets/Fonts/Galactico-Basic.otf" id="2_f1blc"]
 
 [sub_resource type="Gradient" id="Gradient_4mdqh"]
 offsets = PackedFloat32Array(0, 0.49367088, 0.5, 1)

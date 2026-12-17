@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="RegionData" format=3 uid="uid://dtlpsvgcsn4yc"]
 
-[ext_resource type="Texture2D" uid="uid://cpasxqmdl1ych" path="res://Assets/Textures/Backgrounds/Market/Market1.png" id="1_obosh"]
-[ext_resource type="Texture2D" uid="uid://dnlcckecbemmh" path="res://Assets/Textures/Backgrounds/Market/Market2.png" id="2_h1k2m"]
+[ext_resource type="Texture2D" uid="uid://cpasxqmdl1ych" path="res://Assets/Textures/Environment/Backgrounds/Market/Market1.png" id="1_obosh"]
+[ext_resource type="Texture2D" uid="uid://dnlcckecbemmh" path="res://Assets/Textures/Environment/Backgrounds/Market/Market2.png" id="2_h1k2m"]
 [ext_resource type="Script" uid="uid://c2e5mnop47wg1" path="res://Scripts/Utilities/RegionData.gd" id="4_tsftw"]
 
 [resource]

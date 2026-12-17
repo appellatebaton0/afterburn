@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2meij2sjw7ii"]
 
 [ext_resource type="Script" uid="uid://cqfg8qy5hhlvo" path="res://Scenes/Ground/Ground.gd" id="1_esovo"]
-[ext_resource type="Texture2D" uid="uid://cn67g5va44tlh" path="res://Assets/Textures/Ground.png" id="2_3r2ds"]
+[ext_resource type="Texture2D" uid="uid://cn67g5va44tlh" path="res://Assets/Textures/Environment/Ground.png" id="2_3r2ds"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3r2ds"]
 size = Vector2(4202.6, 2400)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dctjr5bmnd265"]
 
 [ext_resource type="Script" uid="uid://dh8hiukqxlsgl" path="res://Scenes/Material/Material.gd" id="1_7rw7k"]
-[ext_resource type="AudioStream" uid="uid://cvsjiaw7gwgne" path="res://Assets/SFX/MaterialPickup.wav" id="2_g052e"]
+[ext_resource type="AudioStream" uid="uid://cvsjiaw7gwgne" path="res://Assets/SFX/Gameplay/MaterialPickup.wav" id="2_g052e"]
 [ext_resource type="Texture2D" uid="uid://bwj6s32b1rpcr" path="res://Assets/Textures/Collectables/Material.svg" id="3_nxrgd"]
 [ext_resource type="Texture2D" uid="uid://df4g8ys2hmdcf" path="res://Assets/Textures/Particles/Sparkle.png" id="4_ptyhq"]
 

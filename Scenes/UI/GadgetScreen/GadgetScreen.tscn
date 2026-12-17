@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://0fnkg4l71ynx" path="res://Scenes/UI/MaterialCounter/MaterialCounter.tscn" id="2_fpfrq"]
 [ext_resource type="Shader" uid="uid://dn7yowdnrst0k" path="res://Shaders/ScrollingViewport.gdshader" id="2_vr8mr"]
 [ext_resource type="PackedScene" uid="uid://bun0w0044p7bw" path="res://Scenes/UI/GadgetScreen/GadgetOverview/GadgetOverview.tscn" id="3_5afgq"]
-[ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbm/icbmss20.ttf" id="3_vr8mr"]
+[ext_resource type="FontFile" uid="uid://d0wma5bumtgjk" path="res://Assets/Fonts/icbmss20.ttf" id="3_vr8mr"]
 [ext_resource type="Texture2D" uid="uid://rewpjhyhawqs" path="res://Assets/Textures/Icons/Replay.svg" id="4_vr8mr"]
 
 [sub_resource type="Gradient" id="Gradient_4mdqh"]

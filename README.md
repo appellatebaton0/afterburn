@@ -4,6 +4,7 @@ An endless runner set in a futuristic city, in which a young inventor sets off a
 <img src="Assets/Screenshots/Gameplay.png">
 
 Made for [BPA's V03 Virtual Game Development Competion](https://bpa.org/competitions/virtual-competitions-and-nlc-national-showcase/)
+- [Work Cited](https://docs.google.com/document/d/1lQ8zLLT0ygC2blZSL6mIzz_cubGgqMS2sQIEhhByWD0/edit?tab=t.0)
 
 ## Installation
 
