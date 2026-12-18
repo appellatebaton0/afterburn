@@ -8,6 +8,7 @@ Made for [BPA's V03 Virtual Game Development Competion](https://bpa.org/competit
 - No AI was used in the creation of this project.
 
 ## Installation
+<b>NOTE: This game can also be played online [here](https://baton-0.itch.io/afterburn).</b>
 
 1. Click on the most recent release displayed in the top right.
 
